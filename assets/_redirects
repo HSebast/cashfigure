@@ -1,0 +1,5 @@
+# Short state URLs -> canonical pages
+/paycheck-calculator/tx /paycheck-calculator/texas/ 301
+/paycheck-calculator/fl /paycheck-calculator/florida/ 301
+/paycheck-calculator/oh /paycheck-calculator/ohio/ 301
+/paycheck-calculator/il /paycheck-calculator/illinois/ 301

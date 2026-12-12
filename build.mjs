@@ -1,0 +1,184 @@
+// Static site generator for cashfigure.com. Zero dependencies: `node build.mjs` writes everything to ./dist
+import { mkdirSync, writeFileSync, rmSync, cpSync, readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { buildPages, YEAR_LABEL } from './src/content/pages.js';
+import { defaultYear } from './src/engine.js';
+import { FEDERAL } from './src/data/federal.js';
+import { STATE_LIST } from './src/data/states.js';
+
+const ROOT = dirname(fileURLToPath(import.meta.url));
+const OUT = join(ROOT, 'dist');
+const SITE = { name: 'CashFigure', url: 'https://cashfigure.com', tagline: 'Free paycheck and pay calculators' };
+const BUILD_DATE = new Date();
+const ISO_DATE = BUILD_DATE.toISOString().slice(0, 10);
+const HUMAN_DATE = BUILD_DATE.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+const YEAR = defaultYear(BUILD_DATE);
+// Optional: Cloudflare Web Analytics token (if not using the one-click option in Cloudflare Pages).
+const CF_BEACON = process.env.CF_BEACON_TOKEN || '';
+// Optional: Google Search Console HTML-tag verification code.
+const GSC = process.env.GSC_VERIFICATION || '';
+
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+function write(path, content) {
+  const file = join(OUT, path.endsWith('/') ? path + 'index.html' : path);
+  mkdirSync(dirname(file), { recursive: true });
+  writeFileSync(file, content);
+}
+
+const NAV = [
+  ['Paycheck', '/paycheck-calculator/'],
+  ['Hourly', '/hourly-paycheck-calculator/'],
+  ['Overtime', '/overtime-calculator/'],
+  ['Bonus', '/bonus-tax-calculator/'],
+  ['Federal tax', '/federal-income-tax-calculator/'],
+];
+
+function layout({ path, title, description, h1, lead = '', main, faq = [], crumbs = [], schemaType = 'WebApplication', noindex = false }) {
+  const url = SITE.url + path;
+  const ld = [];
+  if (schemaType === 'WebApplication') {
+    ld.push({ '@context': 'https://schema.org', '@type': 'WebApplication', name: h1, url, description, applicationCategory: 'FinanceApplication', operatingSystem: 'Any', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } });
+  }
+  if (crumbs.length) {
+    const items = [['Home', '/'], ...crumbs].map(([name, href], i) => ({ '@type': 'ListItem', position: i + 1, name, ...(href ? { item: SITE.url + href } : { item: url }) }));
+    ld.push({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: items });
+  }
+  if (faq.length) {
+    ld.push({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
+  }
+  if (path === '/') ld.push({ '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.name, url: SITE.url + '/' });
+
+  const crumbHtml = crumbs.length
+    ? `<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a>${crumbs.map(([n, h]) => ` <span>›</span> ${h ? `<a href="${h}">${esc(n)}</a>` : `<span aria-current="page">${esc(n)}</span>`}`).join('')}</nav>`
+    : '';
+  const faqHtml = faq.length
+    ? `<section class="faq"><h2>Frequently asked questions</h2>${faq.map(({ q, a }) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</section>`
+    : '';
+
+  return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(description)}">
+<link rel="canonical" href="${url}">
+${noindex ? '<meta name="robots" content="noindex">' : '<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">'}
+${GSC ? `<meta name="google-site-verification" content="${esc(GSC)}">` : ''}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="${SITE.name}">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(description)}">
+<meta property="og:url" content="${url}">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0f766e">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+${ld.map((o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`).join('\n')}
+</head>
+<body>
+<header class="site"><div class="wrap"><a class="logo" href="/"><span>$</span>CashFigure</a><nav>${NAV.map(([l, h]) => `<a href="${h}"${path.startsWith(h) ? ' aria-current="page"' : ''}>${l}</a>`).join('')}</nav></div></header>
+<main class="wrap">
+${crumbHtml}
+<h1>${esc(h1)}</h1>
+${lead ? `<p class="lead">${esc(lead)}</p>` : ''}
+${main}
+${faqHtml}
+<p class="updated">Last updated ${HUMAN_DATE}. Uses official IRS figures for ${YEAR_LABEL}. Estimates only, not tax advice. <a href="/methodology/">How we calculate</a>.</p>
+</main>
+<footer class="site"><div class="wrap">
+<div><b>Paycheck calculators by state</b><ul>${STATE_LIST.map((s) => `<li><a href="/paycheck-calculator/${s.slug}/">${esc(s.name)}</a></li>`).join('')}</ul></div>
+<div><b>Pay tools</b><ul>
+<li><a href="/hourly-paycheck-calculator/">Hourly paycheck calculator</a></li>
+<li><a href="/salary-to-hourly-calculator/">Salary to hourly</a></li>
+<li><a href="/hourly-to-salary-calculator/">Hourly to salary</a></li>
+<li><a href="/overtime-calculator/">Overtime calculator</a></li>
+<li><a href="/no-tax-on-overtime-calculator/">No tax on overtime</a></li>
+<li><a href="/bonus-tax-calculator/">Bonus tax calculator</a></li>
+<li><a href="/federal-income-tax-calculator/">Federal income tax</a></li></ul></div>
+<div><b>${SITE.name}</b><ul><li><a href="/about/">About</a></li><li><a href="/methodology/">Methodology &amp; sources</a></li><li><a href="/privacy/">Privacy</a></li></ul>
+<p class="small">© ${BUILD_DATE.getFullYear()} ${SITE.name}. Results are estimates for information only and are not tax, legal or financial advice.</p></div>
+</div></footer>
+<script type="module" src="/js/app.js"></script>
+${CF_BEACON ? `<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"${esc(CF_BEACON)}"}'></script>` : ''}
+</body>
+</html>`;
+}
+
+// ---------- build ----------
+rmSync(OUT, { recursive: true, force: true });
+mkdirSync(OUT, { recursive: true });
+
+const pages = buildPages(YEAR);
+for (const p of pages) {
+  write(p.path, layout({ ...p, main: `<div class="calc-card">${p.calc}</div>${p.body}` }));
+}
+
+// Home
+const card = (p) => `<li><a href="${p.path}"><b>${esc(p.h1)}</b><span>${esc(p.description.split('.')[0])}.</span></a></li>`;
+write('/', layout({
+  path: '/',
+  title: `CashFigure – Free Paycheck Calculators ${YEAR_LABEL} (Take-Home Pay by State)`,
+  description: `Fast, free paycheck calculators for ${YEAR_LABEL}: take-home pay by state, hourly pay, overtime, bonus tax and federal income tax. Updated with official IRS figures.`,
+  h1: 'Free paycheck calculators',
+  lead: `Find out what you really take home. Simple, fast calculators updated with the official IRS and state figures for ${YEAR_LABEL}.`,
+  schemaType: 'none',
+  main: `<section><h2>Paycheck calculators by state</h2><ul class="cards">${pages.filter((p) => p.group === 'state').map(card).join('')}</ul></section>
+<section><h2>Pay &amp; tax tools</h2><ul class="cards">${pages.filter((p) => p.group !== 'state').map(card).join('')}</ul></section>`,
+}));
+
+// Static info pages
+const fedRows = Object.entries(FEDERAL).map(([y, f]) => `<li><b>${y}:</b> ${esc(f.source)}. Social Security wage base $${f.socialSecurityWageBase.toLocaleString('en-US')}; child tax credit $${f.childTaxCredit.toLocaleString('en-US')} per child.</li>`).join('');
+const stateRows = STATE_LIST.map((s) => s.tax.type === 'none'
+  ? `<li><b>${esc(s.name)}:</b> no state income tax on wages.</li>`
+  : `<li><b>${esc(s.name)}:</b> ${Object.entries(s.tax.years).map(([y, d]) => `${y}: ${esc(d.source)}`).join('; ')}.</li>`).join('');
+const info = [
+  {
+    path: '/methodology/', title: 'How CashFigure Calculates Your Paycheck – Methodology & Sources', h1: 'Methodology and sources',
+    description: 'How CashFigure paycheck calculators work, which official IRS and state sources they use, and what they do not include.',
+    main: `<section><h2>How the calculation works</h2><ol class="steps">
+<li>Gross pay is turned into a yearly amount (salary, or hourly rate × hours × 52 weeks, with overtime at 1.5×).</li>
+<li>401(k) contributions and pre-tax health insurance are subtracted for income tax. Health insurance (section 125) is also subtracted for Social Security and Medicare; 401(k) is not.</li>
+<li>Federal income tax uses the IRS standard deduction and tax brackets for the selected year, the child tax credit and credit for other dependents (with their income phase-outs), and, if selected, the qualified overtime premium deduction.</li>
+<li>Social Security (6.2% up to the yearly wage base), Medicare (1.45%) and Additional Medicare (0.9% on wages over $200,000) are applied.</li>
+<li>State income tax uses each state's official rates, exemptions and thresholds. Optional local tax is applied as a flat percentage of wages.</li>
+<li>Yearly totals are divided by the number of paychecks for the chosen pay frequency.</li></ol></section>
+<section><h2>Official sources</h2><ul>${fedRows}${stateRows}</ul></section>
+<section><h2>Limitations</h2><p>Results are estimates of the tax you will owe for the year, which is what withholding aims for. Your employer follows IRS Publication 15-T and your Form W-4, so individual paychecks can differ by a few dollars. The calculators do not include itemized deductions, other income, tax credits other than those listed, wage garnishments, or taxes owed to a different state than the one selected.</p></section>`,
+  },
+  {
+    path: '/about/', title: 'About CashFigure', h1: 'About CashFigure',
+    description: 'CashFigure builds fast, free calculators that help people understand their paycheck and taxes.',
+    main: `<section><p>CashFigure makes simple, fast and free calculators that answer one question well: how much money will I actually take home? Every calculator runs in your browser, loads instantly on a phone and uses the official figures published by the IRS and state tax agencies.</p><p>We update the numbers whenever the IRS or a state publishes new figures. See our <a href="/methodology/">methodology and sources</a>.</p></section>`,
+  },
+  {
+    path: '/privacy/', title: 'Privacy Policy – CashFigure', h1: 'Privacy policy',
+    description: 'CashFigure does not collect the numbers you type into its calculators.',
+    main: `<section><p>The numbers you type into CashFigure calculators never leave your device. All calculations run in your browser and nothing is stored or sent to us.</p><p>We use privacy-friendly, cookie-free analytics (Cloudflare Web Analytics) to count page visits. It does not use cookies or track you across sites. Our hosting provider (Cloudflare) may keep standard server logs for security.</p><p>If we add advertising in the future, we will update this page before doing so.</p><p>Last updated ${HUMAN_DATE}.</p></section>`,
+  },
+];
+for (const p of info) write(p.path, layout({ ...p, schemaType: 'none', crumbs: [[p.h1, null]] }));
+
+write('/404.html', layout({ path: '/404.html', title: 'Page not found – CashFigure', description: 'Page not found.', h1: 'Page not found', schemaType: 'none', noindex: true, main: '<p>That page does not exist. Try the <a href="/paycheck-calculator/">paycheck calculator</a> or go to the <a href="/">home page</a>.</p>' }));
+
+// Assets: CSS, browser JS (engine + data are shared with the build, so results always match).
+cpSync(join(ROOT, 'assets/style.css'), join(OUT, 'style.css'));
+cpSync(join(ROOT, 'assets/favicon.svg'), join(OUT, 'favicon.svg'));
+cpSync(join(ROOT, 'assets/app.js'), join(OUT, 'js/app.js'));
+cpSync(join(ROOT, 'src/engine.js'), join(OUT, 'js/engine.js'));
+cpSync(join(ROOT, 'src/data'), join(OUT, 'js/data'), { recursive: true });
+
+// SEO files
+const urls = ['/', ...pages.map((p) => p.path), ...info.map((p) => p.path)];
+write('/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls.map((u) => `  <url><loc>${SITE.url}${u}</loc><lastmod>${ISO_DATE}</lastmod></url>`).join('\n')}
+</urlset>
+`);
+write('/robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE.url}/sitemap.xml\n`);
+write('/_headers', readFileSync(join(ROOT, 'assets/_headers'), 'utf8'));
+write('/_redirects', readFileSync(join(ROOT, 'assets/_redirects'), 'utf8'));
+
+console.log(`Built ${urls.length} pages (+404) into dist/ for tax year ${YEAR}.`);

@@ -1,3 +1,48 @@
-# cashfigure
+# CashFigure
 
-Paycheck calculators for cashfigure.com.
+Fast, free, SEO-first paycheck calculators for the US market — **cashfigure.com**.
+
+Static site, zero dependencies. A small generator (`build.mjs`) turns data files into pages, so adding a state is adding one entry in `src/data/states.js`.
+
+## Commands
+
+```bash
+npm run build   # writes the site to dist/
+npm test        # checks the tax math against hand-worked IRS examples
+```
+
+## Cloudflare Pages settings
+
+| Setting | Value |
+|---|---|
+| Framework preset | None |
+| Build command | `npm run build` |
+| Build output directory | `dist` |
+| Production branch | `main` |
+
+Optional environment variables: `CF_BEACON_TOKEN` (Cloudflare Web Analytics, if not enabled with the one-click option) and `GSC_VERIFICATION` (Google Search Console HTML tag).
+
+## Structure
+
+```
+src/data/federal.js   IRS brackets, standard deduction, FICA, credits per tax year
+src/data/states.js    State tax rules + unique facts per state  <- add states here
+src/engine.js         Pure paycheck math (used by the browser AND the build)
+src/forms.js          Calculator form HTML
+src/content/pages.js  Page factory: titles, copy, FAQs, examples tables
+assets/               CSS, browser script, favicon, Cloudflare _headers/_redirects
+test/                 node:test checks
+```
+
+## Updating each year
+
+1. Add the new year to `src/data/federal.js` (IRS publishes in Oct/Nov).
+2. Update state years in `src/data/states.js` (mark `provisional: true` until the state publishes).
+3. `npm test && npm run build`, then push. Cloudflare redeploys automatically.
+
+## Sources
+
+- IRS Rev. Proc. 2025-32 (2026) and Rev. Proc. 2026-35 (2027)
+- SSA wage base: $184,500 (2026), $192,300 (2027)
+- Ohio Department of Taxation, 2026 IT 1040 instructions (H.B. 96 flat 2.75%)
+- Illinois Department of Revenue, IL-700-T 2026 (4.95%, $2,925 exemption)
