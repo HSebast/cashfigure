@@ -11,14 +11,18 @@ npm run build   # writes the site to dist/
 npm test        # checks the tax math against hand-worked IRS examples
 ```
 
-## Cloudflare Pages settings
+## Cloudflare deploy (Workers static assets)
+
+Workers & Pages → Create application → From Git repository → Connect GitHub → `cashfigure`.
 
 | Setting | Value |
 |---|---|
-| Framework preset | None |
+| Project name | `cashfigure` |
 | Build command | `npm run build` |
-| Build output directory | `dist` |
+| Deploy command | `npx wrangler deploy` |
 | Production branch | `main` |
+
+`wrangler.jsonc` serves `dist/` as static assets (no Worker script). `_headers` and `_redirects` in `dist/` are honored.
 
 Optional environment variables: `CF_BEACON_TOKEN` (Cloudflare Web Analytics, if not enabled with the one-click option) and `GSC_VERIFICATION` (Google Search Console HTML tag).
 
