@@ -1,0 +1,13 @@
+{
+  "name": "cashfigure",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Static paycheck calculator site for cashfigure.com",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test",
+    "serve": "npx --yes serve dist"
+  },
+  "engines": { "node": ">=18" }
+}
