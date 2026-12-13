@@ -8,5 +8,7 @@
     "directory": "./dist",
     "not_found_handling": "404-page",
     "html_handling": "auto-trailing-slash"
-  }
+  },
+  // Needed by `npx wrangler preview`, which Workers Builds runs for pull requests.
+  "previews": {}
 }

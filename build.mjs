@@ -73,17 +73,19 @@ ${GSC ? `<meta name="google-site-verification" content="${esc(GSC)}">` : ''}
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${url}">
 <meta name="twitter:card" content="summary">
-<meta name="theme-color" content="#0f766e">
+<meta name="theme-color" content="#F7F3EA">
+<link rel="preload" href="/fonts/fraunces-soft.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/style.css">
 ${ld.map((o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`).join('\n')}
 </head>
 <body>
-<header class="site"><div class="wrap"><a class="logo" href="/"><span>$</span>CashFigure</a><nav>${NAV.map(([l, h]) => `<a href="${h}"${path.startsWith(h) ? ' aria-current="page"' : ''}>${l}</a>`).join('')}</nav></div></header>
+<header class="site"><div class="wrap"><a class="logo" href="/"><img src="/favicon.svg" width="30" height="30" alt="">CashFigure</a><nav>${NAV.map(([l, h]) => `<a href="${h}"${path.startsWith(h) ? ' aria-current="page"' : ''}>${l}</a>`).join('')}</nav></div></header>
 <main class="wrap">
 ${crumbHtml}
-<h1>${esc(h1)}</h1>
-${lead ? `<p class="lead">${esc(lead)}</p>` : ''}
+${path === '/' ? `<div class="hero"><div><h1>${esc(h1)}</h1>
+${lead ? `<p class="lead">${esc(lead)}</p>` : ''}</div><img class="hero-art" src="/hero.webp" width="391" height="647" alt="" decoding="async" fetchpriority="low"></div>` : `<h1>${esc(h1)}</h1>
+${lead ? `<p class="lead">${esc(lead)}</p>` : ''}`}
 ${main}
 ${faqHtml}
 <p class="updated">Last updated ${HUMAN_DATE}. Uses official IRS figures for ${YEAR_LABEL}. Estimates only, not tax advice. <a href="/methodology/">How we calculate</a>.</p>
@@ -166,6 +168,8 @@ write('/404.html', layout({ path: '/404.html', title: 'Page not found – CashFi
 // Assets: CSS, browser JS (engine + data are shared with the build, so results always match).
 cpSync(join(ROOT, 'assets/style.css'), join(OUT, 'style.css'));
 cpSync(join(ROOT, 'assets/favicon.svg'), join(OUT, 'favicon.svg'));
+cpSync(join(ROOT, 'assets/hero.webp'), join(OUT, 'hero.webp'));
+cpSync(join(ROOT, 'assets/fonts'), join(OUT, 'fonts'), { recursive: true });
 cpSync(join(ROOT, 'assets/app.js'), join(OUT, 'js/app.js'));
 cpSync(join(ROOT, 'src/engine.js'), join(OUT, 'js/engine.js'));
 cpSync(join(ROOT, 'src/data'), join(OUT, 'js/data'), { recursive: true });
