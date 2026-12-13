@@ -70,7 +70,7 @@ function stateYear(st, year) {
  * State income tax on the year's state wages.
  * exemptions: total exemption count (Ohio / Illinois style). filers/children/otherDependents: used by 'general'.
  */
-export function stateIncomeTax({ state, year, status, wages, exemptions = 1, filers, children = 0, otherDependents = 0 }) {
+export function stateIncomeTax({ state, year, status, wages, exemptions = 1, filers, children = 0, otherDependents = 0, fedTax = 0 }) {
   const st = STATES[state];
   if (!st || st.tax.type === 'none') return { tax: 0, provisional: false };
   const y = stateYear(st, year);
@@ -89,18 +89,27 @@ export function stateIncomeTax({ state, year, status, wages, exemptions = 1, fil
     const people = filers ?? (status === 'mfj' ? 2 : 1);
     const deps = children + otherDependents;
     const fedStd = federalData(year).standardDeduction;
-    const std = y.standardDeduction === 'federal' ? fedStd[status] : (y.standardDeduction?.[status] || 0);
+    // ctx is handed to the optional per-state hook functions (Alabama, Connecticut, Oregon, Wisconsin...).
+    const ctx = { wages, status, people, deps, children, otherDependents, fedTax, fedStd: fedStd[status], year };
+    const std = y.standardDeductionFn ? y.standardDeductionFn(ctx)
+      : y.standardDeduction === 'federal' ? fedStd[status] : (y.standardDeduction?.[status] || 0);
     const exemptDeps = y.dependentExemptionSkipFirst ? Math.max(0, deps - 1) : deps;
-    const deductions = std
-      + (typeof y.personalExemption === 'object' ? y.personalExemption[status] : (y.personalExemption || 0) * people)
-      + (y.dependentExemption || 0) * exemptDeps
-      + (y.childExemptionExtra || 0) * children;
-    const taxable = Math.max(0, wages - deductions);
+    const exemptions = y.exemptionsFn ? y.exemptionsFn(ctx)
+      : (typeof y.personalExemption === 'object' ? y.personalExemption[status] : (y.personalExemption || 0) * people)
+        + (y.dependentExemption || 0) * exemptDeps
+        + (y.childExemptionExtra || 0) * children;
+    const fedDeduction = y.federalTaxDeductionFn ? y.federalTaxDeductionFn(ctx) : 0;
+    const taxable = Math.max(0, wages - std - exemptions - fedDeduction);
     let tax = y.rate != null ? taxable * y.rate : taxFromBrackets(taxable, y.brackets[status]);
-    if (y.surtax && taxable > y.surtax.threshold) tax += (taxable - y.surtax.threshold) * y.surtax.rate;
-    const credits = (y.personalCredit?.[status] || 0)
-      + (y.dependentCredit || 0) * otherDependents
-      + (y.childCredit ?? y.dependentCredit ?? 0) * children;
+    if (y.surtax) {
+      const t = typeof y.surtax.threshold === 'object' ? y.surtax.threshold[status] : y.surtax.threshold;
+      if (taxable > t) tax += (taxable - t) * y.surtax.rate;
+    }
+    if (y.addTaxFn) tax += y.addTaxFn({ ...ctx, taxable, tax });
+    const credits = y.creditsFn ? y.creditsFn({ ...ctx, taxable, tax })
+      : (y.personalCredit?.[status] || 0)
+        + (y.dependentCredit || 0) * otherDependents
+        + (y.childCredit ?? y.dependentCredit ?? 0) * children;
     let extraCredit = 0;
     if (y.utahCredit) {
       // Utah taxpayer tax credit: 6% of (federal standard deduction + dependent exemptions), phased out above a threshold.
@@ -170,9 +179,11 @@ export function calculatePaycheck(input) {
   const defaultExemptions = 1 + (status === 'mfj' ? 1 : 0) + children + otherDependents;
   // Some states (Pennsylvania) tax 401(k) deferrals; all exclude pre-tax health insurance.
   const stateWages = STATES[state]?.retirementTaxable ? ficaWages : fedWages;
-  const sit = stateIncomeTax({ state, year, status, wages: stateWages, exemptions: stateExemptions ?? defaultExemptions, children, otherDependents });
+  const sit = stateIncomeTax({ state, year, status, wages: stateWages, exemptions: stateExemptions ?? defaultExemptions, children, otherDependents, fedTax: fit.tax });
   const stp = statePayrollTaxes({ state, year, wages: ficaWages });
-  const local = stateWages * (localRatePct / 100);
+  // Maryland county tax and NYC tax are charged on state taxable income; other local taxes on wages.
+  const localBase = STATES[state]?.localTax?.onTaxable ? (sit.taxable ?? stateWages) : stateWages;
+  const local = localBase * (localRatePct / 100);
   const postTax = postTaxPerCheck * periods;
 
   const totalTaxes = fit.tax + socialSecurity + medicare + sit.tax + stp.total + local;
@@ -246,7 +257,7 @@ export function calculateSelfEmployment({ year, status = 'single', state = 'texa
   const qbiLimit = status === 'mfj' ? 400000 : 200000;
   const qbi = applyQBI && taxableBeforeQBI <= qbiLimit ? Math.min(0.2 * Math.max(0, net - halfSE), 0.2 * taxableBeforeQBI) : 0;
   const fit = federalIncomeTax({ year, status, wages: agi - qbi, children });
-  const sit = stateIncomeTax({ state, year, status, wages: agi, exemptions: 1 + (status === 'mfj' ? 1 : 0) + children, children });
+  const sit = stateIncomeTax({ state, year, status, wages: agi, exemptions: 1 + (status === 'mfj' ? 1 : 0) + children, children, fedTax: fit.tax });
   const total = seTax + fit.tax + sit.tax;
   return {
     net, seBase: round2(seBase), seSocialSecurity: round2(seSocialSecurity), seMedicare: round2(seMedicare), seTax: round2(seTax),

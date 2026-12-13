@@ -52,7 +52,7 @@ export function paycheckForm({ state = null, mode = 'salary', year }) {
   const localHelp = st && st.localTax
     ? (st.localTax.help || st.localHelp)
     : 'Some states let cities or counties tax wages (Ohio, Pennsylvania, Michigan, Indiana). Leave 0 if none.';
-  const localField = `<div data-local ${st && st.localTax ? '' : 'hidden'}>${num('localRatePct', 'Local income tax rate', 0, { suffix: '%', step: '0.01', help: localHelp })}</div>`;
+  const localField = `<div data-local ${st && st.localTax ? '' : 'hidden'}>${num('localRatePct', 'Local income tax rate', (st && st.localTax && st.localTax.default) || 0, { suffix: '%', step: '0.01', help: localHelp })}</div>`;
   return `<form class="calc" data-calc="paycheck" novalidate>
   <div class="mode" role="radiogroup" aria-label="Pay type">
     <label><input type="radio" name="mode" value="salary"${mode === 'salary' ? ' checked' : ''}> Salary</label>
