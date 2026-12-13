@@ -7,6 +7,9 @@ import { legalPages } from './src/content/legal.js';
 import { defaultYear } from './src/engine.js';
 import { FEDERAL } from './src/data/federal.js';
 import { STATE_LIST } from './src/data/states.js';
+import { buildCanadaPages, canadaMethodology, CA_BASE, CA_HOURLY } from './src/content/canada.js';
+import { PROVINCE_LIST } from './src/data/canada.js';
+import { caDefaultYear } from './src/canada.js';
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const OUT = join(ROOT, 'dist');
@@ -15,6 +18,7 @@ const BUILD_DATE = new Date();
 const ISO_DATE = BUILD_DATE.toISOString().slice(0, 10);
 const HUMAN_DATE = BUILD_DATE.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 const YEAR = defaultYear(BUILD_DATE);
+const CA_YEAR = caDefaultYear(BUILD_DATE);
 // Optional: Cloudflare Web Analytics token (if not using the one-click option in Cloudflare Pages).
 const CF_BEACON = process.env.CF_BEACON_TOKEN || '';
 // Optional: Google Search Console HTML-tag verification code.
@@ -37,12 +41,37 @@ const NAV = [
   ['Mortgage', '/mortgage-calculator/'],
   ['Federal tax', '/federal-income-tax-calculator/'],
 ];
+const NAV_CA = [
+  ['Canada paycheck', CA_BASE],
+  ['Hourly', CA_HOURLY],
+  ['Ontario', `${CA_BASE}ontario/`],
+  ['Quebec', `${CA_BASE}quebec/`],
+  ['B.C.', `${CA_BASE}british-columbia/`],
+  ['Alberta', `${CA_BASE}alberta/`],
+  ['U.S. calculators', '/'],
+];
 
-function layout({ path, title, description, h1, lead = '', main, faq = [], crumbs = [], schemaType = 'WebApplication', noindex = false }) {
+// Same calculator for another country: linked with hreflang so Google shows each country its own page.
+const ALTERNATE_PAIRS = [
+  ['/paycheck-calculator/', CA_BASE],
+  ['/hourly-paycheck-calculator/', CA_HOURLY],
+];
+function alternates(path) {
+  const pair = ALTERNATE_PAIRS.find((p) => p.includes(path));
+  if (!pair) return '';
+  const [us, ca] = pair;
+  return `<link rel="alternate" hreflang="en-US" href="${SITE.url}${us}">
+<link rel="alternate" hreflang="en-CA" href="${SITE.url}${ca}">
+<link rel="alternate" hreflang="x-default" href="${SITE.url}${us}">`;
+}
+
+function layout({ path, title, description, h1, lead = '', main, faq = [], crumbs = [], schemaType = 'WebApplication', noindex = false, region = 'us' }) {
   const url = SITE.url + path;
+  const ca = region === 'ca';
+  const nav = ca ? NAV_CA : NAV;
   const ld = [];
   if (schemaType === 'WebApplication') {
-    ld.push({ '@context': 'https://schema.org', '@type': 'WebApplication', name: h1, url, description, applicationCategory: 'FinanceApplication', operatingSystem: 'Any', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } });
+    ld.push({ '@context': 'https://schema.org', '@type': 'WebApplication', name: h1, url, description, applicationCategory: 'FinanceApplication', operatingSystem: 'Any', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: ca ? 'CAD' : 'USD' } });
   }
   if (crumbs.length) {
     const items = [['Home', '/'], ...crumbs].map(([name, href], i) => ({ '@type': 'ListItem', position: i + 1, name, ...(href ? { item: SITE.url + href } : { item: url }) }));
@@ -61,13 +90,14 @@ function layout({ path, title, description, h1, lead = '', main, faq = [], crumb
     : '';
 
   return `<!doctype html>
-<html lang="en">
+<html lang="${ca ? 'en-CA' : 'en-US'}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${url}">
+${alternates(path)}
 ${noindex ? '<meta name="robots" content="noindex">' : '<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">'}
 ${GSC ? `<meta name="google-site-verification" content="${esc(GSC)}">` : ''}
 <meta property="og:type" content="website">
@@ -83,7 +113,7 @@ ${GSC ? `<meta name="google-site-verification" content="${esc(GSC)}">` : ''}
 ${ld.map((o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`).join('\n')}
 </head>
 <body>
-<header class="site"><div class="wrap"><a class="logo" href="/"><img src="/favicon.svg" width="30" height="30" alt="">CashFigure</a><nav>${NAV.map(([l, h]) => `<a href="${h}"${path.startsWith(h) ? ' aria-current="page"' : ''}>${l}</a>`).join('')}</nav></div></header>
+<header class="site"><div class="wrap"><a class="logo" href="/"><img src="/favicon.svg" width="30" height="30" alt="">CashFigure</a><nav>${nav.map(([l, h]) => `<a href="${h}"${(h === '/' ? path === '/' : h === CA_BASE ? path === CA_BASE : path.startsWith(h)) ? ' aria-current="page"' : ''}>${l}</a>`).join('')}</nav></div></header>
 <main class="wrap">
 ${crumbHtml}
 ${path === '/' ? `<div class="hero"><div><h1>${esc(h1)}</h1>
@@ -91,10 +121,10 @@ ${lead ? `<p class="lead">${esc(lead)}</p>` : ''}</div><img class="hero-art" src
 ${lead ? `<p class="lead">${esc(lead)}</p>` : ''}`}
 ${main}
 ${faqHtml}
-<p class="updated">Last updated ${HUMAN_DATE}. Uses official IRS figures for ${YEAR_LABEL}. Estimates only, not tax advice. <a href="/methodology/">How we calculate</a>.</p>
+<p class="updated">Last updated ${HUMAN_DATE}. ${ca ? `Uses official Canada Revenue Agency and Revenu Québec figures for ${CA_YEAR}. Estimates only, not tax advice. <a href="/methodology/#canada">How we calculate</a>.` : `Uses official IRS figures for ${YEAR_LABEL}. Estimates only, not tax advice. <a href="/methodology/">How we calculate</a>.`}</p>
 </main>
 <footer class="site"><div class="wrap">
-<div><b>Paycheck calculators by state</b><ul>${STATE_LIST.map((s) => `<li><a href="/paycheck-calculator/${s.slug}/">${esc(s.name)}</a></li>`).join('')}</ul></div>
+${ca ? `<div><b>Paycheck calculators by province</b><ul>${PROVINCE_LIST.map((p) => `<li><a href="${CA_BASE}${p.slug}/">${esc(p.name)}</a></li>`).join('')}</ul></div>` : `<div><b>Paycheck calculators by state</b><ul>${STATE_LIST.map((s) => `<li><a href="/paycheck-calculator/${s.slug}/">${esc(s.name)}</a></li>`).join('')}</ul></div>`}
 <div><b>Pay tools</b><ul>
 <li><a href="/hourly-paycheck-calculator/">Hourly paycheck calculator</a></li>
 <li><a href="/salary-to-hourly-calculator/">Salary to hourly</a></li>
@@ -103,7 +133,8 @@ ${faqHtml}
 <li><a href="/no-tax-on-overtime-calculator/">No tax on overtime</a></li>
 <li><a href="/bonus-tax-calculator/">Bonus tax calculator</a></li>
 <li><a href="/self-employment-tax-calculator/">1099 self-employment tax</a></li>
-<li><a href="/federal-income-tax-calculator/">Federal income tax</a></li></ul></div>
+<li><a href="/federal-income-tax-calculator/">Federal income tax</a></li></ul>
+<b>Canada</b><ul><li><a href="${CA_BASE}">Canada paycheck calculator</a></li><li><a href="${CA_HOURLY}">Canada hourly pay</a></li></ul></div>
 <div><b>Money tools</b><ul>
 <li><a href="/mortgage-calculator/">Mortgage calculator</a></li>
 <li><a href="/loan-calculator/">Loan calculator</a></li>
@@ -128,6 +159,10 @@ const pages = buildPages(YEAR);
 for (const p of pages) {
   write(p.path, layout({ ...p, main: `<div class="calc-card">${p.calc}</div>${p.body}` }));
 }
+const caPages = buildCanadaPages(CA_YEAR);
+for (const p of caPages) {
+  write(p.path, layout({ ...p, main: `<div class="calc-card">${p.calc}</div>${p.body}` }));
+}
 
 // Home
 const card = (p) => `<li><a href="${p.path}"><b>${esc(p.h1)}</b><span>${esc(p.description.split('.')[0])}.</span></a></li>`;
@@ -140,7 +175,8 @@ write('/', layout({
   schemaType: 'none',
   main: `<section><h2>Paycheck calculators by state</h2><ul class="cards">${pages.filter((p) => p.group === 'state').map(card).join('')}</ul></section>
 <section><h2>Pay &amp; tax tools</h2><ul class="cards">${pages.filter((p) => p.group === 'main' || p.group === 'tools').map(card).join('')}</ul></section>
-<section><h2>Money calculators</h2><ul class="cards">${pages.filter((p) => p.group === 'money').map(card).join('')}</ul></section>`,
+<section><h2>Money calculators</h2><ul class="cards">${pages.filter((p) => p.group === 'money').map(card).join('')}</ul></section>
+<section><h2>Canada</h2><ul class="cards">${caPages.filter((p) => p.path === CA_BASE || p.path === CA_HOURLY).map(card).join('')}</ul></section>`,
 }));
 
 // Static info pages
@@ -161,9 +197,10 @@ const info = [
 <li>State income tax uses each state's official rates, deductions, exemptions and credits. Employee-paid state payroll premiums (such as California SDI and Washington Paid Leave) are included where they apply. Pennsylvania taxes 401(k) deferrals, so they are not subtracted there. Optional local tax is applied as a flat percentage of wages.</li>
 <li>Yearly totals are divided by the number of paychecks for the chosen pay frequency.</li></ol></section>
 <section><h2>Official sources</h2><ul>${fedRows}${stateRows}<li><b>Minimum wages and overtime rules:</b> U.S. Department of Labor consolidated state minimum wage table (July 1, 2026), state labor agency announcements of January 1, 2027 rates (compiled by the Economic Policy Institute), and each state's wage and hour law.</li><li><b>Bonus withholding:</b> each state's employer withholding guide (flat supplemental rates for Alabama, California, Idaho, Iowa, Kansas, Maine, Minnesota, Missouri, Montana, Nebraska, New Mexico, New York, North Carolina, North Dakota, Oklahoma, Oregon, Rhode Island, Vermont and Virginia); other states are estimated at the regular rate the bonus adds.</li><li><b>Mortgage and money calculators:</b> property tax rates from the Tax Foundation's Facts &amp; Figures 2026 (Table 33, U.S. Census Bureau American Community Survey, 2024); mortgage rates from the Freddie Mac Primary Mortgage Market Survey; 401(k) and IRA limits from the IRS.</li></ul></section>
-<section><h2>Limitations</h2><p>Results are estimates of the tax you will owe for the year, which is what withholding aims for. Your employer follows IRS Publication 15-T and your Form W-4, so individual paychecks can differ by a few dollars. The calculators do not include itemized deductions, other income, tax credits other than those listed, wage garnishments, or taxes owed to a different state than the one selected. For very high earners, some state phase-outs are simplified (California exemption credits, Rhode Island, Minnesota and Maine deductions, Arkansas bracket recapture, Connecticut recapture above the first tier). Local taxes are applied as a single rate you enter.</p></section>`,
+<section><h2>Limitations</h2><p>Results are estimates of the tax you will owe for the year, which is what withholding aims for. Your employer follows IRS Publication 15-T and your Form W-4, so individual paychecks can differ by a few dollars. The calculators do not include itemized deductions, other income, tax credits other than those listed, wage garnishments, or taxes owed to a different state than the one selected. For very high earners, some state phase-outs are simplified (California exemption credits, Rhode Island, Minnesota and Maine deductions, Arkansas bracket recapture, Connecticut recapture above the first tier). Local taxes are applied as a single rate you enter.</p></section>
+${canadaMethodology(CA_YEAR)}`,
   },
-  ...legalPages({ date: HUMAN_DATE, pageCount: pages.length }),
+  ...legalPages({ date: HUMAN_DATE, pageCount: pages.length + caPages.length }),
 ];
 for (const p of info) write(p.path, layout({ ...p, schemaType: 'none', crumbs: [[p.h1, null]] }));
 
@@ -180,10 +217,11 @@ cpSync(join(ROOT, 'assets/fonts'), join(OUT, 'fonts'), { recursive: true });
 cpSync(join(ROOT, 'assets/app.js'), join(OUT, 'js/app.js'));
 cpSync(join(ROOT, 'src/engine.js'), join(OUT, 'js/engine.js'));
 cpSync(join(ROOT, 'src/finance.js'), join(OUT, 'js/finance.js'));
+cpSync(join(ROOT, 'src/canada.js'), join(OUT, 'js/canada.js'));
 cpSync(join(ROOT, 'src/data'), join(OUT, 'js/data'), { recursive: true });
 
 // SEO files
-const urls = ['/', ...pages.map((p) => p.path), ...info.map((p) => p.path)];
+const urls = ['/', ...pages.map((p) => p.path), ...caPages.map((p) => p.path), ...info.map((p) => p.path)];
 write('/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map((u) => `  <url><loc>${SITE.url}${u}</loc><lastmod>${ISO_DATE}</lastmod></url>`).join('\n')}

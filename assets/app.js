@@ -6,6 +6,8 @@ import {
 import { STATES } from './data/states.js';
 import { mortgage, amortize, compound, cardPayoff, cardPaymentFor, retirement, rentVsBuy } from './finance.js';
 import { PROPERTY_TAX, US_PROPERTY_TAX } from './data/housing.js';
+import { calculateCanadaPaycheck, CA_FREQUENCIES } from './canada.js';
+import { PROVINCES } from './data/canada.js';
 
 const usd = (n) => (n < 0 ? '-' : '') + '$' + Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const usd0 = (n) => '$' + Math.round(n).toLocaleString('en-US');
@@ -215,7 +217,29 @@ function rentbuy(form, results) {
   out(results, 'breakEven', r.breakEven ? `${r.breakEven} year${r.breakEven === 1 ? '' : 's'}` : `Not within ${d.horizon} years`);
 }
 
-const HANDLERS = { paycheck, bonus, convert, overtime, federal, selfemployment, mortgage: mortgageCalc, loan, compound: compoundCalc, card, retirement: retirementCalc, rentbuy };
+function caPaycheck(form, results) {
+  const d = read(form);
+  form.querySelectorAll('[data-mode]').forEach((el) => { el.hidden = el.dataset.mode !== d.mode; });
+  const r = calculateCanadaPaycheck(d);
+  const per = r.perCheck, an = r.annual;
+  const p = PROVINCES[d.province];
+  out(results, 'freqLabel', d.frequency === 'annual' ? 'per year' : `per paycheque (${CA_FREQUENCIES[d.frequency].label.toLowerCase()})`);
+  out(results, 'netPer', usd(per.net));
+  out(results, 'netAnnual', usd(an.net));
+  for (const k of Object.keys(an)) { out(results, 'per.' + k, usd(per[k])); out(results, 'annual.' + k, usd(an[k])); }
+  out(results, 'provLabel', `${p ? p.name : 'Provincial'} income tax`);
+  out(results, 'pensionLabel', r.pensionLabel);
+  for (const k of ['healthPremium', 'qpip', 'retirement', 'postTax']) results.querySelector(`[data-row="${k}"]`).hidden = !an[k];
+  out(results, 'effective', pct(r.effectiveRate));
+  out(results, 'marginal', pct(r.marginalCombined));
+  const bar = results.querySelector('[data-out="bar"]');
+  if (bar && an.gross > 0) {
+    const parts = [['fed', an.federal], ['st', an.provincial], ['stp', an.healthPremium], ['ss', an.cpp], ['med', an.ei], ['loc', an.qpip], ['ret', an.retirement], ['pt', an.postTax], ['net', Math.max(0, an.net)]];
+    bar.innerHTML = parts.filter(([, v]) => v > 0).map(([c, v]) => `<span class="${c}" style="width:${(v / an.gross) * 100}%"></span>`).join('');
+  }
+}
+
+const HANDLERS = { 'ca-paycheck': caPaycheck, paycheck, bonus, convert, overtime, federal, selfemployment, mortgage: mortgageCalc, loan, compound: compoundCalc, card, retirement: retirementCalc, rentbuy };
 
 for (const form of document.querySelectorAll('form.calc')) {
   const results = form.nextElementSibling;
