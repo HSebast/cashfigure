@@ -89,7 +89,7 @@ function statePaycheckPage(st, year) {
 <li><b>Federal income tax.</b> The ${year} standard deduction is subtracted, then the IRS brackets below are applied and credits such as the child tax credit are subtracted.</li>
 <li><b>FICA.</b> 6.2% Social Security (up to ${usd0(FEDERAL[year].socialSecurityWageBase)}) and 1.45% Medicare.</li>
 <li><b>${noTax ? 'No state income tax.' : `${esc(st.name)} income tax.`}</b> ${esc(noTax ? st.facts[0] : st.facts[0])}</li>
-${st.payroll ? `<li><b>State payroll premiums.</b> ${esc(st.facts.find((f) => /SDI|Paid|unemployment/.test(f)) || '')}</li>` : ''}
+${st.payroll ? `<li><b>State payroll premiums.</b> ${esc(st.facts.find((f) => /SDI|FAMLI|Paid Family|unemployment/.test(f)) || '')}</li>` : ''}
 ${st.localTax ? `<li><b>Local tax.</b> ${esc(st.localTax.help || st.localHelp)}</li>` : ''}
 </ol></section>
 <section><h2>${esc(st.name)} salary after taxes: examples</h2>${salaryExamples(st.slug, year)}</section>

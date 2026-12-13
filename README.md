@@ -52,3 +52,4 @@ test/                 node:test checks
 - Illinois Department of Revenue, IL-700-T 2026 (4.95%, $2,925 exemption)
 - California FTB 2026 rate schedules (Tax News, Oct 2026); EDD SDI 1.3% (2026) / 1.4% (2027)
 - Georgia DOR (4.99%, 2026), Michigan Treasury (4.25%, $5,900), Indiana DOR (2.95% 2026 / 2.90% 2027), N.C. 3.99% (2026) / 3.49% (2027, S.B. 257), Virginia Tax, Arizona H.B. 4168 (2026), Washington ESD Paid Leave 1.13% (2026) / 1.2% (2027)
+- Batch 3 (`src/data/states-more.js`): Missouri DOR Form 4282 (2026), Nebraska DOR 2026 tax calculation schedule, Kentucky DOR 2026 withholding formula, Iowa DOR (3.8%), Utah S.B. 60 (4.45%), W. Va. Code 11-21-4j (S.B. 392), Oklahoma H.B. 2764, Idaho (5.3%), Alaska DOL (employee UI 0.5% to $54,200), Colorado FAMLI (0.88%, employee half)

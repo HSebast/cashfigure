@@ -88,9 +88,12 @@ export function stateIncomeTax({ state, year, status, wages, exemptions = 1, fil
   if (st.tax.type === 'general') {
     const people = filers ?? (status === 'mfj' ? 2 : 1);
     const deps = children + otherDependents;
-    const deductions = (y.standardDeduction?.[status] || 0)
-      + (y.personalExemption || 0) * people
-      + (y.dependentExemption || 0) * deps
+    const fedStd = federalData(year).standardDeduction;
+    const std = y.standardDeduction === 'federal' ? fedStd[status] : (y.standardDeduction?.[status] || 0);
+    const exemptDeps = y.dependentExemptionSkipFirst ? Math.max(0, deps - 1) : deps;
+    const deductions = std
+      + (typeof y.personalExemption === 'object' ? y.personalExemption[status] : (y.personalExemption || 0) * people)
+      + (y.dependentExemption || 0) * exemptDeps
       + (y.childExemptionExtra || 0) * children;
     const taxable = Math.max(0, wages - deductions);
     let tax = y.rate != null ? taxable * y.rate : taxFromBrackets(taxable, y.brackets[status]);
@@ -98,7 +101,13 @@ export function stateIncomeTax({ state, year, status, wages, exemptions = 1, fil
     const credits = (y.personalCredit?.[status] || 0)
       + (y.dependentCredit || 0) * otherDependents
       + (y.childCredit ?? y.dependentCredit ?? 0) * children;
-    return { tax: Math.max(0, tax - credits), taxable, provisional: !!y.provisional };
+    let extraCredit = 0;
+    if (y.utahCredit) {
+      // Utah taxpayer tax credit: 6% of (federal standard deduction + dependent exemptions), phased out above a threshold.
+      const u = y.utahCredit;
+      extraCredit = Math.max(0, u.rate * (fedStd[status] + u.dependentExemption * deps) - u.phaseRate * Math.max(0, wages - u.threshold[status]));
+    }
+    return { tax: Math.max(0, tax - credits - extraCredit), taxable, provisional: !!y.provisional };
   }
   return { tax: 0, provisional: false };
 }
