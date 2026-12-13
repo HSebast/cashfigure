@@ -2,8 +2,8 @@
 // To add all 50 states later: add entries to src/data/states.js; the state pages below are generated automatically.
 import { STATES, STATE_LIST } from '../data/states.js';
 import { FEDERAL } from '../data/federal.js';
-import { calculatePaycheck, calculateBonus, federalIncomeTax } from '../engine.js';
-import { paycheckForm, bonusForm, convertForm, overtimeForm, federalForm } from '../forms.js';
+import { calculatePaycheck, calculateBonus, federalIncomeTax, calculateSelfEmployment } from '../engine.js';
+import { paycheckForm, bonusForm, convertForm, overtimeForm, federalForm, selfEmploymentForm } from '../forms.js';
 
 const usd0 = (n) => '$' + Math.round(n).toLocaleString('en-US');
 const pct1 = (n) => (n * 100).toFixed(1) + '%';
@@ -12,15 +12,15 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 export const YEAR_LABEL = Object.keys(FEDERAL).join(' & ');
 
 function salaryExamples(state, year) {
-  const hasState = STATES[state].tax.type !== 'none';
+  const hasState = STATES[state].tax.type !== 'none' || !!STATES[state].payroll;
   const rows = [30000, 40000, 50000, 60000, 75000, 100000, 150000].map((salary) => {
     const r = calculatePaycheck({ year, state, status: 'single', frequency: 'biweekly', mode: 'salary', salary });
-    return `<tr><td>${usd0(salary)}</td><td>${usd0(r.annual.federal)}</td><td>${usd0(r.annual.socialSecurity + r.annual.medicare)}</td>${hasState ? `<td>${usd0(r.annual.state)}</td>` : ''}<td><b>${usd0(r.annual.net)}</b></td><td>${usd0(r.perCheck.net)}</td></tr>`;
+    return `<tr><td>${usd0(salary)}</td><td>${usd0(r.annual.federal)}</td><td>${usd0(r.annual.socialSecurity + r.annual.medicare)}</td>${hasState ? `<td>${usd0(r.annual.state + r.annual.statePayroll)}</td>` : ''}<td><b>${usd0(r.annual.net)}</b></td><td>${usd0(r.perCheck.net)}</td></tr>`;
   });
   return `<div class="table-wrap"><table class="data">
-<thead><tr><th>Salary</th><th>Federal tax</th><th>FICA</th>${hasState ? '<th>State tax</th>' : ''}<th>Take-home / year</th><th>Every 2 weeks</th></tr></thead>
+<thead><tr><th>Salary</th><th>Federal tax</th><th>FICA</th>${hasState ? '<th>State taxes</th>' : ''}<th>Take-home / year</th><th>Every 2 weeks</th></tr></thead>
 <tbody>${rows.join('')}</tbody></table></div>
-<p class="note">${year} tax year, single filer, standard deduction, no 401(k) or other deductions${state === 'ohio' ? ', no city income tax' : ''}.</p>`;
+<p class="note">${year} tax year, single filer, standard deduction, no 401(k) or other deductions${STATES[state].localTax ? ', no local income tax' : ''}.</p>`;
 }
 
 function hourlyExamples(state, year) {
@@ -31,7 +31,7 @@ function hourlyExamples(state, year) {
   return `<div class="table-wrap"><table class="data">
 <thead><tr><th>Hourly rate</th><th>Gross / year</th><th>Take-home / week</th><th>Take-home / year</th></tr></thead>
 <tbody>${rows.join('')}</tbody></table></div>
-<p class="note">${year} tax year, 40 hours a week, 52 weeks, single filer, standard deduction${state === 'ohio' ? ', no city income tax' : ''}.</p>`;
+<p class="note">${year} tax year, 40 hours a week, 52 weeks, single filer, standard deduction${STATES[state].localTax ? ', no local income tax' : ''}.</p>`;
 }
 
 export function bracketTable(year) {
@@ -65,7 +65,7 @@ function statePaycheckPage(st, year) {
   const faq = [
     {
       q: `How much is $60,000 a year after taxes in ${st.name}?`,
-      a: `A single filer earning $60,000 in ${st.name} takes home about ${usd0(ex.annual.net)} a year in ${year}, or about ${usd0(ex.perCheck.net)} every two weeks. That is after ${usd0(ex.annual.federal)} of federal income tax, ${usd0(ex.annual.socialSecurity + ex.annual.medicare)} of Social Security and Medicare${noTax ? '' : ` and ${usd0(ex.annual.state)} of ${st.name} income tax`}.`,
+      a: `A single filer earning $60,000 in ${st.name} takes home about ${usd0(ex.annual.net)} a year in ${year}, or about ${usd0(ex.perCheck.net)} every two weeks. That is after ${usd0(ex.annual.federal)} of federal income tax, ${usd0(ex.annual.socialSecurity + ex.annual.medicare)} of Social Security and Medicare${noTax ? '' : ` and ${usd0(ex.annual.state)} of ${st.name} income tax`}${ex.annual.statePayroll ? ` and ${usd0(ex.annual.statePayroll)} of ${st.name} payroll premiums` : ''}.`,
     },
     {
       q: `Does ${st.name} have a state income tax?`,
@@ -89,7 +89,8 @@ function statePaycheckPage(st, year) {
 <li><b>Federal income tax.</b> The ${year} standard deduction is subtracted, then the IRS brackets below are applied and credits such as the child tax credit are subtracted.</li>
 <li><b>FICA.</b> 6.2% Social Security (up to ${usd0(FEDERAL[year].socialSecurityWageBase)}) and 1.45% Medicare.</li>
 <li><b>${noTax ? 'No state income tax.' : `${esc(st.name)} income tax.`}</b> ${esc(noTax ? st.facts[0] : st.facts[0])}</li>
-${st.localTax ? `<li><b>Local tax.</b> ${esc(st.facts[2])}</li>` : ''}
+${st.payroll ? `<li><b>State payroll premiums.</b> ${esc(st.facts.find((f) => /SDI|Paid|unemployment/.test(f)) || '')}</li>` : ''}
+${st.localTax ? `<li><b>Local tax.</b> ${esc(st.localTax.help || st.localHelp)}</li>` : ''}
 </ol></section>
 <section><h2>${esc(st.name)} salary after taxes: examples</h2>${salaryExamples(st.slug, year)}</section>
 <section><h2>${esc(st.name)} hourly pay after taxes: examples</h2>${hourlyExamples(st.slug, year)}</section>
@@ -230,6 +231,34 @@ export function buildPages(year) {
       ],
       group: 'tools', navLabel: 'Bonus tax',
       crumbs: [['Bonus tax calculator', null]],
+    },
+    {
+      path: '/self-employment-tax-calculator/',
+      title: `1099 & Self-Employment Tax Calculator ${YEAR_LABEL} – How Much to Set Aside`,
+      h1: '1099 Self-Employment Tax Calculator',
+      description: `Free 1099 tax calculator for ${YEAR_LABEL}. Estimate self-employment tax, federal and state income tax, quarterly payments and how much of each payment to set aside.`,
+      lead: 'Freelancers, gig workers and contractors pay their own taxes. Enter your net income to see how much to set aside and what to pay each quarter.',
+      calc: selfEmploymentForm({ year }),
+      body: (() => {
+        const rows = [20000, 40000, 60000, 80000, 100000, 150000].map((net) => {
+          const r = calculateSelfEmployment({ year, status: 'single', state: 'texas', net });
+          return `<tr><td>${usd0(net)}</td><td>${usd0(r.seTax)}</td><td>${usd0(r.federal)}</td><td><b>${usd0(r.total)}</b></td><td>${pct1(r.setAsidePct)}</td><td>${usd0(r.quarterly)}</td></tr>`;
+        }).join('');
+        return `<section><h2>How much to set aside: examples</h2><div class="table-wrap"><table class="data"><thead><tr><th>Net income</th><th>Self-employment tax</th><th>Federal income tax</th><th>Total</th><th>Set aside</th><th>Per quarter</th></tr></thead><tbody>${rows}</tbody></table></div><p class="note">${year}, single filer in a state with no income tax (Texas), standard deduction, QBI deduction applied, no other income.</p></section>
+<section><h2>How self-employment tax works</h2><ol class="steps">
+<li><b>Self-employment tax base.</b> 92.35% of your net profit (this mirrors the employer half of payroll tax that an employee never sees).</li>
+<li><b>Social Security: 12.4%</b> of that base, up to ${usd0(FEDERAL[year].socialSecurityWageBase)} in ${year} (minus any W-2 wages). <b>Medicare: 2.9%</b> with no limit, plus 0.9% above $200,000 ($250,000 joint).</li>
+<li><b>Income tax.</b> Half of your self-employment tax is deducted, then the standard deduction and the 20% qualified business income deduction, and the IRS brackets apply.</li>
+<li><b>Quarterly payments.</b> If you expect to owe $1,000 or more, the IRS expects estimated payments, usually due April 15, June 15, September 15 and January 15.</li></ol></section>`;
+      })(),
+      faq: [
+        { q: 'How much should I set aside for taxes on 1099 income?', a: `Many freelancers set aside 25% to 30% of their net income. For example, a single filer in Texas with ${usd0(60000)} of net self-employment income would owe about ${usd0(calculateSelfEmployment({ year, state: 'texas', net: 60000 }).total)} in ${year}, or ${pct1(calculateSelfEmployment({ year, state: 'texas', net: 60000 }).setAsidePct)}. States with an income tax add more.` },
+        { q: 'What is the self-employment tax rate?', a: 'The self-employment tax rate is 15.3%: 12.4% for Social Security and 2.9% for Medicare, charged on 92.35% of your net earnings. High earners pay an extra 0.9% Medicare tax.' },
+        { q: 'Do I have to pay quarterly estimated taxes?', a: 'Generally yes, if you expect to owe at least $1,000 for the year after withholding. Paying each quarter helps you avoid IRS underpayment penalties.' },
+        { q: 'Can I deduct business expenses?', a: 'Yes. Enter your net income after business expenses such as supplies, software, mileage and a home office. Self-employment tax and income tax are figured on that net amount.' },
+      ],
+      group: 'tools', navLabel: '1099 tax',
+      crumbs: [['1099 self-employment tax calculator', null]],
     },
     {
       path: '/federal-income-tax-calculator/',

@@ -4,7 +4,11 @@
 //   'none'            -> no state tax on wages
 //   'ohio'            -> zero bracket + flat rate above a threshold, exemptions phased by MAGI
 //   'flat-exemption'  -> flat rate on (wages - exemptions * count)
-//   'brackets'        -> progressive brackets per filing status (ready for future states)
+//   'general'         -> flat rate or brackets, with any mix of standard deduction, per-person
+//                        exemptions, dependent exemptions, personal/dependent credits and a surtax
+//
+// payroll[year]: employee-paid state payroll premiums (e.g. CA SDI, WA Paid Leave), each { label, rate, wageCap? }.
+// retirementTaxable: true if the state taxes 401(k) deferrals (Pennsylvania).
 //
 // years[Y].provisional = true means the state had not published that year's figures when this was
 // built, so the previous year's figures are reused. Check and update before relying on them.
@@ -73,6 +77,186 @@ export const STATES = {
       'New Hampshire does not tax wages. Its old tax on interest and dividends was repealed starting with tax year 2025.',
       'Your New Hampshire paycheck is reduced only by federal income tax, Social Security, Medicare and any deductions you elect.',
       'Many people who live in New Hampshire but work in Massachusetts still owe Massachusetts tax on those wages, which this calculator does not include.',
+    ],
+  },
+  california: {
+    name: 'California', abbr: 'CA', slug: 'california',
+    tax: {
+      type: 'general',
+      years: {
+        // FTB Tax News, October 2026: 2026 tax rate schedules, standard deduction and exemption credits.
+        2026: {
+          brackets: {
+            single: [[11456, 0.01], [27157, 0.02], [42861, 0.04], [59498, 0.06], [75197, 0.08], [384109, 0.093], [460927, 0.103], [768213, 0.113], [Infinity, 0.123]],
+            mfj: [[22912, 0.01], [54314, 0.02], [85722, 0.04], [118996, 0.06], [150394, 0.08], [768218, 0.093], [921854, 0.103], [1536426, 0.113], [Infinity, 0.123]],
+            hoh: [[22927, 0.01], [54316, 0.02], [70018, 0.04], [86654, 0.06], [102356, 0.08], [522385, 0.093], [626864, 0.103], [1044771, 0.113], [Infinity, 0.123]],
+          },
+          surtax: { threshold: 1000000, rate: 0.01 }, // Mental Health Services Tax
+          standardDeduction: { single: 5900, mfj: 11800, hoh: 11800 },
+          personalCredit: { single: 158, mfj: 316, hoh: 158 },
+          dependentCredit: 491,
+          supplementalRate: 0.1023,
+          source: 'California Franchise Tax Board, 2026 tax rate schedules (Tax News, Oct 2026)',
+        },
+        2027: {
+          brackets: {
+            single: [[11456, 0.01], [27157, 0.02], [42861, 0.04], [59498, 0.06], [75197, 0.08], [384109, 0.093], [460927, 0.103], [768213, 0.113], [Infinity, 0.123]],
+            mfj: [[22912, 0.01], [54314, 0.02], [85722, 0.04], [118996, 0.06], [150394, 0.08], [768218, 0.093], [921854, 0.103], [1536426, 0.113], [Infinity, 0.123]],
+            hoh: [[22927, 0.01], [54316, 0.02], [70018, 0.04], [86654, 0.06], [102356, 0.08], [522385, 0.093], [626864, 0.103], [1044771, 0.113], [Infinity, 0.123]],
+          },
+          surtax: { threshold: 1000000, rate: 0.01 },
+          standardDeduction: { single: 5900, mfj: 11800, hoh: 11800 },
+          personalCredit: { single: 158, mfj: 316, hoh: 158 },
+          dependentCredit: 491,
+          supplementalRate: 0.1023,
+          provisional: true,
+          source: 'California 2026 brackets reused until FTB publishes 2027 schedules',
+        },
+      },
+    },
+    payroll: {
+      2026: [{ label: 'CA SDI (1.3%)', rate: 0.013 }],
+      2027: [{ label: 'CA SDI (1.4%)', rate: 0.014 }],
+    },
+    facts: [
+      'California has nine income tax brackets from 1% to 12.3%, plus a 1% Mental Health Services Tax on taxable income over $1 million.',
+      'California workers also pay State Disability Insurance (SDI): 1.3% of all wages in 2026 and 1.4% in 2027, with no wage cap. It funds disability and Paid Family Leave benefits.',
+      'California has its own standard deduction ($5,900 single, $11,800 married in 2026) and exemption credits of $158 per person and $491 per dependent, which come straight off your tax.',
+    ],
+  },
+  pennsylvania: {
+    name: 'Pennsylvania', abbr: 'PA', slug: 'pennsylvania',
+    retirementTaxable: true,
+    tax: {
+      type: 'general',
+      years: {
+        2026: { rate: 0.0307, source: 'Pennsylvania Department of Revenue: flat 3.07% personal income tax' },
+        2027: { rate: 0.0307, source: 'Pennsylvania Department of Revenue: flat 3.07% personal income tax' },
+      },
+    },
+    payroll: { 2026: [{ label: 'PA unemployment (0.07%)', rate: 0.0007 }] },
+    localTax: { default: 0 },
+    localHelp: 'Most Pennsylvania towns and school districts charge a local earned income tax, often around 1%. Philadelphia residents pay about 3.7%. Enter your rate to include it.',
+    facts: [
+      'Pennsylvania has a flat 3.07% income tax with no standard deduction or personal exemption, so it applies from the first dollar you earn.',
+      'Unlike most states, Pennsylvania taxes the money you put into a 401(k) or 403(b). Pre-tax health insurance is still excluded.',
+      'Almost every Pennsylvania municipality also charges a local earned income tax (often around 1%, about 3.7% for Philadelphia residents), and workers pay a small 0.07% unemployment tax. Use the local tax box to include your local rate.',
+    ],
+  },
+  'north-carolina': {
+    name: 'North Carolina', abbr: 'NC', slug: 'north-carolina',
+    tax: {
+      type: 'general',
+      years: {
+        2026: { rate: 0.0399, standardDeduction: { single: 12750, mfj: 25500, hoh: 19125 }, source: 'N.C. Department of Revenue: 3.99% for 2026' },
+        2027: { rate: 0.0349, standardDeduction: { single: 12750, mfj: 25500, hoh: 19125 }, source: 'N.C. S.B. 257 schedule: 3.49% for 2027' },
+      },
+    },
+    facts: [
+      'North Carolina has a flat income tax of 3.99% in 2026, dropping to 3.49% in 2027 under the state budget law.',
+      'North Carolina gives its own standard deduction: $12,750 for single filers, $25,500 for married couples filing jointly and $19,125 for heads of household.',
+      'North Carolina has no city or county income taxes.',
+    ],
+  },
+  georgia: {
+    name: 'Georgia', abbr: 'GA', slug: 'georgia',
+    tax: {
+      type: 'general',
+      years: {
+        2026: { rate: 0.0499, standardDeduction: { single: 15000, mfj: 30000, hoh: 15000 }, dependentExemption: 4000, source: 'Georgia Department of Revenue: 4.99% flat rate for 2026' },
+        2027: { rate: 0.0499, standardDeduction: { single: 15000, mfj: 30000, hoh: 15000 }, dependentExemption: 4000, provisional: true, source: 'Georgia 2026 figures reused until 2027 figures are published' },
+      },
+    },
+    facts: [
+      'Georgia has a flat income tax of 4.99% for 2026.',
+      'The Georgia standard deduction is $15,000 for single filers and heads of household and $30,000 for married couples filing jointly, plus $4,000 for each dependent.',
+      'Georgia has no city or county income taxes.',
+    ],
+  },
+  michigan: {
+    name: 'Michigan', abbr: 'MI', slug: 'michigan',
+    tax: {
+      type: 'general',
+      years: {
+        2026: { rate: 0.0425, personalExemption: 5900, dependentExemption: 5900, source: 'Michigan Treasury: 4.25% rate and $5,900 exemption for 2026' },
+        2027: { rate: 0.0425, personalExemption: 5900, dependentExemption: 5900, provisional: true, source: 'Michigan 2026 figures reused until Treasury publishes 2027 figures' },
+      },
+    },
+    localTax: { default: 0 },
+    localHelp: 'About two dozen Michigan cities tax wages. Detroit residents pay 2.4%; most other cities charge 1% for residents. Leave 0 if your city has none.',
+    facts: [
+      'Michigan has a flat income tax of 4.25% in 2026.',
+      'Each person on your return (you, your spouse and each dependent) gets a $5,900 personal exemption in 2026.',
+      'Some Michigan cities add their own income tax, such as Detroit at 2.4% for residents. Use the local tax box to include yours.',
+    ],
+  },
+  arizona: {
+    name: 'Arizona', abbr: 'AZ', slug: 'arizona',
+    tax: {
+      type: 'general',
+      years: {
+        2026: { rate: 0.025, standardDeduction: { single: 16100, mfj: 32200, hoh: 24150 }, childCredit: 125, dependentCredit: 25, source: 'A.R.S. 43-1011 (2.5%); standard deduction and dependent credit per H.B. 4168 (2026)' },
+        2027: { rate: 0.025, standardDeduction: { single: 16600, mfj: 33200, hoh: 24925 }, childCredit: 125, dependentCredit: 25, provisional: true, source: 'Arizona standard deduction assumed to follow the 2027 federal amount' },
+      },
+    },
+    facts: [
+      'Arizona has a flat 2.5% income tax, one of the lowest in the country.',
+      'Arizona uses the same standard deduction as the IRS ($16,100 single and $32,200 married filing jointly in 2026).',
+      'Arizona gives a $125 tax credit for each dependent under 17 and $25 for other dependents.',
+    ],
+  },
+  indiana: {
+    name: 'Indiana', abbr: 'IN', slug: 'indiana',
+    tax: {
+      type: 'general',
+      years: {
+        2026: { rate: 0.0295, personalExemption: 1000, dependentExemption: 1000, childExemptionExtra: 1500, source: 'Indiana Department of Revenue: 2.95% for 2026' },
+        2027: { rate: 0.029, personalExemption: 1000, dependentExemption: 1000, childExemptionExtra: 1500, source: 'Indiana Department of Revenue: 2.90% for 2027' },
+      },
+    },
+    localTax: { default: 0 },
+    localHelp: 'Every Indiana county charges its own income tax, usually between about 1% and 3% (Marion County / Indianapolis is about 2%). Enter your county rate.',
+    facts: [
+      'Indiana has a flat state income tax of 2.95% in 2026, falling to 2.90% in 2027.',
+      'Every Indiana county adds its own local income tax, usually between 1% and 3%. Use the local tax box to include your county rate.',
+      'Indiana gives a $1,000 exemption for each person on your return, plus an extra $1,500 for each dependent child.',
+    ],
+  },
+  virginia: {
+    name: 'Virginia', abbr: 'VA', slug: 'virginia',
+    tax: {
+      type: 'general',
+      years: {
+        2026: {
+          brackets: { single: [[3000, 0.02], [5000, 0.03], [17000, 0.05], [Infinity, 0.0575]], mfj: [[3000, 0.02], [5000, 0.03], [17000, 0.05], [Infinity, 0.0575]], hoh: [[3000, 0.02], [5000, 0.03], [17000, 0.05], [Infinity, 0.0575]] },
+          standardDeduction: { single: 8750, mfj: 17500, hoh: 8750 }, personalExemption: 930, dependentExemption: 930, supplementalRate: 0.0575,
+          source: 'Virginia Department of Taxation: brackets, $8,750/$17,500 standard deduction, $930 exemption',
+        },
+        2027: {
+          brackets: { single: [[3000, 0.02], [5000, 0.03], [17000, 0.05], [Infinity, 0.0575]], mfj: [[3000, 0.02], [5000, 0.03], [17000, 0.05], [Infinity, 0.0575]], hoh: [[3000, 0.02], [5000, 0.03], [17000, 0.05], [Infinity, 0.0575]] },
+          standardDeduction: { single: 8750, mfj: 17500, hoh: 8750 }, personalExemption: 930, dependentExemption: 930, supplementalRate: 0.0575,
+          provisional: true, source: 'Virginia 2026 figures reused until 2027 figures are confirmed',
+        },
+      },
+    },
+    facts: [
+      'Virginia has four income tax brackets, from 2% to 5.75%. The top rate starts at just $17,000 of taxable income, so most workers pay 5.75% on most of their income.',
+      'Virginia gives a standard deduction of $8,750 for single filers and $17,500 for married couples filing jointly, plus a $930 exemption for each person and dependent.',
+      'Virginia has no city or county income taxes.',
+    ],
+  },
+  washington: {
+    name: 'Washington', abbr: 'WA', slug: 'washington',
+    tax: noTax,
+    payroll: {
+      // ESD: Paid Leave premium 1.13% in 2026 (employees pay 71.43%), 1.2% in 2027; capped at the Social Security wage base.
+      2026: [{ label: 'WA Paid Leave (0.81%)', rate: 0.0113 * 0.7143, wageCap: 184500 }, { label: 'WA Cares (0.58%)', rate: 0.0058 }],
+      2027: [{ label: 'WA Paid Leave (0.86%)', rate: 0.012 * 0.7143, wageCap: 192300 }, { label: 'WA Cares (0.58%)', rate: 0.0058 }],
+    },
+    facts: [
+      'Washington has no state income tax on wages.',
+      'Washington workers do pay two small payroll premiums: Paid Family & Medical Leave (about 0.81% of wages in 2026, as employees pay 71.43% of the 1.13% premium) and WA Cares long-term care (0.58% of all wages).',
+      'Some workers have an approved exemption from WA Cares. If you do, your take-home pay will be 0.58% higher than shown.',
     ],
   },
   ohio: {

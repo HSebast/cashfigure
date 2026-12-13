@@ -71,3 +71,54 @@ test('Converters and default year', () => {
   assert.equal(defaultYear(new Date('2027-01-02')), 2027);
   assert.equal(defaultYear(new Date('2030-01-02')), 2027);
 });
+
+import { calculateSelfEmployment, statePayrollTaxes } from '../src/engine.js';
+
+const st = (state, wages, extra = {}) => stateIncomeTax({ state, year: 2026, status: 'single', wages, ...extra }).tax;
+
+test('New states 2026: hand-checked $60k single', () => {
+  near(st('california', 60000), 1056.74 + (60000 - 5900 - 42861) * 0.06 - 158); // FTB Schedule X, minus $158 credit
+  near(st('north-carolina', 60000), (60000 - 12750) * 0.0399);
+  near(st('georgia', 60000), (60000 - 15000) * 0.0499);
+  near(st('michigan', 60000), (60000 - 5900) * 0.0425);
+  near(st('indiana', 60000, { children: 1 }), (60000 - 1000 - 1000 - 1500) * 0.0295);
+  near(st('virginia', 60000), 60 + 60 + 600 + (60000 - 8750 - 930 - 17000) * 0.0575);
+  near(st('arizona', 60000, { children: 1 }), (60000 - 16100) * 0.025 - 125);
+  near(st('pennsylvania', 60000), 60000 * 0.0307);
+});
+
+test('California Mental Health Services Tax over $1M', () => {
+  const below = st('california', 1005900); // taxable exactly 1,000,000
+  const above = st('california', 1105900); // +100k taxable
+  near(above - below, 100000 * (0.123 + 0.01));
+});
+
+test('State payroll premiums: CA SDI, WA Paid Leave cap + WA Cares, PA UC', () => {
+  near(statePayrollTaxes({ state: 'california', year: 2026, wages: 60000 }).total, 780);
+  near(statePayrollTaxes({ state: 'california', year: 2027, wages: 60000 }).total, 840);
+  near(statePayrollTaxes({ state: 'washington', year: 2026, wages: 60000 }).total, 60000 * 0.0113 * 0.7143 + 348);
+  near(statePayrollTaxes({ state: 'washington', year: 2026, wages: 300000 }).total, 184500 * 0.0113 * 0.7143 + 300000 * 0.0058);
+  near(statePayrollTaxes({ state: 'pennsylvania', year: 2026, wages: 60000 }).total, 42);
+});
+
+test('Pennsylvania taxes 401(k) deferrals', () => {
+  const r = calculatePaycheck({ year: 2026, state: 'pennsylvania', status: 'single', frequency: 'annual', mode: 'salary', salary: 60000, pretax401kPct: 10 });
+  near(r.annual.state, 60000 * 0.0307);
+  const nc = calculatePaycheck({ year: 2026, state: 'north-carolina', status: 'single', frequency: 'annual', mode: 'salary', salary: 60000, pretax401kPct: 10 });
+  near(nc.annual.state, (54000 - 12750) * 0.0399);
+});
+
+test('2027 scheduled state rate cuts', () => {
+  near(stateIncomeTax({ state: 'north-carolina', year: 2027, status: 'single', wages: 60000 }).tax, (60000 - 12750) * 0.0349);
+  near(stateIncomeTax({ state: 'indiana', year: 2027, status: 'single', wages: 60000 }).tax, 59000 * 0.029);
+});
+
+test('Self-employment: $60k net, single, Texas, 2026', () => {
+  const r = calculateSelfEmployment({ year: 2026, status: 'single', state: 'texas', net: 60000 });
+  near(r.seTax, 60000 * 0.9235 * 0.153);
+  near(r.qbi, 0.2 * (60000 - r.halfSE - 16100), 0.02);
+  near(r.federal, 1240 + (60000 - r.halfSE - r.qbi - 16100 - 12400) * 0.12, 0.02);
+  near(r.total, r.seTax + r.federal, 0.02);
+  // W-2 wages above the wage base: no Social Security part of SE tax
+  near(calculateSelfEmployment({ year: 2026, net: 50000, w2Wages: 200000 }).seSocialSecurity, 0);
+});

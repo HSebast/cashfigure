@@ -31,6 +31,7 @@ const NAV = [
   ['Paycheck', '/paycheck-calculator/'],
   ['Hourly', '/hourly-paycheck-calculator/'],
   ['Overtime', '/overtime-calculator/'],
+  ['1099', '/self-employment-tax-calculator/'],
   ['Bonus', '/bonus-tax-calculator/'],
   ['Federal tax', '/federal-income-tax-calculator/'],
 ];
@@ -99,6 +100,7 @@ ${faqHtml}
 <li><a href="/overtime-calculator/">Overtime calculator</a></li>
 <li><a href="/no-tax-on-overtime-calculator/">No tax on overtime</a></li>
 <li><a href="/bonus-tax-calculator/">Bonus tax calculator</a></li>
+<li><a href="/self-employment-tax-calculator/">1099 self-employment tax</a></li>
 <li><a href="/federal-income-tax-calculator/">Federal income tax</a></li></ul></div>
 <div><b>${SITE.name}</b><ul><li><a href="/about/">About</a></li><li><a href="/methodology/">Methodology &amp; sources</a></li><li><a href="/privacy/">Privacy</a></li></ul>
 <p class="small">© ${BUILD_DATE.getFullYear()} ${SITE.name}. Results are estimates for information only and are not tax, legal or financial advice.</p></div>
@@ -133,8 +135,9 @@ write('/', layout({
 
 // Static info pages
 const fedRows = Object.entries(FEDERAL).map(([y, f]) => `<li><b>${y}:</b> ${esc(f.source)}. Social Security wage base $${f.socialSecurityWageBase.toLocaleString('en-US')}; child tax credit $${f.childTaxCredit.toLocaleString('en-US')} per child.</li>`).join('');
+const payrollNote = (s) => (s.payroll ? ` Employee payroll premiums: ${Object.entries(s.payroll).map(([y, l]) => `${y}: ${l.map((p) => esc(p.label)).join(', ')}`).join('; ')}.` : '');
 const stateRows = STATE_LIST.map((s) => s.tax.type === 'none'
-  ? `<li><b>${esc(s.name)}:</b> no state income tax on wages.</li>`
+  ? `<li><b>${esc(s.name)}:</b> no state income tax on wages.${payrollNote(s)}</li>`
   : `<li><b>${esc(s.name)}:</b> ${Object.entries(s.tax.years).map(([y, d]) => `${y}: ${esc(d.source)}`).join('; ')}.</li>`).join('');
 const info = [
   {
@@ -145,10 +148,10 @@ const info = [
 <li>401(k) contributions and pre-tax health insurance are subtracted for income tax. Health insurance (section 125) is also subtracted for Social Security and Medicare; 401(k) is not.</li>
 <li>Federal income tax uses the IRS standard deduction and tax brackets for the selected year, the child tax credit and credit for other dependents (with their income phase-outs), and, if selected, the qualified overtime premium deduction.</li>
 <li>Social Security (6.2% up to the yearly wage base), Medicare (1.45%) and Additional Medicare (0.9% on wages over $200,000) are applied.</li>
-<li>State income tax uses each state's official rates, exemptions and thresholds. Optional local tax is applied as a flat percentage of wages.</li>
+<li>State income tax uses each state's official rates, deductions, exemptions and credits. Employee-paid state payroll premiums (such as California SDI and Washington Paid Leave) are included where they apply. Pennsylvania taxes 401(k) deferrals, so they are not subtracted there. Optional local tax is applied as a flat percentage of wages.</li>
 <li>Yearly totals are divided by the number of paychecks for the chosen pay frequency.</li></ol></section>
 <section><h2>Official sources</h2><ul>${fedRows}${stateRows}</ul></section>
-<section><h2>Limitations</h2><p>Results are estimates of the tax you will owe for the year, which is what withholding aims for. Your employer follows IRS Publication 15-T and your Form W-4, so individual paychecks can differ by a few dollars. The calculators do not include itemized deductions, other income, tax credits other than those listed, wage garnishments, or taxes owed to a different state than the one selected.</p></section>`,
+<section><h2>Limitations</h2><p>Results are estimates of the tax you will owe for the year, which is what withholding aims for. Your employer follows IRS Publication 15-T and your Form W-4, so individual paychecks can differ by a few dollars. The calculators do not include itemized deductions, other income, tax credits other than those listed, wage garnishments, or taxes owed to a different state than the one selected. For very high earners, the phase-out of California exemption credits is not applied.</p></section>`,
   },
   {
     path: '/about/', title: 'About CashFigure', h1: 'About CashFigure',

@@ -50,3 +50,5 @@ test/                 node:test checks
 - SSA wage base: $184,500 (2026), $192,300 (2027)
 - Ohio Department of Taxation, 2026 IT 1040 instructions (H.B. 96 flat 2.75%)
 - Illinois Department of Revenue, IL-700-T 2026 (4.95%, $2,925 exemption)
+- California FTB 2026 rate schedules (Tax News, Oct 2026); EDD SDI 1.3% (2026) / 1.4% (2027)
+- Georgia DOR (4.99%, 2026), Michigan Treasury (4.25%, $5,900), Indiana DOR (2.95% 2026 / 2.90% 2027), N.C. 3.99% (2026) / 3.49% (2027, S.B. 257), Virginia Tax, Arizona H.B. 4168 (2026), Washington ESD Paid Leave 1.13% (2026) / 1.2% (2027)

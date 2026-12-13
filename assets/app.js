@@ -1,7 +1,7 @@
 // Wires the pre-rendered calculator forms to the engine. No dependencies, no tracking.
 import {
   calculatePaycheck, calculateBonus, salaryToHourly, hourlyToSalary,
-  federalIncomeTax, overtimeDeduction, federalData, FREQUENCIES, defaultYear, grossFromInputs,
+  federalIncomeTax, overtimeDeduction, calculateSelfEmployment, federalData, FREQUENCIES, defaultYear, grossFromInputs,
 } from './engine.js';
 import { STATES } from './data/states.js';
 
@@ -42,7 +42,8 @@ function paycheck(form, results) {
   out(results, 'netAnnual', usd(an.net));
   for (const k of Object.keys(an)) { out(results, 'per.' + k, usd(per[k])); out(results, 'annual.' + k, usd(an[k])); }
   results.querySelector('[data-row="state"]').hidden = !st || st.tax.type === 'none';
-  for (const k of ['local', 'retirement', 'health', 'postTax']) results.querySelector(`[data-row="${k}"]`).hidden = !an[k];
+  for (const k of ['statePayroll', 'local', 'retirement', 'health', 'postTax']) results.querySelector(`[data-row="${k}"]`).hidden = !an[k];
+  out(results, 'statePayrollLabel', r.statePayrollItems.map((i) => i.label).join(' + ') || 'State payroll taxes');
   out(results, 'effective', pct(r.effectiveRate));
   out(results, 'marginal', pct(r.marginalFederal));
   out(results, 'otNote', r.overtimeDeduction ? ` · Overtime deduction: ${usd0(r.overtimeDeduction)}` : '');
@@ -51,7 +52,7 @@ function paycheck(form, results) {
   if (r.stateProvisional) prov.textContent = `${st.name} has not published its ${r.year} figures yet, so ${r.year - 1} state figures are used.`;
   const bar = results.querySelector('[data-out="bar"]');
   if (bar && an.gross > 0) {
-    const parts = [['fed', an.federal], ['ss', an.socialSecurity], ['med', an.medicare], ['st', an.state], ['loc', an.local], ['ret', an.retirement], ['hea', an.health], ['pt', an.postTax], ['net', Math.max(0, an.net)]];
+    const parts = [['fed', an.federal], ['ss', an.socialSecurity], ['med', an.medicare], ['st', an.state], ['stp', an.statePayroll], ['loc', an.local], ['ret', an.retirement], ['hea', an.health], ['pt', an.postTax], ['net', Math.max(0, an.net)]];
     bar.innerHTML = parts.filter(([, v]) => v > 0).map(([c, v]) => `<span class="${c}" style="width:${(v / an.gross) * 100}%"></span>`).join('');
   }
 }
@@ -110,7 +111,18 @@ function federal(form, results) {
   out(results, 'marginal', pct(r.marginal));
 }
 
-const HANDLERS = { paycheck, bonus, convert, overtime, federal };
+function selfemployment(form, results) {
+  const d = read(form);
+  const r = calculateSelfEmployment(d);
+  for (const k of ['seSocialSecurity', 'seMedicare', 'federal', 'state', 'keep', 'seTax', 'halfSE', 'qbi', 'quarterly']) out(results, k, usd(r[k]));
+  out(results, 'total', usd(r.total)); out(results, 'total2', usd(r.total));
+  out(results, 'setAside', pct(r.setAsidePct));
+  const prov = results.querySelector('[data-out="provisional"]');
+  prov.hidden = !r.stateProvisional;
+  if (r.stateProvisional) prov.textContent = `${STATES[d.state].name} has not published its ${d.year} figures yet, so ${d.year - 1} state figures are used.`;
+}
+
+const HANDLERS = { paycheck, bonus, convert, overtime, federal, selfemployment };
 
 for (const form of document.querySelectorAll('form.calc')) {
   const results = form.nextElementSibling;

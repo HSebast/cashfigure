@@ -56,6 +56,7 @@ details.more summary{cursor:pointer;font-weight:550;color:var(--link);margin-bot
 .bar span{display:block;height:100%;border-radius:999px}
 .bar .fed,.dot.fed{background:var(--c1)}.bar .ss,.dot.ss{background:var(--c2)}.bar .med,.dot.med{background:var(--c3)}
 .bar .st,.dot.st{background:var(--c4)}.bar .loc,.dot.loc{background:var(--c5)}.bar .ret,.dot.ret{background:var(--c6)}
+.bar .stp,.dot.stp{background:var(--c4);opacity:.55}
 .bar .hea,.dot.hea{background:var(--c7)}.bar .pt,.dot.pt{background:var(--c8)}.bar .net,.dot.net{background:var(--cnet)}
 .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:10px;vertical-align:middle}
 table{border-collapse:collapse;width:100%}
