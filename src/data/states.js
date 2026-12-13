@@ -13,6 +13,8 @@
 // years[Y].provisional = true means the state had not published that year's figures when this was
 // built, so the previous year's figures are reused. Check and update before relying on them.
 
+import { MORE_STATES } from './states-more.js';
+
 const noTax = { type: 'none' };
 
 export const STATES = {
@@ -315,5 +317,7 @@ export const STATES = {
     ],
   },
 };
+
+Object.assign(STATES, MORE_STATES);
 
 export const STATE_LIST = Object.values(STATES).sort((a, b) => a.name.localeCompare(b.name));

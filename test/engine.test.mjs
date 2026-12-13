@@ -122,3 +122,34 @@ test('Self-employment: $60k net, single, Texas, 2026', () => {
   // W-2 wages above the wage base: no Social Security part of SE tax
   near(calculateSelfEmployment({ year: 2026, net: 50000, w2Wages: 200000 }).seSocialSecurity, 0);
 });
+
+test('Batch 3 states 2026: hand-checked $60k single', () => {
+  near(st('colorado', 60000), 43900 * 0.044);
+  near(st('idaho', 60000), (43900 - 4811) * 0.053);
+  near(st('iowa', 60000), 43900 * 0.038 - 40);
+  near(st('kansas', 60000), 23000 * 0.052 + (60000 - 3605 - 9160 - 23000) * 0.0558);
+  near(st('kentucky', 60000), (60000 - 3360) * 0.035);
+  near(st('louisiana', 60000), (60000 - 12875) * 0.03);
+  near(st('mississippi', 60000), (60000 - 2300 - 6000 - 10000) * 0.04);
+  near(st('missouri', 60000), 262.86 + (43900 - 9436) * 0.047);
+  near(st('montana', 60000), 43900 * 0.047);
+  near(st('nebraska', 60000), 825.71 + (60000 - 8850 - 24760) * 0.0455 - 176, 0.01);
+  near(st('new-mexico', 60000), 82.5 + 352 + 731 + (43900 - 33500) * 0.047);
+  near(st('north-dakota', 60000), 0);
+  near(st('north-dakota', 100000), (83900 - 48475) * 0.0195);
+  near(st('oklahoma', 60000), 28.75 + 80.5 + (60000 - 6350 - 1000 - 7200) * 0.045);
+  near(st('utah', 60000), 60000 * 0.0445 - (0.06 * 16100 - 0.013 * (60000 - 18213)));
+  near(st('west-virginia', 60000), 211 + 421.5 + 474 + (58000 - 40000) * 0.0422);
+});
+
+test('Batch 3 special rules', () => {
+  // Missouri DOR worked example: $35,000, married filing combined with working spouse uses the single deduction.
+  near(st('missouri', 35000), 707.81, 0.2);
+  // New Mexico: $4,000 deduction for each dependent after the first.
+  near(st('new-mexico', 60000, { children: 3 }) , st('new-mexico', 52000), 0.01);
+  // Alaska UI capped at $54,200; Colorado FAMLI employee half.
+  near(statePayrollTaxes({ state: 'alaska', year: 2026, wages: 60000 }).total, 271);
+  near(statePayrollTaxes({ state: 'colorado', year: 2026, wages: 60000 }).total, 264);
+  // Utah credit fully phased out at high income.
+  near(st('utah', 200000), 200000 * 0.0445);
+});
