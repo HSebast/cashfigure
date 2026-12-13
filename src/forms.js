@@ -5,14 +5,14 @@ import { YEARS } from './data/federal.js';
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
-function select(name, label, options, selected, extra = '') {
+export function select(name, label, options, selected, extra = '') {
   const opts = Object.entries(options)
     .map(([v, l]) => `<option value="${esc(v)}"${String(v) === String(selected) ? ' selected' : ''}>${esc(l)}</option>`)
     .join('');
   return `<label class="field"><span>${esc(label)}</span><select name="${name}"${extra}>${opts}</select></label>`;
 }
 
-function num(name, label, value, { step = 'any', min = 0, prefix = '', suffix = '', help = '' } = {}) {
+export function num(name, label, value, { step = 'any', min = 0, prefix = '', suffix = '', help = '' } = {}) {
   return `<label class="field"><span>${esc(label)}</span><div class="input${prefix ? ' has-prefix' : ''}${suffix ? ' has-suffix' : ''}">${prefix ? `<i>${prefix}</i>` : ''}<input type="number" inputmode="decimal" name="${name}" value="${value}" step="${step}" min="${min}">${suffix ? `<b>${suffix}</b>` : ''}</div>${help ? `<small>${esc(help)}</small>` : ''}</label>`;
 }
 

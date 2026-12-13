@@ -33,6 +33,7 @@ const NAV = [
   ['Overtime', '/overtime-calculator/'],
   ['1099', '/self-employment-tax-calculator/'],
   ['Bonus', '/bonus-tax-calculator/'],
+  ['Mortgage', '/mortgage-calculator/'],
   ['Federal tax', '/federal-income-tax-calculator/'],
 ];
 
@@ -102,6 +103,13 @@ ${faqHtml}
 <li><a href="/bonus-tax-calculator/">Bonus tax calculator</a></li>
 <li><a href="/self-employment-tax-calculator/">1099 self-employment tax</a></li>
 <li><a href="/federal-income-tax-calculator/">Federal income tax</a></li></ul></div>
+<div><b>Money tools</b><ul>
+<li><a href="/mortgage-calculator/">Mortgage calculator</a></li>
+<li><a href="/loan-calculator/">Loan calculator</a></li>
+<li><a href="/compound-interest-calculator/">Compound interest</a></li>
+<li><a href="/credit-card-payoff-calculator/">Credit card payoff</a></li>
+<li><a href="/401k-calculator/">401(k) calculator</a></li>
+<li><a href="/rent-vs-buy-calculator/">Rent vs. buy</a></li></ul></div>
 <div><b>${SITE.name}</b><ul><li><a href="/about/">About</a></li><li><a href="/methodology/">Methodology &amp; sources</a></li><li><a href="/privacy/">Privacy</a></li></ul>
 <p class="small">© ${BUILD_DATE.getFullYear()} ${SITE.name}. Results are estimates for information only and are not tax, legal or financial advice.</p></div>
 </div></footer>
@@ -130,7 +138,8 @@ write('/', layout({
   lead: `Find out what you really take home. Simple, fast calculators updated with the official IRS and state figures for ${YEAR_LABEL}.`,
   schemaType: 'none',
   main: `<section><h2>Paycheck calculators by state</h2><ul class="cards">${pages.filter((p) => p.group === 'state').map(card).join('')}</ul></section>
-<section><h2>Pay &amp; tax tools</h2><ul class="cards">${pages.filter((p) => p.group === 'main' || p.group === 'tools').map(card).join('')}</ul></section>`,
+<section><h2>Pay &amp; tax tools</h2><ul class="cards">${pages.filter((p) => p.group === 'main' || p.group === 'tools').map(card).join('')}</ul></section>
+<section><h2>Money calculators</h2><ul class="cards">${pages.filter((p) => p.group === 'money').map(card).join('')}</ul></section>`,
 }));
 
 // Static info pages
@@ -150,7 +159,7 @@ const info = [
 <li>Social Security (6.2% up to the yearly wage base), Medicare (1.45%) and Additional Medicare (0.9% on wages over $200,000) are applied.</li>
 <li>State income tax uses each state's official rates, deductions, exemptions and credits. Employee-paid state payroll premiums (such as California SDI and Washington Paid Leave) are included where they apply. Pennsylvania taxes 401(k) deferrals, so they are not subtracted there. Optional local tax is applied as a flat percentage of wages.</li>
 <li>Yearly totals are divided by the number of paychecks for the chosen pay frequency.</li></ol></section>
-<section><h2>Official sources</h2><ul>${fedRows}${stateRows}<li><b>Minimum wages and overtime rules:</b> U.S. Department of Labor consolidated state minimum wage table (July 1, 2026), state labor agency announcements of January 1, 2027 rates (compiled by the Economic Policy Institute), and each state's wage and hour law.</li><li><b>Bonus withholding:</b> each state's employer withholding guide (flat supplemental rates for Alabama, California, Idaho, Iowa, Kansas, Maine, Minnesota, Missouri, Montana, Nebraska, New Mexico, New York, North Carolina, North Dakota, Oklahoma, Oregon, Rhode Island, Vermont and Virginia); other states are estimated at the regular rate the bonus adds.</li></ul></section>
+<section><h2>Official sources</h2><ul>${fedRows}${stateRows}<li><b>Minimum wages and overtime rules:</b> U.S. Department of Labor consolidated state minimum wage table (July 1, 2026), state labor agency announcements of January 1, 2027 rates (compiled by the Economic Policy Institute), and each state's wage and hour law.</li><li><b>Bonus withholding:</b> each state's employer withholding guide (flat supplemental rates for Alabama, California, Idaho, Iowa, Kansas, Maine, Minnesota, Missouri, Montana, Nebraska, New Mexico, New York, North Carolina, North Dakota, Oklahoma, Oregon, Rhode Island, Vermont and Virginia); other states are estimated at the regular rate the bonus adds.</li><li><b>Mortgage and money calculators:</b> property tax rates from the Tax Foundation's Facts &amp; Figures 2026 (Table 33, U.S. Census Bureau American Community Survey, 2024); mortgage rates from the Freddie Mac Primary Mortgage Market Survey; 401(k) and IRA limits from the IRS.</li></ul></section>
 <section><h2>Limitations</h2><p>Results are estimates of the tax you will owe for the year, which is what withholding aims for. Your employer follows IRS Publication 15-T and your Form W-4, so individual paychecks can differ by a few dollars. The calculators do not include itemized deductions, other income, tax credits other than those listed, wage garnishments, or taxes owed to a different state than the one selected. For very high earners, some state phase-outs are simplified (California exemption credits, Rhode Island, Minnesota and Maine deductions, Arkansas bracket recapture, Connecticut recapture above the first tier). Local taxes are applied as a single rate you enter.</p></section>`,
   },
   {
@@ -171,10 +180,14 @@ write('/404.html', layout({ path: '/404.html', title: 'Page not found – CashFi
 // Assets: CSS, browser JS (engine + data are shared with the build, so results always match).
 cpSync(join(ROOT, 'assets/style.css'), join(OUT, 'style.css'));
 cpSync(join(ROOT, 'assets/favicon.svg'), join(OUT, 'favicon.svg'));
+// IndexNow key file (see scripts/indexnow.mjs): served at /<key>.txt so search engines can verify ownership.
+const INDEXNOW_KEY = readFileSync(join(ROOT, 'assets/indexnow-key.txt'), 'utf8').trim();
+write(`/${INDEXNOW_KEY}.txt`, INDEXNOW_KEY);
 cpSync(join(ROOT, 'assets/hero.webp'), join(OUT, 'hero.webp'));
 cpSync(join(ROOT, 'assets/fonts'), join(OUT, 'fonts'), { recursive: true });
 cpSync(join(ROOT, 'assets/app.js'), join(OUT, 'js/app.js'));
 cpSync(join(ROOT, 'src/engine.js'), join(OUT, 'js/engine.js'));
+cpSync(join(ROOT, 'src/finance.js'), join(OUT, 'js/finance.js'));
 cpSync(join(ROOT, 'src/data'), join(OUT, 'js/data'), { recursive: true });
 
 // SEO files

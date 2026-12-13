@@ -1,0 +1,16 @@
+name: Notify search engines (IndexNow)
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  indexnow:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # Cloudflare builds and deploys the site after each push; wait for it to go live.
+      - run: sleep 300
+      - run: node scripts/indexnow.mjs

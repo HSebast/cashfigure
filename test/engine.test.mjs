@@ -253,3 +253,33 @@ test('bonus and 1099 state pages only where the state taxes income', () => {
   assert.equal(pages.filter((p) => p.group === 'state-1099').length, taxed);
   assert.ok(!pages.some((p) => p.path === '/bonus-tax-calculator/texas/'));
 });
+
+import { monthlyPayment, amortize, mortgage, affordablePrice, compound, cardPayoff, cardPaymentFor, retirement, rentVsBuy } from '../src/finance.js';
+import { PROPERTY_TAX } from '../src/data/housing.js';
+
+test('loan and mortgage math', () => {
+  near(monthlyPayment(300000, 7, 360), 1995.91);
+  near(monthlyPayment(12000, 0, 12), 1000);
+  const a = amortize({ principal: 300000, ratePct: 7, years: 30 });
+  assert.equal(a.months, 360);
+  near(a.totalInterest, 1995.91 * 360 - 300000, 2);
+  assert.ok(amortize({ principal: 300000, ratePct: 7, years: 30, extraMonthly: 200 }).months < 360);
+  const m = mortgage({ price: 400000, downPct: 10, ratePct: 7, propertyTaxPct: 1.2, insuranceYear: 1200 });
+  near(m.tax, 400); near(m.insurance, 100); near(m.pmi, 150); // 0.5% of $360,000 / 12
+  const p = affordablePrice({ monthlyBudget: 2500, ratePct: 7, propertyTaxPct: 1 });
+  assert.ok(mortgage({ price: p, ratePct: 7, propertyTaxPct: 1, insuranceYear: 1800 * p / 400000 }).total <= 2500);
+});
+
+test('savings, card payoff, 401(k), rent vs buy', () => {
+  const c = compound({ principal: 1000, monthly: 0, ratePct: 12, years: 1, compounding: 12 });
+  near(c.balance, 1126.83);
+  const card = cardPayoff({ balance: 1000, aprPct: 12, payment: 1010 });
+  assert.equal(card.months, 1); near(card.totalInterest, 10);
+  assert.ok(cardPayoff({ balance: 5000, aprPct: 24, payment: 50 }).neverPaysOff);
+  near(cardPaymentFor({ balance: 12000, aprPct: 0, months: 12 }), 1000);
+  const r = retirement({ age: 64, retireAge: 65, salary: 1000000, contribPct: 50, matchPct: 0, returnPct: 0, year: 2026 });
+  near(r.you, 24500 + 8000); // capped at the 2026 limit plus age-50 catch-up
+  const rb = rentVsBuy({ price: 400000, ratePct: 7, rent: 2000, horizon: 10 });
+  assert.equal(rb.yearly.length, 10);
+  for (const s of STATE_LIST) assert.ok(PROPERTY_TAX[s.slug], `property tax for ${s.slug}`);
+});

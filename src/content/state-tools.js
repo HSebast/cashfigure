@@ -31,6 +31,7 @@ export function relatedLinks(st, current) {
     ['paycheck', `/paycheck-calculator/${st.slug}/`, `${st.name} paycheck calculator`],
     ['hourly', `/hourly-paycheck-calculator/${st.slug}/`, `${st.name} hourly paycheck calculator`],
     ['overtime', `/overtime-calculator/${st.slug}/`, `${st.name} overtime calculator`],
+    ['mortgage', `/mortgage-calculator/${st.slug}/`, `${st.name} mortgage calculator`],
     ...(hasStateTaxPages(st) ? [
       ['bonus', `/bonus-tax-calculator/${st.slug}/`, `${st.name} bonus tax calculator`],
       ['1099', `/self-employment-tax-calculator/${st.slug}/`, `${st.name} 1099 tax calculator`],
