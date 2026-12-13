@@ -200,3 +200,33 @@ test('Maryland county tax applies to Maryland taxable income', () => {
   const r = calculatePaycheck({ year: 2026, state: 'maryland', status: 'single', frequency: 'annual', mode: 'salary', salary: 60000, localRatePct: 3.2 });
   near(r.annual.local, (60000 - 3350 - 3200) * 0.032);
 });
+
+import { LABOR, minimumWage } from '../src/data/labor.js';
+import { STATE_LIST } from '../src/data/states.js';
+import { buildPages } from '../src/content/pages.js';
+
+test('labor data covers every state and DC', () => {
+  for (const st of STATE_LIST) {
+    assert.ok(LABOR[st.slug], `missing labor data for ${st.slug}`);
+    assert.ok(minimumWage(st.slug, 2026) >= 7.25 && minimumWage(st.slug, 2027) >= minimumWage(st.slug, 2026), st.slug);
+  }
+  assert.equal(minimumWage('california', 2026), 16.9);
+  assert.equal(minimumWage('california', 2027), 17.4);
+  assert.equal(minimumWage('wyoming', 2026), 7.25); // state $5.15, federal applies
+  assert.equal(minimumWage('washington', 2028), 17.73); // falls back to latest known year
+});
+
+test('per-state hourly and overtime pages: one per jurisdiction, unique titles', () => {
+  const pages = buildPages(2026);
+  const hourly = pages.filter((p) => p.group === 'state-hourly');
+  const ot = pages.filter((p) => p.group === 'state-overtime');
+  assert.equal(hourly.length, STATE_LIST.length);
+  assert.equal(ot.length, STATE_LIST.length);
+  const titles = new Set(pages.map((p) => p.title));
+  assert.equal(titles.size, pages.length);
+  const paths = new Set(pages.map((p) => p.path));
+  assert.equal(paths.size, pages.length);
+  const ca = ot.find((p) => p.path === '/overtime-calculator/california/');
+  assert.match(ca.body, /after 8 hours in a workday/);
+  assert.match(ca.body, /Daily overtime example/);
+});

@@ -131,7 +131,11 @@ export function convertForm({ direction }) {
 </div>`;
 }
 
-export function overtimeForm({ year }) {
+export function overtimeForm({ year, state = null }) {
+  const st = state ? STATES[state] : null;
+  const stateField = st
+    ? `<input type="hidden" name="state" value="${st.slug}">`
+    : select('state', 'State', Object.fromEntries(STATE_LIST.map((s) => [s.slug, s.name])), 'texas');
   return `<form class="calc" data-calc="overtime" novalidate>
   <div class="grid">
     ${num('rate', 'Regular hourly rate', 20, { prefix: '$', step: '0.01' })}
@@ -139,6 +143,7 @@ export function overtimeForm({ year }) {
     ${num('overtimeHours', 'Overtime hours per week', 10, { step: '0.5' })}
     ${select('overtimeMultiplier', 'Overtime rate', { 1.5: 'Time and a half (1.5×)', 2: 'Double time (2×)' }, 1.5)}
     ${select('status', 'Filing status', FILING_STATUSES, 'single')}
+    ${stateField}
     ${select('year', 'Tax year', yearOptions(), year)}
   </div>
 </form>
@@ -150,9 +155,10 @@ export function overtimeForm({ year }) {
     <tr><td>Overtime pay per year (52 weeks)</td><td data-out="otYearly"></td></tr>
     <tr><td>Overtime "premium" per year (the extra half)</td><td data-out="premium"></td></tr>
     <tr><td>"No tax on overtime" deduction</td><td data-out="deduction"></td></tr>
-    <tr class="net"><td>Estimated federal tax saved by the deduction</td><td data-out="saved"></td></tr>
+    <tr><td>Estimated federal tax saved by the deduction</td><td data-out="saved"></td></tr>
+    <tr class="net"><td>Overtime you keep per week, after all taxes</td><td data-out="otNetWeekly"></td></tr>
   </tbody></table>
-  <p class="meta">Assumes overtime is worked every week of the year and no other income. The deduction lowers federal income tax only, not Social Security, Medicare or state tax.</p>
+  <p class="meta">You keep <b data-out="otKeepPct"></b> of your overtime pay<span data-out="otStateNote"></span>. Assumes the same overtime every week of the year and no other income. The deduction lowers federal income tax only, not Social Security or Medicare.</p>
 </div>`;
 }
 
