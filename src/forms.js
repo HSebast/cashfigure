@@ -84,12 +84,18 @@ export function paycheckForm({ state = null, mode = 'salary', year }) {
 ${resultsBlock()}`;
 }
 
-export function bonusForm({ year }) {
+export function bonusForm({ year, state = null }) {
+  const st = state ? STATES[state] : null;
+  const stateField = st
+    ? `<input type="hidden" name="state" value="${st.slug}">`
+    : select('state', 'State', Object.fromEntries(STATE_LIST.map((s) => [s.slug, s.name])), 'texas');
   return `<form class="calc" data-calc="bonus" novalidate>
   <div class="grid">
     ${num('bonus', 'Bonus amount', 5000, { prefix: '$', step: '100' })}
+    ${num('salary', 'Your yearly salary (without the bonus)', 60000, { prefix: '$', step: '100', help: 'Used in states that tax bonuses at your regular rate.' })}
     ${num('ytdWages', 'Wages earned so far this year', 50000, { prefix: '$', step: '100', help: 'Used for the Social Security limit.' })}
-    ${select('state', 'State', Object.fromEntries(STATE_LIST.map((s) => [s.slug, s.name])), 'texas')}
+    ${select('status', 'Filing status', FILING_STATUSES, 'single')}
+    ${stateField}
     ${select('year', 'Tax year', yearOptions(), year)}
   </div>
 </form>
@@ -102,6 +108,7 @@ export function bonusForm({ year }) {
     <tr class="tax"><td><i class="dot st"></i>State withholding</td><td data-out="state"></td></tr>
     <tr class="net"><td><i class="dot net"></i>You keep</td><td data-out="net2"></td></tr>
   </tbody></table>
+  <p class="meta" data-out="stateMethod"></p>
 </div>`;
 }
 
@@ -184,12 +191,16 @@ export function federalForm({ year }) {
 </div>`;
 }
 
-export function selfEmploymentForm({ year }) {
+export function selfEmploymentForm({ year, state = null }) {
+  const st = state ? STATES[state] : null;
+  const stateField = st
+    ? `<input type="hidden" name="state" value="${st.slug}">`
+    : select('state', 'State', Object.fromEntries(STATE_LIST.map((s) => [s.slug, s.name])), 'texas');
   return `<form class="calc" data-calc="selfemployment" novalidate>
   <div class="grid">
     ${num('net', 'Net self-employment income (after expenses)', 60000, { prefix: '$', step: '100', help: 'Your 1099 income minus business expenses for the year.' })}
     ${select('status', 'Filing status', FILING_STATUSES, 'single')}
-    ${select('state', 'State', Object.fromEntries(STATE_LIST.map((s) => [s.slug, s.name])), 'texas')}
+    ${stateField}
     ${select('year', 'Tax year', yearOptions(), year)}
     ${num('w2Wages', 'W-2 wages from a job (if any)', 0, { prefix: '$', step: '100' })}
     ${num('children', 'Children under 17', 0, { step: '1' })}

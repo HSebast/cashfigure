@@ -22,12 +22,19 @@ function overtimeRule(st) {
 
 const hasDaily = (st) => !!LABOR[st.slug].overtime.daily;
 
+/** Bonus and 1099 pages exist only where the state taxes income; elsewhere they would repeat the federal page. */
+export const hasStateTaxPages = (st) => st.tax.type !== 'none';
+
 /** Links to the other calculators for this state (shared by all per-state pages). */
 export function relatedLinks(st, current) {
   const links = [
     ['paycheck', `/paycheck-calculator/${st.slug}/`, `${st.name} paycheck calculator`],
     ['hourly', `/hourly-paycheck-calculator/${st.slug}/`, `${st.name} hourly paycheck calculator`],
     ['overtime', `/overtime-calculator/${st.slug}/`, `${st.name} overtime calculator`],
+    ...(hasStateTaxPages(st) ? [
+      ['bonus', `/bonus-tax-calculator/${st.slug}/`, `${st.name} bonus tax calculator`],
+      ['1099', `/self-employment-tax-calculator/${st.slug}/`, `${st.name} 1099 tax calculator`],
+    ] : []),
   ].filter(([k]) => k !== current);
   return `<section><h2>More ${esc(st.name)} calculators</h2><ul class="link-grid">${links.map(([, h, t]) => `<li><a href="${h}">${esc(t)}</a></li>`).join('')}</ul></section>`;
 }

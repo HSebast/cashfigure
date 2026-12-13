@@ -4,7 +4,8 @@ import { STATES, STATE_LIST } from '../data/states.js';
 import { FEDERAL } from '../data/federal.js';
 import { calculatePaycheck, calculateBonus, federalIncomeTax, calculateSelfEmployment } from '../engine.js';
 import { paycheckForm, bonusForm, convertForm, overtimeForm, federalForm, selfEmploymentForm } from '../forms.js';
-import { stateHourlyPage, stateOvertimePage, relatedLinks, stateLinkGrid } from './state-tools.js';
+import { stateHourlyPage, stateOvertimePage, relatedLinks, stateLinkGrid, hasStateTaxPages } from './state-tools.js';
+import { stateBonusPage, stateSelfEmploymentPage } from './state-money.js';
 
 const usd0 = (n) => '$' + Math.round(n).toLocaleString('en-US');
 const pct1 = (n) => (n * 100).toFixed(1) + '%';
@@ -119,6 +120,12 @@ export function buildPages(year) {
   const overtimeStates = STATE_LIST.map((st) => stateOvertimePage(st, year, YEAR_LABEL));
   const hourlyLinks = stateLinkGrid(STATE_LIST, '/hourly-paycheck-calculator/', 'hourly pay');
   const overtimeLinks = stateLinkGrid(STATE_LIST, '/overtime-calculator/', 'overtime');
+  const taxStates = STATE_LIST.filter(hasStateTaxPages);
+  const bonusStates = taxStates.map((st) => stateBonusPage(st, year, YEAR_LABEL));
+  const seStates = taxStates.map((st) => stateSelfEmploymentPage(st, year, YEAR_LABEL));
+  const noTaxNames = STATE_LIST.filter((s) => !hasStateTaxPages(s)).map((s) => s.name).join(', ');
+  const bonusLinks = stateLinkGrid(taxStates, '/bonus-tax-calculator/', 'bonus tax');
+  const seLinks = stateLinkGrid(taxStates, '/self-employment-tax-calculator/', '1099 tax');
   const stateLinks = `<ul class="link-grid">${STATE_LIST.map((s) => `<li><a href="/paycheck-calculator/${s.slug}/">${esc(s.name)} paycheck calculator</a></li>`).join('')}</ul>`;
   const bonusEx = calculateBonus({ year, state: 'texas', bonus: 5000, ytdWages: 50000 });
   const fedEx = federalIncomeTax({ year, status: 'single', wages: 75000 });
@@ -233,7 +240,8 @@ export function buildPages(year) {
       description: `See how much of your bonus you keep after the 22% federal flat rate, Social Security, Medicare and state withholding (${YEAR_LABEL}).`,
       lead: 'Bonuses are usually withheld at a flat 22% for federal tax, plus FICA and state tax. See what you will actually receive.',
       calc: bonusForm({ year }),
-      body: `<section><h2>How bonuses are taxed</h2><p>The IRS treats bonuses as supplemental wages. Most employers withhold a flat 22% federal income tax on bonuses up to $1 million, plus 6.2% Social Security (until you reach the yearly limit) and 1.45% Medicare. For example, a $5,000 bonus in Texas leaves about ${usd0(bonusEx.net)} after withholding.</p><p>Withholding is not your final tax. If your normal tax bracket is lower than 22%, you may get part of it back as a refund. If it is higher, you may owe a little more.</p></section>`,
+      body: `<section><h2>How bonuses are taxed</h2><p>The IRS treats bonuses as supplemental wages. Most employers withhold a flat 22% federal income tax on bonuses up to $1 million, plus 6.2% Social Security (until you reach the yearly limit) and 1.45% Medicare. For example, a $5,000 bonus in Texas leaves about ${usd0(bonusEx.net)} after withholding.</p><p>Withholding is not your final tax. If your normal tax bracket is lower than 22%, you may get part of it back as a refund. If it is higher, you may owe a little more.</p></section>
+<section><h2>Bonus tax by state</h2><p>Some states withhold a flat rate on bonuses (California 10.23%, New York 11.7%), while others tax them at your regular rate. ${noTaxNames} have no state income tax on bonuses; use the calculator above for those states.</p>${bonusLinks}</section>`,
       faq: [
         { q: 'Why is my bonus taxed so much?', a: 'Bonuses are often withheld at a flat 22% federal rate plus 7.65% FICA and any state tax, which can feel high. Your real tax is settled when you file your return.' },
         { q: 'Are bonuses taxed at a higher rate?', a: 'No. Bonuses are ordinary income. Only the withholding method is different. Your final tax depends on your total income for the year.' },
@@ -241,6 +249,7 @@ export function buildPages(year) {
       group: 'tools', navLabel: 'Bonus tax',
       crumbs: [['Bonus tax calculator', null]],
     },
+    ...bonusStates,
     {
       path: '/self-employment-tax-calculator/',
       title: `1099 & Self-Employment Tax Calculator ${YEAR_LABEL} – How Much to Set Aside`,
@@ -258,7 +267,8 @@ export function buildPages(year) {
 <li><b>Self-employment tax base.</b> 92.35% of your net profit (this mirrors the employer half of payroll tax that an employee never sees).</li>
 <li><b>Social Security: 12.4%</b> of that base, up to ${usd0(FEDERAL[year].socialSecurityWageBase)} in ${year} (minus any W-2 wages). <b>Medicare: 2.9%</b> with no limit, plus 0.9% above $200,000 ($250,000 joint).</li>
 <li><b>Income tax.</b> Half of your self-employment tax is deducted, then the standard deduction and the 20% qualified business income deduction, and the IRS brackets apply.</li>
-<li><b>Quarterly payments.</b> If you expect to owe $1,000 or more, the IRS expects estimated payments, usually due April 15, June 15, September 15 and January 15.</li></ol></section>`;
+<li><b>Quarterly payments.</b> If you expect to owe $1,000 or more, the IRS expects estimated payments, usually due April 15, June 15, September 15 and January 15.</li></ol></section>
+<section><h2>1099 tax calculators by state</h2><p>State income tax adds to what you set aside. ${noTaxNames} have no state income tax on self-employment income; the examples above (Texas) apply there.</p>${seLinks}</section>`;
       })(),
       faq: [
         { q: 'How much should I set aside for taxes on 1099 income?', a: `Many freelancers set aside 25% to 30% of their net income. For example, a single filer in Texas with ${usd0(60000)} of net self-employment income would owe about ${usd0(calculateSelfEmployment({ year, state: 'texas', net: 60000 }).total)} in ${year}, or ${pct1(calculateSelfEmployment({ year, state: 'texas', net: 60000 }).setAsidePct)}. States with an income tax add more.` },
@@ -269,6 +279,7 @@ export function buildPages(year) {
       group: 'tools', navLabel: '1099 tax',
       crumbs: [['1099 self-employment tax calculator', null]],
     },
+    ...seStates,
     {
       path: '/federal-income-tax-calculator/',
       title: `Federal Income Tax Calculator ${YEAR_LABEL} – Brackets & Effective Rate`,

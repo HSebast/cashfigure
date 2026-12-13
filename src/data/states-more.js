@@ -22,6 +22,7 @@ export const MORE_STATES = {
   },
   colorado: {
     name: 'Colorado', abbr: 'CO', slug: 'colorado',
+    qbiFlowsThrough: true, // starts from federal taxable income, which already reflects the QBI deduction
     tax: {
       type: 'general',
       years: {
@@ -263,6 +264,7 @@ export const MORE_STATES = {
   },
   'north-dakota': {
     name: 'North Dakota', abbr: 'ND', slug: 'north-dakota',
+    qbiFlowsThrough: true, // starts from federal taxable income, which already reflects the QBI deduction
     tax: {
       type: 'general',
       years: {
