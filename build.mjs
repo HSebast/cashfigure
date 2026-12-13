@@ -3,6 +3,7 @@ import { mkdirSync, writeFileSync, rmSync, cpSync, readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildPages, YEAR_LABEL } from './src/content/pages.js';
+import { legalPages } from './src/content/legal.js';
 import { defaultYear } from './src/engine.js';
 import { FEDERAL } from './src/data/federal.js';
 import { STATE_LIST } from './src/data/states.js';
@@ -110,7 +111,7 @@ ${faqHtml}
 <li><a href="/credit-card-payoff-calculator/">Credit card payoff</a></li>
 <li><a href="/401k-calculator/">401(k) calculator</a></li>
 <li><a href="/rent-vs-buy-calculator/">Rent vs. buy</a></li></ul></div>
-<div><b>${SITE.name}</b><ul><li><a href="/about/">About</a></li><li><a href="/methodology/">Methodology &amp; sources</a></li><li><a href="/privacy/">Privacy</a></li></ul>
+<div><b>${SITE.name}</b><ul><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li><li><a href="/methodology/">Methodology &amp; sources</a></li><li><a href="/privacy/">Privacy policy</a></li><li><a href="/terms/">Terms of use</a></li></ul>
 <p class="small">© ${BUILD_DATE.getFullYear()} ${SITE.name}. Results are estimates for information only and are not tax, legal or financial advice.</p></div>
 </div></footer>
 <script type="module" src="/js/app.js"></script>
@@ -162,16 +163,7 @@ const info = [
 <section><h2>Official sources</h2><ul>${fedRows}${stateRows}<li><b>Minimum wages and overtime rules:</b> U.S. Department of Labor consolidated state minimum wage table (July 1, 2026), state labor agency announcements of January 1, 2027 rates (compiled by the Economic Policy Institute), and each state's wage and hour law.</li><li><b>Bonus withholding:</b> each state's employer withholding guide (flat supplemental rates for Alabama, California, Idaho, Iowa, Kansas, Maine, Minnesota, Missouri, Montana, Nebraska, New Mexico, New York, North Carolina, North Dakota, Oklahoma, Oregon, Rhode Island, Vermont and Virginia); other states are estimated at the regular rate the bonus adds.</li><li><b>Mortgage and money calculators:</b> property tax rates from the Tax Foundation's Facts &amp; Figures 2026 (Table 33, U.S. Census Bureau American Community Survey, 2024); mortgage rates from the Freddie Mac Primary Mortgage Market Survey; 401(k) and IRA limits from the IRS.</li></ul></section>
 <section><h2>Limitations</h2><p>Results are estimates of the tax you will owe for the year, which is what withholding aims for. Your employer follows IRS Publication 15-T and your Form W-4, so individual paychecks can differ by a few dollars. The calculators do not include itemized deductions, other income, tax credits other than those listed, wage garnishments, or taxes owed to a different state than the one selected. For very high earners, some state phase-outs are simplified (California exemption credits, Rhode Island, Minnesota and Maine deductions, Arkansas bracket recapture, Connecticut recapture above the first tier). Local taxes are applied as a single rate you enter.</p></section>`,
   },
-  {
-    path: '/about/', title: 'About CashFigure', h1: 'About CashFigure',
-    description: 'CashFigure builds fast, free calculators that help people understand their paycheck and taxes.',
-    main: `<section><p>CashFigure makes simple, fast and free calculators that answer one question well: how much money will I actually take home? Every calculator runs in your browser, loads instantly on a phone and uses the official figures published by the IRS and state tax agencies.</p><p>We update the numbers whenever the IRS or a state publishes new figures. See our <a href="/methodology/">methodology and sources</a>.</p></section>`,
-  },
-  {
-    path: '/privacy/', title: 'Privacy Policy – CashFigure', h1: 'Privacy policy',
-    description: 'CashFigure does not collect the numbers you type into its calculators.',
-    main: `<section><p>The numbers you type into CashFigure calculators never leave your device. All calculations run in your browser and nothing is stored or sent to us.</p><p>We use privacy-friendly, cookie-free analytics (Cloudflare Web Analytics) to count page visits. It does not use cookies or track you across sites. Our hosting provider (Cloudflare) may keep standard server logs for security.</p><p>If we add advertising in the future, we will update this page before doing so.</p><p>Last updated ${HUMAN_DATE}.</p></section>`,
-  },
+  ...legalPages({ date: HUMAN_DATE, pageCount: pages.length }),
 ];
 for (const p of info) write(p.path, layout({ ...p, schemaType: 'none', crumbs: [[p.h1, null]] }));
 
