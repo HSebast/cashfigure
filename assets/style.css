@@ -111,7 +111,7 @@ h2::before{content:"";display:inline-block;width:.42em;height:.42em;margin:0 .4e
 .calc-card h2::before,.faq h2::before{display:none}
 .hero{display:grid;gap:8px;align-items:center;margin-top:8px}
 .hero h1{margin-top:40px}
-.hero-art{width:100%;max-width:220px;height:auto;justify-self:center}
-@media(min-width:760px){.hero{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}.hero h1{margin-top:56px}.hero-art{max-width:360px}}
+.hero-art{width:auto;height:auto;max-width:100%;max-height:260px;justify-self:center}
+@media(min-width:760px){.hero{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}.hero h1{margin-top:56px}.hero-art{max-height:400px}}
 footer.site{margin-top:24px}
 footer.site a:hover{color:var(--foot-ink)}

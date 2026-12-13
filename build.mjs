@@ -35,8 +35,6 @@ const NAV = [
   ['Federal tax', '/federal-income-tax-calculator/'],
 ];
 
-const HERO_SVG = readFileSync(join(ROOT, 'assets/hero.svg'), 'utf8').trim().replace('<svg ', '<svg class="hero-art" ');
-
 function layout({ path, title, description, h1, lead = '', main, faq = [], crumbs = [], schemaType = 'WebApplication', noindex = false }) {
   const url = SITE.url + path;
   const ld = [];
@@ -86,7 +84,7 @@ ${ld.map((o) => `<script type="application/ld+json">${JSON.stringify(o).replace(
 <main class="wrap">
 ${crumbHtml}
 ${path === '/' ? `<div class="hero"><div><h1>${esc(h1)}</h1>
-${lead ? `<p class="lead">${esc(lead)}</p>` : ''}</div>${HERO_SVG}</div>` : `<h1>${esc(h1)}</h1>
+${lead ? `<p class="lead">${esc(lead)}</p>` : ''}</div><img class="hero-art" src="/hero.webp" width="391" height="647" alt="" decoding="async" fetchpriority="low"></div>` : `<h1>${esc(h1)}</h1>
 ${lead ? `<p class="lead">${esc(lead)}</p>` : ''}`}
 ${main}
 ${faqHtml}
@@ -170,6 +168,7 @@ write('/404.html', layout({ path: '/404.html', title: 'Page not found – CashFi
 // Assets: CSS, browser JS (engine + data are shared with the build, so results always match).
 cpSync(join(ROOT, 'assets/style.css'), join(OUT, 'style.css'));
 cpSync(join(ROOT, 'assets/favicon.svg'), join(OUT, 'favicon.svg'));
+cpSync(join(ROOT, 'assets/hero.webp'), join(OUT, 'hero.webp'));
 cpSync(join(ROOT, 'assets/fonts'), join(OUT, 'fonts'), { recursive: true });
 cpSync(join(ROOT, 'assets/app.js'), join(OUT, 'js/app.js'));
 cpSync(join(ROOT, 'src/engine.js'), join(OUT, 'js/engine.js'));
