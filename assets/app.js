@@ -4,6 +4,8 @@ import {
   federalIncomeTax, overtimeDeduction, calculateSelfEmployment, federalData, FREQUENCIES, defaultYear, grossFromInputs,
 } from './engine.js';
 import { STATES } from './data/states.js';
+import { mortgage, amortize, compound, cardPayoff, cardPaymentFor, retirement, rentVsBuy } from './finance.js';
+import { PROPERTY_TAX, US_PROPERTY_TAX } from './data/housing.js';
 
 const usd = (n) => (n < 0 ? '-' : '') + '$' + Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const usd0 = (n) => '$' + Math.round(n).toLocaleString('en-US');
@@ -139,7 +141,81 @@ function selfemployment(form, results) {
   if (r.stateProvisional) prov.textContent = `${STATES[d.state].name} has not published its ${d.year} figures yet, so ${d.year - 1} state figures are used.`;
 }
 
-const HANDLERS = { paycheck, bonus, convert, overtime, federal, selfemployment };
+const months = (m) => (m >= 12 ? `${Math.floor(m / 12)} yr${Math.floor(m / 12) === 1 ? '' : 's'}${m % 12 ? ` ${m % 12} mo` : ''}` : `${m} months`);
+
+function mortgageCalc(form, results) {
+  const sel = form.querySelector('select[name="state"]');
+  if (sel && form.dataset.lastState !== sel.value) {
+    if (form.dataset.lastState !== undefined) {
+      const t = sel.value ? PROPERTY_TAX[sel.value][0] : US_PROPERTY_TAX;
+      form.querySelector('input[name="propertyTaxPct"]').value = (t * 100).toFixed(2);
+    }
+    form.dataset.lastState = sel.value;
+  }
+  const d = read(form);
+  const m = mortgage({ ...d, years: Number(d.years) });
+  for (const k of ['principalInterest', 'tax', 'insurance', 'pmi', 'hoa', 'loan', 'down', 'totalInterest']) out(results, k, usd(m[k]));
+  out(results, 'total', usd(m.total)); out(results, 'total2', usd(m.total));
+  out(results, 'payoff', months(m.months));
+  const base = d.extraMonthly ? mortgage({ ...d, years: Number(d.years), extraMonthly: 0 }) : null;
+  out(results, 'extraNote', base ? ` · Extra payments save ${usd0(base.totalInterest - m.totalInterest)} of interest` : '');
+}
+
+function loan(form, results) {
+  const d = read(form);
+  const a = amortize({ principal: d.principal, ratePct: d.ratePct, years: d.years, extraMonthly: d.extraMonthly });
+  const b = amortize({ principal: d.principal, ratePct: d.ratePct, years: d.years });
+  out(results, 'payment', usd(a.payment)); out(results, 'totalInterest', usd(a.totalInterest));
+  out(results, 'totalPaid', usd(a.totalPaid)); out(results, 'months', String(a.months));
+  out(results, 'saved', usd(b.totalInterest - a.totalInterest));
+}
+
+function compoundCalc(form, results) {
+  const d = read(form);
+  const c = compound({ ...d, compounding: Number(d.compounding) });
+  out(results, 'balance', usd(c.balance)); out(results, 'contributed', usd(c.contributed)); out(results, 'contributed2', usd(c.contributed));
+  out(results, 'interest', usd(c.interest));
+  const tb = results.querySelector('[data-out-html="schedule"]');
+  const step = c.yearly.length > 20 ? 5 : 1;
+  tb.innerHTML = c.yearly.filter((y) => y.year % step === 0 || y.year === c.yearly.length).map((y) => `<tr><td>${y.year}</td><td>${usd0(y.balance)}</td><td>${usd0(y.interest)}</td></tr>`).join('');
+}
+
+function card(form, results) {
+  const d = read(form);
+  const r = cardPayoff(d);
+  const warn = results.querySelector('[data-out="warn"]');
+  warn.hidden = !r.neverPaysOff;
+  if (r.neverPaysOff) {
+    warn.textContent = `This payment does not cover the monthly interest. Pay at least ${usd(r.minPayment)} a month to make progress.`;
+    out(results, 'time', 'Never'); out(results, 'totalInterest', '-'); out(results, 'totalPaid', '-');
+  } else {
+    out(results, 'time', months(r.months)); out(results, 'totalInterest', usd(r.totalInterest)); out(results, 'totalPaid', usd(r.totalPaid));
+  }
+  const pf = cardPaymentFor({ balance: d.balance, aprPct: d.aprPct, months: Math.max(1, Math.round(d.months)) });
+  out(results, 'paymentFor', usd(pf));
+  out(results, 'interestFor', usd(pf * Math.max(1, Math.round(d.months)) - d.balance));
+}
+
+function retirementCalc(form, results) {
+  const d = read(form);
+  const r = retirement({ ...d, year: defaultYear() });
+  out(results, 'balance', usd0(r.balance)); out(results, 'you', usd0(r.you)); out(results, 'employer', usd0(r.employer)); out(results, 'growth', usd0(r.growth));
+  out(results, 'monthlyIncome', usd0(r.monthlyIncome4pct));
+  out(results, 'real', usd0(r.balance / Math.pow(1.025, Math.max(0, d.retireAge - d.age))));
+}
+
+function rentbuy(form, results) {
+  const d = read(form);
+  const r = rentVsBuy(d);
+  out(results, 'horizonLabel', `${d.horizon} years`);
+  out(results, 'winner', r.winner === 'buy' ? 'Buying' : 'Renting');
+  out(results, 'diff', `${r.winner === 'buy' ? 'Buying' : 'Renting'} leaves you about ${usd0(Math.abs(r.buyer - r.renter))} ahead`);
+  out(results, 'buyer', usd0(r.buyer)); out(results, 'renter', usd0(r.renter));
+  out(results, 'own', usd0(r.monthlyOwn + r.firstYearMaintenance));
+  out(results, 'breakEven', r.breakEven ? `${r.breakEven} year${r.breakEven === 1 ? '' : 's'}` : `Not within ${d.horizon} years`);
+}
+
+const HANDLERS = { paycheck, bonus, convert, overtime, federal, selfemployment, mortgage: mortgageCalc, loan, compound: compoundCalc, card, retirement: retirementCalc, rentbuy };
 
 for (const form of document.querySelectorAll('form.calc')) {
   const results = form.nextElementSibling;
