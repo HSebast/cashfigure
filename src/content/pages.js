@@ -125,7 +125,7 @@ export function buildPages(year) {
       description: `Free paycheck calculator for ${YEAR_LABEL}. Pick your state and see your take-home pay after federal, state and FICA taxes, for salary or hourly pay.`,
       lead: 'Enter your pay and pick your state to see what lands in your bank account each payday, after federal income tax, Social Security, Medicare and state tax.',
       calc: paycheckForm({ mode: 'salary', year }),
-      body: `<section><h2>Paycheck calculators by state</h2>${stateLinks}<p>More states are being added. If your state is not listed yet, choose a state with the same tax situation or use the federal results.</p></section>
+      body: `<section><h2>Paycheck calculators by state</h2>${stateLinks}<p>Every state and Washington, D.C. is covered, each with its own 2026 tax rules.</p></section>
 <section><h2>Federal tax brackets</h2>${bracketTable(year)}</section>`,
       faq: [ficaFaq(year), {
         q: 'Which states have no income tax on wages?',

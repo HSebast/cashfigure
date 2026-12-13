@@ -153,3 +153,50 @@ test('Batch 3 special rules', () => {
   // Utah credit fully phased out at high income.
   near(st('utah', 200000), 200000 * 0.0445);
 });
+
+const stp = (state, wages, extra = {}) => stateIncomeTax({ state, year: 2026, status: 'single', wages, fedTax: 5020, ...extra }).tax;
+
+test('Batch 4 states 2026: hand-checked $60k single (federal tax $5,020)', () => {
+  near(stp('alabama', 60000), 10 + 100 + (60000 - 2500 - 1500 - 5020 - 3000) * 0.05);
+  near(stp('arkansas', 60000), 112 + 144 + 353.6 + (57530 - 26399) * 0.037 - 29, 0.01);
+  near(stp('connecticut', 60000), (200 + 1800 + 10000 * 0.055 + 25) * 0.9);
+  near(stp('delaware', 60000), 66 + 195 + 480 + 260 + (56750 - 25000) * 0.0555 - 110);
+  near(stp('washington-dc', 60000), 400 + 1800 + 3900 * 0.065);
+  near(stp('hawaii', 60000), 134.4 + 153.6 + 264 + 307.2 + 816 + 864 + 2856 * 0.076);
+  near(stp('maine', 60000), 27400 * 0.058 + 11600 * 0.0675);
+  near(stp('maryland', 60000), 20 + 30 + 40 + (53450 - 3000) * 0.0475);
+  near(stp('massachusetts', 60000), (60000 - 4400 - 2000) * 0.05);
+  near(stp('minnesota', 60000), 33310 * 0.0535 + (44700 - 33310) * 0.068);
+  near(stp('new-jersey', 60000), 280 + 262.5 + 175 + (59000 - 40000) * 0.05525);
+  near(stp('new-york', 60000), 331.5 + 140.8 + 113.3 + (52000 - 13900) * 0.054);
+  near(stp('oregon', 60000), 4550 * 0.0475 + 6850 * 0.0675 + (52070 - 11400) * 0.0875 - 263);
+  near(stp('rhode-island', 60000), (60000 - 11200 - 5250) * 0.0375);
+  near(stp('south-carolina', 60000), 597 + (60000 - 15000 * 35 / 55 - 30000) * 0.0521);
+  near(stp('vermont', 60000), (60000 - 7850 - 5400) * 0.0335);
+  near(stp('wisconsin', 60000), 15110 * 0.035 + (60000 - (13960 - 0.12 * 39880) - 700 - 15110) * 0.044);
+});
+
+test('Batch 4 special rules', () => {
+  // Connecticut exemption phase-out: full $15,000 at $30,000, gone at $44,000.
+  near(stp('connecticut', 30000), (200 + (15000 - 10000) * 0.045) * (1 - 0.15));
+  // Oregon: no exemption credit above $100k single; federal subtraction gone at $145k.
+  near(stp('oregon', 150000, { fedTax: 25000 }), 4550 * 0.0475 + 6850 * 0.0675 + (125000 - 11400) * 0.0875 + (150000 - 2910 - 125000) * 0.099);
+  // South Carolina deduction fully phased out above $95,000 single.
+  near(stp('south-carolina', 100000), 597 + 70000 * 0.0521);
+  // Maryland exemption drops to $1,600 between $100k and $125k (single).
+  near(stp('maryland', 110000), 90 + (100000 - 3000) * 0.0475 + (110000 - 3350 - 1600 - 100000) * 0.05);
+  // Vermont 3% minimum tax above $150,000 never lets tax fall below 3% of income.
+  assert.ok(stp('vermont', 200000) >= 0.03 * 200000);
+  // Payroll: NY disability capped at $31.20; NJ UI cap; HI TDI cap $390.
+  near(statePayrollTaxes({ state: 'new-york', year: 2026, wages: 60000 }).total, 31.2 + 60000 * 0.00432);
+  near(statePayrollTaxes({ state: 'new-jersey', year: 2026, wages: 60000 }).total, 44800 * 0.00425 + 60000 * 0.0042);
+  near(statePayrollTaxes({ state: 'hawaii', year: 2026, wages: 100000 }).total, 390);
+  // Alabama deducts the full federal income tax through the paycheck engine.
+  const al = calculatePaycheck({ year: 2026, state: 'alabama', status: 'single', frequency: 'annual', mode: 'salary', salary: 60000 });
+  near(al.annual.state, stp('alabama', 60000));
+});
+
+test('Maryland county tax applies to Maryland taxable income', () => {
+  const r = calculatePaycheck({ year: 2026, state: 'maryland', status: 'single', frequency: 'annual', mode: 'salary', salary: 60000, localRatePct: 3.2 });
+  near(r.annual.local, (60000 - 3350 - 3200) * 0.032);
+});

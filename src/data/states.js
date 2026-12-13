@@ -14,6 +14,7 @@
 // built, so the previous year's figures are reused. Check and update before relying on them.
 
 import { MORE_STATES } from './states-more.js';
+import { FINAL_STATES } from './states-final.js';
 
 const noTax = { type: 'none' };
 
@@ -318,6 +319,6 @@ export const STATES = {
   },
 };
 
-Object.assign(STATES, MORE_STATES);
+Object.assign(STATES, MORE_STATES, FINAL_STATES);
 
 export const STATE_LIST = Object.values(STATES).sort((a, b) => a.name.localeCompare(b.name));
