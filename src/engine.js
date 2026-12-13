@@ -61,11 +61,19 @@ export function federalIncomeTax({ year, status, wages, otPremium = 0, children 
   return { tax, taxable, before, overtimeDeduction: otDed, credits: Math.min(credits, before), marginal: marginalRate(taxable, brackets), standardDeduction: fed.standardDeduction[status] };
 }
 
-export function stateIncomeTax({ state, year, status, wages, exemptions = 1 }) {
+function stateYear(st, year) {
+  const years = st.tax.years;
+  return years[year] || years[Math.max(...Object.keys(years).map(Number))];
+}
+
+/**
+ * State income tax on the year's state wages.
+ * exemptions: total exemption count (Ohio / Illinois style). filers/children/otherDependents: used by 'general'.
+ */
+export function stateIncomeTax({ state, year, status, wages, exemptions = 1, filers, children = 0, otherDependents = 0 }) {
   const st = STATES[state];
   if (!st || st.tax.type === 'none') return { tax: 0, provisional: false };
-  const years = st.tax.years;
-  const y = years[year] || years[Math.max(...Object.keys(years).map(Number))];
+  const y = stateYear(st, year);
   if (st.tax.type === 'ohio') {
     const per = y.exemptions.find(([max]) => wages <= max)[1];
     const taxable = Math.max(0, wages - per * exemptions);
@@ -77,19 +85,38 @@ export function stateIncomeTax({ state, year, status, wages, exemptions = 1 }) {
     const taxable = Math.max(0, wages - allowed);
     return { tax: taxable * y.rate, taxable, provisional: !!y.provisional };
   }
-  if (st.tax.type === 'brackets') {
-    const taxable = Math.max(0, wages - (y.standardDeduction?.[status] || 0) - (y.exemption || 0) * exemptions);
-    return { tax: taxFromBrackets(taxable, y.brackets[status]), taxable, provisional: !!y.provisional };
+  if (st.tax.type === 'general') {
+    const people = filers ?? (status === 'mfj' ? 2 : 1);
+    const deps = children + otherDependents;
+    const deductions = (y.standardDeduction?.[status] || 0)
+      + (y.personalExemption || 0) * people
+      + (y.dependentExemption || 0) * deps
+      + (y.childExemptionExtra || 0) * children;
+    const taxable = Math.max(0, wages - deductions);
+    let tax = y.rate != null ? taxable * y.rate : taxFromBrackets(taxable, y.brackets[status]);
+    if (y.surtax && taxable > y.surtax.threshold) tax += (taxable - y.surtax.threshold) * y.surtax.rate;
+    const credits = (y.personalCredit?.[status] || 0)
+      + (y.dependentCredit || 0) * otherDependents
+      + (y.childCredit ?? y.dependentCredit ?? 0) * children;
+    return { tax: Math.max(0, tax - credits), taxable, provisional: !!y.provisional };
   }
   return { tax: 0, provisional: false };
+}
+
+/** Employee-paid state payroll premiums (CA SDI, WA PFML, WA Cares, PA UC...). */
+export function statePayrollTaxes({ state, year, wages }) {
+  const st = STATES[state];
+  if (!st || !st.payroll) return { total: 0, items: [] };
+  const list = st.payroll[year] || st.payroll[Math.max(...Object.keys(st.payroll).map(Number))];
+  const items = list.map((p) => ({ label: p.label, amount: Math.min(wages, p.wageCap ?? Infinity) * p.rate }));
+  return { total: items.reduce((a, b) => a + b.amount, 0), items };
 }
 
 export function stateFlatSupplementalRate(state, year) {
   const st = STATES[state];
   if (!st || st.tax.type === 'none') return 0;
-  const years = st.tax.years;
-  const y = years[year] || years[Math.max(...Object.keys(years).map(Number))];
-  return y.rate || 0;
+  const y = stateYear(st, year);
+  return y.supplementalRate ?? y.rate ?? 0;
 }
 
 /**
@@ -132,15 +159,18 @@ export function calculatePaycheck(input) {
   const medicare = ficaWages * fed.medicareRate + Math.max(0, ficaWages - fed.additionalMedicareThreshold) * fed.additionalMedicareRate;
 
   const defaultExemptions = 1 + (status === 'mfj' ? 1 : 0) + children + otherDependents;
-  const sit = stateIncomeTax({ state, year, status, wages: fedWages, exemptions: stateExemptions ?? defaultExemptions });
-  const local = fedWages * (localRatePct / 100);
+  // Some states (Pennsylvania) tax 401(k) deferrals; all exclude pre-tax health insurance.
+  const stateWages = STATES[state]?.retirementTaxable ? ficaWages : fedWages;
+  const sit = stateIncomeTax({ state, year, status, wages: stateWages, exemptions: stateExemptions ?? defaultExemptions, children, otherDependents });
+  const stp = statePayrollTaxes({ state, year, wages: ficaWages });
+  const local = stateWages * (localRatePct / 100);
   const postTax = postTaxPerCheck * periods;
 
-  const totalTaxes = fit.tax + socialSecurity + medicare + sit.tax + local;
+  const totalTaxes = fit.tax + socialSecurity + medicare + sit.tax + stp.total + local;
   const net = gross - k401 - health - totalTaxes - postTax;
 
   const annual = {
-    gross, federal: fit.tax, socialSecurity, medicare, state: sit.tax, local,
+    gross, federal: fit.tax, socialSecurity, medicare, state: sit.tax, statePayroll: stp.total, local,
     retirement: k401, health, postTax, totalTaxes, net,
   };
   const perCheck = Object.fromEntries(Object.entries(annual).map(([k, v]) => [k, round2(v / periods)]));
@@ -154,6 +184,7 @@ export function calculatePaycheck(input) {
     overtimeDeduction: round2(fit.overtimeDeduction),
     federalTaxable: round2(fit.taxable),
     stateProvisional: sit.provisional,
+    statePayrollItems: stp.items.map((i) => ({ label: i.label, amount: round2(i.amount) })),
     hourly: g,
   };
 }
@@ -166,7 +197,7 @@ export function calculateBonus({ year, state = 'texas', bonus = 0, ytdWages = 0 
   const socialSecurity = Math.min(bonus, ssRoom) * fed.socialSecurityRate;
   const overAddl = Math.max(0, ytdWages + bonus - Math.max(ytdWages, fed.additionalMedicareThreshold));
   const medicare = bonus * fed.medicareRate + overAddl * fed.additionalMedicareRate;
-  const stateTax = bonus * stateFlatSupplementalRate(state, year);
+  const stateTax = bonus * stateFlatSupplementalRate(state, year) + statePayrollTaxes({ state, year, wages: bonus }).total;
   const net = bonus - federal - socialSecurity - medicare - stateTax;
   return { bonus, federal: round2(federal), socialSecurity: round2(socialSecurity), medicare: round2(medicare), state: round2(stateTax), net: round2(net) };
 }
@@ -184,4 +215,34 @@ export function defaultYear(date = new Date()) {
   const y = date.getFullYear();
   if (FEDERAL[y]) return y;
   return y > YEARS[YEARS.length - 1] ? YEARS[YEARS.length - 1] : YEARS[0];
+}
+
+/**
+ * Self-employed / 1099 estimate: self-employment tax, federal income tax (with half-SE deduction and
+ * the 20% QBI deduction), state income tax, and quarterly estimated payments.
+ */
+export function calculateSelfEmployment({ year, status = 'single', state = 'texas', net = 0, w2Wages = 0, children = 0, applyQBI = true }) {
+  const fed = federalData(year);
+  const seBase = Math.max(0, net) * 0.9235;
+  const ssRoom = Math.max(0, fed.socialSecurityWageBase - w2Wages);
+  const seSocialSecurity = Math.min(seBase, ssRoom) * 0.124;
+  const addlThreshold = status === 'mfj' ? 250000 : 200000;
+  const seMedicare = seBase * 0.029 + Math.max(0, seBase - Math.max(0, addlThreshold - w2Wages)) * fed.additionalMedicareRate;
+  const seTax = seSocialSecurity + seMedicare;
+  const halfSE = (seSocialSecurity + seBase * 0.029) / 2;
+  const agi = Math.max(0, net + w2Wages - halfSE);
+  const taxableBeforeQBI = Math.max(0, agi - fed.standardDeduction[status]);
+  // Simplified QBI: 20% of qualified business income, limited to 20% of taxable income.
+  // Not applied above the income where service-business limits start to bite (~$200k single / ~$400k joint).
+  const qbiLimit = status === 'mfj' ? 400000 : 200000;
+  const qbi = applyQBI && taxableBeforeQBI <= qbiLimit ? Math.min(0.2 * Math.max(0, net - halfSE), 0.2 * taxableBeforeQBI) : 0;
+  const fit = federalIncomeTax({ year, status, wages: agi - qbi, children });
+  const sit = stateIncomeTax({ state, year, status, wages: agi, exemptions: 1 + (status === 'mfj' ? 1 : 0) + children, children });
+  const total = seTax + fit.tax + sit.tax;
+  return {
+    net, seBase: round2(seBase), seSocialSecurity: round2(seSocialSecurity), seMedicare: round2(seMedicare), seTax: round2(seTax),
+    halfSE: round2(halfSE), qbi: round2(qbi), agi: round2(agi), federal: round2(fit.tax), state: round2(sit.tax),
+    total: round2(total), quarterly: round2(total / 4), setAsidePct: net > 0 ? total / net : 0, keep: round2(net - total),
+    stateProvisional: sit.provisional,
+  };
 }

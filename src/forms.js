@@ -30,6 +30,7 @@ function resultsBlock() {
       <tr class="tax"><td><i class="dot ss"></i>Social Security (6.2%)</td><td data-out="per.socialSecurity"></td><td data-out="annual.socialSecurity"></td></tr>
       <tr class="tax"><td><i class="dot med"></i>Medicare (1.45%)</td><td data-out="per.medicare"></td><td data-out="annual.medicare"></td></tr>
       <tr class="tax" data-row="state"><td><i class="dot st"></i>State income tax</td><td data-out="per.state"></td><td data-out="annual.state"></td></tr>
+      <tr class="tax" data-row="statePayroll"><td><i class="dot stp"></i><span data-out="statePayrollLabel">State payroll taxes</span></td><td data-out="per.statePayroll"></td><td data-out="annual.statePayroll"></td></tr>
       <tr class="tax" data-row="local"><td><i class="dot loc"></i>Local income tax</td><td data-out="per.local"></td><td data-out="annual.local"></td></tr>
       <tr data-row="retirement"><td><i class="dot ret"></i>401(k) / retirement</td><td data-out="per.retirement"></td><td data-out="annual.retirement"></td></tr>
       <tr data-row="health"><td><i class="dot hea"></i>Health insurance (pre-tax)</td><td data-out="per.health"></td><td data-out="annual.health"></td></tr>
@@ -48,7 +49,10 @@ export function paycheckForm({ state = null, mode = 'salary', year }) {
   const stateField = st
     ? `<input type="hidden" name="state" value="${st.slug}">`
     : select('state', 'State', Object.fromEntries(STATE_LIST.map((s) => [s.slug, s.name])), 'texas');
-  const localField = `<div data-local ${st && st.localTax ? '' : 'hidden'}>${num('localRatePct', 'Local income tax rate', 0, { suffix: '%', step: '0.01', help: 'Ohio cities and school districts tax wages (Columbus and Cleveland: 2.5%). Leave 0 if none.' })}</div>`;
+  const localHelp = st && st.localTax
+    ? (st.localTax.help || st.localHelp)
+    : 'Some states let cities or counties tax wages (Ohio, Pennsylvania, Michigan, Indiana). Leave 0 if none.';
+  const localField = `<div data-local ${st && st.localTax ? '' : 'hidden'}>${num('localRatePct', 'Local income tax rate', 0, { suffix: '%', step: '0.01', help: localHelp })}</div>`;
   return `<form class="calc" data-calc="paycheck" novalidate>
   <div class="mode" role="radiogroup" aria-label="Pay type">
     <label><input type="radio" name="mode" value="salary"${mode === 'salary' ? ' checked' : ''}> Salary</label>
@@ -171,5 +175,32 @@ export function federalForm({ year }) {
     <tr><td>Child tax credit</td><td data-out="credits"></td></tr>
     <tr class="net"><td>Federal income tax</td><td data-out="tax2"></td></tr>
   </tbody></table>
+</div>`;
+}
+
+export function selfEmploymentForm({ year }) {
+  return `<form class="calc" data-calc="selfemployment" novalidate>
+  <div class="grid">
+    ${num('net', 'Net self-employment income (after expenses)', 60000, { prefix: '$', step: '100', help: 'Your 1099 income minus business expenses for the year.' })}
+    ${select('status', 'Filing status', FILING_STATUSES, 'single')}
+    ${select('state', 'State', Object.fromEntries(STATE_LIST.map((s) => [s.slug, s.name])), 'texas')}
+    ${select('year', 'Tax year', yearOptions(), year)}
+    ${num('w2Wages', 'W-2 wages from a job (if any)', 0, { prefix: '$', step: '100' })}
+    ${num('children', 'Children under 17', 0, { step: '1' })}
+  </div>
+  <label class="check"><input type="checkbox" name="applyQBI" checked> Apply the 20% qualified business income (QBI) deduction</label>
+</form>
+<div class="results" aria-live="polite">
+  <div class="headline"><span class="label">Set aside for taxes</span><strong data-out="total">$0</strong><span class="sub"><span data-out="setAside"></span> of your net income · <span data-out="quarterly"></span> per quarter</span></div>
+  <table class="breakdown"><tbody>
+    <tr class="tax"><td><i class="dot ss"></i>Social Security (12.4%)</td><td data-out="seSocialSecurity"></td></tr>
+    <tr class="tax"><td><i class="dot med"></i>Medicare (2.9%)</td><td data-out="seMedicare"></td></tr>
+    <tr class="tax"><td><i class="dot fed"></i>Federal income tax</td><td data-out="federal"></td></tr>
+    <tr class="tax"><td><i class="dot st"></i>State income tax</td><td data-out="state"></td></tr>
+    <tr><td>Total tax</td><td data-out="total2"></td></tr>
+    <tr class="net"><td><i class="dot net"></i>You keep</td><td data-out="keep"></td></tr>
+  </tbody></table>
+  <p class="meta">Self-employment tax: <b data-out="seTax"></b> · Deduction for half of it: <b data-out="halfSE"></b> · QBI deduction: <b data-out="qbi"></b></p>
+  <p class="meta warn" data-out="provisional" hidden></p>
 </div>`;
 }
