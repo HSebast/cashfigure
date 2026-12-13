@@ -96,6 +96,15 @@ function overtime(form, results) {
   out(results, 'premium', usd(g.otPremium));
   out(results, 'deduction', usd(ded));
   out(results, 'saved', usd(without.tax - withDed.tax));
+  // Take-home effect of the overtime: full paycheck with and without it (federal, FICA, state).
+  const base = { year: d.year, state: d.state || 'texas', status: d.status, frequency: 'weekly', mode: 'hourly', rate: d.rate, hoursPerWeek: d.hoursPerWeek, overtimeMultiplier: mult };
+  const withOt = calculatePaycheck({ ...base, overtimeHours: d.overtimeHours });
+  const noOt = calculatePaycheck({ ...base, overtimeHours: 0 });
+  const kept = (withOt.annual.net - noOt.annual.net) / 52;
+  out(results, 'otNetWeekly', usd(kept));
+  out(results, 'otKeepPct', pct(g.overtime > 0 ? kept / (g.overtime / 52) : 0));
+  const st = STATES[base.state];
+  out(results, 'otStateNote', st ? (st.tax.type === 'none' ? ` (${st.name} has no state income tax)` : ` after ${st.name} state tax`) : '');
 }
 
 function federal(form, results) {

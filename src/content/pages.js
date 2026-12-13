@@ -4,6 +4,7 @@ import { STATES, STATE_LIST } from '../data/states.js';
 import { FEDERAL } from '../data/federal.js';
 import { calculatePaycheck, calculateBonus, federalIncomeTax, calculateSelfEmployment } from '../engine.js';
 import { paycheckForm, bonusForm, convertForm, overtimeForm, federalForm, selfEmploymentForm } from '../forms.js';
+import { stateHourlyPage, stateOvertimePage, relatedLinks, stateLinkGrid } from './state-tools.js';
 
 const usd0 = (n) => '$' + Math.round(n).toLocaleString('en-US');
 const pct1 = (n) => (n * 100).toFixed(1) + '%';
@@ -95,7 +96,8 @@ ${st.localTax ? `<li><b>Local tax.</b> ${esc(st.localTax.help || st.localHelp)}<
 <section><h2>${esc(st.name)} salary after taxes: examples</h2>${salaryExamples(st.slug, year)}</section>
 <section><h2>${esc(st.name)} hourly pay after taxes: examples</h2>${hourlyExamples(st.slug, year)}</section>
 <section><h2>What to know about ${esc(st.name)} payroll taxes</h2><ul>${st.facts.map((f) => `<li>${esc(f)}</li>`).join('')}</ul></section>
-<section><h2>Federal tax brackets used in this calculator</h2>${bracketTable(year)}</section>`;
+<section><h2>Federal tax brackets used in this calculator</h2>${bracketTable(year)}</section>
+${relatedLinks(st, 'paycheck')}`;
   return {
     path: `/paycheck-calculator/${st.slug}/`,
     title: `${st.name} Paycheck Calculator ${YEAR_LABEL} – Take-Home Pay After Taxes`,
@@ -113,6 +115,10 @@ ${st.localTax ? `<li><b>Local tax.</b> ${esc(st.localTax.help || st.localHelp)}<
 
 export function buildPages(year) {
   const states = STATE_LIST.map((st) => statePaycheckPage(st, year));
+  const hourlyStates = STATE_LIST.map((st) => stateHourlyPage(st, year, YEAR_LABEL));
+  const overtimeStates = STATE_LIST.map((st) => stateOvertimePage(st, year, YEAR_LABEL));
+  const hourlyLinks = stateLinkGrid(STATE_LIST, '/hourly-paycheck-calculator/', 'hourly pay');
+  const overtimeLinks = stateLinkGrid(STATE_LIST, '/overtime-calculator/', 'overtime');
   const stateLinks = `<ul class="link-grid">${STATE_LIST.map((s) => `<li><a href="/paycheck-calculator/${s.slug}/">${esc(s.name)} paycheck calculator</a></li>`).join('')}</ul>`;
   const bonusEx = calculateBonus({ year, state: 'texas', bonus: 5000, ytdWages: 50000 });
   const fedEx = federalIncomeTax({ year, status: 'single', wages: 75000 });
@@ -145,7 +151,7 @@ export function buildPages(year) {
       body: `<section><h2>Hourly pay after taxes: examples (Texas, no state tax)</h2>${hourlyExamples('texas', year)}</section>
 <section><h2>Hourly pay after taxes: examples (Illinois, 4.95% state tax)</h2>${hourlyExamples('illinois', year)}</section>
 <section><h2>How hourly paychecks are calculated</h2><ol class="steps"><li>Regular pay = hourly rate × regular hours.</li><li>Overtime pay = hourly rate × 1.5 × overtime hours (federal law requires time-and-a-half for non-exempt workers after 40 hours in a week).</li><li>Taxes are figured on a yearly basis and divided back into each paycheck, so the result matches what you will owe for the year.</li></ol></section>
-<section><h2>Pick your state</h2>${stateLinks}</section>`,
+<section><h2>Hourly paycheck calculators by state</h2><p>Each state page shows its minimum wage, overtime rules and take-home pay for common hourly rates.</p>${hourlyLinks}</section>`,
       faq: [
         { q: 'How do I calculate my paycheck from my hourly rate?', a: 'Multiply your hourly rate by the hours you work in a pay period, add overtime at 1.5× your rate, then subtract federal income tax, Social Security (6.2%), Medicare (1.45%) and any state tax. This calculator does all of that for you.' },
         { q: 'How much is $20 an hour after taxes?', a: `Working 40 hours a week, $20 an hour is $41,600 a year before taxes. In a state with no income tax, such as Texas, a single filer takes home about ${usd0(calculatePaycheck({ year, state: 'texas', mode: 'hourly', rate: 20, hoursPerWeek: 40, frequency: 'weekly' }).perCheck.net)} a week in ${year}.` },
@@ -154,6 +160,7 @@ export function buildPages(year) {
       group: 'main', navLabel: 'Hourly paycheck',
       crumbs: [['Hourly paycheck calculator', null]],
     },
+    ...hourlyStates,
     {
       path: '/salary-to-hourly-calculator/',
       title: 'Salary to Hourly Calculator – Convert Annual Salary to Hourly Wage',
@@ -193,7 +200,8 @@ export function buildPages(year) {
       lead: 'Find out what your overtime hours pay and how much federal income tax the new overtime deduction can save you.',
       calc: overtimeForm({ year }),
       body: `<section><h2>How overtime pay works</h2><p>Under the federal Fair Labor Standards Act, non-exempt employees must be paid at least 1.5 times their regular rate for hours over 40 in a workweek. Some employers or states also pay double time.</p></section>
-<section><h2>The "no tax on overtime" deduction</h2><p>For tax years 2025 through 2028, workers can deduct the <b>premium part</b> of qualified overtime (the extra half in time-and-a-half) from federal taxable income. The deduction is capped at $12,500 a year ($25,000 for married couples filing jointly) and shrinks by $100 for every $1,000 of income above $150,000 ($300,000 joint). It does not reduce Social Security, Medicare or most state taxes. See also the <a href="/no-tax-on-overtime-calculator/">no tax on overtime calculator</a>.</p></section>`,
+<section><h2>The "no tax on overtime" deduction</h2><p>For tax years 2025 through 2028, workers can deduct the <b>premium part</b> of qualified overtime (the extra half in time-and-a-half) from federal taxable income. The deduction is capped at $12,500 a year ($25,000 for married couples filing jointly) and shrinks by $100 for every $1,000 of income above $150,000 ($300,000 joint). It does not reduce Social Security, Medicare or most state taxes. See also the <a href="/no-tax-on-overtime-calculator/">no tax on overtime calculator</a>.</p></section>
+<section><h2>Overtime rules by state</h2><p>Most states follow the federal 40-hour rule, but Alaska, California, Colorado and Nevada also require daily overtime, and Kentucky has a seventh-day rule. Pick your state for its rules and what you keep after state tax.</p>${overtimeLinks}</section>`,
       faq: [
         { q: 'What is time and a half for $20 an hour?', a: 'Time and a half for $20 an hour is $30 an hour. Ten overtime hours would add $300 to your weekly pay before taxes.' },
         { q: 'Is all of my overtime pay tax-free?', a: 'No. Only the premium (the extra half) can be deducted, and only from federal income tax, up to the yearly cap. Social Security and Medicare still apply to all of it.' },
@@ -201,6 +209,7 @@ export function buildPages(year) {
       group: 'tools', navLabel: 'Overtime',
       crumbs: [['Overtime calculator', null]],
     },
+    ...overtimeStates,
     {
       path: '/no-tax-on-overtime-calculator/',
       title: `No Tax on Overtime Calculator ${YEAR_LABEL} – How Much Will You Save?`,
