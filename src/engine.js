@@ -1,6 +1,7 @@
 // Paycheck engine. Pure functions, no DOM. Runs in the browser and in Node (tests, build-time examples).
 import { FEDERAL, YEARS } from './data/federal.js';
 import { STATES } from './data/states.js';
+import { BONUS_RULES } from './data/bonus-rules.js';
 
 export const FREQUENCIES = {
   weekly: { label: 'Weekly', perYear: 52 },
@@ -209,17 +210,39 @@ export function calculatePaycheck(input) {
   };
 }
 
+/**
+ * State income tax on a bonus: the state's flat supplemental rate when it publishes one, otherwise the
+ * extra state tax the bonus adds at the worker's salary (aggregate method / flat-tax states).
+ */
+export function stateBonusTax({ state, year, bonus, salary = 60000, status = 'single', federal = 0 }) {
+  const st = STATES[state];
+  if (!st || st.tax.type === 'none' || bonus <= 0) return { amount: 0, method: 'none' };
+  const rule = BONUS_RULES[state];
+  if (rule && rule.rate) return { amount: bonus * rule.rate, method: 'flat', rate: rule.rate };
+  if (rule && rule.fedShare) return { amount: federal * rule.fedShare, method: 'fedShare' };
+  const ex = 1 + (status === 'mfj' ? 1 : 0);
+  const base = stateIncomeTax({ state, year, status, wages: salary, exemptions: ex }).tax;
+  const withBonus = stateIncomeTax({ state, year, status, wages: salary + bonus, exemptions: ex }).tax;
+  return { amount: Math.max(0, withBonus - base), method: 'marginal' };
+}
+
 // Bonus / supplemental wages: flat 22% federal method (under $1M), FICA, and state flat rate.
-export function calculateBonus({ year, state = 'texas', bonus = 0, ytdWages = 0 }) {
+export function calculateBonus({ year, state = 'texas', bonus = 0, ytdWages = 0, salary = 60000, status = 'single' }) {
   const fed = federalData(year);
   const federal = bonus * fed.supplementalRate;
+  const stateIncome = stateBonusTax({ state, year, bonus, salary, status, federal });
   const ssRoom = Math.max(0, fed.socialSecurityWageBase - ytdWages);
   const socialSecurity = Math.min(bonus, ssRoom) * fed.socialSecurityRate;
   const overAddl = Math.max(0, ytdWages + bonus - Math.max(ytdWages, fed.additionalMedicareThreshold));
   const medicare = bonus * fed.medicareRate + overAddl * fed.additionalMedicareRate;
-  const stateTax = bonus * stateFlatSupplementalRate(state, year) + statePayrollTaxes({ state, year, wages: bonus }).total;
+  // State payroll premiums on the bonus, respecting wage caps already reached this year.
+  const payroll = statePayrollTaxes({ state, year, wages: ytdWages + bonus }).total - statePayrollTaxes({ state, year, wages: ytdWages }).total;
+  const stateTax = stateIncome.amount + payroll;
   const net = bonus - federal - socialSecurity - medicare - stateTax;
-  return { bonus, federal: round2(federal), socialSecurity: round2(socialSecurity), medicare: round2(medicare), state: round2(stateTax), net: round2(net) };
+  return {
+    bonus, federal: round2(federal), socialSecurity: round2(socialSecurity), medicare: round2(medicare), state: round2(stateTax),
+    stateIncome: round2(stateIncome.amount), statePayroll: round2(payroll), stateMethod: stateIncome.method, net: round2(net),
+  };
 }
 
 export function salaryToHourly(salary, hoursPerWeek = 40, weeksPerYear = 52) {
@@ -257,7 +280,7 @@ export function calculateSelfEmployment({ year, status = 'single', state = 'texa
   const qbiLimit = status === 'mfj' ? 400000 : 200000;
   const qbi = applyQBI && taxableBeforeQBI <= qbiLimit ? Math.min(0.2 * Math.max(0, net - halfSE), 0.2 * taxableBeforeQBI) : 0;
   const fit = federalIncomeTax({ year, status, wages: agi - qbi, children });
-  const sit = stateIncomeTax({ state, year, status, wages: agi, exemptions: 1 + (status === 'mfj' ? 1 : 0) + children, children, fedTax: fit.tax });
+  const sit = stateIncomeTax({ state, year, status, wages: STATES[state]?.qbiFlowsThrough ? agi - qbi : agi, exemptions: 1 + (status === 'mfj' ? 1 : 0) + children, children, fedTax: fit.tax });
   const total = seTax + fit.tax + sit.tax;
   return {
     net, seBase: round2(seBase), seSocialSecurity: round2(seSocialSecurity), seMedicare: round2(seMedicare), seTax: round2(seTax),

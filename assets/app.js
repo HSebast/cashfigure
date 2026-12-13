@@ -63,6 +63,14 @@ function bonus(form, results) {
   out(results, 'bonus', usd(r.bonus));
   for (const k of ['federal', 'socialSecurity', 'medicare', 'state']) out(results, k, usd(r[k]));
   out(results, 'net', usd(r.net)); out(results, 'net2', usd(r.net));
+  const st = STATES[d.state];
+  const how = {
+    none: `${st.name} has no state income tax on wages.`,
+    flat: `${st.name} withholds a flat rate on bonuses paid separately.`,
+    fedShare: `${st.name} withholds a share of the federal withholding on bonuses.`,
+    marginal: `${st.name} tax is the extra state tax the bonus adds at your salary.`,
+  }[r.stateMethod] || '';
+  out(results, 'stateMethod', how + (r.statePayroll ? ` Includes ${usd(r.statePayroll)} of state payroll premiums.` : ''));
 }
 
 function convert(form, results) {

@@ -230,3 +230,26 @@ test('per-state hourly and overtime pages: one per jurisdiction, unique titles',
   assert.match(ca.body, /after 8 hours in a workday/);
   assert.match(ca.body, /Daily overtime example/);
 });
+
+test('bonus: state flat rate, regular-rate states, Vermont share of federal, payroll caps', () => {
+  const ca = calculateBonus({ year: 2026, state: 'california', bonus: 5000, ytdWages: 50000, salary: 60000 });
+  near(ca.stateIncome, 511.5); // 10.23%
+  near(ca.statePayroll, 65); // CA SDI 1.3%, no cap
+  const il = calculateBonus({ year: 2026, state: 'illinois', bonus: 5000, ytdWages: 50000, salary: 60000 });
+  near(il.stateIncome, 247.5); // 4.95% flat
+  const vt = calculateBonus({ year: 2026, state: 'vermont', bonus: 5000, ytdWages: 50000 });
+  near(vt.stateIncome, 330); // 30% of $1,100 federal
+  const tx = calculateBonus({ year: 2026, state: 'texas', bonus: 5000, ytdWages: 50000 });
+  near(tx.state, 0);
+  // New York SDI is capped at $31.20 a year; someone past the cap pays none on the bonus.
+  const ny = calculateBonus({ year: 2026, state: 'new-york', bonus: 5000, ytdWages: 50000 });
+  assert.ok(ny.statePayroll < 5000 * 0.00432 + 0.01, `NY payroll on bonus ${ny.statePayroll}`);
+});
+
+test('bonus and 1099 state pages only where the state taxes income', () => {
+  const pages = buildPages(2026);
+  const taxed = STATE_LIST.filter((s) => s.tax.type !== 'none').length;
+  assert.equal(pages.filter((p) => p.group === 'state-bonus').length, taxed);
+  assert.equal(pages.filter((p) => p.group === 'state-1099').length, taxed);
+  assert.ok(!pages.some((p) => p.path === '/bonus-tax-calculator/texas/'));
+});
