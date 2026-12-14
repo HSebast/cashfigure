@@ -35,6 +35,9 @@ src/engine.js         Pure paycheck math (used by the browser AND the build)
 src/forms.js          Calculator form HTML
 src/content/pages.js  Page factory: titles, copy, FAQs, examples tables
 assets/               CSS, browser script, favicon, Cloudflare _headers/_redirects
+src/data/canada.js    Canada: CRA / Revenu Québec rates for each province and territory  <- add years here
+src/canada.js         Canadian paycheck math (CPP/QPP, EI, QPIP, federal + provincial tax)
+src/content/canada.js Canada pages under /ca/ (hub, 13 provinces/territories, hourly)
 test/                 node:test checks
 ```
 
