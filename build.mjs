@@ -65,6 +65,16 @@ function alternates(path) {
 <link rel="alternate" hreflang="x-default" href="${SITE.url}${us}">`;
 }
 
+let searchId = 0;
+function searchBox({ big = false } = {}) {
+  const id = `q${++searchId}`;
+  return `<form class="site-search${big ? ' big' : ''}" role="search" action="/" autocomplete="off">
+<label class="sr" for="${id}">Search calculators</label>
+<input id="${id}" type="search" name="q" placeholder="${big ? 'Search a state, province or calculator…' : 'Search state, province, tool…'}" role="combobox" aria-expanded="false" aria-controls="${id}-list" aria-autocomplete="list" enterkeyhint="go">
+<ul id="${id}-list" class="search-results" role="listbox" hidden></ul>
+</form>`;
+}
+
 function layout({ path, title, description, h1, lead = '', main, faq = [], crumbs = [], schemaType = 'WebApplication', noindex = false, region = 'us' }) {
   const url = SITE.url + path;
   const ca = region === 'ca';
@@ -113,11 +123,11 @@ ${GSC ? `<meta name="google-site-verification" content="${esc(GSC)}">` : ''}
 ${ld.map((o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`).join('\n')}
 </head>
 <body>
-<header class="site"><div class="wrap"><a class="logo" href="/"><img src="/favicon.svg" width="30" height="30" alt="">CashFigure</a><nav>${nav.map(([l, h]) => `<a href="${h}"${(h === '/' ? path === '/' : h === CA_BASE ? path === CA_BASE : path.startsWith(h)) ? ' aria-current="page"' : ''}>${l}</a>`).join('')}</nav></div></header>
+<header class="site"><div class="wrap"><a class="logo" href="/"><img src="/favicon.svg" width="30" height="30" alt="">CashFigure</a>${searchBox()}<nav>${nav.map(([l, h]) => `<a href="${h}"${(h === '/' ? path === '/' : h === CA_BASE ? path === CA_BASE : path.startsWith(h)) ? ' aria-current="page"' : ''}>${l}</a>`).join('')}</nav></div></header>
 <main class="wrap">
 ${crumbHtml}
 ${path === '/' ? `<div class="hero"><div><h1>${esc(h1)}</h1>
-${lead ? `<p class="lead">${esc(lead)}</p>` : ''}</div><img class="hero-art" src="/hero.webp" width="391" height="647" alt="" decoding="async" fetchpriority="low"></div>` : `<h1>${esc(h1)}</h1>
+${lead ? `<p class="lead">${esc(lead)}</p>` : ''}${searchBox({ big: true })}</div><img class="hero-art" src="/hero.webp" width="391" height="647" alt="" decoding="async" fetchpriority="low"></div>` : `<h1>${esc(h1)}</h1>
 ${lead ? `<p class="lead">${esc(lead)}</p>` : ''}`}
 ${main}
 ${faqHtml}
@@ -146,6 +156,7 @@ ${ca ? `<div><b>Paycheck calculators by province</b><ul>${PROVINCE_LIST.map((p) 
 <p class="small">© ${BUILD_DATE.getFullYear()} ${SITE.name}. Results are estimates for information only and are not tax, legal or financial advice.</p></div>
 </div></footer>
 <script type="module" src="/js/app.js"></script>
+<script type="module" src="/js/search.js"></script>
 ${CF_BEACON ? `<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"${esc(CF_BEACON)}"}'></script>` : ''}
 </body>
 </html>`;
@@ -215,10 +226,40 @@ write(`/${INDEXNOW_KEY}.txt`, INDEXNOW_KEY);
 cpSync(join(ROOT, 'assets/hero.webp'), join(OUT, 'hero.webp'));
 cpSync(join(ROOT, 'assets/fonts'), join(OUT, 'fonts'), { recursive: true });
 cpSync(join(ROOT, 'assets/app.js'), join(OUT, 'js/app.js'));
+cpSync(join(ROOT, 'assets/search.js'), join(OUT, 'js/search.js'));
 cpSync(join(ROOT, 'src/engine.js'), join(OUT, 'js/engine.js'));
 cpSync(join(ROOT, 'src/finance.js'), join(OUT, 'js/finance.js'));
 cpSync(join(ROOT, 'src/canada.js'), join(OUT, 'js/canada.js'));
 cpSync(join(ROOT, 'src/data'), join(OUT, 'js/data'), { recursive: true });
+
+// Search index: every calculator page, with the words people type for it (abbreviations, synonyms, country).
+const ABBR = Object.fromEntries([...STATE_LIST.map((s) => [s.slug, s.abbr]), ...PROVINCE_LIST.map((p) => [p.slug, p.abbr])]);
+const SYNONYMS = [
+  ['/hourly-paycheck-calculator/', 'hourly wage per hour take home'],
+  ['/paycheck-calculator/', 'take home pay salary net income after tax paycheque wage'],
+  ['/overtime-calculator/', 'overtime time and a half'],
+  ['/bonus-tax-calculator/', 'bonus supplemental'],
+  ['/self-employment-tax-calculator/', '1099 self employed freelance contractor gig'],
+  ['/mortgage-calculator/', 'home loan house payment property tax'],
+  ['/salary-to-hourly-calculator/', 'convert wage'],
+  ['/hourly-to-salary-calculator/', 'convert wage annual'],
+  ['/401k-calculator/', 'retirement'],
+];
+const searchIndex = [...pages, ...caPages].map((p) => {
+  const isCa = p.path.startsWith('/ca/');
+  const rest = isCa ? p.path.slice(3) : p.path;
+  const slug = rest.split('/').filter(Boolean)[1];
+  const syn = SYNONYMS.find(([pre]) => rest.startsWith(pre));
+  const isHub = !slug;
+  return {
+    t: p.h1,
+    u: p.path,
+    c: isCa ? 'Canada' : 'United States',
+    k: [isCa ? 'canada canadian ca' : 'us usa united states america', slug && ABBR[slug], syn && syn[1]].filter(Boolean).join(' '),
+    ...(isHub ? { p: -0.5 } : {}),
+  };
+});
+write('/search-index.json', JSON.stringify(searchIndex));
 
 // SEO files
 const urls = ['/', ...pages.map((p) => p.path), ...caPages.map((p) => p.path), ...info.map((p) => p.path)];
