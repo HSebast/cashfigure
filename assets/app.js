@@ -11,6 +11,9 @@ import { PROVINCES } from './data/canada.js';
 import { canadaMortgage, CA_PAYMENT_FREQUENCIES } from './canada-mortgage.js';
 import { TRANSFER_TAX } from './data/canada-housing.js';
 import { CA_LABOR, caOvertime } from './data/canada-labor.js';
+import { calculateAustraliaPay, stampDuty, australiaMortgage } from './australia.js';
+import { AU_FREQUENCIES } from './data/australia.js';
+import { STAMP_DUTY } from './data/australia-housing.js';
 
 const usd = (n) => (n < 0 ? '-' : '') + '$' + Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const usd0 = (n) => '$' + Math.round(n).toLocaleString('en-US');
@@ -295,7 +298,67 @@ function caOvertimeCalc(form, results) {
   out(results, 'rule', `${p.name}: weekly overtime after ${l.ot.weekly} hours${l.ot.daily ? ` (or ${l.ot.daily} hours in a day)` : ''}, at ${l.ot.basis === 'minimum' ? `at least 1.5× the minimum wage (${usd(1.5 * l.minWage)}), or your regular wage if higher` : '1.5× your regular wage'}. Daily overtime is not counted here.`);
 }
 
-const HANDLERS = { 'ca-overtime': caOvertimeCalc, 'ca-mortgage': caMortgage, 'ca-paycheck': caPaycheck, paycheck, bonus, convert, overtime, federal, selfemployment, mortgage: mortgageCalc, loan, compound: compoundCalc, card, retirement: retirementCalc, rentbuy };
+const CONCESSION = { home: 'Owner-occupier concession', 'first-home': 'First home buyer concession' };
+
+function auPay(form, results) {
+  const d = read(form);
+  form.querySelectorAll('[data-mode]').forEach((el) => { el.hidden = el.dataset.mode !== d.mode; });
+  const r = calculateAustraliaPay({ ...d, year: undefined });
+  const per = r.perCheck, an = r.annual;
+  out(results, 'freqLabel', d.frequency === 'annual' ? 'per year' : `per pay (${AU_FREQUENCIES[d.frequency].label.toLowerCase()})`);
+  out(results, 'netPer', usd(per.net));
+  out(results, 'netAnnual', usd(an.net));
+  for (const k of Object.keys(an)) { out(results, 'per.' + k, usd(per[k])); out(results, 'annual.' + k, usd(an[k])); }
+  for (const k of ['help', 'sacrifice']) results.querySelector(`[data-row="${k}"]`).hidden = !an[k];
+  out(results, 'effective', pct(r.effectiveRate));
+  out(results, 'marginal', pct(r.marginalRate));
+  out(results, 'litoNote', r.lito ? ` · Low income tax offset: ${usd0(r.lito)}` : '');
+  const bar = results.querySelector('[data-out="bar"]');
+  if (bar && an.gross > 0) {
+    const parts = [['fed', an.tax], ['med', an.medicare], ['st', an.help], ['ret', an.sacrifice], ['net', Math.max(0, an.net)]];
+    bar.innerHTML = parts.filter(([, v]) => v > 0).map(([c, v]) => `<span class="${c}" style="width:${(v / an.gross) * 100}%"></span>`).join('');
+  }
+}
+
+function auDutyNote(state, firstHome) {
+  const s = STAMP_DUTY[state];
+  if (firstHome && !s.firstHome) return 'No first home buyer concession on existing homes here. ' + s.note;
+  return s.note;
+}
+
+function auDuty(form, results) {
+  const d = read(form);
+  const s = STAMP_DUTY[d.state];
+  const r = stampDuty(d);
+  out(results, 'dutyName', s.name);
+  out(results, 'duty', usd(r.duty));
+  out(results, 'general', usd(r.general));
+  out(results, 'sub', d.price ? `${((r.duty / d.price) * 100).toFixed(2)}% of the price` : '');
+  results.querySelector('[data-row="saving"]').hidden = !r.saving;
+  out(results, 'savingLabel', CONCESSION[r.concession] || 'Concession');
+  out(results, 'saving', '-' + usd(r.saving));
+  out(results, 'note', auDutyNote(d.state, d.firstHome));
+}
+
+function auMortgage(form, results) {
+  const d = read(form);
+  const m = australiaMortgage({ ...d, years: Number(d.years) });
+  out(results, 'freqLabel', `per ${{ monthly: 'month', fortnightly: 'fortnight', weekly: 'week' }[d.frequency] || 'month'}`);
+  out(results, 'payment', usd(m.payment));
+  out(results, 'loan', usd0(m.loan));
+  out(results, 'years', `${d.years} years`);
+  out(results, 'deposit', usd(m.deposit));
+  out(results, 'dutyName', STAMP_DUTY[d.state].name);
+  out(results, 'duty', usd(m.duty.duty));
+  out(results, 'cash', usd(m.cashNeeded));
+  out(results, 'totalInterest', usd0(m.totalInterest));
+  out(results, 'dutyNote', m.duty.saving ? ` · ${CONCESSION[m.duty.concession]}: ${usd0(m.duty.saving)} off the duty` : '');
+  const w = results.querySelector('[data-out="warn"]');
+  w.hidden = !m.lmiLikely;
+  w.textContent = m.lmiLikely ? 'With less than a 20% deposit most lenders add lenders mortgage insurance (LMI), unless you qualify for the Home Guarantee Scheme.' : '';
+}
+
+const HANDLERS = { 'au-pay': auPay, 'au-duty': auDuty, 'au-mortgage': auMortgage, 'ca-overtime': caOvertimeCalc, 'ca-mortgage': caMortgage, 'ca-paycheck': caPaycheck, paycheck, bonus, convert, overtime, federal, selfemployment, mortgage: mortgageCalc, loan, compound: compoundCalc, card, retirement: retirementCalc, rentbuy };
 
 for (const form of document.querySelectorAll('form.calc')) {
   const results = form.nextElementSibling;
