@@ -45,6 +45,9 @@ src/data/australia.js         Australia: ATO tax rates, Medicare, HELP, super, m
 src/data/australia-housing.js Australia: stamp duty schedules by state, default mortgage rate
 src/australia.js              Australian pay, stamp duty and mortgage math
 src/content/australia.js      Pages under /au/ (pay, hourly, salary after tax, stamp duty, mortgage)
+src/data/uk.js                UK: HMRC + Scottish tax bands, NI, student loans, minimum wage, SDLT/LBTT/LTT  <- update each 6 April
+src/uk.js                     UK take-home pay, property tax and mortgage math
+src/content/uk.js             Pages under /uk/ (take-home pay, Scotland, hourly, salary after tax, stamp duty, mortgage)
 test/                 node:test checks
 ```
 
@@ -53,7 +56,8 @@ test/                 node:test checks
 1. Add the new year to `src/data/federal.js` (IRS publishes in Oct/Nov).
 2. Update state years in `src/data/states.js` (mark `provisional: true` until the state publishes).
 3. Australia: update `src/data/australia.js` and the stamp duty thresholds in `src/data/australia-housing.js` after 1 July (NSW indexes its thresholds every year).
-4. `npm test && npm run build`, then push. Cloudflare redeploys automatically.
+4. UK: update `src/data/uk.js` after the Budget and the Scottish Budget, for the tax year starting 6 April.
+5. `npm test && npm run build`, then push. Cloudflare redeploys automatically.
 
 ## Sources
 

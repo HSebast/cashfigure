@@ -14,6 +14,8 @@ import { CA_LABOR, caOvertime } from './data/canada-labor.js';
 import { calculateAustraliaPay, stampDuty, australiaMortgage } from './australia.js';
 import { AU_FREQUENCIES } from './data/australia.js';
 import { STAMP_DUTY } from './data/australia-housing.js';
+import { calculateUkPay, propertyTax, ukMortgage } from './uk.js';
+import { UK_FREQUENCIES, UK_NATIONS, PROPERTY_TAX as UK_PROPERTY_TAX } from './data/uk.js';
 
 const usd = (n) => (n < 0 ? '-' : '') + '$' + Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const usd0 = (n) => '$' + Math.round(n).toLocaleString('en-US');
@@ -358,7 +360,65 @@ function auMortgage(form, results) {
   w.textContent = m.lmiLikely ? 'With less than a 20% deposit most lenders add lenders mortgage insurance (LMI), unless you qualify for the Home Guarantee Scheme.' : '';
 }
 
-const HANDLERS = { 'au-pay': auPay, 'au-duty': auDuty, 'au-mortgage': auMortgage, 'ca-overtime': caOvertimeCalc, 'ca-mortgage': caMortgage, 'ca-paycheck': caPaycheck, paycheck, bonus, convert, overtime, federal, selfemployment, mortgage: mortgageCalc, loan, compound: compoundCalc, card, retirement: retirementCalc, rentbuy };
+function ukPay(form, results) {
+  const d = read(form);
+  form.querySelectorAll('[data-mode]').forEach((el) => { el.hidden = el.dataset.mode !== d.mode; });
+  const r = calculateUkPay({ ...d, year: undefined, overtimeRate: parseFloat(d.overtimeRate) || 1.5 });
+  const per = r.perCheck, an = r.annual;
+  const gbp = (n) => (n < 0 ? '-' : '') + '£' + Math.abs(n).toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  out(results, 'freqLabel', d.frequency === 'annual' ? 'per year' : `per pay (${UK_FREQUENCIES[d.frequency].label.toLowerCase()})`);
+  out(results, 'netPer', gbp(per.net));
+  out(results, 'netAnnual', gbp(an.net));
+  for (const k of Object.keys(an)) { out(results, 'per.' + k, gbp(per[k])); out(results, 'annual.' + k, gbp(an[k])); }
+  for (const k of ['studentLoan', 'pension']) results.querySelector(`[data-row="${k}"]`).hidden = !an[k];
+  out(results, 'taxLabel', d.scotland ? 'Income tax (Scottish rates)' : 'Income tax');
+  out(results, 'effective', pct(r.effectiveRate));
+  out(results, 'marginal', pct(r.marginalRate));
+  out(results, 'paNote', r.allowance < 12570 ? ` · Personal allowance reduced to £${Math.round(r.allowance).toLocaleString('en-GB')}` : '');
+  const bar = results.querySelector('[data-out="bar"]');
+  if (bar && an.gross > 0) {
+    const parts = [['fed', an.tax], ['ss', an.ni], ['st', an.studentLoan], ['ret', an.pension], ['net', Math.max(0, an.net)]];
+    bar.innerHTML = parts.filter(([, v]) => v > 0).map(([c, v]) => `<span class="${c}" style="width:${(v / an.gross) * 100}%"></span>`).join('');
+  }
+}
+
+const gbp2 = (n) => '£' + n.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const gbp0 = (n) => '£' + Math.round(n).toLocaleString('en-GB');
+
+function ukStamp(form, results) {
+  const d = read(form);
+  const t = UK_PROPERTY_TAX[UK_NATIONS[d.nation].tax];
+  const r = propertyTax(d);
+  out(results, 'taxName', t.name);
+  out(results, 'tax', gbp2(r.tax));
+  out(results, 'standard', gbp2(r.standard));
+  out(results, 'sub', d.price ? `${((r.tax / d.price) * 100).toFixed(2)}% of the price` : '');
+  results.querySelector('[data-row="saving"]').hidden = !r.saving;
+  out(results, 'saving', '-' + gbp2(r.saving));
+  results.querySelector('[data-row="surcharge"]').hidden = !r.surcharge;
+  out(results, 'surcharge', '+' + gbp2(r.surcharge));
+  out(results, 'surchargeLabel', d.nation === 'scotland' ? 'Additional Dwelling Supplement (8%)' : d.nation === 'wales' ? 'Higher residential rates' : 'Higher rates for additional dwellings (5%)');
+  let note = t.note;
+  if (d.firstTime && d.additional) note = 'First-time buyer relief does not apply when you buy an additional property. ' + note;
+  else if (d.firstTime && !r.firstTimeApplied) note = (d.nation === 'wales' ? 'Wales has no first-time buyer relief. ' : t.firstTime && t.firstTime.maxPrice && d.price > t.firstTime.maxPrice ? `First-time buyer relief only applies up to ${gbp0(t.firstTime.maxPrice)}. ` : '') + note;
+  out(results, 'note', note);
+}
+
+function ukMortgageCalc(form, results) {
+  const d = read(form);
+  const m = ukMortgage({ ...d, years: Number(d.years), interestOnly: d.type === 'interestOnly' });
+  out(results, 'payment', gbp2(m.payment));
+  out(results, 'loan', gbp0(m.loan));
+  out(results, 'ltv', `${Math.round(m.ltv * 100)}%`);
+  out(results, 'deposit', gbp2(m.deposit));
+  out(results, 'taxName', UK_PROPERTY_TAX[UK_NATIONS[d.nation].tax].name);
+  out(results, 'tax', gbp2(m.tax.tax));
+  out(results, 'cash', gbp2(m.cashNeeded));
+  out(results, 'totalInterest', gbp0(m.totalInterest));
+  out(results, 'taxNote', m.tax.saving ? ` · First-time buyer relief: ${gbp0(m.tax.saving)}` : '');
+}
+
+const HANDLERS = { 'uk-pay': ukPay, 'uk-stamp': ukStamp, 'uk-mortgage': ukMortgageCalc, 'au-pay': auPay, 'au-duty': auDuty, 'au-mortgage': auMortgage, 'ca-overtime': caOvertimeCalc, 'ca-mortgage': caMortgage, 'ca-paycheck': caPaycheck, paycheck, bonus, convert, overtime, federal, selfemployment, mortgage: mortgageCalc, loan, compound: compoundCalc, card, retirement: retirementCalc, rentbuy };
 
 for (const form of document.querySelectorAll('form.calc')) {
   const results = form.nextElementSibling;
