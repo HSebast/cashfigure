@@ -6,6 +6,7 @@ import { mortgage, amortize, affordablePrice, compound, cardPayoff, cardPaymentF
 import { calculatePaycheck } from '../engine.js';
 import { mortgageForm, loanForm, compoundForm, cardForm, retirementForm, rentBuyForm } from '../forms-money.js';
 import { relatedLinks } from './state-tools.js';
+import { investLinks } from './invest.js';
 
 const usd0 = (n) => '$' + Math.round(n).toLocaleString('en-US');
 const pct2 = (n) => (n * 100).toFixed(2) + '%';
@@ -159,12 +160,12 @@ export function buildMoneyPages(year, YEAR_LABEL) {
       calc: compoundForm(),
       body: `<section><h2>Example: $10,000 plus $500 a month at 7%</h2>${table(['Years', 'You put in', 'Interest earned', 'Balance'], compRows)}
 <p class="note">Monthly compounding. 7% a year is a common long-run assumption for a stock index fund; savings accounts usually pay less.</p></section>
-<section><h2>The rule of 72</h2><p>Divide 72 by the yearly rate to estimate how many years it takes to double your money: ${rule72}.</p></section>`,
+<section><h2>The rule of 72</h2><p>Divide 72 by the yearly rate to estimate how many years it takes to double your money: ${rule72}.</p></section>${investLinks('/compound-interest-calculator/')}`,
       faq: [
         { q: 'What is compound interest?', a: 'Interest that is earned on your earlier interest, not just on the money you put in. The longer you leave it, the faster it grows.' },
         { q: 'How much will $500 a month grow to?', a: `Starting with $10,000 and adding $500 a month at 7%, you would have about ${usd0(c20.yearly[19].balance)} after 20 years and ${usd0(c20.balance)} after 30 years.` },
       ],
-      group: 'money', navLabel: 'Compound interest', crumbs: [['Compound interest calculator', null]],
+      group: 'invest', navLabel: 'Compound interest', crumbs: [['Compound interest calculator', null]],
     },
     {
       path: '/credit-card-payoff-calculator/',
@@ -191,13 +192,13 @@ export function buildMoneyPages(year, YEAR_LABEL) {
       calc: retirementForm({ year }),
       body: `<section><h2>401(k) limits</h2>${table(['Year', 'Employee limit', 'Catch-up (50+)', 'Catch-up (60–63)', 'IRA limit'], Object.entries(RETIREMENT_LIMITS).map(([y, l]) => `<tr><td>${y}</td><td>${usd0(l.k401)}</td><td>${usd0(l.catchUp50)}</td><td>${usd0(l.catchUp60to63)}</td><td>${usd0(l.ira)}</td></tr>`).join(''))}<p class="note">Source: IRS.</p></section>
 <section><h2>What you could have at 65</h2>${table(['Starting age', 'You contribute', 'Balance at 65', 'Monthly income (4% rule)'], retRows)}
-<p class="note">$60,000 salary with 3% yearly raises, 50% employer match up to 6% of pay, 6% yearly return, starting from $0. Not adjusted for inflation.</p></section>`,
+<p class="note">$60,000 salary with 3% yearly raises, 50% employer match up to 6% of pay, 6% yearly return, starting from $0. Not adjusted for inflation.</p></section>${investLinks('/401k-calculator/')}`,
       faq: [
         { q: 'How much will my 401(k) be worth at retirement?', a: `A 30-year-old earning $60,000 who saves 6% with a 50% match up to 6% could have about ${usd0(r30.balance)} at 65 with a 6% return and 3% raises.` },
         { q: `What is the 401(k) limit for ${year}?`, a: `${usd0(L.k401)} for employee contributions, plus ${usd0(L.catchUp50)} in catch-up contributions from age 50 (${usd0(L.catchUp60to63)} at ages 60 to 63). Employer contributions do not count toward this limit.` },
         { q: 'Should I always get the full employer match?', a: 'Usually yes. A 50% match is an instant 50% return on the money you put in, which is hard to beat anywhere else.' },
       ],
-      group: 'money', navLabel: '401(k)', crumbs: [['401(k) calculator', null]],
+      group: 'invest', navLabel: '401(k)', crumbs: [['401(k) calculator', null]],
     },
     {
       path: '/rent-vs-buy-calculator/',
