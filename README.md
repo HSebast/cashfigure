@@ -82,5 +82,6 @@ Repository secrets (Settings → Secrets and variables → Actions):
 | Secret | What |
 |---|---|
 | `GSC_SERVICE_ACCOUNT` | JSON key of a Google Cloud service account with the *Google Search Console API* enabled, added as a user (Restricted is enough) of the Search Console property |
+| `GSC_CLIENT_ID`, `GSC_CLIENT_SECRET`, `GSC_REFRESH_TOKEN` | Alternative to the service account: an OAuth client (Web application, redirect URI `https://developers.google.com/oauthplayground`) and a refresh token for the owner's Google account with scope `https://www.googleapis.com/auth/webmasters.readonly`, obtained in the OAuth Playground. Publish the consent screen to *In production* or the token expires after 7 days |
 | `GSC_SITE` | Optional. `sc-domain:cashfigure.com` (default) or `https://cashfigure.com/` |
 | `CF_API_TOKEN`, `CF_ACCOUNT_ID`, `CF_SITE_TAG` | Optional. Cloudflare Web Analytics, for total visits from every source |

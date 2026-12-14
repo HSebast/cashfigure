@@ -8,6 +8,8 @@
 //
 // Secrets (GitHub repo -> Settings -> Secrets and variables -> Actions):
 //   GSC_SERVICE_ACCOUNT  JSON key of a Google service account added as a user of the Search Console property
+//   or, instead of the service account, Seba's own Google account (OAuth):
+//   GSC_CLIENT_ID, GSC_CLIENT_SECRET, GSC_REFRESH_TOKEN  (refresh token with the webmasters.readonly scope)
 //   GSC_SITE             optional; defaults to sc-domain:cashfigure.com, then https://cashfigure.com/
 //   CF_API_TOKEN, CF_ACCOUNT_ID, CF_SITE_TAG   optional; Cloudflare Web Analytics (Account Analytics: Read)
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
@@ -42,6 +44,18 @@ async function googleToken(sa) {
     method: 'POST',
     headers: { 'content-type': 'application/x-www-form-urlencoded' },
     body: new URLSearchParams({ grant_type: 'urn:ietf:params:oauth:grant-type:jwt-bearer', assertion: `${head}.${claims}.${sig}` }),
+  });
+  const j = await r.json();
+  if (!j.access_token) throw new Error(`Google token: ${JSON.stringify(j)}`);
+  return j.access_token;
+}
+
+// Same token from Seba's own Google account: exchanges the long-lived refresh token for an access token.
+async function oauthToken({ GSC_CLIENT_ID: client_id, GSC_CLIENT_SECRET: client_secret, GSC_REFRESH_TOKEN: refresh_token }) {
+  const r = await fetch('https://oauth2.googleapis.com/token', {
+    method: 'POST',
+    headers: { 'content-type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams({ grant_type: 'refresh_token', client_id, client_secret, refresh_token: refresh_token.trim() }),
   });
   const j = await r.json();
   if (!j.access_token) throw new Error(`Google token: ${JSON.stringify(j)}`);
@@ -121,13 +135,14 @@ export async function main() {
   stats.calculators[today()] = info.calculators;
   const sitemapPaths = [...readFileSync(new URL('sitemap.xml', dist), 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => pathOf(m[1]));
 
-  if (process.env.GSC_SERVICE_ACCOUNT) {
+  const env = process.env;
+  if (env.GSC_REFRESH_TOKEN || env.GSC_SERVICE_ACCOUNT) {
     try {
-      const token = await googleToken(JSON.parse(process.env.GSC_SERVICE_ACCOUNT));
+      const token = env.GSC_REFRESH_TOKEN ? await oauthToken(env) : await googleToken(JSON.parse(env.GSC_SERVICE_ACCOUNT));
       const site = await searchConsole(stats, token);
       await inspect(stats, token, site, sitemapPaths);
     } catch (e) { console.log(`::warning::Search Console: ${e.message}`); }
-  } else console.log('Search Console: GSC_SERVICE_ACCOUNT not set, skipped');
+  } else console.log('Search Console: no Google credentials set, skipped');
   try { await cloudflare(stats); } catch (e) { console.log(`::warning::Cloudflare: ${e.message}`); }
 
   stats.updated = new Date().toISOString();
