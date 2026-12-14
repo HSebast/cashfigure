@@ -104,7 +104,7 @@ function salaryExamples(province, year) {
 <p class="note">${year} tax year, employment income only, basic personal amounts, no RRSP or other deductions.</p>`;
 }
 
-function hourlyExamples(province, year) {
+export function hourlyExamples(province, year) {
   const rows = [17, 18, 20, 22, 25, 30, 40].map((rate) => {
     const r = calculateCanadaPaycheck({ year, province, frequency: 'weekly', mode: 'hourly', rate, hoursPerWeek: 40 });
     return `<tr><td>$${rate.toFixed(2)}</td><td>${cad0(r.annual.gross)}</td><td><b>${cad0(r.perCheck.net)}</b></td><td>${cad0(r.annual.net)}</td></tr>`;
@@ -123,7 +123,7 @@ function payrollFaq(year) {
   };
 }
 
-const provLinks = (base, suffix) => `<ul class="link-grid">${PROVINCE_LIST.map((p) => `<li><a href="${base}${p.slug}/">${esc(p.name)} ${suffix}</a></li>`).join('')}</ul>`;
+export const provLinks = (base, suffix) => `<ul class="link-grid">${PROVINCE_LIST.map((p) => `<li><a href="${base}${p.slug}/">${esc(p.name)} ${suffix}</a></li>`).join('')}</ul>`;
 
 function provincePage(p, year, label) {
   const y = p.years[year];
@@ -165,7 +165,7 @@ ${y.healthPremium ? '<li><b>Ontario Health Premium.</b> Up to $900 a year, based
 <section><h2>What to know about ${esc(p.name)} payroll taxes</h2><ul>${p.facts.map((f) => `<li>${esc(f)}</li>`).join('')}</ul></section>
 <section><h2>${esc(p.name)} tax brackets used in this calculator</h2>${provinceTable(p, year)}</section>
 <section><h2>Federal tax brackets</h2>${federalTable(year)}</section>
-<section><h2>More ${esc(p.name)} calculators</h2><ul class="link-grid"><li><a href="/ca/mortgage-calculator/${p.slug}/">${esc(p.name)} mortgage calculator</a></li><li><a href="${CA_HOURLY}">Hourly paycheck calculator (Canada)</a></li></ul></section>
+<section><h2>More ${esc(p.name)} calculators</h2><ul class="link-grid"><li><a href="/ca/mortgage-calculator/${p.slug}/">${esc(p.name)} mortgage calculator</a></li><li><a href="${CA_HOURLY}${p.slug}/">${esc(p.name)} hourly paycheck calculator</a></li><li><a href="/ca/overtime-calculator/${p.slug}/">${esc(p.name)} overtime calculator</a></li></ul></section>
 <section><h2>Other provinces and territories</h2>${provLinks(CA_BASE, 'paycheck calculator')}</section>`;
   return {
     path: `${CA_BASE}${p.slug}/`,
@@ -223,7 +223,7 @@ export function buildCanadaPages(year) {
     body: `<section><h2>Hourly pay after taxes: examples (Ontario)</h2>${hourlyExamples('ontario', year)}</section>
 <section><h2>Hourly pay after taxes: examples (Alberta)</h2>${hourlyExamples('alberta', year)}</section>
 <section><h2>How hourly paycheques are calculated</h2><ol class="steps"><li>Regular pay = hourly rate × regular hours.</li><li>Overtime pay = hourly rate × 1.5 × overtime hours. Most provinces require time and a half after 40 or 44 hours a week; some also have daily overtime rules.</li><li>Taxes, CPP and EI are figured on a yearly basis and divided back into each paycheque.</li></ol></section>
-<section><h2>Paycheck calculators by province</h2>${provLinks(CA_BASE, 'paycheck calculator')}</section>`,
+<section><h2>Hourly pay and minimum wage by province</h2>${provLinks(CA_HOURLY, 'hourly pay')}</section>`,
     faq: [
       { q: 'How do I calculate my paycheque from my hourly wage?', a: 'Multiply your hourly wage by the hours you work in a pay period, add overtime at 1.5× your wage, then subtract federal and provincial income tax, CPP and EI. This calculator does all of that for you.' },
       { q: 'How much is $25 an hour after taxes in Canada?', a: `Working 40 hours a week, $25 an hour is $52,000 a year before taxes. In Ontario you would take home about ${cad0(calculateCanadaPaycheck({ year, province: 'ontario', mode: 'hourly', rate: 25, hoursPerWeek: 40, frequency: 'weekly' }).perCheck.net)} a week in ${year}.` },

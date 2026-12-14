@@ -10,6 +10,7 @@ import { calculateCanadaPaycheck, CA_FREQUENCIES } from './canada.js';
 import { PROVINCES } from './data/canada.js';
 import { canadaMortgage, CA_PAYMENT_FREQUENCIES } from './canada-mortgage.js';
 import { TRANSFER_TAX } from './data/canada-housing.js';
+import { CA_LABOR, caOvertime } from './data/canada-labor.js';
 
 const usd = (n) => (n < 0 ? '-' : '') + '$' + Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const usd0 = (n) => '$' + Math.round(n).toLocaleString('en-US');
@@ -273,7 +274,28 @@ function caMortgage(form, results) {
   w.hidden = !msgs.length; w.textContent = msgs.join(' ');
 }
 
-const HANDLERS = { 'ca-mortgage': caMortgage, 'ca-paycheck': caPaycheck, paycheck, bonus, convert, overtime, federal, selfemployment, mortgage: mortgageCalc, loan, compound: compoundCalc, card, retirement: retirementCalc, rentbuy };
+function caOvertimeCalc(form, results) {
+  const d = read(form);
+  const basis = d.basis === 'law' ? 'law' : 'custom';
+  const o = caOvertime({ province: d.province, rate: d.rate, hoursPerWeek: d.hoursPerWeek, basis, multiplier: parseFloat(d.basis) || 1.5 });
+  const base = caOvertime({ province: d.province, rate: d.rate, hoursPerWeek: Math.min(d.hoursPerWeek, CA_LABOR[d.province].ot.weekly), basis });
+  const year = d.year || undefined;
+  const net = (weekly) => calculateCanadaPaycheck({ year, province: d.province, frequency: 'weekly', mode: 'salary', salary: weekly * 52 }).perCheck.net;
+  out(results, 'weekly', usd(o.weekly));
+  out(results, 'otHours', String(o.otHours));
+  out(results, 'otRate', usd(o.otRate));
+  out(results, 'regularHours', String(o.regularHours));
+  out(results, 'regularPay', usd(o.regularPay));
+  out(results, 'otPay', usd(o.otPay));
+  const n = net(o.weekly);
+  out(results, 'net', usd(n));
+  out(results, 'otNet', usd(n - net(base.weekly)));
+  const l = CA_LABOR[d.province];
+  const p = PROVINCES[d.province];
+  out(results, 'rule', `${p.name}: weekly overtime after ${l.ot.weekly} hours${l.ot.daily ? ` (or ${l.ot.daily} hours in a day)` : ''}, at ${l.ot.basis === 'minimum' ? `at least 1.5× the minimum wage (${usd(1.5 * l.minWage)}), or your regular wage if higher` : '1.5× your regular wage'}. Daily overtime is not counted here.`);
+}
+
+const HANDLERS = { 'ca-overtime': caOvertimeCalc, 'ca-mortgage': caMortgage, 'ca-paycheck': caPaycheck, paycheck, bonus, convert, overtime, federal, selfemployment, mortgage: mortgageCalc, loan, compound: compoundCalc, card, retirement: retirementCalc, rentbuy };
 
 for (const form of document.querySelectorAll('form.calc')) {
   const results = form.nextElementSibling;
