@@ -73,7 +73,7 @@ ${relatedLinks(st, 'bonus')}`;
 
   return {
     path: `/bonus-tax-calculator/${st.slug}/`,
-    title: `${st.name} Bonus Tax Calculator ${YEAR_LABEL} – How Much of Your Bonus You Keep`,
+    title: `${st.name} Bonus Tax Calculator ${YEAR_LABEL} – Bonus After Taxes`,
     h1: `${st.name} Bonus Tax Calculator`,
     description: `See how much of your bonus you keep in ${st.name} after the 22% federal rate, FICA and ${st.name} tax. A $5,000 bonus leaves about ${usd0(ex.net)}.`,
     lead: `Find out what your bonus is worth after federal, ${st.name} and FICA taxes. ${rule ? rule.how : bonusMethodText(st, year).split('. ')[0] + '.'}`,
@@ -124,7 +124,7 @@ ${relatedLinks(st, '1099')}`;
 
   return {
     path: `/self-employment-tax-calculator/${st.slug}/`,
-    title: `${st.name} 1099 Tax Calculator ${YEAR_LABEL} – Self-Employment & State Tax`,
+    title: `${st.name} 1099 Tax Calculator ${YEAR_LABEL} – Self-Employment Tax`,
     h1: `${st.name} 1099 Self-Employment Tax Calculator`,
     description: `Estimate self-employment, federal and ${st.name} income tax on 1099 income for ${YEAR_LABEL}. On $60,000 net, set aside about ${pct0(se60.setAsidePct)}.`,
     lead: `Freelancers, contractors and gig workers in ${st.name} pay self-employment tax plus federal and ${st.name} income tax. Enter your net income to see how much to set aside and pay each quarter.`,
