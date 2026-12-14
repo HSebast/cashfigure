@@ -134,3 +134,16 @@ export function rentVsBuy({ price, downPct = 20, ratePct, years = 30, propertyTa
   const last = yearly[yearly.length - 1];
   return { monthlyOwn: m.total, firstYearMaintenance: r2(price * maintenancePct / 100 / 12), buyer: last.buyer, renter: last.renter, winner: last.buyer > last.renter ? 'buy' : 'rent', breakEven, yearly, ownCostTotal: r2(ownCostTotal), rentTotal: r2(rentTotal) };
 }
+
+/**
+ * Auto loan: most states charge sales tax on the price minus the trade-in; taxOnTradeIn=false taxes the full price
+ * (a few states, such as California and Virginia, give no trade-in credit).
+ * Fees and tax are financed; negative equity on the trade-in (owed > value) is rolled into the loan.
+ */
+export function autoLoan({ price = 35000, downPayment = 5000, tradeIn = 0, tradeOwed = 0, taxPct = 6, fees = 800, ratePct = 7, months = 60, taxOnTradeIn = true, extraMonthly = 0 }) {
+  const taxable = taxOnTradeIn ? Math.max(0, price - tradeIn) : price;
+  const tax = taxable * taxPct / 100;
+  const loan = Math.max(0, price + tax + fees - downPayment - tradeIn + tradeOwed);
+  const a = amortize({ principal: loan, ratePct, years: months / 12, extraMonthly });
+  return { tax: r2(tax), loan: r2(loan), payment: a.payment, totalInterest: a.totalInterest, months: a.months, totalCost: r2(downPayment + tradeIn - tradeOwed + loan + a.totalInterest), upfront: r2(downPayment) };
+}

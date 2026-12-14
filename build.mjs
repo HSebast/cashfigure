@@ -191,6 +191,7 @@ ${uk ? `<div><b>Property tax by nation</b><ul>${UK_NATION_LIST.map((n) => `<li><
 <div><b>Money tools</b><ul>
 <li><a href="/mortgage-calculator/">Mortgage calculator</a></li>
 <li><a href="/loan-calculator/">Loan calculator</a></li>
+<li><a href="/auto-loan-calculator/">Auto loan calculator</a></li>
 <li><a href="/credit-card-payoff-calculator/">Credit card payoff</a></li>
 <li><a href="/rent-vs-buy-calculator/">Rent vs. buy</a></li></ul>
 <b>Investing &amp; savings</b><ul>
@@ -309,6 +310,7 @@ const SYNONYMS = [
   ['/salary-to-hourly-calculator/', 'convert wage'],
   ['/hourly-to-salary-calculator/', 'convert wage annual'],
   ['/401k-calculator/', 'retirement 401k'],
+  ['/auto-loan-calculator/', 'car payment auto loan vehicle finance trade in'],
   ['/investment-calculator/', 'invest stocks index fund growth return'],
   ['/compound-interest-calculator/', 'compound interest savings growth'],
   ['/retirement-calculator/', 'retire retirement savings pension social security how much need'],

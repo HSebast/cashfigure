@@ -39,3 +39,10 @@ test('dividends: no growth and no reinvesting pays yield in cash', () => {
   const d = dividends({ initial: 10000, yieldPct: 4, priceGrowthPct: 0, years: 2, drip: false });
   near(d.cash, 800, 0.01); assert.equal(d.value, 10000);
 });
+
+import { autoLoan } from '../src/finance.js';
+test('auto loan: tax on price minus trade-in, negative equity rolled in', () => {
+  const a = autoLoan({ price: 30000, downPayment: 0, tradeIn: 10000, tradeOwed: 12000, taxPct: 5, fees: 0, ratePct: 0, months: 60 });
+  assert.equal(a.tax, 1000); assert.equal(a.loan, 33000); near(a.payment, 550, 0.01);
+  assert.equal(autoLoan({ price: 30000, downPayment: 0, tradeIn: 10000, taxPct: 5, fees: 0, taxOnTradeIn: false }).tax, 1500);
+});

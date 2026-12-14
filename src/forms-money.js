@@ -134,3 +134,27 @@ export function rentBuyForm() {
   <p class="meta">Assumes 3% closing costs to buy and 6% selling costs. The renter invests the down payment, closing costs and any monthly difference.</p>
 </div>`;
 }
+
+export function autoLoanForm() {
+  return `<form class="calc" data-calc="autoloan" novalidate>
+  <div class="grid">
+    ${num('price', 'Vehicle price', 35000, { prefix: '$', step: '500' })}
+    ${num('downPayment', 'Down payment', 5000, { prefix: '$', step: '500' })}
+    ${num('tradeIn', 'Trade-in value', 0, { prefix: '$', step: '500' })}
+    ${num('tradeOwed', 'Amount owed on trade-in', 0, { prefix: '$', step: '500' })}
+    ${num('ratePct', 'Interest rate (APR)', 7, { suffix: '%', step: '0.1', help: 'Use the rate from your lender or dealer. It depends mostly on your credit score and whether the car is new or used.' })}
+    ${select('months', 'Loan term', { 36: '36 months (3 years)', 48: '48 months (4 years)', 60: '60 months (5 years)', 72: '72 months (6 years)', 84: '84 months (7 years)' }, 60)}
+    ${num('taxPct', 'Sales tax', 6, { suffix: '%', step: '0.05', help: 'Your state plus local rate. Enter 0 if you pay the tax up front.' })}
+    ${num('fees', 'Title, registration and dealer fees', 800, { prefix: '$', step: '50' })}
+    ${num('extraMonthly', 'Extra payment per month', 0, { prefix: '$', step: '10' })}
+  </div>
+  <label class="check"><input type="checkbox" name="taxOnTradeIn" checked> My state taxes only the price minus the trade-in (most states)</label>
+</form>
+<div class="results" aria-live="polite">
+  <div class="headline"><span class="label">Monthly payment</span><strong data-out="payment">$0</strong><span class="sub">Loan amount <span data-out="loan"></span> · paid off in <span data-out="payoff"></span></span></div>
+  <table class="breakdown"><tbody>
+    ${rows([['Sales tax', 'tax'], ['Total interest', 'totalInterest'], ['Total cost of the car (incl. down payment, tax, fees, interest)', 'totalCost', 'net']])}
+  </tbody></table>
+  <p class="meta warn" data-out="warn" hidden></p>
+</div>`;
+}

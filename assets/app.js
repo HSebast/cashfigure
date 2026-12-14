@@ -4,7 +4,7 @@ import {
   federalIncomeTax, overtimeDeduction, calculateSelfEmployment, federalData, FREQUENCIES, defaultYear, grossFromInputs,
 } from './engine.js';
 import { STATES } from './data/states.js';
-import { mortgage, amortize, compound, cardPayoff, cardPaymentFor, retirement, rentVsBuy } from './finance.js';
+import { autoLoan, mortgage, amortize, compound, cardPayoff, cardPaymentFor, retirement, rentVsBuy } from './finance.js';
 import { PROPERTY_TAX, US_PROPERTY_TAX } from './data/housing.js';
 import { investment, retirementPlan, savingsGoal, cd, apyFromApr, simpleInterest, cagr, roi, dividends, fire } from './invest.js';
 import { calculateCanadaPaycheck, CA_FREQUENCIES } from './canada.js';
@@ -179,6 +179,17 @@ function loan(form, results) {
   out(results, 'payment', usd(a.payment)); out(results, 'totalInterest', usd(a.totalInterest));
   out(results, 'totalPaid', usd(a.totalPaid)); out(results, 'months', String(a.months));
   out(results, 'saved', usd(b.totalInterest - a.totalInterest));
+}
+
+function autoLoanCalc(form, results) {
+  const d = read(form);
+  const r = autoLoan({ ...d, months: Number(d.months) });
+  out(results, 'payment', usd(r.payment)); out(results, 'loan', usd0(r.loan)); out(results, 'payoff', months(r.months));
+  out(results, 'tax', usd(r.tax)); out(results, 'totalInterest', usd(r.totalInterest)); out(results, 'totalCost', usd0(r.totalCost));
+  const warn = results.querySelector('[data-out="warn"]');
+  const neg = d.tradeOwed - d.tradeIn;
+  warn.hidden = neg <= 0;
+  if (neg > 0) warn.textContent = `You owe ${usd0(neg)} more on your trade-in than it is worth. That amount is added to the new loan.`;
 }
 
 function compoundCalc(form, results) {
@@ -489,7 +500,7 @@ function fireCalc(form, results) {
   out(results, 'fat', usd0(fire({ ...d, expenses: d.expenses * 1.5 }).target));
 }
 
-const HANDLERS = { investment: investmentCalc, retireplan: retirePlanCalc, savings: savingsCalc, cd: cdCalc, apy: apyCalc, simple: simpleCalc, roi: roiCalc, cagr: cagrCalc, dividend: dividendCalc, fire: fireCalc, 'uk-pay': ukPay, 'uk-stamp': ukStamp, 'uk-mortgage': ukMortgageCalc, 'au-pay': auPay, 'au-duty': auDuty, 'au-mortgage': auMortgage, 'ca-overtime': caOvertimeCalc, 'ca-mortgage': caMortgage, 'ca-paycheck': caPaycheck, paycheck, bonus, convert, overtime, federal, selfemployment, mortgage: mortgageCalc, loan, compound: compoundCalc, card, retirement: retirementCalc, rentbuy };
+const HANDLERS = { investment: investmentCalc, retireplan: retirePlanCalc, savings: savingsCalc, cd: cdCalc, apy: apyCalc, simple: simpleCalc, roi: roiCalc, cagr: cagrCalc, dividend: dividendCalc, fire: fireCalc, 'uk-pay': ukPay, 'uk-stamp': ukStamp, 'uk-mortgage': ukMortgageCalc, 'au-pay': auPay, 'au-duty': auDuty, 'au-mortgage': auMortgage, 'ca-overtime': caOvertimeCalc, 'ca-mortgage': caMortgage, 'ca-paycheck': caPaycheck, paycheck, bonus, convert, overtime, federal, selfemployment, mortgage: mortgageCalc, autoloan: autoLoanCalc, loan, compound: compoundCalc, card, retirement: retirementCalc, rentbuy };
 
 for (const form of document.querySelectorAll('form.calc')) {
   const results = form.nextElementSibling;
