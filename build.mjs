@@ -13,6 +13,8 @@ import { caDefaultYear } from './src/canada.js';
 import { buildCanadaLaborPages, CA_OVERTIME } from './src/content/canada-labor.js';
 import { CA_LABOR_SOURCE } from './src/data/canada-labor.js';
 import { buildCanadaMortgagePages, canadaMortgageMethodology, CA_MORTGAGE_BASE } from './src/content/canada-mortgage.js';
+import { buildAustraliaPages, australiaMethodology, AU_PAY, AU_HOURLY, AU_SALARY, AU_DUTY, AU_MORTGAGE_BASE } from './src/content/australia.js';
+import { AU_STATE_LIST, AU_TAX, AU_YEAR } from './src/data/australia.js';
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const OUT = join(ROOT, 'dist');
@@ -53,21 +55,29 @@ const NAV_CA = [
   ['Quebec', `${CA_BASE}quebec/`],
   ['U.S. calculators', '/'],
 ];
+const NAV_AU = [
+  ['Australia pay', AU_PAY],
+  ['Hourly', AU_HOURLY],
+  ['Salary after tax', AU_SALARY],
+  ['Stamp duty', AU_DUTY],
+  ['Mortgage', AU_MORTGAGE_BASE],
+  ['U.S. calculators', '/'],
+];
+// Country hubs: highlighted in the menu only on the hub itself, since other menu items live under them.
+const HUBS = ['/', CA_BASE, AU_PAY];
 
 // Same calculator for another country: linked with hreflang so Google shows each country its own page.
 const ALTERNATE_PAIRS = [
-  ['/paycheck-calculator/', CA_BASE],
-  ['/hourly-paycheck-calculator/', CA_HOURLY],
-  ['/mortgage-calculator/', CA_MORTGAGE_BASE],
-  ['/overtime-calculator/', CA_OVERTIME],
+  { 'en-US': '/paycheck-calculator/', 'en-CA': CA_BASE, 'en-AU': AU_PAY },
+  { 'en-US': '/hourly-paycheck-calculator/', 'en-CA': CA_HOURLY, 'en-AU': AU_HOURLY },
+  { 'en-US': '/mortgage-calculator/', 'en-CA': CA_MORTGAGE_BASE, 'en-AU': AU_MORTGAGE_BASE },
+  { 'en-US': '/overtime-calculator/', 'en-CA': CA_OVERTIME },
 ];
 function alternates(path) {
-  const pair = ALTERNATE_PAIRS.find((p) => p.includes(path));
-  if (!pair) return '';
-  const [us, ca] = pair;
-  return `<link rel="alternate" hreflang="en-US" href="${SITE.url}${us}">
-<link rel="alternate" hreflang="en-CA" href="${SITE.url}${ca}">
-<link rel="alternate" hreflang="x-default" href="${SITE.url}${us}">`;
+  const set = ALTERNATE_PAIRS.find((p) => Object.values(p).includes(path));
+  if (!set) return '';
+  return [...Object.entries(set), ['x-default', set['en-US']]]
+    .map(([lang, href]) => `<link rel="alternate" hreflang="${lang}" href="${SITE.url}${href}">`).join('\n');
 }
 
 let searchId = 0;
@@ -83,10 +93,11 @@ function searchBox({ big = false } = {}) {
 function layout({ path, title, description, h1, lead = '', main, faq = [], crumbs = [], schemaType = 'WebApplication', noindex = false, region = 'us' }) {
   const url = SITE.url + path;
   const ca = region === 'ca';
-  const nav = ca ? NAV_CA : NAV;
+  const au = region === 'au';
+  const nav = ca ? NAV_CA : au ? NAV_AU : NAV;
   const ld = [];
   if (schemaType === 'WebApplication') {
-    ld.push({ '@context': 'https://schema.org', '@type': 'WebApplication', name: h1, url, description, applicationCategory: 'FinanceApplication', operatingSystem: 'Any', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: ca ? 'CAD' : 'USD' } });
+    ld.push({ '@context': 'https://schema.org', '@type': 'WebApplication', name: h1, url, description, applicationCategory: 'FinanceApplication', operatingSystem: 'Any', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: ca ? 'CAD' : au ? 'AUD' : 'USD' } });
   }
   if (crumbs.length) {
     const items = [['Home', '/'], ...crumbs].map(([name, href], i) => ({ '@type': 'ListItem', position: i + 1, name, ...(href ? { item: SITE.url + href } : { item: url }) }));
@@ -105,7 +116,7 @@ function layout({ path, title, description, h1, lead = '', main, faq = [], crumb
     : '';
 
   return `<!doctype html>
-<html lang="${ca ? 'en-CA' : 'en-US'}">
+<html lang="${ca ? 'en-CA' : au ? 'en-AU' : 'en-US'}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -128,7 +139,7 @@ ${GSC ? `<meta name="google-site-verification" content="${esc(GSC)}">` : ''}
 ${ld.map((o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`).join('\n')}
 </head>
 <body>
-<header class="site"><div class="wrap"><a class="logo" href="/"><img src="/favicon.svg" width="30" height="30" alt="">CashFigure</a>${searchBox()}<nav>${nav.map(([l, h]) => `<a href="${h}"${(h === '/' ? path === '/' : h === CA_BASE ? path === CA_BASE : path.startsWith(h)) ? ' aria-current="page"' : ''}>${l}</a>`).join('')}</nav></div></header>
+<header class="site"><div class="wrap"><a class="logo" href="/"><img src="/favicon.svg" width="30" height="30" alt="">CashFigure</a>${searchBox()}<nav>${nav.map(([l, h]) => `<a href="${h}"${(HUBS.includes(h) ? path === h : path.startsWith(h)) ? ' aria-current="page"' : ''}>${l}</a>`).join('')}</nav></div></header>
 <main class="wrap">
 ${crumbHtml}
 ${path === '/' ? `<div class="hero"><div><h1>${esc(h1)}</h1>
@@ -136,10 +147,10 @@ ${lead ? `<p class="lead">${esc(lead)}</p>` : ''}${searchBox({ big: true })}</di
 ${lead ? `<p class="lead">${esc(lead)}</p>` : ''}`}
 ${main}
 ${faqHtml}
-<p class="updated">Last updated ${HUMAN_DATE}. ${ca ? `Uses official Canada Revenue Agency and Revenu Québec figures for ${CA_YEAR}. Estimates only, not tax advice. <a href="/methodology/#canada">How we calculate</a>.` : `Uses official IRS figures for ${YEAR_LABEL}. Estimates only, not tax advice. <a href="/methodology/">How we calculate</a>.`}</p>
+<p class="updated">Last updated ${HUMAN_DATE}. ${au ? `Uses official Australian Taxation Office and state revenue office figures for ${AU_TAX[AU_YEAR].label}. Estimates only, not tax or financial advice. <a href="/methodology/#australia">How we calculate</a>.` : ca ? `Uses official Canada Revenue Agency and Revenu Québec figures for ${CA_YEAR}. Estimates only, not tax advice. <a href="/methodology/#canada">How we calculate</a>.` : `Uses official IRS figures for ${YEAR_LABEL}. Estimates only, not tax advice. <a href="/methodology/">How we calculate</a>.`}</p>
 </main>
 <footer class="site"><div class="wrap">
-${ca ? `<div><b>Paycheck calculators by province</b><ul>${PROVINCE_LIST.map((p) => `<li><a href="${CA_BASE}${p.slug}/">${esc(p.name)}</a></li>`).join('')}</ul></div>` : `<div><b>Paycheck calculators by state</b><ul>${STATE_LIST.map((s) => `<li><a href="/paycheck-calculator/${s.slug}/">${esc(s.name)}</a></li>`).join('')}</ul></div>`}
+${au ? `<div><b>Stamp duty by state</b><ul>${AU_STATE_LIST.map((s) => `<li><a href="${AU_DUTY}${s.slug}/">${esc(s.name)}</a></li>`).join('')}</ul><b>Mortgage by state</b><ul>${AU_STATE_LIST.map((s) => `<li><a href="${AU_MORTGAGE_BASE}${s.slug}/">${esc(s.abbr)} mortgage calculator</a></li>`).join('')}</ul></div>` : ca ? `<div><b>Paycheck calculators by province</b><ul>${PROVINCE_LIST.map((p) => `<li><a href="${CA_BASE}${p.slug}/">${esc(p.name)}</a></li>`).join('')}</ul></div>` : `<div><b>Paycheck calculators by state</b><ul>${STATE_LIST.map((s) => `<li><a href="/paycheck-calculator/${s.slug}/">${esc(s.name)}</a></li>`).join('')}</ul></div>`}
 <div><b>Pay tools</b><ul>
 <li><a href="/hourly-paycheck-calculator/">Hourly paycheck calculator</a></li>
 <li><a href="/salary-to-hourly-calculator/">Salary to hourly</a></li>
@@ -149,7 +160,8 @@ ${ca ? `<div><b>Paycheck calculators by province</b><ul>${PROVINCE_LIST.map((p) 
 <li><a href="/bonus-tax-calculator/">Bonus tax calculator</a></li>
 <li><a href="/self-employment-tax-calculator/">1099 self-employment tax</a></li>
 <li><a href="/federal-income-tax-calculator/">Federal income tax</a></li></ul>
-<b>Canada</b><ul><li><a href="${CA_BASE}">Canada paycheck calculator</a></li><li><a href="${CA_HOURLY}">Canada hourly pay</a></li><li><a href="${CA_OVERTIME}">Canada overtime</a></li><li><a href="${CA_MORTGAGE_BASE}">Canada mortgage calculator</a></li></ul></div>
+<b>Canada</b><ul><li><a href="${CA_BASE}">Canada paycheck calculator</a></li><li><a href="${CA_HOURLY}">Canada hourly pay</a></li><li><a href="${CA_OVERTIME}">Canada overtime</a></li><li><a href="${CA_MORTGAGE_BASE}">Canada mortgage calculator</a></li></ul>
+<b>Australia</b><ul><li><a href="${AU_PAY}">Australian pay calculator</a></li><li><a href="${AU_SALARY}">Salary after tax</a></li><li><a href="${AU_DUTY}">Stamp duty calculator</a></li><li><a href="${AU_MORTGAGE_BASE}">Australian mortgage calculator</a></li></ul></div>
 <div><b>Money tools</b><ul>
 <li><a href="/mortgage-calculator/">Mortgage calculator</a></li>
 <li><a href="/loan-calculator/">Loan calculator</a></li>
@@ -179,6 +191,10 @@ const caPages = [...buildCanadaPages(CA_YEAR), ...buildCanadaLaborPages(CA_YEAR)
 for (const p of caPages) {
   write(p.path, layout({ ...p, main: `<div class="calc-card">${p.calc}</div>${p.body}` }));
 }
+const auPages = buildAustraliaPages();
+for (const p of auPages) {
+  write(p.path, layout({ ...p, main: `<div class="calc-card">${p.calc}</div>${p.body}` }));
+}
 
 // Home
 const card = (p) => `<li><a href="${p.path}"><b>${esc(p.h1)}</b><span>${esc(p.description.split('.')[0])}.</span></a></li>`;
@@ -192,7 +208,8 @@ write('/', layout({
   main: `<section><h2>Paycheck calculators by state</h2><ul class="cards">${pages.filter((p) => p.group === 'state').map(card).join('')}</ul></section>
 <section><h2>Pay &amp; tax tools</h2><ul class="cards">${pages.filter((p) => p.group === 'main' || p.group === 'tools').map(card).join('')}</ul></section>
 <section><h2>Money calculators</h2><ul class="cards">${pages.filter((p) => p.group === 'money').map(card).join('')}</ul></section>
-<section><h2>Canada</h2><ul class="cards">${caPages.filter((p) => [CA_BASE, CA_HOURLY, CA_OVERTIME, CA_MORTGAGE_BASE].includes(p.path)).map(card).join('')}</ul></section>`,
+<section><h2>Canada</h2><ul class="cards">${caPages.filter((p) => [CA_BASE, CA_HOURLY, CA_OVERTIME, CA_MORTGAGE_BASE].includes(p.path)).map(card).join('')}</ul></section>
+<section><h2>Australia</h2><ul class="cards">${auPages.filter((p) => [AU_PAY, AU_HOURLY, AU_SALARY, AU_DUTY, AU_MORTGAGE_BASE].includes(p.path)).map(card).join('')}</ul></section>`,
 }));
 
 // Static info pages
@@ -216,9 +233,10 @@ const info = [
 <section><h2>Limitations</h2><p>Results are estimates of the tax you will owe for the year, which is what withholding aims for. Your employer follows IRS Publication 15-T and your Form W-4, so individual paychecks can differ by a few dollars. The calculators do not include itemized deductions, other income, tax credits other than those listed, wage garnishments, or taxes owed to a different state than the one selected. For very high earners, some state phase-outs are simplified (California exemption credits, Rhode Island, Minnesota and Maine deductions, Arkansas bracket recapture, Connecticut recapture above the first tier). Local taxes are applied as a single rate you enter.</p></section>
 ${canadaMethodology(CA_YEAR)}
 ${canadaMortgageMethodology()}
+${australiaMethodology()}
 <section id="canada-labour"><h2>Canada minimum wage and overtime</h2><p>Minimum wages and overtime thresholds are the general rules for adult employees in each province and territory, from the ${esc(CA_LABOR_SOURCE)}. The overtime calculators count weekly overtime only and assume the same week all year when estimating tax.</p></section>`,
   },
-  ...legalPages({ date: HUMAN_DATE, pageCount: pages.length + caPages.length }),
+  ...legalPages({ date: HUMAN_DATE, pageCount: pages.length + caPages.length + auPages.length }),
 ];
 for (const p of info) write(p.path, layout({ ...p, schemaType: 'none', crumbs: [[p.h1, null]] }));
 
@@ -238,11 +256,12 @@ cpSync(join(ROOT, 'src/engine.js'), join(OUT, 'js/engine.js'));
 cpSync(join(ROOT, 'src/finance.js'), join(OUT, 'js/finance.js'));
 cpSync(join(ROOT, 'src/canada.js'), join(OUT, 'js/canada.js'));
 cpSync(join(ROOT, 'src/canada-mortgage.js'), join(OUT, 'js/canada-mortgage.js'));
+cpSync(join(ROOT, 'src/australia.js'), join(OUT, 'js/australia.js'));
 
 cpSync(join(ROOT, 'src/data'), join(OUT, 'js/data'), { recursive: true });
 
 // Search index: every calculator page, with the words people type for it (abbreviations, synonyms, country).
-const ABBR = Object.fromEntries([...STATE_LIST.map((s) => [s.slug, s.abbr]), ...PROVINCE_LIST.map((p) => [p.slug, p.abbr])]);
+const ABBR = Object.fromEntries([...STATE_LIST.map((s) => [s.slug, s.abbr]), ...PROVINCE_LIST.map((p) => [p.slug, p.abbr]), ...AU_STATE_LIST.map((s) => [s.slug, s.abbr])]);
 const SYNONYMS = [
   ['/hourly-paycheck-calculator/', 'hourly wage per hour take home minimum wage'],
   ['/paycheck-calculator/', 'take home pay salary net income after tax paycheque wage'],
@@ -253,25 +272,35 @@ const SYNONYMS = [
   ['/salary-to-hourly-calculator/', 'convert wage'],
   ['/hourly-to-salary-calculator/', 'convert wage annual'],
   ['/401k-calculator/', 'retirement'],
+  ['/pay-calculator/', 'take home pay salary net income after tax paycheck wage'],
+  ['/hourly-pay-calculator/', 'hourly wage per hour take home minimum wage'],
+  ['/salary-after-tax/', 'take home pay salary net income tax'],
+  ['/stamp-duty-calculator/', 'transfer duty land conveyance first home buyer property'],
 ];
-const searchIndex = [...pages, ...caPages].map((p) => {
-  const isCa = p.path.startsWith('/ca/');
-  const rest = isCa ? p.path.slice(3) : p.path;
+const COUNTRY = {
+  us: ['United States', 'us usa united states america'],
+  ca: ['Canada', 'canada canadian ca'],
+  au: ['Australia', 'australia australian au aus'],
+};
+const searchIndex = [...pages, ...caPages, ...auPages].map((p) => {
+  const region = p.path.startsWith('/ca/') ? 'ca' : p.path.startsWith('/au/') ? 'au' : 'us';
+  const rest = region === 'us' ? p.path : p.path.slice(3);
   const slug = rest.split('/').filter(Boolean)[1];
   const syn = SYNONYMS.find(([pre]) => rest.startsWith(pre));
   const isHub = !slug;
+  const amount = slug && /^\d+$/.test(slug) ? `${slug} ${slug / 1000}k` : '';
   return {
     t: p.h1,
     u: p.path,
-    c: isCa ? 'Canada' : 'United States',
-    k: [isCa ? 'canada canadian ca' : 'us usa united states america', slug && ABBR[slug], syn && syn[1]].filter(Boolean).join(' '),
+    c: COUNTRY[region][0],
+    k: [COUNTRY[region][1], slug && ABBR[slug], amount, syn && syn[1]].filter(Boolean).join(' '),
     ...(isHub ? { p: -0.5 } : {}),
   };
 });
 write('/search-index.json', JSON.stringify(searchIndex));
 
 // SEO files
-const urls = ['/', ...pages.map((p) => p.path), ...caPages.map((p) => p.path), ...info.map((p) => p.path)];
+const urls = ['/', ...pages.map((p) => p.path), ...caPages.map((p) => p.path), ...auPages.map((p) => p.path), ...info.map((p) => p.path)];
 write('/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map((u) => `  <url><loc>${SITE.url}${u}</loc><lastmod>${ISO_DATE}</lastmod></url>`).join('\n')}

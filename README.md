@@ -41,6 +41,10 @@ src/content/canada.js Canada pages under /ca/ (hub, 13 provinces/territories, ho
 src/data/canada-housing.js  Canada: land transfer taxes by province, CMHC premiums, reference rate
 src/canada-mortgage.js      Canadian mortgage math (semi-annual compounding, CMHC, minimum down, LTT)
 src/content/canada-mortgage.js  /ca/mortgage-calculator/ pages
+src/data/australia.js         Australia: ATO tax rates, Medicare, HELP, super, minimum wage  <- update each 1 July
+src/data/australia-housing.js Australia: stamp duty schedules by state, default mortgage rate
+src/australia.js              Australian pay, stamp duty and mortgage math
+src/content/australia.js      Pages under /au/ (pay, hourly, salary after tax, stamp duty, mortgage)
 test/                 node:test checks
 ```
 
@@ -48,7 +52,8 @@ test/                 node:test checks
 
 1. Add the new year to `src/data/federal.js` (IRS publishes in Oct/Nov).
 2. Update state years in `src/data/states.js` (mark `provisional: true` until the state publishes).
-3. `npm test && npm run build`, then push. Cloudflare redeploys automatically.
+3. Australia: update `src/data/australia.js` and the stamp duty thresholds in `src/data/australia-housing.js` after 1 July (NSW indexes its thresholds every year).
+4. `npm test && npm run build`, then push. Cloudflare redeploys automatically.
 
 ## Sources
 
