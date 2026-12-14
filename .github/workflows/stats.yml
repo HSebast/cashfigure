@@ -1,0 +1,33 @@
+name: Daily stats for /panel/
+on:
+  schedule:
+    - cron: '0 11 * * *' # 08:00 in Argentina/Chile (UTC-3)
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: stats
+jobs:
+  stats:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm run build
+      - run: node scripts/stats.mjs
+        env:
+          GSC_SERVICE_ACCOUNT: ${{ secrets.GSC_SERVICE_ACCOUNT }}
+          GSC_SITE: ${{ secrets.GSC_SITE }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_SITE_TAG: ${{ secrets.CF_SITE_TAG }}
+      # Committing the new numbers makes Cloudflare rebuild the site, which refreshes /panel/.
+      - run: |
+          git config user.name "cashfigure-stats"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/stats.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Daily stats $(date -u +%F)"
+          git push
