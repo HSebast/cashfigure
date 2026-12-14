@@ -16,13 +16,14 @@ import { buildCanadaMortgagePages, canadaMortgageMethodology, CA_MORTGAGE_BASE }
 import { buildAustraliaPages, australiaMethodology, AU_PAY, AU_HOURLY, AU_SALARY, AU_DUTY, AU_MORTGAGE_BASE } from './src/content/australia.js';
 import { AU_STATE_LIST, AU_TAX, AU_YEAR } from './src/data/australia.js';
 import { buildUkPages, ukMethodology, UK_PAY, UK_HOURLY, UK_SALARY, UK_STAMP, UK_MORTGAGE_BASE } from './src/content/uk.js';
+import { INVEST_LINKS } from './src/content/invest.js';
 import { renderPanel } from './src/panel.js';
 import { loadStats, today as statsToday } from './scripts/stats.mjs';
 import { UK_NATION_LIST, UK_TAX, UK_YEAR, PROPERTY_TAX } from './src/data/uk.js';
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const OUT = join(ROOT, 'dist');
-const SITE = { name: 'CashFigure', url: 'https://cashfigure.com', tagline: 'Free paycheck and pay calculators' };
+const SITE = { name: 'CashFigure', url: 'https://cashfigure.com', tagline: 'Free paycheck, tax and financial calculators' };
 const BUILD_DATE = new Date();
 const HUMAN_DATE = BUILD_DATE.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 const YEAR = defaultYear(BUILD_DATE);
@@ -47,6 +48,7 @@ const NAV = [
   ['1099', '/self-employment-tax-calculator/'],
   ['Bonus', '/bonus-tax-calculator/'],
   ['Mortgage', '/mortgage-calculator/'],
+  ['Investing', '/investment-calculator/'],
   ['Federal tax', '/federal-income-tax-calculator/'],
 ];
 const NAV_CA = [
@@ -189,10 +191,10 @@ ${uk ? `<div><b>Property tax by nation</b><ul>${UK_NATION_LIST.map((n) => `<li><
 <div><b>Money tools</b><ul>
 <li><a href="/mortgage-calculator/">Mortgage calculator</a></li>
 <li><a href="/loan-calculator/">Loan calculator</a></li>
-<li><a href="/compound-interest-calculator/">Compound interest</a></li>
 <li><a href="/credit-card-payoff-calculator/">Credit card payoff</a></li>
-<li><a href="/401k-calculator/">401(k) calculator</a></li>
-<li><a href="/rent-vs-buy-calculator/">Rent vs. buy</a></li></ul></div>
+<li><a href="/rent-vs-buy-calculator/">Rent vs. buy</a></li></ul>
+<b>Investing &amp; savings</b><ul>
+${INVEST_LINKS.map(([l, h]) => `<li><a href="${h}">${l}</a></li>`).join('')}</ul></div>
 <div><b>${SITE.name}</b><ul><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li><li><a href="/methodology/">Methodology &amp; sources</a></li><li><a href="/privacy/">Privacy policy</a></li><li><a href="/terms/">Terms of use</a></li></ul>
 <p class="small">© ${BUILD_DATE.getFullYear()} ${SITE.name}. Results are estimates for information only and are not tax, legal or financial advice.</p></div>
 </div></footer>
@@ -228,14 +230,15 @@ for (const p of ukPages) {
 const card = (p) => `<li><a href="${p.path}"><b>${esc(p.h1)}</b><span>${esc(p.description.split('.')[0])}.</span></a></li>`;
 write('/', layout({
   path: '/',
-  title: `CashFigure – Free Paycheck Calculators ${YEAR_LABEL} (Take-Home Pay by State)`,
-  description: `Fast, free paycheck calculators for ${YEAR_LABEL}: take-home pay by state, hourly pay, overtime, bonus tax and federal income tax. Updated with official IRS figures.`,
-  h1: 'Free paycheck calculators',
-  lead: `Find out what you really take home. Simple, fast calculators updated with the official IRS and state figures for ${YEAR_LABEL}.`,
+  title: `Free Paycheck, Tax & Financial Calculators ${YEAR_LABEL} | CashFigure`,
+  description: `Free online calculators for ${YEAR_LABEL}: paycheck and take-home pay by state, income tax, mortgage, compound interest, investment, retirement and savings. Updated with official IRS figures.`,
+  h1: 'Free paycheck, tax and financial calculators',
+  lead: `Find out what you really take home, what your house will cost and how your savings will grow. Simple, fast calculators updated with the official IRS and state figures for ${YEAR_LABEL}.`,
   schemaType: 'none',
   main: `<section><h2>Paycheck calculators by state</h2><ul class="cards">${pages.filter((p) => p.group === 'state').map(card).join('')}</ul></section>
 <section><h2>Pay &amp; tax tools</h2><ul class="cards">${pages.filter((p) => p.group === 'main' || p.group === 'tools').map(card).join('')}</ul></section>
 <section><h2>Money calculators</h2><ul class="cards">${pages.filter((p) => p.group === 'money').map(card).join('')}</ul></section>
+<section><h2>Investing &amp; savings calculators</h2><ul class="cards">${pages.filter((p) => p.group === 'invest').map(card).join('')}</ul></section>
 <section><h2>Canada</h2><ul class="cards">${caPages.filter((p) => [CA_BASE, CA_HOURLY, CA_OVERTIME, CA_MORTGAGE_BASE].includes(p.path)).map(card).join('')}</ul></section>
 <section><h2>Australia</h2><ul class="cards">${auPages.filter((p) => [AU_PAY, AU_HOURLY, AU_SALARY, AU_DUTY, AU_MORTGAGE_BASE].includes(p.path)).map(card).join('')}</ul></section>
 <section><h2>United Kingdom</h2><ul class="cards">${ukPages.filter((p) => [UK_PAY, UK_HOURLY, UK_SALARY, UK_STAMP, UK_MORTGAGE_BASE].includes(p.path)).map(card).join('')}</ul></section>`,
@@ -286,6 +289,7 @@ cpSync(join(ROOT, 'assets/app.js'), join(OUT, 'js/app.js'));
 cpSync(join(ROOT, 'assets/search.js'), join(OUT, 'js/search.js'));
 cpSync(join(ROOT, 'src/engine.js'), join(OUT, 'js/engine.js'));
 cpSync(join(ROOT, 'src/finance.js'), join(OUT, 'js/finance.js'));
+cpSync(join(ROOT, 'src/invest.js'), join(OUT, 'js/invest.js'));
 cpSync(join(ROOT, 'src/canada.js'), join(OUT, 'js/canada.js'));
 cpSync(join(ROOT, 'src/canada-mortgage.js'), join(OUT, 'js/canada-mortgage.js'));
 cpSync(join(ROOT, 'src/australia.js'), join(OUT, 'js/australia.js'));
@@ -304,7 +308,18 @@ const SYNONYMS = [
   ['/mortgage-calculator/', 'home loan house payment property tax'],
   ['/salary-to-hourly-calculator/', 'convert wage'],
   ['/hourly-to-salary-calculator/', 'convert wage annual'],
-  ['/401k-calculator/', 'retirement'],
+  ['/401k-calculator/', 'retirement 401k'],
+  ['/investment-calculator/', 'invest stocks index fund growth return'],
+  ['/compound-interest-calculator/', 'compound interest savings growth'],
+  ['/retirement-calculator/', 'retire retirement savings pension social security how much need'],
+  ['/savings-calculator/', 'savings goal emergency fund save'],
+  ['/cd-calculator/', 'cd certificate of deposit bank interest'],
+  ['/apy-calculator/', 'apy apr annual percentage yield interest rate'],
+  ['/simple-interest-calculator/', 'simple interest formula'],
+  ['/roi-calculator/', 'roi return on investment'],
+  ['/cagr-calculator/', 'cagr compound annual growth rate'],
+  ['/dividend-calculator/', 'dividend yield drip income stocks'],
+  ['/fire-calculator/', 'fire early retirement financial independence 4% rule'],
   ['/pay-calculator/', 'take home pay salary net income after tax paycheck wage'],
   ['/hourly-pay-calculator/', 'hourly wage per hour take home minimum wage'],
   ['/salary-after-tax/', 'take home pay salary net income tax'],

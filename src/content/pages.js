@@ -7,6 +7,7 @@ import { paycheckForm, bonusForm, convertForm, overtimeForm, federalForm, selfEm
 import { stateHourlyPage, stateOvertimePage, relatedLinks, stateLinkGrid, hasStateTaxPages } from './state-tools.js';
 import { stateBonusPage, stateSelfEmploymentPage } from './state-money.js';
 import { buildMoneyPages } from './money.js';
+import { buildInvestPages } from './invest.js';
 
 const usd0 = (n) => '$' + Math.round(n).toLocaleString('en-US');
 const pct1 = (n) => (n * 100).toFixed(1) + '%';
@@ -298,5 +299,5 @@ ${Object.keys(FEDERAL).map((y) => `<section><h2>${y} federal tax brackets</h2>${
       crumbs: [['Federal income tax calculator', null]],
     },
   ];
-  return [...pages, ...buildMoneyPages(year, YEAR_LABEL)];
+  return [...pages, ...buildMoneyPages(year, YEAR_LABEL), ...buildInvestPages()];
 }

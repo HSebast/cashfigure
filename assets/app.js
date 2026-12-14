@@ -6,6 +6,7 @@ import {
 import { STATES } from './data/states.js';
 import { mortgage, amortize, compound, cardPayoff, cardPaymentFor, retirement, rentVsBuy } from './finance.js';
 import { PROPERTY_TAX, US_PROPERTY_TAX } from './data/housing.js';
+import { investment, retirementPlan, savingsGoal, cd, apyFromApr, simpleInterest, cagr, roi, dividends, fire } from './invest.js';
 import { calculateCanadaPaycheck, CA_FREQUENCIES } from './canada.js';
 import { PROVINCES } from './data/canada.js';
 import { canadaMortgage, CA_PAYMENT_FREQUENCIES } from './canada-mortgage.js';
@@ -418,7 +419,77 @@ function ukMortgageCalc(form, results) {
   out(results, 'taxNote', m.tax.saving ? ` · First-time buyer relief: ${gbp0(m.tax.saving)}` : '');
 }
 
-const HANDLERS = { 'uk-pay': ukPay, 'uk-stamp': ukStamp, 'uk-mortgage': ukMortgageCalc, 'au-pay': auPay, 'au-duty': auDuty, 'au-mortgage': auMortgage, 'ca-overtime': caOvertimeCalc, 'ca-mortgage': caMortgage, 'ca-paycheck': caPaycheck, paycheck, bonus, convert, overtime, federal, selfemployment, mortgage: mortgageCalc, loan, compound: compoundCalc, card, retirement: retirementCalc, rentbuy };
+// ---------- investing and savings ----------
+const pct2 = (n) => (Number.isFinite(n) ? n.toFixed(2) : '0.00') + '%';
+function scheduleRows(results, list, cells) {
+  const tb = results.querySelector('[data-out-html="schedule"]');
+  const step = list.length > 20 ? 5 : 1;
+  tb.innerHTML = list.filter((y) => y.year % step === 0 || y.year === list.length).map((y) => `<tr>${cells(y).map((c) => `<td>${c}</td>`).join('')}</tr>`).join('');
+}
+function investmentCalc(form, results) {
+  const d = read(form);
+  const r = investment(d);
+  out(results, 'balance', usd0(r.balance)); out(results, 'real', usd0(r.real));
+  out(results, 'initial', usd0(d.initial)); out(results, 'contribs', usd0(r.contributed - d.initial)); out(results, 'growth', usd0(r.growth));
+  scheduleRows(results, r.yearly, (y) => [y.year, usd0(y.balance), usd0(y.contributed), usd0(y.growth)]);
+}
+function retirePlanCalc(form, results) {
+  const d = read(form);
+  const r = retirementPlan(d);
+  out(results, 'projected', usd0(r.projected)); out(results, 'nominal', usd0(r.nominal));
+  out(results, 'needed', usd0(r.needed)); out(results, 'gap', usd0(r.gap));
+  out(results, 'lastsTo', r.runsOutAge === null ? 'For life' : r.runsOutAge >= d.lifeExpectancy ? `${d.lifeExpectancy}+ (beyond your plan)` : String(r.runsOutAge));
+  out(results, 'verdictLabel', r.onTrack ? 'On track. Surplus' : 'Shortfall');
+  out(results, 'verdict', usd0(r.onTrack ? r.surplus : r.shortfall));
+  out(results, 'extraMonthly', usd0(r.extraMonthly));
+}
+function savingsCalc(form, results) {
+  const d = read(form);
+  const r = savingsGoal(d);
+  out(results, 'monthly', r.reachedAlready ? '$0 (interest gets you there)' : usd(r.monthly)); out(results, 'months', String(r.months));
+  out(results, 'deposits', usd0(r.deposits)); out(results, 'interest', usd0(r.interest));
+}
+function cdCalc(form, results) {
+  const d = read(form);
+  const r = cd({ ...d, months: Number(d.months) });
+  out(results, 'balance', usd(r.balance)); out(results, 'interest', usd(r.interest)); out(results, 'interest2', usd(r.interest));
+  out(results, 'penalty', usd(d.deposit * (Math.pow(1 + d.apyPct / 100, 90 / 365) - 1)));
+}
+function apyCalc(form, results) {
+  const d = read(form);
+  const a = apyFromApr(d.aprPct, d.n === 'inf' ? Infinity : Number(d.n));
+  out(results, 'apy', pct2(a)); out(results, 'interest', usd(d.deposit * a / 100));
+}
+function simpleCalc(form, results) {
+  const r = simpleInterest(read(form));
+  out(results, 'interest', usd(r.interest)); out(results, 'total', usd(r.total));
+  out(results, 'compoundInterest', usd(r.compoundInterest)); out(results, 'difference', usd(r.difference));
+}
+function roiCalc(form, results) {
+  const r = roi(read(form));
+  out(results, 'roi', pct2(r.roiPct)); out(results, 'gain', usd(r.gain));
+  out(results, 'annual', r.annualPct === null ? 'Enter the years' : pct2(r.annualPct));
+}
+function cagrCalc(form, results) {
+  const d = read(form);
+  out(results, 'cagr', pct2(cagr(d))); out(results, 'total', pct2(d.start > 0 ? (d.end / d.start - 1) * 100 : 0));
+}
+function dividendCalc(form, results) {
+  const r = dividends(read(form));
+  out(results, 'annualIncome', usd0(r.annualIncome)); out(results, 'monthlyIncome', usd0(r.monthlyIncome));
+  out(results, 'value', usd0(r.value)); out(results, 'contributed', usd0(r.contributed)); out(results, 'totalDividends', usd0(r.totalDividends)); out(results, 'cash', usd0(r.cash));
+  scheduleRows(results, r.yearly, (y) => [y.year, usd0(y.value), usd0(y.dividends)]);
+}
+function fireCalc(form, results) {
+  const d = read(form);
+  const r = fire(d);
+  out(results, 'target', usd0(r.target)); out(results, 'progress', pct(r.progressPct / 100));
+  out(results, 'years', r.years === null ? 'More than 100 years' : r.years === 0 ? 'You are there' : `${r.years.toFixed(1)} years`);
+  out(results, 'lean', usd0(fire({ ...d, expenses: d.expenses * 0.7 }).target));
+  out(results, 'fat', usd0(fire({ ...d, expenses: d.expenses * 1.5 }).target));
+}
+
+const HANDLERS = { investment: investmentCalc, retireplan: retirePlanCalc, savings: savingsCalc, cd: cdCalc, apy: apyCalc, simple: simpleCalc, roi: roiCalc, cagr: cagrCalc, dividend: dividendCalc, fire: fireCalc, 'uk-pay': ukPay, 'uk-stamp': ukStamp, 'uk-mortgage': ukMortgageCalc, 'au-pay': auPay, 'au-duty': auDuty, 'au-mortgage': auMortgage, 'ca-overtime': caOvertimeCalc, 'ca-mortgage': caMortgage, 'ca-paycheck': caPaycheck, paycheck, bonus, convert, overtime, federal, selfemployment, mortgage: mortgageCalc, loan, compound: compoundCalc, card, retirement: retirementCalc, rentbuy };
 
 for (const form of document.querySelectorAll('form.calc')) {
   const results = form.nextElementSibling;
