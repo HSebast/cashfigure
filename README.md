@@ -38,6 +38,9 @@ assets/               CSS, browser script, favicon, Cloudflare _headers/_redirec
 src/data/canada.js    Canada: CRA / Revenu Québec rates for each province and territory  <- add years here
 src/canada.js         Canadian paycheck math (CPP/QPP, EI, QPIP, federal + provincial tax)
 src/content/canada.js Canada pages under /ca/ (hub, 13 provinces/territories, hourly)
+src/data/canada-housing.js  Canada: land transfer taxes by province, CMHC premiums, reference rate
+src/canada-mortgage.js      Canadian mortgage math (semi-annual compounding, CMHC, minimum down, LTT)
+src/content/canada-mortgage.js  /ca/mortgage-calculator/ pages
 test/                 node:test checks
 ```
 
