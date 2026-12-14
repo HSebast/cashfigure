@@ -1,0 +1,139 @@
+// Daily stats for the private dashboard at /panel/ (run by .github/workflows/stats.yml after `npm run build`).
+// Writes data/stats.json with:
+//   calculators  – number of calculator pages live each day (from dist/build-info.json)
+//   google       – clicks and impressions from Google per day, top pages and top searches (Search Console API)
+//   index        – which sitemap pages Google has indexed (URL Inspection API) -> "pages to submit today"
+//   visits       – total visits per day from every source (Cloudflare Web Analytics, optional)
+// Zero dependencies. Every source is optional: a missing secret skips that part, it never fails the run.
+//
+// Secrets (GitHub repo -> Settings -> Secrets and variables -> Actions):
+//   GSC_SERVICE_ACCOUNT  JSON key of a Google service account added as a user of the Search Console property
+//   GSC_SITE             optional; defaults to sc-domain:cashfigure.com, then https://cashfigure.com/
+//   CF_API_TOKEN, CF_ACCOUNT_ID, CF_SITE_TAG   optional; Cloudflare Web Analytics (Account Analytics: Read)
+import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
+import { createSign } from 'node:crypto';
+
+const ROOT = new URL('../', import.meta.url);
+const FILE = new URL('data/stats.json', ROOT);
+const SITE_URL = 'https://cashfigure.com';
+const START = '2026-12-12'; // day 0: first pages went live
+
+// Dates are counted in Seba's time zone (UTC-3).
+export const today = (d = new Date()) => new Date(d.getTime() - 3 * 3600e3).toISOString().slice(0, 10);
+const daysAgo = (n) => today(new Date(Date.now() - n * 86400e3));
+
+export function emptyStats() {
+  return { updated: null, calculators: {}, google: { days: {}, topPages: [], topQueries: [], site: null }, index: {}, visits: {} };
+}
+
+export function loadStats() {
+  if (!existsSync(FILE)) return emptyStats();
+  return { ...emptyStats(), ...JSON.parse(readFileSync(FILE, 'utf8')) };
+}
+
+// ---------- Google auth (service account -> OAuth access token) ----------
+const b64url = (s) => Buffer.from(s).toString('base64url');
+async function googleToken(sa) {
+  const now = Math.floor(Date.now() / 1000);
+  const head = b64url(JSON.stringify({ alg: 'RS256', typ: 'JWT' }));
+  const claims = b64url(JSON.stringify({ iss: sa.client_email, scope: 'https://www.googleapis.com/auth/webmasters.readonly', aud: 'https://oauth2.googleapis.com/token', iat: now, exp: now + 3600 }));
+  const sig = createSign('RSA-SHA256').update(`${head}.${claims}`).sign(sa.private_key, 'base64url');
+  const r = await fetch('https://oauth2.googleapis.com/token', {
+    method: 'POST',
+    headers: { 'content-type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams({ grant_type: 'urn:ietf:params:oauth:grant-type:jwt-bearer', assertion: `${head}.${claims}.${sig}` }),
+  });
+  const j = await r.json();
+  if (!j.access_token) throw new Error(`Google token: ${JSON.stringify(j)}`);
+  return j.access_token;
+}
+
+async function gPost(token, url, body) {
+  const r = await fetch(url, { method: 'POST', headers: { authorization: `Bearer ${token}`, 'content-type': 'application/json' }, body: JSON.stringify(body) });
+  const j = await r.json();
+  if (!r.ok) { const e = new Error(`${r.status} ${JSON.stringify(j.error || j).slice(0, 300)}`); e.status = r.status; throw e; }
+  return j;
+}
+
+const pathOf = (u) => u.replace(SITE_URL, '') || '/';
+
+async function searchConsole(stats, token) {
+  const candidates = [process.env.GSC_SITE, 'sc-domain:cashfigure.com', `${SITE_URL}/`].filter(Boolean);
+  const query = (site, body) => gPost(token, `https://searchconsole.googleapis.com/webmasters/v3/sites/${encodeURIComponent(site)}/searchAnalytics/query`, { dataState: 'all', ...body });
+  let site;
+  let days;
+  for (const s of candidates) {
+    try { days = await query(s, { startDate: START, endDate: today(), dimensions: ['date'] }); site = s; break; }
+    catch (e) { if (e.status !== 403 && e.status !== 404) throw e; console.log(`Search Console: no access to ${s}`); }
+  }
+  if (!site) throw new Error('the service account has no access to the Search Console property (add its email as a user)');
+  stats.google.site = site;
+  for (const r of days.rows || []) stats.google.days[r.keys[0]] = { clicks: r.clicks, impressions: r.impressions };
+  const window = { startDate: daysAgo(28), endDate: today() };
+  const row = (r) => ({ clicks: r.clicks, impressions: r.impressions, ctr: +(r.ctr * 100).toFixed(1), position: +r.position.toFixed(1) });
+  const pages = await query(site, { ...window, dimensions: ['page'], rowLimit: 1000 });
+  stats.google.topPages = (pages.rows || []).map((r) => ({ page: pathOf(r.keys[0]), ...row(r) }));
+  const queries = await query(site, { ...window, dimensions: ['query'], rowLimit: 100 });
+  stats.google.topQueries = (queries.rows || []).map((r) => ({ query: r.keys[0], ...row(r) }));
+  console.log(`Search Console (${site}): ${Object.keys(stats.google.days).length} days, ${stats.google.topPages.length} pages, ${stats.google.topQueries.length} searches`);
+  return site;
+}
+
+// Checks pages Google has not indexed yet (indexed ones are re-checked weekly). Quota: 2,000 a day.
+async function inspect(stats, token, site, sitemapPaths) {
+  const week = daysAgo(7);
+  const todo = sitemapPaths.filter((p) => { const s = stats.index[p]; return !s || !s.indexed || s.checked < week; }).slice(0, 1500);
+  let n = 0;
+  for (const p of todo) {
+    try {
+      const j = await gPost(token, 'https://searchconsole.googleapis.com/v1/urlInspection/index:inspect', { inspectionUrl: SITE_URL + p, siteUrl: site });
+      const r = j.inspectionResult?.indexStatusResult || {};
+      stats.index[p] = { indexed: r.verdict === 'PASS', state: r.coverageState || '', crawled: r.lastCrawlTime ? r.lastCrawlTime.slice(0, 10) : null, checked: today() };
+      n++;
+    } catch (e) {
+      if (e.status === 429) { console.log('URL Inspection: daily quota reached'); break; }
+      console.log(`URL Inspection ${p}: ${e.message}`);
+    }
+  }
+  for (const p of Object.keys(stats.index)) if (!sitemapPaths.includes(p)) delete stats.index[p];
+  console.log(`URL Inspection: checked ${n} pages, ${Object.values(stats.index).filter((s) => s.indexed).length} indexed`);
+}
+
+async function cloudflare(stats) {
+  const { CF_API_TOKEN: tok, CF_ACCOUNT_ID: acc, CF_SITE_TAG: tag } = process.env;
+  if (!tok || !acc || !tag) return console.log('Cloudflare Web Analytics: not configured, skipped');
+  const query = `query($a:String!,$t:String!,$s:Date!,$e:Date!){viewer{accounts(filter:{accountTag:$a}){rumPageloadEventsAdaptiveGroups(limit:1000,filter:{siteTag:$t,date_geq:$s,date_leq:$e}){sum{visits}dimensions{date}}}}}`;
+  const r = await fetch('https://api.cloudflare.com/client/v4/graphql', {
+    method: 'POST', headers: { authorization: `Bearer ${tok}`, 'content-type': 'application/json' },
+    body: JSON.stringify({ query, variables: { a: acc, t: tag, s: daysAgo(30), e: today() } }),
+  });
+  const j = await r.json();
+  if (j.errors?.length) throw new Error(JSON.stringify(j.errors).slice(0, 300));
+  const rows = j.data.viewer.accounts[0]?.rumPageloadEventsAdaptiveGroups || [];
+  for (const row of rows) stats.visits[row.dimensions.date] = row.sum.visits;
+  console.log(`Cloudflare Web Analytics: ${rows.length} days`);
+}
+
+export async function main() {
+  const stats = loadStats();
+  const dist = new URL('dist/', ROOT);
+  const info = JSON.parse(readFileSync(new URL('build-info.json', dist), 'utf8'));
+  stats.calculators[today()] = info.calculators;
+  const sitemapPaths = [...readFileSync(new URL('sitemap.xml', dist), 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => pathOf(m[1]));
+
+  if (process.env.GSC_SERVICE_ACCOUNT) {
+    try {
+      const token = await googleToken(JSON.parse(process.env.GSC_SERVICE_ACCOUNT));
+      const site = await searchConsole(stats, token);
+      await inspect(stats, token, site, sitemapPaths);
+    } catch (e) { console.log(`::warning::Search Console: ${e.message}`); }
+  } else console.log('Search Console: GSC_SERVICE_ACCOUNT not set, skipped');
+  try { await cloudflare(stats); } catch (e) { console.log(`::warning::Cloudflare: ${e.message}`); }
+
+  stats.updated = new Date().toISOString();
+  mkdirSync(new URL('data/', ROOT), { recursive: true });
+  writeFileSync(FILE, JSON.stringify(stats, null, 1) + '\n');
+  console.log(`Saved data/stats.json: ${info.calculators} calculators today`);
+}
+
+if (import.meta.url === `file://${process.argv[1]}`) await main();

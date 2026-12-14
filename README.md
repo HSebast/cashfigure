@@ -72,3 +72,15 @@ test/                 node:test checks
 - Georgia DOR (4.99%, 2026), Michigan Treasury (4.25%, $5,900), Indiana DOR (2.95% 2026 / 2.90% 2027), N.C. 3.99% (2026) / 3.49% (2027, S.B. 257), Virginia Tax, Arizona H.B. 4168 (2026), Washington ESD Paid Leave 1.13% (2026) / 1.2% (2027)
 - Batch 3 (`src/data/states-more.js`): Missouri DOR Form 4282 (2026), Nebraska DOR 2026 tax calculation schedule, Kentucky DOR 2026 withholding formula, Iowa DOR (3.8%), Utah S.B. 60 (4.45%), W. Va. Code 11-21-4j (S.B. 392), Oklahoma H.B. 2764, Idaho (5.3%), Alaska DOL (employee UI 0.5% to $54,200), Colorado FAMLI (0.88%, employee half)
 - Batch 4 (`src/data/states-final.js`): NY IT-2105-I 2026 schedules; NJ Division of Taxation; MA DOR (4% surtax over $1,107,750); CT DRS CT-1040 TCS tables; Comptroller of Maryland 2025 Tax Alert; MN DOR 2026 amounts; ME Revenue Services 2026 schedules; RI ADV 2025-22; HI Announcement 2024-03 (Act 46); VT 2026 deduction/exemption; WI DOR schedules; SC H.4216; AL DOR; AR DFA formula with H.B. 1001 top rate; OR ORS 316; DE and D.C. statutory rates. State payroll premiums per EY "2026 state disability, paid family and medical leave" summary.
+
+## Visits dashboard (`/panel/`)
+
+Private page (noindex, blocked in robots.txt, not in the sitemap) with calculators per day, visits and impressions from Google per day, indexed pages, the 10 pages to submit for indexing today, and the top pages and searches from Google. It is built from `data/stats.json`, which `.github/workflows/stats.yml` refreshes every day at 08:00 (UTC-3) with `scripts/stats.mjs`. The raw data is at `/panel/stats.json`, for the future "factory".
+
+Repository secrets (Settings → Secrets and variables → Actions):
+
+| Secret | What |
+|---|---|
+| `GSC_SERVICE_ACCOUNT` | JSON key of a Google Cloud service account with the *Google Search Console API* enabled, added as a user (Restricted is enough) of the Search Console property |
+| `GSC_SITE` | Optional. `sc-domain:cashfigure.com` (default) or `https://cashfigure.com/` |
+| `CF_API_TOKEN`, `CF_ACCOUNT_ID`, `CF_SITE_TAG` | Optional. Cloudflare Web Analytics, for total visits from every source |
