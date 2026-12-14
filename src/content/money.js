@@ -2,9 +2,9 @@
 // loan, compound interest, credit card payoff, 401(k) and rent vs. buy.
 import { STATES, STATE_LIST } from '../data/states.js';
 import { PROPERTY_TAX, US_PROPERTY_TAX, MORTGAGE_RATES, RETIREMENT_LIMITS } from '../data/housing.js';
-import { mortgage, amortize, affordablePrice, compound, cardPayoff, cardPaymentFor, retirement, rentVsBuy } from '../finance.js';
+import { autoLoan, mortgage, amortize, affordablePrice, compound, cardPayoff, cardPaymentFor, retirement, rentVsBuy } from '../finance.js';
 import { calculatePaycheck } from '../engine.js';
-import { mortgageForm, loanForm, compoundForm, cardForm, retirementForm, rentBuyForm } from '../forms-money.js';
+import { autoLoanForm, mortgageForm, loanForm, compoundForm, cardForm, retirementForm, rentBuyForm } from '../forms-money.js';
 import { relatedLinks } from './state-tools.js';
 import { investLinks } from './invest.js';
 
@@ -87,6 +87,10 @@ export function buildMoneyPages(year, YEAR_LABEL) {
   }).join('');
   const car = amortize({ principal: 30000, ratePct: 7, years: 5 });
 
+  const autoRows = [15000, 20000, 25000, 30000, 40000, 50000].map((p) => `<tr><td>${usd0(p)}</td>${[36, 48, 60, 72, 84].map((m) => `<td>${usd0(amortize({ principal: p, ratePct: 7, years: m / 12 }).payment)}</td>`).join('')}</tr>`).join('');
+  const rateRows2 = [4, 6, 8, 10, 12, 15].map((r) => { const a = amortize({ principal: 30000, ratePct: r, years: 5 }); return `<tr><td>${r}%</td><td>${usd0(a.payment)}</td><td>${usd0(a.totalInterest)}</td></tr>`; }).join('');
+  const auto = autoLoan({});
+  const a60 = amortize({ principal: 30000, ratePct: 7, years: 5 }), a72 = amortize({ principal: 30000, ratePct: 7, years: 6 }), a84 = amortize({ principal: 30000, ratePct: 7, years: 7 });
   const c20 = compound({ principal: 10000, monthly: 500, ratePct: 7, years: 30 });
   const compRows = [5, 10, 15, 20, 25, 30].map((y) => { const r = c20.yearly[y - 1]; return `<tr><td>${y}</td><td>${usd0(r.contributed)}</td><td>${usd0(r.interest)}</td><td><b>${usd0(r.balance)}</b></td></tr>`; }).join('');
   const rule72 = [4, 6, 8, 10].map((r) => `${r}%: about ${Math.round(72 / r)} years`).join(', ');
@@ -150,6 +154,31 @@ export function buildMoneyPages(year, YEAR_LABEL) {
         { q: 'Is it better to choose a shorter loan?', a: 'A shorter term has a higher payment but much less total interest. If the payment is tight, a longer term with extra payments when you can gives you flexibility.' },
       ],
       group: 'money', navLabel: 'Loan', crumbs: [['Loan calculator', null]],
+    },
+    {
+      path: '/auto-loan-calculator/',
+      title: 'Auto Loan Calculator – Car Payment with Tax, Trade-In & Down Payment',
+      h1: 'Auto Loan Calculator',
+      description: `Free car loan calculator with sales tax, fees, trade-in and down payment. A $30,000 loan at 7% for 60 months costs about ${usd0(a60.payment)} a month.`,
+      lead: 'Find your monthly car payment and the full cost of the loan, including sales tax, fees, your trade-in and any amount you still owe on it.',
+      calc: autoLoanForm(),
+      body: `<section><h2>Car payment by loan amount and term</h2>${table(['Loan amount', '36 months', '48 months', '60 months', '72 months', '84 months'], autoRows)}
+<p class="note">7% APR. Your rate depends on your credit score, the lender and whether the car is new or used.</p></section>
+<section><h2>How the interest rate changes a $30,000 car loan</h2>${table(['APR', 'Monthly payment (60 months)', 'Total interest'], rateRows2)}</section>
+<section><h2>Tips before you finance a car</h2><ul>
+<li><b>Get pre-approved</b> by a bank or credit union before you visit the dealer, so you can compare its offer.</li>
+<li><b>Keep the term short.</b> On a $30,000 loan at 7%, stretching 60 months to 84 lowers the payment from ${usd0(a60.payment)} to ${usd0(a84.payment)} but adds ${usd0(a84.totalInterest - a60.totalInterest)} of interest, and you may owe more than the car is worth for years.</li>
+<li><b>Put money down.</b> 20% down on a new car (10% on used) helps avoid negative equity.</li>
+<li><b>Negotiate the price, not the payment.</b> A dealer can hit any monthly payment by stretching the term.</li>
+<li><b>Trade-in and sales tax:</b> most states tax only the price minus your trade-in, which saves tax. A few, such as California and Virginia, tax the full price; check your state's rule and untick the box in the calculator if it applies.</li></ul></section>
+<section><h2>Other loan calculators</h2><ul class="link-grid"><li><a href="/loan-calculator/">Loan calculator</a></li><li><a href="/mortgage-calculator/">Mortgage calculator</a></li><li><a href="/credit-card-payoff-calculator/">Credit card payoff</a></li><li><a href="/simple-interest-calculator/">Simple interest calculator</a></li></ul></section>`,
+      faq: [
+        { q: 'What is the monthly payment on a $30,000 car loan?', a: `At 7% APR: about ${usd0(amortize({ principal: 30000, ratePct: 7, years: 4 }).payment)} for 48 months, ${usd0(a60.payment)} for 60 months and ${usd0(a72.payment)} for 72 months.` },
+        { q: 'How much car can I afford?', a: 'A common guideline is to keep the car payment under 10% to 15% of your take-home pay, and all car costs (payment, insurance, gas, upkeep) under about 20%.' },
+        { q: 'Is sales tax included in an auto loan?', a: `Usually yes: dealers add sales tax and fees to the amount you finance unless you pay them up front. In the default example ($35,000 car, $5,000 down, 6% tax, $800 fees) you finance ${usd0(auto.loan)}, including ${usd0(auto.tax)} of tax.` },
+        { q: 'What happens if I owe more on my trade-in than it is worth?', a: 'That negative equity is usually added to the new loan, so you pay interest on it. Enter what you owe and the calculator includes it.' },
+      ],
+      group: 'money', navLabel: 'Auto loan', crumbs: [['Auto loan calculator', null]],
     },
     {
       path: '/compound-interest-calculator/',
