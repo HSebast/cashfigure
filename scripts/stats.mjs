@@ -63,7 +63,7 @@ async function oauthToken({ GSC_CLIENT_ID: client_id, GSC_CLIENT_SECRET: client_
 }
 
 async function gPost(token, url, body) {
-  const r = await fetch(url, { method: 'POST', headers: { authorization: `Bearer ${token}`, 'content-type': 'application/json' }, body: JSON.stringify(body) });
+  const r = await fetch(url, { method: 'POST', headers: { authorization: `Bearer ${token}`, 'content-type': 'application/json' }, body: JSON.stringify(body), signal: AbortSignal.timeout(30000) });
   const j = await r.json();
   if (!r.ok) { const e = new Error(`${r.status} ${JSON.stringify(j.error || j).slice(0, 300)}`); e.status = r.status; throw e; }
   return j;
@@ -97,18 +97,27 @@ async function searchConsole(stats, token) {
 async function inspect(stats, token, site, sitemapPaths) {
   const week = daysAgo(7);
   const todo = sitemapPaths.filter((p) => { const s = stats.index[p]; return !s || !s.indexed || s.checked < week; }).slice(0, 1500);
+  // 5 requests at a time, and stop after 12 minutes so the run always finishes and saves; the rest goes tomorrow.
+  const deadline = Date.now() + 12 * 60e3;
   let n = 0;
-  for (const p of todo) {
-    try {
-      const j = await gPost(token, 'https://searchconsole.googleapis.com/v1/urlInspection/index:inspect', { inspectionUrl: SITE_URL + p, siteUrl: site });
-      const r = j.inspectionResult?.indexStatusResult || {};
-      stats.index[p] = { indexed: r.verdict === 'PASS', state: r.coverageState || '', crawled: r.lastCrawlTime ? r.lastCrawlTime.slice(0, 10) : null, checked: today() };
-      n++;
-    } catch (e) {
-      if (e.status === 429) { console.log('URL Inspection: daily quota reached'); break; }
-      console.log(`URL Inspection ${p}: ${e.message}`);
+  let stop = false;
+  const queue = [...todo];
+  async function worker() {
+    while (!stop && queue.length && Date.now() < deadline) {
+      const p = queue.shift();
+      try {
+        const j = await gPost(token, 'https://searchconsole.googleapis.com/v1/urlInspection/index:inspect', { inspectionUrl: SITE_URL + p, siteUrl: site });
+        const r = j.inspectionResult?.indexStatusResult || {};
+        stats.index[p] = { indexed: r.verdict === 'PASS', state: r.coverageState || '', crawled: r.lastCrawlTime ? r.lastCrawlTime.slice(0, 10) : null, checked: today() };
+        n++;
+      } catch (e) {
+        if (e.status === 429) { console.log('URL Inspection: quota reached'); stop = true; }
+        else console.log(`URL Inspection ${p}: ${e.message}`);
+      }
     }
   }
+  await Promise.all(Array.from({ length: 5 }, worker));
+  if (queue.length) console.log(`URL Inspection: ${queue.length} pages left for the next run`);
   for (const p of Object.keys(stats.index)) if (!sitemapPaths.includes(p)) delete stats.index[p];
   console.log(`URL Inspection: checked ${n} pages, ${Object.values(stats.index).filter((s) => s.indexed).length} indexed`);
 }
