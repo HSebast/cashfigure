@@ -16,6 +16,8 @@ import { buildCanadaMortgagePages, canadaMortgageMethodology, CA_MORTGAGE_BASE }
 import { buildAustraliaPages, australiaMethodology, AU_PAY, AU_HOURLY, AU_SALARY, AU_DUTY, AU_MORTGAGE_BASE } from './src/content/australia.js';
 import { AU_STATE_LIST, AU_TAX, AU_YEAR } from './src/data/australia.js';
 import { buildUkPages, ukMethodology, UK_PAY, UK_HOURLY, UK_SALARY, UK_STAMP, UK_MORTGAGE_BASE } from './src/content/uk.js';
+import { renderPanel } from './src/panel.js';
+import { loadStats, today as statsToday } from './scripts/stats.mjs';
 import { UK_NATION_LIST, UK_TAX, UK_YEAR, PROPERTY_TAX } from './src/data/uk.js';
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
@@ -339,7 +341,14 @@ write('/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 ${urls.map((u) => `  <url><loc>${SITE.url}${u}</loc></url>`).join('\n')}
 </urlset>
 `);
-write('/robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE.url}/sitemap.xml\n`);
+write('/robots.txt', `User-agent: *\nAllow: /\nDisallow: /panel/\n\nSitemap: ${SITE.url}/sitemap.xml\n`);
+// Private dashboard (not in the sitemap, noindex, blocked in robots.txt). Data comes from scripts/stats.mjs.
+const calculatorCount = pages.length + caPages.length + auPages.length + ukPages.length;
+write('/build-info.json', JSON.stringify({ calculators: calculatorCount, pages: urls.length }));
+const stats = loadStats();
+write('/panel/stats.json', JSON.stringify(stats));
+write('/panel/', layout({ path: '/panel/', title: 'Panel – CashFigure', description: 'Panel de visitas.', h1: 'Panel de visitas', schemaType: 'none', noindex: true,
+  main: renderPanel(stats, { calculatorsToday: calculatorCount, sitemapPaths: urls, today: statsToday() }) }));
 write('/_headers', readFileSync(join(ROOT, 'assets/_headers'), 'utf8'));
 write('/_redirects', readFileSync(join(ROOT, 'assets/_redirects'), 'utf8'));
 

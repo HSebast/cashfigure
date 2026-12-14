@@ -2,6 +2,7 @@ name: Notify search engines (IndexNow)
 on:
   push:
     branches: [main]
+    paths-ignore: ['data/**']
   workflow_dispatch:
 jobs:
   indexnow:
