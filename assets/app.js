@@ -8,6 +8,8 @@ import { mortgage, amortize, compound, cardPayoff, cardPaymentFor, retirement, r
 import { PROPERTY_TAX, US_PROPERTY_TAX } from './data/housing.js';
 import { calculateCanadaPaycheck, CA_FREQUENCIES } from './canada.js';
 import { PROVINCES } from './data/canada.js';
+import { canadaMortgage, CA_PAYMENT_FREQUENCIES } from './canada-mortgage.js';
+import { TRANSFER_TAX } from './data/canada-housing.js';
 
 const usd = (n) => (n < 0 ? '-' : '') + '$' + Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const usd0 = (n) => '$' + Math.round(n).toLocaleString('en-US');
@@ -239,7 +241,39 @@ function caPaycheck(form, results) {
   }
 }
 
-const HANDLERS = { 'ca-paycheck': caPaycheck, paycheck, bonus, convert, overtime, federal, selfemployment, mortgage: mortgageCalc, loan, compound: compoundCalc, card, retirement: retirementCalc, rentbuy };
+function caMortgage(form, results) {
+  const d = read(form);
+  const tor = form.querySelector('[data-toronto]');
+  if (tor) { tor.hidden = d.province !== 'ontario'; if (tor.hidden) d.toronto = false; }
+  const m = canadaMortgage({ ...d, years: Number(d.years) });
+  const f = CA_PAYMENT_FREQUENCIES[d.frequency];
+  out(results, 'freqLabel', d.frequency === 'monthly' ? 'per month' : `${f.label.toLowerCase()}`);
+  out(results, 'payment', usd(m.payment));
+  out(results, 'loan', usd0(m.loan));
+  out(results, 'years', `${d.years}-year`);
+  out(results, 'down', usd(m.down));
+  out(results, 'premium', `${usd(m.premium)} (${(m.premiumRate * 100).toFixed(2)}%)`);
+  out(results, 'premiumTax', usd(m.premiumTax));
+  const t = TRANSFER_TAX[d.province];
+  out(results, 'lttLabel', t.name + (m.ltt.municipal ? ' (provincial + Toronto)' : ''));
+  out(results, 'ltt', m.ltt.hasTax ? usd(m.ltt.total) : 'Small fee');
+  out(results, 'cash', usd(m.cashToClose));
+  out(results, 'monthlyTotal', usd(m.monthlyTotal));
+  results.querySelector('[data-row="premium"]').hidden = !m.premium;
+  results.querySelector('[data-row="premiumTax"]').hidden = !m.premiumTax;
+  results.querySelector('[data-row="monthlyTotal"]').hidden = !(d.propertyTaxYear || d.condoMonthly);
+  out(results, 'totalInterest', Number.isFinite(m.totalInterest) ? usd0(m.totalInterest) : '-');
+  const saved = m.ltt.rebate + m.ltt.municipalRebate;
+  out(results, 'lttNote', saved ? ` · First-time buyer rebate: ${usd0(saved)}` : '');
+  const msgs = [];
+  if (m.issues.includes('below-minimum')) msgs.push(`The minimum down payment for this price is ${usd0(m.minDown)}.`);
+  if (m.issues.includes('over-cap')) msgs.push('Homes of $1.5 million or more need at least 20% down.');
+  if (m.issues.includes('thirty-insured')) msgs.push('With less than 20% down, a 30-year amortization is only for first-time buyers and new builds.');
+  const w = results.querySelector('[data-out="warn"]');
+  w.hidden = !msgs.length; w.textContent = msgs.join(' ');
+}
+
+const HANDLERS = { 'ca-mortgage': caMortgage, 'ca-paycheck': caPaycheck, paycheck, bonus, convert, overtime, federal, selfemployment, mortgage: mortgageCalc, loan, compound: compoundCalc, card, retirement: retirementCalc, rentbuy };
 
 for (const form of document.querySelectorAll('form.calc')) {
   const results = form.nextElementSibling;

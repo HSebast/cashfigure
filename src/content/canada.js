@@ -165,6 +165,7 @@ ${y.healthPremium ? '<li><b>Ontario Health Premium.</b> Up to $900 a year, based
 <section><h2>What to know about ${esc(p.name)} payroll taxes</h2><ul>${p.facts.map((f) => `<li>${esc(f)}</li>`).join('')}</ul></section>
 <section><h2>${esc(p.name)} tax brackets used in this calculator</h2>${provinceTable(p, year)}</section>
 <section><h2>Federal tax brackets</h2>${federalTable(year)}</section>
+<section><h2>More ${esc(p.name)} calculators</h2><ul class="link-grid"><li><a href="/ca/mortgage-calculator/${p.slug}/">${esc(p.name)} mortgage calculator</a></li><li><a href="${CA_HOURLY}">Hourly paycheck calculator (Canada)</a></li></ul></section>
 <section><h2>Other provinces and territories</h2>${provLinks(CA_BASE, 'paycheck calculator')}</section>`;
   return {
     path: `${CA_BASE}${p.slug}/`,

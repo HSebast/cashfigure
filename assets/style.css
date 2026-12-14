@@ -131,3 +131,4 @@ footer.site a:hover{color:var(--foot-ink)}
 .site-search.big input{font-size:17px;padding:14px 18px 14px 44px;background-position:16px center;box-shadow:var(--shadow-sm)}
 header.site nav{order:2}
 @media(max-width:760px){header.site .site-search{order:4;flex:1 1 100%;margin-bottom:10px}}
+.check[hidden]{display:none}

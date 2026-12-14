@@ -10,6 +10,7 @@ import { STATE_LIST } from './src/data/states.js';
 import { buildCanadaPages, canadaMethodology, CA_BASE, CA_HOURLY } from './src/content/canada.js';
 import { PROVINCE_LIST } from './src/data/canada.js';
 import { caDefaultYear } from './src/canada.js';
+import { buildCanadaMortgagePages, canadaMortgageMethodology, CA_MORTGAGE_BASE } from './src/content/canada-mortgage.js';
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const OUT = join(ROOT, 'dist');
@@ -44,9 +45,9 @@ const NAV = [
 const NAV_CA = [
   ['Canada paycheck', CA_BASE],
   ['Hourly', CA_HOURLY],
+  ['Mortgage', CA_MORTGAGE_BASE],
   ['Ontario', `${CA_BASE}ontario/`],
   ['Quebec', `${CA_BASE}quebec/`],
-  ['B.C.', `${CA_BASE}british-columbia/`],
   ['Alberta', `${CA_BASE}alberta/`],
   ['U.S. calculators', '/'],
 ];
@@ -55,6 +56,7 @@ const NAV_CA = [
 const ALTERNATE_PAIRS = [
   ['/paycheck-calculator/', CA_BASE],
   ['/hourly-paycheck-calculator/', CA_HOURLY],
+  ['/mortgage-calculator/', CA_MORTGAGE_BASE],
 ];
 function alternates(path) {
   const pair = ALTERNATE_PAIRS.find((p) => p.includes(path));
@@ -144,7 +146,7 @@ ${ca ? `<div><b>Paycheck calculators by province</b><ul>${PROVINCE_LIST.map((p) 
 <li><a href="/bonus-tax-calculator/">Bonus tax calculator</a></li>
 <li><a href="/self-employment-tax-calculator/">1099 self-employment tax</a></li>
 <li><a href="/federal-income-tax-calculator/">Federal income tax</a></li></ul>
-<b>Canada</b><ul><li><a href="${CA_BASE}">Canada paycheck calculator</a></li><li><a href="${CA_HOURLY}">Canada hourly pay</a></li></ul></div>
+<b>Canada</b><ul><li><a href="${CA_BASE}">Canada paycheck calculator</a></li><li><a href="${CA_HOURLY}">Canada hourly pay</a></li><li><a href="${CA_MORTGAGE_BASE}">Canada mortgage calculator</a></li></ul></div>
 <div><b>Money tools</b><ul>
 <li><a href="/mortgage-calculator/">Mortgage calculator</a></li>
 <li><a href="/loan-calculator/">Loan calculator</a></li>
@@ -170,7 +172,7 @@ const pages = buildPages(YEAR);
 for (const p of pages) {
   write(p.path, layout({ ...p, main: `<div class="calc-card">${p.calc}</div>${p.body}` }));
 }
-const caPages = buildCanadaPages(CA_YEAR);
+const caPages = [...buildCanadaPages(CA_YEAR), ...buildCanadaMortgagePages(CA_YEAR)];
 for (const p of caPages) {
   write(p.path, layout({ ...p, main: `<div class="calc-card">${p.calc}</div>${p.body}` }));
 }
@@ -187,7 +189,7 @@ write('/', layout({
   main: `<section><h2>Paycheck calculators by state</h2><ul class="cards">${pages.filter((p) => p.group === 'state').map(card).join('')}</ul></section>
 <section><h2>Pay &amp; tax tools</h2><ul class="cards">${pages.filter((p) => p.group === 'main' || p.group === 'tools').map(card).join('')}</ul></section>
 <section><h2>Money calculators</h2><ul class="cards">${pages.filter((p) => p.group === 'money').map(card).join('')}</ul></section>
-<section><h2>Canada</h2><ul class="cards">${caPages.filter((p) => p.path === CA_BASE || p.path === CA_HOURLY).map(card).join('')}</ul></section>`,
+<section><h2>Canada</h2><ul class="cards">${caPages.filter((p) => p.path === CA_BASE || p.path === CA_HOURLY || p.path === CA_MORTGAGE_BASE).map(card).join('')}</ul></section>`,
 }));
 
 // Static info pages
@@ -209,7 +211,8 @@ const info = [
 <li>Yearly totals are divided by the number of paychecks for the chosen pay frequency.</li></ol></section>
 <section><h2>Official sources</h2><ul>${fedRows}${stateRows}<li><b>Minimum wages and overtime rules:</b> U.S. Department of Labor consolidated state minimum wage table (July 1, 2026), state labor agency announcements of January 1, 2027 rates (compiled by the Economic Policy Institute), and each state's wage and hour law.</li><li><b>Bonus withholding:</b> each state's employer withholding guide (flat supplemental rates for Alabama, California, Idaho, Iowa, Kansas, Maine, Minnesota, Missouri, Montana, Nebraska, New Mexico, New York, North Carolina, North Dakota, Oklahoma, Oregon, Rhode Island, Vermont and Virginia); other states are estimated at the regular rate the bonus adds.</li><li><b>Mortgage and money calculators:</b> property tax rates from the Tax Foundation's Facts &amp; Figures 2026 (Table 33, U.S. Census Bureau American Community Survey, 2024); mortgage rates from the Freddie Mac Primary Mortgage Market Survey; 401(k) and IRA limits from the IRS.</li></ul></section>
 <section><h2>Limitations</h2><p>Results are estimates of the tax you will owe for the year, which is what withholding aims for. Your employer follows IRS Publication 15-T and your Form W-4, so individual paychecks can differ by a few dollars. The calculators do not include itemized deductions, other income, tax credits other than those listed, wage garnishments, or taxes owed to a different state than the one selected. For very high earners, some state phase-outs are simplified (California exemption credits, Rhode Island, Minnesota and Maine deductions, Arkansas bracket recapture, Connecticut recapture above the first tier). Local taxes are applied as a single rate you enter.</p></section>
-${canadaMethodology(CA_YEAR)}`,
+${canadaMethodology(CA_YEAR)}
+${canadaMortgageMethodology()}`,
   },
   ...legalPages({ date: HUMAN_DATE, pageCount: pages.length + caPages.length }),
 ];
@@ -230,6 +233,7 @@ cpSync(join(ROOT, 'assets/search.js'), join(OUT, 'js/search.js'));
 cpSync(join(ROOT, 'src/engine.js'), join(OUT, 'js/engine.js'));
 cpSync(join(ROOT, 'src/finance.js'), join(OUT, 'js/finance.js'));
 cpSync(join(ROOT, 'src/canada.js'), join(OUT, 'js/canada.js'));
+cpSync(join(ROOT, 'src/canada-mortgage.js'), join(OUT, 'js/canada-mortgage.js'));
 cpSync(join(ROOT, 'src/data'), join(OUT, 'js/data'), { recursive: true });
 
 // Search index: every calculator page, with the words people type for it (abbreviations, synonyms, country).
