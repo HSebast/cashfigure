@@ -22,7 +22,6 @@ const ROOT = dirname(fileURLToPath(import.meta.url));
 const OUT = join(ROOT, 'dist');
 const SITE = { name: 'CashFigure', url: 'https://cashfigure.com', tagline: 'Free paycheck and pay calculators' };
 const BUILD_DATE = new Date();
-const ISO_DATE = BUILD_DATE.toISOString().slice(0, 10);
 const HUMAN_DATE = BUILD_DATE.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 const YEAR = defaultYear(BUILD_DATE);
 const CA_YEAR = caDefaultYear(BUILD_DATE);
@@ -119,7 +118,10 @@ function layout({ path, title, description, h1, lead = '', main, faq = [], crumb
   if (faq.length) {
     ld.push({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
   }
-  if (path === '/') ld.push({ '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.name, url: SITE.url + '/' });
+  if (path === '/') {
+    ld.push({ '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.name, alternateName: 'cashfigure.com', url: SITE.url + '/' });
+    ld.push({ '@context': 'https://schema.org', '@type': 'Organization', name: SITE.name, url: SITE.url + '/', logo: SITE.url + '/logo.png' });
+  }
 
   const crumbHtml = crumbs.length
     ? `<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a>${crumbs.map(([n, h]) => ` <span>›</span> ${h ? `<a href="${h}">${esc(n)}</a>` : `<span aria-current="page">${esc(n)}</span>`}`).join('')}</nav>`
@@ -144,10 +146,16 @@ ${GSC ? `<meta name="google-site-verification" content="${esc(GSC)}">` : ''}
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${url}">
-<meta name="twitter:card" content="summary">
+<meta property="og:locale" content="${ca ? 'en_CA' : au ? 'en_AU' : uk ? 'en_GB' : 'en_US'}">
+<meta property="og:image" content="${SITE.url}/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CashFigure: free paycheck and tax calculators">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#F7F3EA">
 <link rel="preload" href="/fonts/fraunces-soft.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/logo.png">
 <link rel="stylesheet" href="/style.css">
 ${ld.map((o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`).join('\n')}
 </head>
@@ -175,7 +183,7 @@ ${uk ? `<div><b>Property tax by nation</b><ul>${UK_NATION_LIST.map((n) => `<li><
 <li><a href="/federal-income-tax-calculator/">Federal income tax</a></li></ul>
 <b>Canada</b><ul><li><a href="${CA_BASE}">Canada paycheck calculator</a></li><li><a href="${CA_HOURLY}">Canada hourly pay</a></li><li><a href="${CA_OVERTIME}">Canada overtime</a></li><li><a href="${CA_MORTGAGE_BASE}">Canada mortgage calculator</a></li></ul>
 <b>Australia</b><ul><li><a href="${AU_PAY}">Australian pay calculator</a></li><li><a href="${AU_SALARY}">Salary after tax</a></li><li><a href="${AU_DUTY}">Stamp duty calculator</a></li><li><a href="${AU_MORTGAGE_BASE}">Australian mortgage calculator</a></li></ul>
-<b>United Kingdom</b><ul><li><a href="${UK_PAY}">UK take-home pay</a></li><li><a href="${UK_SALARY}">UK salary after tax</a></li><li><a href="${UK_STAMP}">Stamp Duty calculator</a></li><li><a href="${UK_MORTGAGE_BASE}">UK mortgage calculator</a></li></ul></div>
+<b>United Kingdom</b><ul><li><a href="${UK_PAY}">UK take-home pay</a></li><li><a href="${UK_SALARY}">UK salary after tax</a></li><li><a href="${UK_PAY}scotland/">Scottish tax calculator</a></li><li><a href="${UK_STAMP}">Stamp Duty calculator</a></li><li><a href="${UK_MORTGAGE_BASE}">UK mortgage calculator</a></li></ul></div>
 <div><b>Money tools</b><ul>
 <li><a href="/mortgage-calculator/">Mortgage calculator</a></li>
 <li><a href="/loan-calculator/">Loan calculator</a></li>
@@ -269,6 +277,8 @@ cpSync(join(ROOT, 'assets/favicon.svg'), join(OUT, 'favicon.svg'));
 const INDEXNOW_KEY = readFileSync(join(ROOT, 'assets/indexnow-key.txt'), 'utf8').trim();
 write(`/${INDEXNOW_KEY}.txt`, INDEXNOW_KEY);
 cpSync(join(ROOT, 'assets/hero.webp'), join(OUT, 'hero.webp'));
+cpSync(join(ROOT, 'assets/og.png'), join(OUT, 'og.png'));
+cpSync(join(ROOT, 'assets/logo.png'), join(OUT, 'logo.png'));
 cpSync(join(ROOT, 'assets/fonts'), join(OUT, 'fonts'), { recursive: true });
 cpSync(join(ROOT, 'assets/app.js'), join(OUT, 'js/app.js'));
 cpSync(join(ROOT, 'assets/search.js'), join(OUT, 'js/search.js'));
@@ -326,7 +336,7 @@ write('/search-index.json', JSON.stringify(searchIndex));
 const urls = ['/', ...pages.map((p) => p.path), ...caPages.map((p) => p.path), ...auPages.map((p) => p.path), ...ukPages.map((p) => p.path), ...info.map((p) => p.path)];
 write('/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.map((u) => `  <url><loc>${SITE.url}${u}</loc><lastmod>${ISO_DATE}</lastmod></url>`).join('\n')}
+${urls.map((u) => `  <url><loc>${SITE.url}${u}</loc></url>`).join('\n')}
 </urlset>
 `);
 write('/robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE.url}/sitemap.xml\n`);

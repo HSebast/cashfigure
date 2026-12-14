@@ -169,8 +169,7 @@ function salaryPage(amount) {
   const r = pay({ salary: amount, frequency: 'annual' });
   const h = pay({ salary: amount, help: true, frequency: 'annual' });
   const pk = pay({ salary: amount, superIncluded: true, frequency: 'annual' });
-  const prev = SALARY_AMOUNTS[SALARY_AMOUNTS.indexOf(amount) - 1];
-  const next = SALARY_AMOUNTS[SALARY_AMOUNTS.indexOf(amount) + 1];
+  const idx = SALARY_AMOUNTS.indexOf(amount);
   const per = (n) => `<tr><td>Year</td><td>${aud(r.annual.gross)}</td><td>${aud(r.annual.tax)}</td><td>${aud(r.annual.medicare)}</td><td><b>${aud(r.annual.net)}</b></td></tr>
 ${[['Month', 12], ['Fortnight', 26], ['Week', 52]].map(([l, d]) => `<tr><td>${l}</td><td>${aud(r.annual.gross / d)}</td><td>${aud(r.annual.tax / d)}</td><td>${aud(r.annual.medicare / d)}</td><td><b>${aud(r.annual.net / d)}</b></td></tr>`).join('')}`;
   const k = aud0(amount);
@@ -186,7 +185,8 @@ ${[['Month', 12], ['Fortnight', 26], ['Week', 52]].map(([l, d]) => `<tr><td>${l}
 <section><h2>With a HELP debt or super included</h2><ul>
 <li><b>With a HELP / HECS debt:</b> ${h.annual.help ? `${aud0(h.annual.help)} a year is withheld for repayments, leaving ${aud0(h.annual.net)}.` : `nothing is repaid, because ${k} is below the ${aud0(T.help.threshold)} repayment threshold.`}</li>
 <li><b>If ${k} includes super:</b> your base salary is ${aud0(pk.annual.gross)} and you take home ${aud0(pk.annual.net)}.</li></ul></section>
-<section><h2>Nearby salaries</h2><ul class="link-grid">${[prev, next].filter(Boolean).map((a) => `<li><a href="${AU_SALARY}${a}/">${aud0(a)} after tax</a></li>`).join('')}<li><a href="${AU_SALARY}">All salaries</a></li><li><a href="${AU_MORTGAGE_BASE}">How much can I borrow?</a></li></ul></section>`,
+<section><h2>Nearby salaries</h2><ul class="link-grid">${SALARY_AMOUNTS.slice(Math.max(0, idx - 3), idx + 4).filter((a) => a !== amount).map((a) => `<li><a href="${AU_SALARY}${a}/">${aud0(a)} after tax</a></li>`).join('')}<li><a href="${AU_SALARY}">All salaries</a></li></ul></section>
+<section><h2>More Australian calculators</h2><ul class="link-grid"><li><a href="${AU_PAY}">Pay calculator</a></li><li><a href="${AU_HOURLY}">Hourly pay calculator</a></li><li><a href="${AU_MORTGAGE_BASE}">How much can I borrow?</a></li><li><a href="${AU_DUTY}">Stamp duty calculator</a></li></ul></section>`,
     faq: [
       { q: `How much is ${k} after tax per fortnight?`, a: `About ${aud0(r.annual.net / 26)} a fortnight, or ${aud0(r.annual.net / 52)} a week and ${aud0(r.annual.net / 12)} a month, in ${LABEL}.` },
       { q: `How much tax do I pay on ${k}?`, a: `${aud0(r.annual.tax)} income tax plus ${aud0(r.annual.medicare)} Medicare levy, ${aud0(r.annual.tax + r.annual.medicare)} in total (${pct1(r.effectiveRate)} of your salary).` },
