@@ -26,6 +26,7 @@ import { buildToolPages, TOOL_LINKS, P as TP } from './src/content/tools.js';
 import { buildBizPages, BIZ_LINKS } from './src/content/biz.js';
 import { buildCategoryPages, popularPages, CATEGORIES, catPath } from './src/content/categories.js';
 import { CONTACT_EMAIL } from './src/content/legal.js';
+import { buildLifePages, BUDGET_LINKS, RETIRE_LINKS, FX_LINKS } from './src/content/life.js';
 import { renderPanel } from './src/panel.js';
 import { loadStats, today as statsToday } from './scripts/stats.mjs';
 import { UK_NATION_LIST, UK_TAX, UK_YEAR, PROPERTY_TAX } from './src/data/uk.js';
@@ -235,6 +236,12 @@ ${ie || nz ? `<div><b>${ie ? 'Ireland' : 'New Zealand'}</b><ul>${(ie ? IE_LINKS 
 ${TOOL_LINKS.map(([l, h]) => `<li><a href="${h}">${esc(l)}</a></li>`).join('')}</ul>
 <b>Business</b><ul>
 ${BIZ_LINKS.map(([l, h]) => `<li><a href="${h}">${esc(l)}</a></li>`).join('')}</ul>
+<b>Budget</b><ul>
+${BUDGET_LINKS.map(([l, h]) => `<li><a href="${h}">${esc(l)}</a></li>`).join('')}</ul>
+<b>Retirement</b><ul>
+${RETIRE_LINKS.slice(0, 4).map(([l, h]) => `<li><a href="${h}">${esc(l)}</a></li>`).join('')}</ul>
+<b>Currency</b><ul>
+${FX_LINKS.slice(0, 5).map(([l, h]) => `<li><a href="${h}">${esc(l)}</a></li>`).join('')}</ul>
 <b>Investing &amp; savings</b><ul>
 ${INVEST_LINKS.map(([l, h]) => `<li><a href="${h}">${l}</a></li>`).join('')}</ul></div>
 <div><b>Categories</b><ul>${CATEGORIES.map((c) => `<li><a href="${catPath(c)}">${esc(c.name)}</a></li>`).join('')}</ul>
@@ -254,7 +261,7 @@ rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT, { recursive: true });
 
 const TOOLS = buildToolPages();
-const pages = [...buildPages(YEAR), ...TOOLS.us, ...buildBizPages()];
+const pages = [...buildPages(YEAR), ...TOOLS.us, ...buildBizPages(), ...buildLifePages()];
 for (const p of pages) {
   write(p.path, layout({ ...p, main: `<div class="calc-card">${p.calc}</div>${p.body}` }));
 }
@@ -297,6 +304,8 @@ write('/', layout({
 <section><h2>Pay &amp; tax tools</h2><ul class="cards">${pages.filter((p) => p.group === 'main' || p.group === 'tools').map(card).join('')}</ul></section>
 <section><h2>Money calculators</h2><ul class="cards">${pages.filter((p) => p.group === 'money').map(card).join('')}</ul></section>
 <section><h2>Investing &amp; savings calculators</h2><ul class="cards">${pages.filter((p) => p.group === 'invest').map(card).join('')}</ul></section>
+<section><h2>Budget &amp; everyday calculators</h2><ul class="cards">${pages.filter((p) => p.group === 'budget').map(card).join('')}</ul></section>
+<section><h2>Currency</h2><ul class="cards">${pages.filter((p) => p.group === 'fx').map(card).join('')}</ul></section>
 <section><h2>Business &amp; side hustle calculators</h2><ul class="cards">${pages.filter((p) => p.group === 'business').map(card).join('')}</ul></section>
 <section><h2>Canada</h2><ul class="cards">${caPages.filter((p) => [CA_BASE, CA_HOURLY, CA_OVERTIME, CA_MORTGAGE_BASE, CA_SALES, CA_CAR, CA_RRSP, CA_TFSA, CA_COMPOUND, CA_CGT, TP.caAmort, TP.caAfford, TP.caInflation, TP.caCard].includes(p.path)).map(card).join('')}</ul></section>
 <section><h2>Australia</h2><ul class="cards">${auPages.filter((p) => [AU_PAY, AU_HOURLY, AU_SALARY, AU_DUTY, AU_MORTGAGE_BASE, AU_GST, AU_CAR, AU_SUPER_PATH, AU_COMPOUND, AU_CGT, TP.auBorrow, TP.auInflation, TP.auCard].includes(p.path)).map(card).join('')}</ul></section>
@@ -363,6 +372,7 @@ cpSync(join(ROOT, 'src/ireland.js'), join(OUT, 'js/ireland.js'));
 cpSync(join(ROOT, 'src/nz.js'), join(OUT, 'js/nz.js'));
 cpSync(join(ROOT, 'src/tools.js'), join(OUT, 'js/tools.js'));
 cpSync(join(ROOT, 'src/biz.js'), join(OUT, 'js/biz.js'));
+cpSync(join(ROOT, 'src/life.js'), join(OUT, 'js/life.js'));
 
 cpSync(join(ROOT, 'src/data'), join(OUT, 'js/data'), { recursive: true });
 
@@ -426,6 +436,17 @@ const SYNONYMS = [
   ['/break-even-calculator/', 'break even point units contribution margin business'],
   ['/npv-calculator/', 'npv net present value discount cash flow'],
   ['/irr-calculator/', 'irr internal rate of return cash flow'],
+  ['/budget-calculator/', 'budget 50/30/20 50 30 20 rule monthly spending plan'],
+  ['/52-week-savings-challenge/', '52 week money challenge savings plan'],
+  ['/emergency-fund-calculator/', 'emergency fund rainy day savings months'],
+  ['/electricity-cost-calculator/', 'electricity cost kwh appliance power bill watts energy'],
+  ['/electric-vs-gas-car-calculator/', 'ev electric car gas savings charging cost per mile'],
+  ['/social-security-calculator/', 'social security benefits ssa retirement age 62 67 70'],
+  ['/rmd-calculator/', 'rmd required minimum distribution ira 401k'],
+  ['/roth-ira-calculator/', 'roth ira retirement tax free'],
+  ['/retirement-withdrawal-calculator/', 'how long will my money last retirement withdrawal 4% rule drawdown'],
+  ['/currency-converter/', 'currency converter exchange rate fx dollar euro pound peso rupee'],
+  ['/pip-calculator/', 'pip forex lot size value trading'],
   ['/kiwisaver-calculator/', 'kiwisaver retirement super savings government contribution'],
 ];
 const COUNTRY = {

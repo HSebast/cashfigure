@@ -24,6 +24,7 @@ import { calculateNzPay, kiwisaver, nzMortgage } from './nz.js';
 import { NZ_FREQUENCIES } from './data/nz.js';
 import { amortization, extraPayment, refinance, affordFor, affordMultiple, dti, cardInterest, inflation, salesTax } from './tools.js';
 import { SALES_TAX } from './data/sales-tax.js';
+import { budget, savingsChallenge, emergencyFund, electricity, evVsGas, socialSecurity, rmd, rothIra, withdrawal, convert as fxConvert, pipValue } from './life.js';
 import { paypalFee, ebayFee, etsyFee, youtube, raise, freelanceRate, breakEven, cashFlowAnalysis } from './biz.js';
 
 const usd = (n) => (n < 0 ? '-' : '') + '$' + Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -775,7 +776,89 @@ function cashFlowCalc(form, results) {
   out(results, 'verdict', r.npv >= 0 ? `Positive NPV: the project beats a ${d.ratePct}% return` : `Negative NPV: the project earns less than ${d.ratePct}%`);
 }
 
-const HANDLERS = { paypal: paypalCalc, ebay: ebayCalc, etsy: etsyCalc, youtube: youtubeCalc, raise: raiseCalc, freelance: freelanceCalc, breakeven: breakEvenCalc, cashflow: cashFlowCalc, amort: amortCalc, afford: affordCalc, 'afford-multiple': affordMultipleCalc, refinance: refinanceCalc, extra: extraCalc, dti: dtiCalc, 'card-interest': cardInterestCalc, inflation: inflationCalc, 'sales-tax': salesTaxCalc, investment: investmentCalc, retireplan: retirePlanCalc, savings: savingsCalc, cd: cdCalc, apy: apyCalc, simple: simpleCalc, roi: roiCalc, cagr: cagrCalc, dividend: dividendCalc, fire: fireCalc, 'ca-sales': caSalesCalc, 'uk-vat': vatCalc(gbp2x), 'au-gst': vatCalc(aud2), 'ca-car': carCalc(cad, cad0), 'au-car': carCalc(aud2, aud00), 'uk-car': carCalc(gbp2x, gbp0x), 'ca-rrsp': rrspCalc, 'ca-tfsa': tfsaCalc, 'au-super': superCalc, 'uk-pension': ukPensionCalc, 'uk-redundancy': redundancyCalc, 'compound-cad': compoundIntl(cad, cad0), 'compound-aud': compoundIntl(aud2, aud00), 'compound-gbp': compoundIntl(gbp2x, gbp0x), 'ca-cgt': caCgtCalc, 'au-cgt': auCgtCalc, 'uk-cgt': ukCgtCalc, 'uk-dividend': ukDivCalc, 'uk-se': ukSeCalc, 'uk-pay': ukPay, 'ie-pay': iePay, 'nz-pay': nzPay, 'ie-mortgage': ieMortgageCalc, 'nz-mortgage': nzMortgageCalc, 'nz-kiwisaver': kiwisaverCalc, 'ie-vat': vatCalc(eur2), 'nz-gst': vatCalc(nzd2), 'ie-car': carCalc(eur2, eur0), 'nz-car': carCalc(nzd2, nzd0), 'compound-eur': compoundIntl(eur2, eur0), 'compound-nzd': compoundIntl(nzd2, nzd0), 'uk-stamp': ukStamp, 'uk-mortgage': ukMortgageCalc, 'au-pay': auPay, 'au-duty': auDuty, 'au-mortgage': auMortgage, 'ca-overtime': caOvertimeCalc, 'ca-mortgage': caMortgage, 'ca-paycheck': caPaycheck, paycheck, bonus, convert, overtime, federal, selfemployment, mortgage: mortgageCalc, autoloan: autoLoanCalc, loan, compound: compoundCalc, card, retirement: retirementCalc, rentbuy };
+// ---------- budget, retirement, currency ----------
+const yrsMo = (m) => months(m);
+function budgetCalc(form, results) {
+  const d = read(form);
+  const parts = String(d.split || '50/30/20').split('/').map(Number);
+  const two = parts.length === 2;
+  const r = budget({ ...d, needsPct: parts[0], wantsPct: two ? 0 : parts[1], savePct: parts[parts.length - 1] });
+  out(results, 'savings', usd0(r.savings)); out(results, 'savings2', usd0(r.savings)); out(results, 'yearSavings', usd0(r.yearSavings));
+  out(results, 'needsT', two ? `${usd0(r.needs)} (needs and wants together)` : usd0(r.needs)); out(results, 'wantsT', two ? 'Included above' : usd0(r.wants));
+  out(results, 'actual', d.needs || d.wants ? `With your current spending you save ${usd0(r.actualSavings)} a month (${r.actualSavePct.toFixed(0)}% of take-home pay).${r.needsOver > 0 && !two ? ` Needs are ${usd0(r.needsOver)} over the target.` : ''}${r.wantsOver > 0 && !two ? ` Wants are ${usd0(r.wantsOver)} over the target.` : ''}` : '');
+}
+function challengeCalc(form, results) {
+  const d = read(form);
+  const r = savingsChallenge({ ...d, weeks: Math.min(104, Math.max(1, Math.round(d.weeks))) });
+  out(results, 'total', usd0(r.total)); out(results, 'biggest', usd0(r.biggest)); out(results, 'monthlyAvg', usd0(r.monthlyAvg));
+  results.querySelector('[data-out-html="schedule"]').innerHTML = r.rows.map((w) => `<tr><td>${w.week}</td><td>${usd(w.amount)}</td><td>${usd(w.total)}</td></tr>`).join('');
+}
+function emergencyCalc(form, results) {
+  const d = read(form);
+  const r = emergencyFund({ ...d, months: Number(d.months) });
+  out(results, 'target', usd0(r.target)); out(results, 'gap', usd0(r.gap)); out(results, 'covered', `${r.covered.toFixed(1)} months`);
+  out(results, 'time', r.monthsToGoal === 0 ? 'Done: your fund is full' : r.monthsToGoal === Infinity ? 'Set a monthly amount' : yrsMo(r.monthsToGoal));
+}
+function electricityCalc(form, results) {
+  const sel = form.querySelector('select[name="preset"]');
+  if (sel && sel.value && form.dataset.lastPreset !== sel.value) form.querySelector('input[name="watts"]').value = sel.value;
+  if (sel) form.dataset.lastPreset = sel.value;
+  const r = electricity(read(form));
+  out(results, 'month', usd(r.month)); out(results, 'year', usd0(r.year)); out(results, 'day', usd(r.day));
+  out(results, 'kwhDay', `${r.kwhDay} kWh`); out(results, 'kwhYear', `${r.kwhYear.toLocaleString('en-US')} kWh`);
+}
+function evCalc(form, results) {
+  const r = evVsGas(read(form));
+  out(results, 'save', usd0(r.save)); out(results, 'gas', usd0(r.gas)); out(results, 'ev', usd0(r.ev));
+  out(results, 'gasPerMile', `${r.gasPerMile.toFixed(1)}¢`); out(results, 'evPerMile', `${r.evPerMile.toFixed(1)}¢`);
+  out(results, 'payback', r.payback === null ? 'never at these prices' : r.payback === 0 ? 'no time (no extra price)' : `${r.payback.toFixed(1)} years`);
+}
+function socsecCalc(form, results) {
+  const d = read(form);
+  const r = socialSecurity({ ...d, claimAge: Number(d.claimAge) });
+  out(results, 'benefit', usd0(r.benefit)); out(results, 'at62', usd0(r.at62)); out(results, 'atFra', usd0(r.atFra)); out(results, 'at70', usd0(r.at70)); out(results, 'aime', usd0(r.aime));
+  out(results, 'breakEven', r.breakEven6270 ? `age ${Math.ceil(r.breakEven6270)}` : '-');
+}
+function rmdCalc(form, results) {
+  const d = read(form);
+  const r = rmd({ ...d, age: Math.round(d.age) });
+  out(results, 'amount', usd0(r.amount)); out(results, 'factor', String(r.factor)); out(results, 'pct', `${r.pct.toFixed(2)}%`);
+  results.querySelector('[data-out-html="schedule"]').innerHTML = r.rows.map((y) => `<tr><td>${y.age}</td><td>${usd0(y.balance)}</td><td>${y.factor}</td><td>${usd0(y.rmd)}</td></tr>`).join('');
+  setWarn(results, d.age < 73 ? 'RMDs start at age 73 (75 if you were born in 1960 or later). The amounts shown are for when they begin.' : '');
+}
+function rothCalc(form, results) {
+  const d = read(form);
+  const r = rothIra(d);
+  out(results, 'balance', usd0(r.balance)); out(results, 'contributed', usd0(r.contributed)); out(results, 'growth', usd0(r.growth)); out(results, 'taxable', usd0(r.taxable)); out(results, 'advantage', usd0(r.advantage));
+  setWarn(results, d.yearly > 8600 ? 'That is above the yearly IRA contribution limit.' : '');
+}
+function withdrawalCalc(form, results) {
+  const r = withdrawal(read(form));
+  out(results, 'lasts', r.months === Infinity ? '60+ years' : months(r.months));
+  out(results, 'sub', r.months === Infinity ? 'Returns keep up with your withdrawals' : `You withdraw ${usd0(r.total)} in total`);
+  out(results, 'safe30', `${usd0(r.safe30)} a month`); out(results, 'rule4', `${usd0(r.rule4)} a month`);
+  results.querySelector('[data-out-html="schedule"]').innerHTML = r.rows.filter((y) => y.year % 5 === 0 || y.year === 1 || y.balance === 0).map((y) => `<tr><td>${y.year}</td><td>${usd0(y.monthly)}</td><td>${usd0(y.balance)}</td></tr>`).join('');
+}
+let FX = null;
+const fxRates = () => (FX ||= JSON.parse(document.getElementById('fx-data').textContent)).rates;
+const fmtCur = (n, code) => { const d = Math.abs(n) >= 1 ? 2 : 4; return `${n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: d })} ${code}`; };
+function fxCalc(form, results) {
+  const btn = form.querySelector('[data-swap]');
+  if (btn && !btn.dataset.wired) { btn.dataset.wired = '1'; btn.addEventListener('click', () => { const f = form.elements.from, t = form.elements.to; [f.value, t.value] = [t.value, f.value]; fxCalc(form, results); }); }
+  const d = read(form);
+  const r = fxConvert({ ...d, rates: fxRates() });
+  out(results, 'label', `${fmtCur(d.amount, d.from)} =`); out(results, 'value', fmtCur(r.value, d.to));
+  out(results, 'rate', `1 ${d.from} = ${r.rate.toPrecision(5)} ${d.to} · 1 ${d.to} = ${r.inverse.toPrecision(5)} ${d.from}`);
+}
+function pipCalc(form, results) {
+  const d = read(form);
+  const [base, quote] = d.pair.split('/');
+  const r = pipValue({ base, quote, lots: d.lots, pips: d.pips, account: d.account, rates: fxRates() });
+  out(results, 'perPip', fmtCur(r.perPip, d.account)); out(results, 'total', fmtCur(r.total, d.account)); out(results, 'pipsLabel', `${d.pips} pips`);
+  out(results, 'note', `1 pip = ${r.pipSize} ${quote} on ${r.units.toLocaleString('en-US')} units of ${base}. Current ${d.pair} rate used: ${r.price.toPrecision(5)}.`);
+}
+
+const HANDLERS = { budget: budgetCalc, challenge: challengeCalc, emergency: emergencyCalc, electricity: electricityCalc, ev: evCalc, socsec: socsecCalc, rmd: rmdCalc, roth: rothCalc, withdrawal: withdrawalCalc, fx: fxCalc, pip: pipCalc, paypal: paypalCalc, ebay: ebayCalc, etsy: etsyCalc, youtube: youtubeCalc, raise: raiseCalc, freelance: freelanceCalc, breakeven: breakEvenCalc, cashflow: cashFlowCalc, amort: amortCalc, afford: affordCalc, 'afford-multiple': affordMultipleCalc, refinance: refinanceCalc, extra: extraCalc, dti: dtiCalc, 'card-interest': cardInterestCalc, inflation: inflationCalc, 'sales-tax': salesTaxCalc, investment: investmentCalc, retireplan: retirePlanCalc, savings: savingsCalc, cd: cdCalc, apy: apyCalc, simple: simpleCalc, roi: roiCalc, cagr: cagrCalc, dividend: dividendCalc, fire: fireCalc, 'ca-sales': caSalesCalc, 'uk-vat': vatCalc(gbp2x), 'au-gst': vatCalc(aud2), 'ca-car': carCalc(cad, cad0), 'au-car': carCalc(aud2, aud00), 'uk-car': carCalc(gbp2x, gbp0x), 'ca-rrsp': rrspCalc, 'ca-tfsa': tfsaCalc, 'au-super': superCalc, 'uk-pension': ukPensionCalc, 'uk-redundancy': redundancyCalc, 'compound-cad': compoundIntl(cad, cad0), 'compound-aud': compoundIntl(aud2, aud00), 'compound-gbp': compoundIntl(gbp2x, gbp0x), 'ca-cgt': caCgtCalc, 'au-cgt': auCgtCalc, 'uk-cgt': ukCgtCalc, 'uk-dividend': ukDivCalc, 'uk-se': ukSeCalc, 'uk-pay': ukPay, 'ie-pay': iePay, 'nz-pay': nzPay, 'ie-mortgage': ieMortgageCalc, 'nz-mortgage': nzMortgageCalc, 'nz-kiwisaver': kiwisaverCalc, 'ie-vat': vatCalc(eur2), 'nz-gst': vatCalc(nzd2), 'ie-car': carCalc(eur2, eur0), 'nz-car': carCalc(nzd2, nzd0), 'compound-eur': compoundIntl(eur2, eur0), 'compound-nzd': compoundIntl(nzd2, nzd0), 'uk-stamp': ukStamp, 'uk-mortgage': ukMortgageCalc, 'au-pay': auPay, 'au-duty': auDuty, 'au-mortgage': auMortgage, 'ca-overtime': caOvertimeCalc, 'ca-mortgage': caMortgage, 'ca-paycheck': caPaycheck, paycheck, bonus, convert, overtime, federal, selfemployment, mortgage: mortgageCalc, autoloan: autoLoanCalc, loan, compound: compoundCalc, card, retirement: retirementCalc, rentbuy };
 
 for (const form of document.querySelectorAll('form.calc')) {
   const results = form.nextElementSibling;
