@@ -48,6 +48,8 @@ src/content/australia.js      Pages under /au/ (pay, hourly, salary after tax, s
 src/data/uk.js                UK: HMRC + Scottish tax bands, NI, student loans, minimum wage, SDLT/LBTT/LTT  <- update each 6 April
 src/uk.js                     UK take-home pay, property tax and mortgage math
 src/content/uk.js             Pages under /uk/ (take-home pay, Scotland, hourly, salary after tax, stamp duty, mortgage)
+src/intl.js                   Canada/Australia/UK tools: GST/HST, GST, VAT, car loans, RRSP, TFSA, super, UK pension, redundancy
+src/content/intl.js           Their pages (/ca/, /au/, /uk/)
 src/invest.js                 Investing math: investment, retirement plan, savings goal, CD, APY, simple interest, ROI, CAGR, dividends, FIRE
 src/forms-invest.js           Forms for those calculators
 src/content/invest.js         Their pages (one per "X calculator" search), plus the shared investing links
