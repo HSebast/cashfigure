@@ -1,7 +1,10 @@
 // Country tools for Canada, Australia and the UK: sales tax (GST/HST, GST, VAT), car loans, RRSP, TFSA, super,
 // UK pensions and statutory redundancy pay. Pure functions, used in the browser and at build time.
-import { calculateCanadaPaycheck } from './canada.js';
-import { ukIncomeTax } from './uk.js';
+import { calculateCanadaPaycheck, caYear, federalBpa, caTaxFromBrackets, pensionContributions, provincialTax } from './canada.js';
+import { CA_FEDERAL } from './data/canada.js';
+import { ukIncomeTax, personalAllowance, nationalInsurance } from './uk.js';
+import { UK_TAX, UK_YEAR } from './data/uk.js';
+import { incomeTax as auIncomeTax, lito, medicareLevy } from './australia.js';
 
 const r2 = (n) => Math.round(n * 100) / 100;
 
@@ -167,4 +170,87 @@ export function redundancyPay({ age = 40, years = 10, weeklyPay = 700, northernI
     weeks += a >= 41 ? 1.5 : a >= 22 ? 1 : 0.5;
   }
   return { eligible: true, weeks, week, cap, counted, pay: r2(weeks * week), max: cap * 30 };
+}
+
+// ---------- capital gains, dividends and self-employment ----------
+
+// UK 2026/27 (HMRC; ATT "2026/27 tax year updates"): CGT annual exempt amount £3,000, rates 18% / 24%;
+// dividend allowance £500, dividend rates 10.75% / 35.75% / 39.35%; Class 4 NI 6% from £12,570 to £50,270, 2% above.
+export const UK_CGT = { exempt: 3000, basic: 0.18, higher: 0.24 };
+export const UK_DIVIDEND = { allowance: 500, basic: 0.1075, higher: 0.3575, additional: 0.3935 };
+export const UK_CLASS4 = { lower: 12570, upper: 50270, main: 0.06, upper2: 0.02 };
+// Canada: half of a capital gain is taxable (the proposed increase to two-thirds was cancelled in March 2025).
+export const CA_INCLUSION = 0.5;
+// Australia: 50% CGT discount for individuals on assets held at least 12 months.
+export const AU_CGT_DISCOUNT = 0.5;
+
+/** UK capital gains tax on top of other taxable income (gains use the rUK bands, also for Scottish taxpayers). */
+export function ukCapitalGains({ income = 40000, gain = 20000, losses = 0 }) {
+  const t = UK_TAX[UK_YEAR];
+  const net = Math.max(0, gain - losses);
+  const taxable = Math.max(0, net - UK_CGT.exempt);
+  const pa = personalAllowance(income + taxable);
+  const usedBasic = Math.max(0, income - pa);
+  const basicLeft = Math.max(0, t.ruk[0][0] - usedBasic);
+  const atBasic = Math.min(taxable, basicLeft);
+  const tax = atBasic * UK_CGT.basic + (taxable - atBasic) * UK_CGT.higher;
+  return { net: r2(net), taxable: r2(taxable), atBasic: r2(atBasic), atHigher: r2(taxable - atBasic), tax: r2(tax), effectivePct: net > 0 ? tax / net * 100 : 0 };
+}
+
+/** UK dividend tax: dividends sit on top of other income; the £500 allowance is taxed at 0% but uses band space. */
+export function ukDividendTax({ income = 30000, dividends = 5000 }) {
+  const t = UK_TAX[UK_YEAR];
+  const pa = personalAllowance(income + dividends);
+  const nonDivTaxable = Math.max(0, income - pa);
+  const divTaxable = Math.max(0, dividends - Math.max(0, pa - income));
+  const basicTop = t.ruk[0][0], higherTop = t.ruk[1][0];
+  let pos = nonDivTaxable, left = divTaxable, allowance = Math.min(UK_DIVIDEND.allowance, divTaxable), tax = 0;
+  const slice = { basic: 0, higher: 0, additional: 0 };
+  // The allowance occupies the first £500 of dividends in the bands.
+  pos += allowance; left -= allowance;
+  for (const [top, key] of [[basicTop, 'basic'], [higherTop, 'higher'], [Infinity, 'additional']]) {
+    const room = Math.max(0, top - pos);
+    const take = Math.min(room, left);
+    slice[key] += take; tax += take * UK_DIVIDEND[key]; pos += take; left -= take;
+  }
+  return { tax: r2(tax), allowance: r2(allowance), taxFreeByPa: r2(dividends - divTaxable), slice, net: r2(dividends - tax), effectivePct: dividends > 0 ? tax / dividends * 100 : 0 };
+}
+
+/** UK self-employed: income tax and Class 4 National Insurance on profit (plus any employment income for tax). */
+export function ukSelfEmployed({ turnover = 50000, expenses = 10000, scotland = false, voluntaryClass2 = false }) {
+  const profit = Math.max(0, turnover - expenses);
+  const tax = ukIncomeTax(profit, { scotland });
+  const c4 = Math.max(0, Math.min(profit, UK_CLASS4.upper) - UK_CLASS4.lower) * UK_CLASS4.main + Math.max(0, profit - UK_CLASS4.upper) * UK_CLASS4.upper2;
+  const c2 = voluntaryClass2 ? 3.65 * 52 : 0;
+  const total = tax + c4 + c2;
+  return { profit: r2(profit), tax: r2(tax), class4: r2(c4), class2: r2(c2), total: r2(total), net: r2(profit - total), monthly: r2((profit - total) / 12), setAside: profit > 0 ? total / profit * 100 : 0, employeeNi: r2(nationalInsurance(profit)) };
+}
+
+/** Canadian income tax (federal + provincial + Ontario health premium) on employment income plus other taxable income. */
+export function caIncomeTax({ province = 'ontario', employment = 0, other = 0, year }) {
+  const y = caYear(year);
+  const fed = CA_FEDERAL[y];
+  const isQc = province === 'quebec';
+  const pension = pensionContributions(employment, isQc ? fed.qpp : fed.cpp);
+  const ei = Math.min(employment, fed.ei.maxInsurable) * (isQc ? fed.ei.quebecRate : fed.ei.rate);
+  const qpip = isQc ? Math.min(employment, fed.qpip.maxInsurable) * fed.qpip.rate : 0;
+  const taxable = Math.max(0, employment + other - pension.enhanced);
+  const fedBpa = federalBpa(taxable, fed);
+  let federal = Math.max(0, caTaxFromBrackets(taxable, fed.brackets) - (fedBpa + Math.min(fed.canadaEmploymentAmount, employment) + pension.base + ei + qpip) * fed.creditRate);
+  if (isQc) federal *= 1 - fed.quebecAbatement;
+  const prov = provincialTax(province, y, { taxable, netIncome: taxable, employment, credits: pension.base + ei, dependants: 0, fedBpa });
+  return federal + prov.tax + prov.healthPremium;
+}
+
+export function caCapitalGains({ province = 'ontario', income = 75000, gain = 20000 }) {
+  const taxableGain = Math.max(0, gain) * CA_INCLUSION;
+  const tax = caIncomeTax({ province, employment: income, other: taxableGain }) - caIncomeTax({ province, employment: income });
+  return { taxableGain: r2(taxableGain), tax: r2(tax), effectivePct: gain > 0 ? tax / gain * 100 : 0, net: r2(gain - tax) };
+}
+
+const auTax = (ti) => Math.max(0, auIncomeTax(ti) - lito(ti)) + medicareLevy(ti);
+export function auCapitalGains({ income = 90000, gain = 20000, held12 = true }) {
+  const netGain = Math.max(0, gain) * (held12 ? 1 - AU_CGT_DISCOUNT : 1);
+  const tax = auTax(income + netGain) - auTax(income);
+  return { netGain: r2(netGain), tax: r2(tax), effectivePct: gain > 0 ? tax / gain * 100 : 0, net: r2(gain - tax) };
 }

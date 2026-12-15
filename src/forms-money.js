@@ -50,18 +50,18 @@ export function loanForm() {
 </div>`;
 }
 
-export function compoundForm() {
-  return `<form class="calc" data-calc="compound" novalidate>
+export function compoundForm({ sym = '$', calc = 'compound' } = {}) {
+  return `<form class="calc" data-calc="${calc}" novalidate>
   <div class="grid">
-    ${num('principal', 'Starting amount', 10000, { prefix: '$', step: '100' })}
-    ${num('monthly', 'Monthly contribution', 500, { prefix: '$', step: '10' })}
+    ${num('principal', 'Starting amount', 10000, { prefix: sym, step: '100' })}
+    ${num('monthly', 'Monthly contribution', 500, { prefix: sym, step: '10' })}
     ${num('ratePct', 'Yearly interest rate / return', 7, { suffix: '%', step: '0.1' })}
     ${num('years', 'Years', 20, { step: '1' })}
     ${select('compounding', 'Compounding', { 12: 'Monthly', 365: 'Daily', 4: 'Quarterly', 1: 'Yearly' }, 12)}
   </div>
 </form>
 <div class="results" aria-live="polite">
-  <div class="headline"><span class="label">Future balance</span><strong data-out="balance">$0</strong><span class="sub">You put in <span data-out="contributed"></span></span></div>
+  <div class="headline"><span class="label">Future balance</span><strong data-out="balance">${sym}0</strong><span class="sub">You put in <span data-out="contributed"></span></span></div>
   <table class="breakdown"><tbody>
     ${rows([['Your contributions', 'contributed2'], ['Interest earned', 'interest', 'net']])}
   </tbody></table>
