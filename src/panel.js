@@ -65,7 +65,7 @@ export function renderPanel(stats, { calculatorsToday, sitemapPaths, today }) {
   const tiles = [
     tile('Calculadoras en la web', num(calculatorsToday), `hoy (${ddmm(today)})`),
     tile('Visitas desde Google', hasGoogle ? num(totalClicks) : '–', hasGoogle ? `desde el ${ddmm(day0)}` : 'falta conectar Search Console'),
-    tile('Veces que Google te mostró', hasGoogle ? num(totalImpr) : '–', 'impresiones en resultados'),
+    tile('Impresiones en Google', hasGoogle ? num(totalImpr) : '–', 'veces que te mostró en resultados'),
     tile('Páginas indexadas', known.length ? `${num(indexed.length)} / ${num(sitemapPaths.length)}` : '–', known.length ? 'según Google' : 'falta conectar Search Console'),
     ...(hasVisits ? [tile('Visitas totales', num(totalVisits), 'todas las fuentes, 30 días')] : []),
   ].join('');
@@ -90,8 +90,8 @@ export function renderPanel(stats, { calculatorsToday, sitemapPaths, today }) {
 <div class="ptiles">${tiles}</div>
 <div class="pcards">
 <div class="pcard"><h3>Calculadoras en la web</h3>${barChart(calcPoints, 'calculadoras')}</div>
-<div class="pcard"><h3>Visitas desde Google por día</h3>${barChart(clicks, 'visitas')}</div>
-<div class="pcard"><h3>Veces que Google te mostró, por día</h3>${barChart(impressions, 'impresiones')}</div>
+<div class="pcard"><h3>Visitas desde Google por día (clics)</h3>${barChart(clicks, 'visitas')}</div>
+<div class="pcard"><h3>Impresiones: veces que Google te mostró, por día</h3>${barChart(impressions, 'impresiones')}</div>
 ${hasVisits ? `<div class="pcard"><h3>Visitas totales por día</h3>${barChart(visitDays.slice(-30).map((d) => ({ label: ddmm(d), value: stats.visits[d] })), 'visitas')}</div>` : ''}
 </div>
 <h2>Pedir indexación hoy${submitDay ? ` (${submitDay})` : ''}</h2>
