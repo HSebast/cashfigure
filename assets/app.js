@@ -25,6 +25,7 @@ import { NZ_FREQUENCIES } from './data/nz.js';
 import { studentLoanPayoff, STUDENT_WRITE_OFF, amortization, extraPayment, refinance, affordFor, affordMultiple, dti, cardInterest, inflation, salesTax } from './tools.js';
 import { SALES_TAX } from './data/sales-tax.js';
 import { budget, savingsChallenge, emergencyFund, electricity, evVsGas, socialSecurity, rmd, rothIra, withdrawal, convert as fxConvert, pipValue } from './life.js';
+import { inSalary, inCompare, zaPay, zaIncomeTax, sgPay, sgIncomeTax, sgCarLoan } from './emerging.js';
 import { paypalFee, ebayFee, etsyFee, youtube, raise, freelanceRate, breakEven, cashFlowAnalysis } from './biz.js';
 
 const usd = (n) => (n < 0 ? '-' : '') + '$' + Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -651,7 +652,7 @@ function kiwisaverCalc(form, results) {
 }
 
 // ---------- amortization, affordability, refinance, DTI, card interest, inflation, sales tax ----------
-const CUR = { usd: ['$', 'en-US'], cad: ['$', 'en-CA'], aud: ['$', 'en-AU'], gbp: ['£', 'en-GB'], eur: ['€', 'en-IE'], nzd: ['$', 'en-NZ'] };
+const CUR = { usd: ['$', 'en-US'], cad: ['$', 'en-CA'], aud: ['$', 'en-AU'], gbp: ['£', 'en-GB'], eur: ['€', 'en-IE'], nzd: ['$', 'en-NZ'], inr: ['₹', 'en-IN'], zar: ['R', 'en-GB'], sgd: ['$', 'en-SG'] };
 const fmtFor = (cur) => { const [s, l] = CUR[cur] || CUR.usd; return [money2(s, l), money0(s, l)]; };
 function amortCalc(form, results) {
   const d = read(form); const [f2, f0] = fmtFor(d.cur);
@@ -870,7 +871,66 @@ function studentCalc(form, results) {
   results.querySelector('[data-out-html="schedule"]').innerHTML = r.rows.filter((y) => y.year % step === 0 || y.year === 1 || y.year === r.rows.length).map((y) => `<tr><td>${y.year}</td><td>${f0(y.income)}</td><td>${f0(y.repaid)}</td><td>${f0(y.balance)}</td></tr>`).join('');
 }
 
-const HANDLERS = { student: studentCalc, budget: budgetCalc, challenge: challengeCalc, emergency: emergencyCalc, electricity: electricityCalc, ev: evCalc, socsec: socsecCalc, rmd: rmdCalc, roth: rothCalc, withdrawal: withdrawalCalc, fx: fxCalc, pip: pipCalc, paypal: paypalCalc, ebay: ebayCalc, etsy: etsyCalc, youtube: youtubeCalc, raise: raiseCalc, freelance: freelanceCalc, breakeven: breakEvenCalc, cashflow: cashFlowCalc, amort: amortCalc, afford: affordCalc, 'afford-multiple': affordMultipleCalc, refinance: refinanceCalc, extra: extraCalc, dti: dtiCalc, 'card-interest': cardInterestCalc, inflation: inflationCalc, 'sales-tax': salesTaxCalc, investment: investmentCalc, retireplan: retirePlanCalc, savings: savingsCalc, cd: cdCalc, apy: apyCalc, simple: simpleCalc, roi: roiCalc, cagr: cagrCalc, dividend: dividendCalc, fire: fireCalc, 'ca-sales': caSalesCalc, 'uk-vat': vatCalc(gbp2x), 'au-gst': vatCalc(aud2), 'ca-car': carCalc(cad, cad0), 'au-car': carCalc(aud2, aud00), 'uk-car': carCalc(gbp2x, gbp0x), 'ca-rrsp': rrspCalc, 'ca-tfsa': tfsaCalc, 'au-super': superCalc, 'uk-pension': ukPensionCalc, 'uk-redundancy': redundancyCalc, 'compound-cad': compoundIntl(cad, cad0), 'compound-aud': compoundIntl(aud2, aud00), 'compound-gbp': compoundIntl(gbp2x, gbp0x), 'ca-cgt': caCgtCalc, 'au-cgt': auCgtCalc, 'uk-cgt': ukCgtCalc, 'uk-dividend': ukDivCalc, 'uk-se': ukSeCalc, 'uk-pay': ukPay, 'ie-pay': iePay, 'nz-pay': nzPay, 'ie-mortgage': ieMortgageCalc, 'nz-mortgage': nzMortgageCalc, 'nz-kiwisaver': kiwisaverCalc, 'ie-vat': vatCalc(eur2), 'nz-gst': vatCalc(nzd2), 'ie-car': carCalc(eur2, eur0), 'nz-car': carCalc(nzd2, nzd0), 'compound-eur': compoundIntl(eur2, eur0), 'compound-nzd': compoundIntl(nzd2, nzd0), 'uk-stamp': ukStamp, 'uk-mortgage': ukMortgageCalc, 'au-pay': auPay, 'au-duty': auDuty, 'au-mortgage': auMortgage, 'ca-overtime': caOvertimeCalc, 'ca-mortgage': caMortgage, 'ca-paycheck': caPaycheck, paycheck, bonus, convert, overtime, federal, selfemployment, mortgage: mortgageCalc, autoloan: autoLoanCalc, loan, compound: compoundCalc, card, retirement: retirementCalc, rentbuy };
+// ---------- India, South Africa, Singapore ----------
+const inr0 = money0('₹', 'en-IN'), zar2 = money2('R', 'en-GB'), zar0 = money0('R', 'en-GB'), sgd2 = money2('$', 'en-SG'), sgd0 = money0('$', 'en-SG');
+function perYear(results, r, fmt) {
+  for (const k of Object.keys(r.annual)) { out(results, 'per.' + k, fmt(r.perCheck[k])); out(results, 'annual.' + k, fmt(r.annual[k])); }
+  for (const el of results.querySelectorAll('[data-row]')) el.hidden = !r.annual[el.dataset.row];
+  out(results, 'effective', pct(r.effectiveRate)); out(results, 'marginal', pct(r.marginalRate));
+}
+const inDed = (d) => ({ c80: d.c80, hra: d.hra, homeInterest: d.homeInterest, d80: d.d80, nps: d.nps });
+function inPayCalc(form, results) {
+  const d = read(form);
+  const r = inSalary({ ...d, ...inDed(d) });
+  out(results, 'netPer', inr0(r.perCheck.net)); out(results, 'netAnnual', inr0(r.annual.net));
+  perYear(results, r, inr0);
+  const other = inSalary({ ...d, ...inDed(d), regime: d.regime === 'new' ? 'old' : 'new' });
+  const diff = r.annual.net - other.annual.net;
+  out(results, 'regimeNote', Math.abs(diff) < 1 ? ' · Both regimes give the same' : ` · The ${diff > 0 ? d.regime : (d.regime === 'new' ? 'old' : 'new')} regime is better by ${inr0(Math.abs(diff))} a year`);
+  payBar(results, [['fed', r.annual.tax], ['ret', r.annual.pf], ['st', r.annual.professionalTax], ['net', Math.max(0, r.annual.net)]], r.annual.gross);
+}
+function inTaxCalc(form, results) {
+  const d = read(form);
+  const c = inCompare({ income: d.income, age: d.age, salaried: d.salaried, ...inDed(d) });
+  for (const k of ['new', 'old']) for (const f of ['std', 'deductions', 'taxable', 'base', 'rebate', 'surcharge', 'cess', 'total']) out(results, `${k}.${f}`, inr0(c[k][f]));
+  const best = c[c.better];
+  out(results, 'betterLabel', `${c.better} regime`); out(results, 'best', inr0(best.total));
+  out(results, 'saving', c.saving >= 1 ? `You save ${inr0(c.saving)} compared with the ${c.better === 'new' ? 'old' : 'new'} regime` : 'Both regimes give the same tax');
+  out(results, 'monthly', inr0(best.total / 12)); out(results, 'effective', pct(best.effectiveRate));
+}
+function zaPayCalc(form, results) {
+  const d = read(form);
+  const r = zaPay(d);
+  out(results, 'netPer', zar2(r.perCheck.net)); out(results, 'netAnnual', zar0(r.annual.net));
+  perYear(results, r, zar2);
+  payBar(results, [['fed', r.annual.tax], ['ss', r.annual.uif], ['ret', r.annual.retirement], ['net', Math.max(0, r.annual.net)]], r.annual.gross);
+}
+function zaTaxCalc(form, results) {
+  const r = zaIncomeTax(read(form));
+  for (const k of ['retireDeduction', 'taxable', 'gross', 'rebate', 'medical', 'total']) out(results, k, zar0(r[k]));
+  out(results, 'monthly', zar0(r.total / 12)); out(results, 'effective', pct(r.effectiveRate)); out(results, 'marginal', pct(r.marginalRate));
+}
+function sgPayCalc(form, results) {
+  const d = read(form);
+  const r = sgPay(d);
+  out(results, 'monthlyNet', sgd2(r.monthlyAfterCpf)); out(results, 'netAnnual', sgd0(r.annual.net));
+  perYear(results, r, sgd2);
+  out(results, 'employerNote', r.cpf.employer ? ` · Your employer adds ${sgd0(r.cpf.employer)} a year to your CPF` : '');
+  payBar(results, [['ret', r.annual.cpf], ['fed', r.annual.tax], ['net', Math.max(0, r.annual.net)]], r.annual.gross);
+}
+function sgTaxCalc(form, results) {
+  const r = sgIncomeTax(read(form));
+  out(results, 'relief', sgd0(r.relief)); out(results, 'chargeable', sgd0(r.chargeable)); out(results, 'total', sgd2(r.total));
+  out(results, 'monthly', sgd2(r.total / 12)); out(results, 'effective', pct(r.effectiveRate)); out(results, 'marginal', pct(r.marginalRate));
+}
+function sgCarCalc(form, results) {
+  const d = read(form);
+  const r = sgCarLoan({ ...d, years: Number(d.years) });
+  out(results, 'payment', sgd2(r.payment)); out(results, 'loan', sgd0(r.loan)); out(results, 'eir', `${r.eir.toFixed(2)}%`);
+  out(results, 'down', sgd0(d.price - r.loan)); out(results, 'interest', sgd0(r.interest)); out(results, 'total', sgd0(r.total));
+}
+
+const HANDLERS = { 'in-pay': inPayCalc, 'in-tax': inTaxCalc, 'za-pay': zaPayCalc, 'za-tax': zaTaxCalc, 'sg-pay': sgPayCalc, 'sg-tax': sgTaxCalc, 'sg-car': sgCarCalc, 'za-car': carCalc(zar2, zar0), 'compound-inr': compoundIntl(inr0, inr0), 'compound-zar': compoundIntl(zar2, zar0), 'compound-sgd': compoundIntl(sgd2, sgd0), student: studentCalc, budget: budgetCalc, challenge: challengeCalc, emergency: emergencyCalc, electricity: electricityCalc, ev: evCalc, socsec: socsecCalc, rmd: rmdCalc, roth: rothCalc, withdrawal: withdrawalCalc, fx: fxCalc, pip: pipCalc, paypal: paypalCalc, ebay: ebayCalc, etsy: etsyCalc, youtube: youtubeCalc, raise: raiseCalc, freelance: freelanceCalc, breakeven: breakEvenCalc, cashflow: cashFlowCalc, amort: amortCalc, afford: affordCalc, 'afford-multiple': affordMultipleCalc, refinance: refinanceCalc, extra: extraCalc, dti: dtiCalc, 'card-interest': cardInterestCalc, inflation: inflationCalc, 'sales-tax': salesTaxCalc, investment: investmentCalc, retireplan: retirePlanCalc, savings: savingsCalc, cd: cdCalc, apy: apyCalc, simple: simpleCalc, roi: roiCalc, cagr: cagrCalc, dividend: dividendCalc, fire: fireCalc, 'ca-sales': caSalesCalc, 'uk-vat': vatCalc(gbp2x), 'au-gst': vatCalc(aud2), 'ca-car': carCalc(cad, cad0), 'au-car': carCalc(aud2, aud00), 'uk-car': carCalc(gbp2x, gbp0x), 'ca-rrsp': rrspCalc, 'ca-tfsa': tfsaCalc, 'au-super': superCalc, 'uk-pension': ukPensionCalc, 'uk-redundancy': redundancyCalc, 'compound-cad': compoundIntl(cad, cad0), 'compound-aud': compoundIntl(aud2, aud00), 'compound-gbp': compoundIntl(gbp2x, gbp0x), 'ca-cgt': caCgtCalc, 'au-cgt': auCgtCalc, 'uk-cgt': ukCgtCalc, 'uk-dividend': ukDivCalc, 'uk-se': ukSeCalc, 'uk-pay': ukPay, 'ie-pay': iePay, 'nz-pay': nzPay, 'ie-mortgage': ieMortgageCalc, 'nz-mortgage': nzMortgageCalc, 'nz-kiwisaver': kiwisaverCalc, 'ie-vat': vatCalc(eur2), 'nz-gst': vatCalc(nzd2), 'ie-car': carCalc(eur2, eur0), 'nz-car': carCalc(nzd2, nzd0), 'compound-eur': compoundIntl(eur2, eur0), 'compound-nzd': compoundIntl(nzd2, nzd0), 'uk-stamp': ukStamp, 'uk-mortgage': ukMortgageCalc, 'au-pay': auPay, 'au-duty': auDuty, 'au-mortgage': auMortgage, 'ca-overtime': caOvertimeCalc, 'ca-mortgage': caMortgage, 'ca-paycheck': caPaycheck, paycheck, bonus, convert, overtime, federal, selfemployment, mortgage: mortgageCalc, autoloan: autoLoanCalc, loan, compound: compoundCalc, card, retirement: retirementCalc, rentbuy };
 
 for (const form of document.querySelectorAll('form.calc')) {
   const results = form.nextElementSibling;
