@@ -15,6 +15,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - run: node scripts/fx.mjs
       - run: npm run build
       - run: node scripts/stats.mjs
         env:
@@ -30,7 +31,7 @@ jobs:
       - run: |
           git config user.name "cashfigure-stats"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/stats.json
+          git add data/stats.json data/fx.json
           git diff --cached --quiet && exit 0
           git commit -m "Daily stats $(date -u +%F)"
           git push

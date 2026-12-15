@@ -4,6 +4,7 @@
 import { INVEST_LINKS } from './invest.js';
 import { BIZ_LINKS, B } from './biz.js';
 import { P } from './tools.js';
+import { L, PAIRS, pairPath } from './life.js';
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -27,10 +28,22 @@ export const CATEGORIES = [
     intl: ['/ca/car-loan-calculator/', P.caCard, '/au/car-loan-calculator/', P.auCard, '/uk/car-finance-calculator/', P.ukCard, '/ie/car-loan-calculator/', '/nz/car-loan-calculator/'],
   },
   {
-    slug: 'investing-and-savings', name: 'Investing & savings calculators', short: 'Investing & savings',
-    intro: 'Compound interest, investment growth, retirement and 401(k) savings, CDs, dividends, financial independence and inflation.',
-    us: [...INVEST_LINKS.map(([, h]) => h), '/401k-calculator/', P.inflation],
+    slug: 'investing-and-savings', name: 'Investing, savings & retirement calculators', short: 'Investing & retirement',
+    intro: 'Compound interest, investment growth, retirement and 401(k) savings, Social Security, Roth IRA, RMDs, how long savings last, financial independence and inflation.',
+    us: [...INVEST_LINKS.map(([, h]) => h), '/401k-calculator/', L.ss, L.roth, L.rmd, L.withdrawal, P.inflation],
     intl: ['/ca/compound-interest-calculator/', '/ca/rrsp-calculator/', '/ca/tfsa-calculator/', P.caInflation, '/au/compound-interest-calculator/', '/au/super-calculator/', P.auInflation, '/uk/compound-interest-calculator/', '/uk/pension-calculator/', P.ukInflation, '/ie/compound-interest-calculator/', '/nz/compound-interest-calculator/', '/nz/kiwisaver-calculator/'],
+  },
+  {
+    slug: 'budget-and-everyday', name: 'Budget & everyday money calculators', short: 'Budget',
+    intro: 'A 50/30/20 budget, the 52-week savings challenge, your emergency fund, what appliances cost to run and whether an electric car saves money.',
+    us: [L.budget, L.challenge, L.emergency, L.electricity, L.ev, '/savings-calculator/'],
+    intl: [],
+  },
+  {
+    slug: 'currency', name: 'Currency converter & exchange rates', short: 'Currency',
+    intro: 'Convert dollars, euros, pounds, pesos, rupees and more at daily exchange rates, and work out forex pip values.',
+    us: [L.fx, L.pip, ...PAIRS.map(([a, b]) => pairPath(a, b))],
+    intl: [],
   },
   {
     slug: 'business', name: 'Business & side hustle calculators', short: 'Business',
@@ -56,7 +69,7 @@ export function buildCategoryPages(byPath, card) {
       lead: c.intro,
       schemaType: 'none',
       crumbs: [[c.name, null]],
-      main: `<section><h2>United States</h2><ul class="cards">${us.map(card).join('')}</ul></section>
+      main: `<section><h2>${c.intl.length ? 'United States' : 'Calculators'}</h2><ul class="cards">${us.map(card).join('')}</ul></section>
 ${intl.map(([name, list]) => `<section><h2>${esc(name)}</h2><ul class="link-grid">${list.map((p) => `<li><a href="${p.path}">${esc(p.h1)}</a></li>`).join('')}</ul></section>`).join('\n')}
 <section><h2>Other categories</h2><ul class="link-grid">${others.map((o) => `<li><a href="${catPath(o)}">${esc(o.name)}</a></li>`).join('')}</ul></section>`,
     };
