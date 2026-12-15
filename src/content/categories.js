@@ -1,0 +1,74 @@
+// Category hub pages (/calculators/<topic>/) and the home page "Most popular" list.
+// Category hubs group the calculators by topic, with links to each country's version, so every calculator
+// is two clicks from the home page and Google sees clear topic clusters.
+import { INVEST_LINKS } from './invest.js';
+import { BIZ_LINKS, B } from './biz.js';
+import { P } from './tools.js';
+
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+export const CATEGORIES = [
+  {
+    slug: 'paycheck-and-tax', name: 'Paycheck & tax calculators', short: 'Paycheck & tax',
+    intro: 'Take-home pay after federal, state and local taxes, hourly and overtime pay, bonuses, self-employment tax and sales tax.',
+    us: ['/paycheck-calculator/', '/hourly-paycheck-calculator/', '/salary-to-hourly-calculator/', '/hourly-to-salary-calculator/', '/overtime-calculator/', '/no-tax-on-overtime-calculator/', '/bonus-tax-calculator/', '/self-employment-tax-calculator/', '/federal-income-tax-calculator/', B.raise, P.sales],
+    intl: ['/ca/paycheck-calculator/', '/ca/sales-tax-calculator/', '/ca/capital-gains-tax-calculator/', '/au/pay-calculator/', '/au/salary-after-tax/', '/au/gst-calculator/', '/au/capital-gains-tax-calculator/', '/uk/take-home-pay-calculator/', '/uk/salary-after-tax/', '/uk/vat-calculator/', '/uk/self-employed-tax-calculator/', '/uk/dividend-tax-calculator/', '/uk/capital-gains-tax-calculator/', '/ie/take-home-pay-calculator/', '/ie/vat-calculator/', '/nz/take-home-pay-calculator/', '/nz/gst-calculator/'],
+  },
+  {
+    slug: 'mortgage-and-home', name: 'Mortgage & home calculators', short: 'Mortgage & home',
+    intro: 'Monthly mortgage payments with property tax, how much house you can afford, amortization schedules, refinancing, paying off early and renting versus buying.',
+    us: ['/mortgage-calculator/', P.afford, P.amort, P.refi, P.payoff, '/rent-vs-buy-calculator/'],
+    intl: ['/ca/mortgage-calculator/', P.caAfford, P.caAmort, '/au/mortgage-calculator/', P.auBorrow, '/au/stamp-duty-calculator/', '/uk/mortgage-calculator/', P.ukAfford, '/uk/stamp-duty-calculator/', '/ie/mortgage-calculator/', '/nz/mortgage-calculator/'],
+  },
+  {
+    slug: 'loans-and-debt', name: 'Loan & debt calculators', short: 'Loans & debt',
+    intro: 'Loan and car payments, credit card interest and payoff time, and the debt-to-income ratio lenders look at.',
+    us: ['/loan-calculator/', '/auto-loan-calculator/', '/credit-card-payoff-calculator/', P.card, P.dti],
+    intl: ['/ca/car-loan-calculator/', P.caCard, '/au/car-loan-calculator/', P.auCard, '/uk/car-finance-calculator/', P.ukCard, '/ie/car-loan-calculator/', '/nz/car-loan-calculator/'],
+  },
+  {
+    slug: 'investing-and-savings', name: 'Investing & savings calculators', short: 'Investing & savings',
+    intro: 'Compound interest, investment growth, retirement and 401(k) savings, CDs, dividends, financial independence and inflation.',
+    us: [...INVEST_LINKS.map(([, h]) => h), '/401k-calculator/', P.inflation],
+    intl: ['/ca/compound-interest-calculator/', '/ca/rrsp-calculator/', '/ca/tfsa-calculator/', P.caInflation, '/au/compound-interest-calculator/', '/au/super-calculator/', P.auInflation, '/uk/compound-interest-calculator/', '/uk/pension-calculator/', P.ukInflation, '/ie/compound-interest-calculator/', '/nz/compound-interest-calculator/', '/nz/kiwisaver-calculator/'],
+  },
+  {
+    slug: 'business', name: 'Business & side hustle calculators', short: 'Business',
+    intro: 'Seller fees on PayPal, eBay and Etsy, YouTube earnings, freelance rates, break-even point, and NPV and IRR for investment decisions.',
+    us: BIZ_LINKS.map(([, h]) => h),
+    intl: ['/uk/redundancy-pay-calculator/'],
+  },
+];
+export const catPath = (c) => `/calculators/${c.slug}/`;
+
+const COUNTRY = [['/ca/', 'Canada'], ['/au/', 'Australia'], ['/uk/', 'United Kingdom'], ['/ie/', 'Ireland'], ['/nz/', 'New Zealand']];
+
+export function buildCategoryPages(byPath, card) {
+  return CATEGORIES.map((c) => {
+    const us = [...new Set(c.us)].map((p) => byPath[p]).filter(Boolean);
+    const intl = COUNTRY.map(([pre, name]) => [name, c.intl.filter((p) => p.startsWith(pre)).map((p) => byPath[p]).filter(Boolean)]).filter(([, l]) => l.length);
+    const others = CATEGORIES.filter((o) => o !== c);
+    return {
+      path: catPath(c),
+      title: `${c.name} – Free Online Tools | CashFigure`,
+      h1: c.name,
+      description: `Free ${c.name.toLowerCase()}: ${c.intro.charAt(0).toLowerCase()}${c.intro.slice(1)}`,
+      lead: c.intro,
+      schemaType: 'none',
+      crumbs: [[c.name, null]],
+      main: `<section><h2>United States</h2><ul class="cards">${us.map(card).join('')}</ul></section>
+${intl.map(([name, list]) => `<section><h2>${esc(name)}</h2><ul class="link-grid">${list.map((p) => `<li><a href="${p.path}">${esc(p.h1)}</a></li>`).join('')}</ul></section>`).join('\n')}
+<section><h2>Other categories</h2><ul class="link-grid">${others.map((o) => `<li><a href="${catPath(o)}">${esc(o.name)}</a></li>`).join('')}</ul></section>`,
+    };
+  });
+}
+
+// Most popular: pages with the most Google clicks, then impressions (from the panel's Search Console data).
+// Until there is enough data, a hand-picked list of the calculators with the biggest search demand fills the gaps.
+const DEFAULT_POPULAR = ['/paycheck-calculator/', '/mortgage-calculator/', P.afford, '/hourly-paycheck-calculator/', P.sales, '/compound-interest-calculator/', P.amort, B.paypal];
+export function popularPages(stats, byPath, n = 8) {
+  const rows = (stats?.google?.topPages || []).map((r) => ({ ...r, path: String(r.page).replace(/^https?:\/\/[^/]+/, '') || '/' }));
+  const ranked = rows.filter((r) => r.path !== '/' && byPath[r.path] && (r.clicks > 0 || r.impressions >= 5))
+    .sort((a, b) => b.clicks - a.clicks || b.impressions - a.impressions).map((r) => r.path);
+  return [...new Set([...ranked, ...DEFAULT_POPULAR])].slice(0, n).map((p) => byPath[p]).filter(Boolean);
+}

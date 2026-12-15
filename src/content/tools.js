@@ -61,7 +61,7 @@ function amortPage({ path, cur, fmt, country, rate, semi, crumbs, region, links 
     path, region,
     title: ca ? 'Mortgage Amortization Calculator Canada – Schedule & Payments' : 'Amortization Calculator – Loan & Mortgage Amortization Schedule',
     h1: ca ? 'Mortgage amortization calculator (Canada)' : 'Amortization Calculator',
-    description: `Free amortization calculator${ca ? ' for Canadian mortgages, with semi-annual compounding' : ''}. See your monthly payment and a full year-by-year and month-by-month schedule. ${fmt.m0(300000)} over ${years} years at ${rate}% costs ${fmt.m2(ex.payment)} a month.`,
+    description: `Free amortization calculator${ca ? ' for Canadian mortgages' : ''} with your monthly payment and a full year-by-year and month-by-month schedule${ca ? ', using semi-annual compounding' : ''}. ${fmt.m0(300000)} over ${years} years at ${rate}% costs ${fmt.m2(ex.payment)} a month.`,
     lead: `Enter a loan amount, rate and term to see how every payment splits between principal and interest, and how fast the balance falls${ca ? '. Canadian fixed-rate mortgages compound twice a year, which this calculator handles' : ''}.`,
     calc: amortForm({ cur, principal: 300000, ratePct: rate, years, semi }),
     body: `<section><h2>Example: ${fmt.m0(300000)} at ${rate}% over ${years} years</h2>
