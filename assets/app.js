@@ -16,7 +16,7 @@ import { calculateAustraliaPay, stampDuty, australiaMortgage } from './australia
 import { AU_FREQUENCIES } from './data/australia.js';
 import { STAMP_DUTY } from './data/australia-housing.js';
 import { calculateUkPay, propertyTax, ukMortgage } from './uk.js';
-import { caSalesTax, caSalesTaxRate, addRemoveTax, carLoan, rrsp, tfsa, superBalance, ukPension, redundancyPay, UK_REDUNDANCY } from './intl.js';
+import { caSalesTax, caSalesTaxRate, addRemoveTax, carLoan, rrsp, tfsa, superBalance, ukPension, redundancyPay, UK_REDUNDANCY, ukCapitalGains, ukDividendTax, ukSelfEmployed, caCapitalGains, auCapitalGains } from './intl.js';
 import { UK_FREQUENCIES, UK_NATIONS, PROPERTY_TAX as UK_PROPERTY_TAX } from './data/uk.js';
 
 const usd = (n) => (n < 0 ? '-' : '') + '$' + Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -569,7 +569,20 @@ function redundancyCalc(form, results) {
   setWarn(results, r.eligible ? '' : 'You need at least 2 full years of continuous service to get statutory redundancy pay. Check your contract for any enhanced scheme.');
 }
 
-const HANDLERS = { investment: investmentCalc, retireplan: retirePlanCalc, savings: savingsCalc, cd: cdCalc, apy: apyCalc, simple: simpleCalc, roi: roiCalc, cagr: cagrCalc, dividend: dividendCalc, fire: fireCalc, 'ca-sales': caSalesCalc, 'uk-vat': vatCalc(gbp2x), 'au-gst': vatCalc(aud2), 'ca-car': carCalc(cad, cad0), 'au-car': carCalc(aud2, aud00), 'uk-car': carCalc(gbp2x, gbp0x), 'ca-rrsp': rrspCalc, 'ca-tfsa': tfsaCalc, 'au-super': superCalc, 'uk-pension': ukPensionCalc, 'uk-redundancy': redundancyCalc, 'uk-pay': ukPay, 'uk-stamp': ukStamp, 'uk-mortgage': ukMortgageCalc, 'au-pay': auPay, 'au-duty': auDuty, 'au-mortgage': auMortgage, 'ca-overtime': caOvertimeCalc, 'ca-mortgage': caMortgage, 'ca-paycheck': caPaycheck, paycheck, bonus, convert, overtime, federal, selfemployment, mortgage: mortgageCalc, autoloan: autoLoanCalc, loan, compound: compoundCalc, card, retirement: retirementCalc, rentbuy };
+const compoundIntl = (fmt, fmt0) => (form, results) => {
+  const d = read(form);
+  const c = compound({ ...d, compounding: Number(d.compounding) });
+  out(results, 'balance', fmt(c.balance)); out(results, 'contributed', fmt(c.contributed)); out(results, 'contributed2', fmt(c.contributed)); out(results, 'interest', fmt(c.interest));
+  scheduleRows(results, c.yearly, (y) => [y.year, fmt0(y.balance), fmt0(y.interest)]);
+};
+const pct1x = (n) => `${n.toFixed(1)}%`;
+function caCgtCalc(form, results) { const r = caCapitalGains(read(form)); out(results, 'tax', cad0(r.tax)); out(results, 'effective', pct1x(r.effectivePct)); out(results, 'taxableGain', cad0(r.taxableGain)); out(results, 'net', cad0(r.net)); }
+function auCgtCalc(form, results) { const r = auCapitalGains(read(form)); out(results, 'tax', aud00(r.tax)); out(results, 'effective', pct1x(r.effectivePct)); out(results, 'netGain', aud00(r.netGain)); out(results, 'net', aud00(r.net)); }
+function ukCgtCalc(form, results) { const r = ukCapitalGains(read(form)); out(results, 'tax', gbp2x(r.tax)); out(results, 'effective', pct1x(r.effectivePct)); out(results, 'taxable', gbp0x(r.taxable)); out(results, 'atBasic', gbp0x(r.atBasic)); out(results, 'atHigher', gbp0x(r.atHigher)); out(results, 'keep', gbp0x(r.net - r.tax)); }
+function ukDivCalc(form, results) { const r = ukDividendTax(read(form)); out(results, 'tax', gbp2x(r.tax)); out(results, 'effective', pct1x(r.effectivePct)); out(results, 'allowance', gbp0x(r.allowance)); out(results, 'pa', gbp0x(r.taxFreeByPa)); out(results, 'basic', gbp0x(r.slice.basic)); out(results, 'higher', gbp0x(r.slice.higher)); out(results, 'additional', gbp0x(r.slice.additional)); out(results, 'net', gbp0x(r.net)); }
+function ukSeCalc(form, results) { const r = ukSelfEmployed(read(form)); out(results, 'net', gbp0x(r.net)); out(results, 'monthly', gbp0x(r.monthly)); out(results, 'setAside', pct1x(r.setAside)); out(results, 'profit', gbp0x(r.profit)); out(results, 'tax', gbp2x(r.tax)); out(results, 'class4', gbp2x(r.class4)); out(results, 'class2', gbp2x(r.class2)); out(results, 'total', gbp2x(r.total)); }
+
+const HANDLERS = { investment: investmentCalc, retireplan: retirePlanCalc, savings: savingsCalc, cd: cdCalc, apy: apyCalc, simple: simpleCalc, roi: roiCalc, cagr: cagrCalc, dividend: dividendCalc, fire: fireCalc, 'ca-sales': caSalesCalc, 'uk-vat': vatCalc(gbp2x), 'au-gst': vatCalc(aud2), 'ca-car': carCalc(cad, cad0), 'au-car': carCalc(aud2, aud00), 'uk-car': carCalc(gbp2x, gbp0x), 'ca-rrsp': rrspCalc, 'ca-tfsa': tfsaCalc, 'au-super': superCalc, 'uk-pension': ukPensionCalc, 'uk-redundancy': redundancyCalc, 'compound-cad': compoundIntl(cad, cad0), 'compound-aud': compoundIntl(aud2, aud00), 'compound-gbp': compoundIntl(gbp2x, gbp0x), 'ca-cgt': caCgtCalc, 'au-cgt': auCgtCalc, 'uk-cgt': ukCgtCalc, 'uk-dividend': ukDivCalc, 'uk-se': ukSeCalc, 'uk-pay': ukPay, 'uk-stamp': ukStamp, 'uk-mortgage': ukMortgageCalc, 'au-pay': auPay, 'au-duty': auDuty, 'au-mortgage': auMortgage, 'ca-overtime': caOvertimeCalc, 'ca-mortgage': caMortgage, 'ca-paycheck': caPaycheck, paycheck, bonus, convert, overtime, federal, selfemployment, mortgage: mortgageCalc, autoloan: autoLoanCalc, loan, compound: compoundCalc, card, retirement: retirementCalc, rentbuy };
 
 for (const form of document.querySelectorAll('form.calc')) {
   const results = form.nextElementSibling;

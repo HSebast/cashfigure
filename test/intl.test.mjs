@@ -26,3 +26,13 @@ test('RRSP refund is close to the marginal rate', () => {
   const r = rrsp({ province: 'alberta', income: 100000, contribution: 1000 });
   assert.ok(Math.abs(r.refund - 305) < 2); // 20.5% federal + 10% Alberta
 });
+
+import { ukCapitalGains, ukDividendTax, ukSelfEmployed, auCapitalGains, caCapitalGains } from '../src/intl.js';
+test('Capital gains, dividends and self-employment', () => {
+  assert.equal(ukCapitalGains({ income: 40000, gain: 20000 }).tax, 10270 * 0.18 + 6730 * 0.24);
+  assert.equal(ukDividendTax({ income: 30000, dividends: 5000 }).tax, 4500 * 0.1075);
+  assert.equal(ukDividendTax({ income: 60000, dividends: 10000 }).tax, 9500 * 0.3575);
+  assert.equal(ukSelfEmployed({ turnover: 40000, expenses: 0 }).class4, (40000 - 12570) * 0.06);
+  assert.equal(auCapitalGains({ income: 90000, gain: 20000 }).tax, 3200); // 10,000 at 30% + 2% Medicare
+  assert.ok(Math.abs(caCapitalGains({ province: 'alberta', income: 150000, gain: 10000 }).tax - 1800) < 1);
+});

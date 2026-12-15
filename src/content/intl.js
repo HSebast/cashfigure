@@ -4,7 +4,10 @@ import { select, num } from '../forms.js';
 import {
   CA_SALES_TAX, RRSP, TFSA_LIMITS, TFSA_YEAR, AU_SUPER, UK_PENSION, UK_REDUNDANCY, VAT_RATES, AU_GST_RATE,
   addRemoveTax, caSalesTax, caSalesTaxRate, carLoan, rrsp, tfsa, tfsaRoom, superBalance, ukPension, redundancyPay,
+  UK_CGT, UK_DIVIDEND, UK_CLASS4, CA_INCLUSION, ukCapitalGains, ukDividendTax, ukSelfEmployed, caCapitalGains, auCapitalGains,
 } from '../intl.js';
+import { compound } from '../finance.js';
+import { compoundForm } from '../forms-money.js';
 import { CA_BASE } from './canada.js';
 import { CA_MORTGAGE_BASE } from './canada-mortgage.js';
 import { AU_PAY, AU_SALARY, AU_MORTGAGE_BASE, AU_DUTY } from './australia.js';
@@ -21,6 +24,14 @@ export const UK_VAT = '/uk/vat-calculator/';
 export const UK_CAR = '/uk/car-finance-calculator/';
 export const UK_PENSION_PATH = '/uk/pension-calculator/';
 export const UK_REDUNDANCY_PATH = '/uk/redundancy-pay-calculator/';
+export const CA_COMPOUND = '/ca/compound-interest-calculator/';
+export const AU_COMPOUND = '/au/compound-interest-calculator/';
+export const UK_COMPOUND = '/uk/compound-interest-calculator/';
+export const CA_CGT = '/ca/capital-gains-tax-calculator/';
+export const AU_CGT = '/au/capital-gains-tax-calculator/';
+export const UK_CGT_PATH = '/uk/capital-gains-tax-calculator/';
+export const UK_DIV = '/uk/dividend-tax-calculator/';
+export const UK_SE = '/uk/self-employed-tax-calculator/';
 
 const money = (sym, loc) => ({
   m0: (n) => sym + Math.round(n).toLocaleString(loc),
@@ -45,9 +56,9 @@ const warn = '  <p class="meta warn" data-out="warn" hidden></p>';
 const check = (name, label, checked = false) => `\n  <label class="check"><input type="checkbox" name="${name}"${checked ? ' checked' : ''}> ${label}</label>`;
 const links = (title, list, self) => `<section><h2>${title}</h2><ul class="link-grid">${list.filter(([, h]) => h !== self).map(([l, h]) => `<li><a href="${h}">${l}</a></li>`).join('')}</ul></section>`;
 
-const CA_LINKS = [['Canada paycheck calculator', CA_BASE], ['Sales tax calculator (GST/HST)', CA_SALES], ['Car loan calculator', CA_CAR], ['RRSP calculator', CA_RRSP], ['TFSA calculator', CA_TFSA], ['Mortgage calculator', CA_MORTGAGE_BASE]];
-const AU_LINKS = [['Pay calculator', AU_PAY], ['GST calculator', AU_GST], ['Car loan calculator', AU_CAR], ['Super calculator', AU_SUPER_PATH], ['Salary after tax', AU_SALARY], ['Stamp duty calculator', AU_DUTY], ['Mortgage calculator', AU_MORTGAGE_BASE]];
-const UK_LINKS = [['Take-home pay calculator', UK_PAY], ['VAT calculator', UK_VAT], ['Car finance calculator', UK_CAR], ['Pension calculator', UK_PENSION_PATH], ['Redundancy pay calculator', UK_REDUNDANCY_PATH], ['Salary after tax', UK_SALARY], ['Stamp Duty calculator', UK_STAMP], ['Mortgage calculator', UK_MORTGAGE_BASE]];
+const CA_LINKS = [['Canada paycheck calculator', CA_BASE], ['Sales tax calculator (GST/HST)', CA_SALES], ['Car loan calculator', CA_CAR], ['RRSP calculator', CA_RRSP], ['TFSA calculator', CA_TFSA], ['Compound interest calculator', CA_COMPOUND], ['Capital gains tax calculator', CA_CGT], ['Mortgage calculator', CA_MORTGAGE_BASE]];
+const AU_LINKS = [['Pay calculator', AU_PAY], ['GST calculator', AU_GST], ['Car loan calculator', AU_CAR], ['Super calculator', AU_SUPER_PATH], ['Compound interest calculator', AU_COMPOUND], ['Capital gains tax calculator', AU_CGT], ['Salary after tax', AU_SALARY], ['Stamp duty calculator', AU_DUTY], ['Mortgage calculator', AU_MORTGAGE_BASE]];
+const UK_LINKS = [['Take-home pay calculator', UK_PAY], ['VAT calculator', UK_VAT], ['Car finance calculator', UK_CAR], ['Pension calculator', UK_PENSION_PATH], ['Redundancy pay calculator', UK_REDUNDANCY_PATH], ['Compound interest calculator', UK_COMPOUND], ['Capital gains tax calculator', UK_CGT_PATH], ['Dividend tax calculator', UK_DIV], ['Self-employed tax calculator', UK_SE], ['Salary after tax', UK_SALARY], ['Stamp Duty calculator', UK_STAMP], ['Mortgage calculator', UK_MORTGAGE_BASE]];
 
 const PROVINCE_OPTIONS = Object.fromEntries(Object.entries(CA_SALES_TAX).map(([k, p]) => [k, p.name]));
 const caRateLabel = (p) => (p.hst ? `${p.hst}% HST` : p.pst ? `${p.gst}% GST + ${p.pst}% ${p.pstName}` : `${p.gst}% GST`);
@@ -170,6 +181,48 @@ export const redundancyForm = () => form('uk-redundancy', [
   breakdown([['Years of service that count (max 20)', 'counted'], ['Weekly pay used (capped at <span data-out="cap"></span>)', 'week2'], ['Tax-free (up to £30,000)', 'taxFree', 'net']]),
   warn,
 ].join('\n'), check('northernIreland', 'I work in Northern Ireland'));
+
+export const caCgtForm = () => form('ca-cgt', [
+  select('province', 'Province or territory', PROVINCE_OPTIONS, 'ontario'),
+  num('income', 'Other income this year (employment)', 75000, { prefix: '$', step: '1000' }),
+  num('gain', 'Capital gain (sale price minus cost and fees)', 20000, { prefix: '$', step: '500' }),
+], [
+  headline('Tax on the gain', 'tax', '<span data-out="effective"></span> of the gain'),
+  breakdown([['Taxable capital gain (50%)', 'taxableGain'], ['You keep after tax', 'net', 'net']]),
+].join('\n'));
+
+export const auCgtForm = () => form('au-cgt', [
+  num('income', 'Taxable income from other sources', 90000, { prefix: '$', step: '1000' }),
+  num('gain', 'Capital gain (sale price minus cost base)', 20000, { prefix: '$', step: '500' }),
+], [
+  headline('Tax on the gain', 'tax', '<span data-out="effective"></span> of the gain'),
+  breakdown([['Net capital gain added to your income', 'netGain'], ['You keep after tax', 'net', 'net']]),
+].join('\n'), check('held12', 'I owned the asset for at least 12 months (50% discount)', true));
+
+export const ukCgtForm = () => form('uk-cgt', [
+  num('income', 'Taxable income (salary, pension, etc.)', 40000, { prefix: '£', step: '1000' }),
+  num('gain', 'Capital gain', 20000, { prefix: '£', step: '500' }),
+  num('losses', 'Capital losses to offset', 0, { prefix: '£', step: '500' }),
+], [
+  headline('Capital Gains Tax to pay', 'tax', '<span data-out="effective"></span> of the gain'),
+  breakdown([['Gain after £3,000 annual exempt amount', 'taxable'], ['Taxed at 18%', 'atBasic'], ['Taxed at 24%', 'atHigher'], ['You keep after tax', 'keep', 'net']]),
+].join('\n'));
+
+export const ukDivForm = () => form('uk-dividend', [
+  num('income', 'Salary and other income (not dividends)', 30000, { prefix: '£', step: '1000', help: 'Company directors often take a salary of £12,570.' }),
+  num('dividends', 'Dividends', 5000, { prefix: '£', step: '500' }),
+], [
+  headline('Dividend tax', 'tax', '<span data-out="effective"></span> of your dividends'),
+  breakdown([['Dividend allowance (0%)', 'allowance'], ['Covered by your personal allowance', 'pa'], ['Basic rate dividends (10.75%)', 'basic'], ['Higher rate dividends (35.75%)', 'higher'], ['Additional rate dividends (39.35%)', 'additional'], ['Dividends after tax', 'net', 'net']]),
+].join('\n'));
+
+export const ukSeForm = () => form('uk-se', [
+  num('turnover', 'Turnover (income from self-employment)', 50000, { prefix: '£', step: '1000' }),
+  num('expenses', 'Allowable expenses', 10000, { prefix: '£', step: '500', help: 'Or the £1,000 trading allowance if your expenses are lower.' }),
+], [
+  headline('Take-home after tax', 'net', '<span data-out="monthly"></span> a month · set aside <span data-out="setAside"></span> of profit'),
+  breakdown([['Profit', 'profit'], ['Income Tax', 'tax'], ['Class 4 National Insurance', 'class4'], ['Voluntary Class 2 NI', 'class2'], ['Total to pay HMRC', 'total', 'net']]),
+].join('\n'), check('scotland', 'I am a Scottish taxpayer') + check('voluntaryClass2', 'Pay voluntary Class 2 NI (£3.65 a week) to protect my State Pension'));
 
 // ---------- pages ----------
 
@@ -465,10 +518,181 @@ ${links('More UK calculators', UK_LINKS, UK_REDUNDANCY_PATH)}`,
   };
 }
 
+function compoundPage({ path, sym, fmt, country, crumbs, linksTitle, linkList, title, h1, extra, faq }) {
+  const ex = compound({ principal: 10000, monthly: 500, ratePct: 7, years: 20 });
+  const rowsHtml = [3, 4, 5, 7, 10].map((r) => tr([`${r}%`, ...[5, 10, 20, 30].map((y) => fmt(compound({ principal: 10000, monthly: 0, ratePct: r, years: y }).balance))])).join('');
+  const monthlyRows = [100, 250, 500, 1000].map((m) => tr([fmt(m), ...[10, 20, 30].map((y) => fmt(compound({ monthly: m, ratePct: 5, years: y }).balance))])).join('');
+  return {
+    path, title, h1,
+    description: `Free compound interest calculator for ${country}. See how savings and investments grow with monthly deposits. ${fmt(10000)} plus ${fmt(500)} a month at 7% grows to about ${fmt(ex.balance)} in 20 years.`,
+    lead: 'See how your savings grow when interest earns interest. Add a starting amount, monthly deposits and a rate.',
+    calc: compoundForm({ sym, calc: `compound-${sym === '£' ? 'gbp' : country === 'Canada' ? 'cad' : 'aud'}` }),
+    body: `<section><h2>What ${fmt(10000)} grows to</h2>${table(['Rate', '5 years', '10 years', '20 years', '30 years'], rowsHtml)}
+<p class="note">One-off deposit, interest compounded monthly.</p></section>
+<section><h2>Monthly saving at 5%</h2>${table(['Each month', '10 years', '20 years', '30 years'], monthlyRows)}</section>
+${extra}
+<section><h2>Compound interest formula</h2><p>A = P × (1 + r/n)<sup>n×t</sup>, where P is the starting amount, r the yearly rate, n the number of times interest is added each year and t the years. With regular deposits, each deposit grows the same way from the date it is made.</p></section>
+${links(linksTitle, linkList, path)}`,
+    faq: [
+      { q: 'What is compound interest?', a: 'Interest calculated on your deposit plus the interest it has already earned. Over long periods it grows much faster than simple interest, which is paid only on the original amount.' },
+      { q: 'How long does it take to double my money?', a: 'Divide 72 by the yearly rate (the rule of 72). At 4% it takes about 18 years, at 6% about 12 years and at 8% about 9 years.' },
+      ...faq,
+    ],
+    crumbs,
+  };
+}
+
+function caCompoundPage() {
+  return compoundPage({ path: CA_COMPOUND, sym: '$', fmt: CAD.m0, country: 'Canada', title: 'Compound Interest Calculator Canada – Savings, GIC & TFSA Growth', h1: 'Compound interest calculator (Canada)',
+    crumbs: [['Canada', CA_BASE], ['Compound interest calculator', null]], linksTitle: 'More Canadian calculators', linkList: CA_LINKS,
+    extra: `<section><h2>Where Canadians earn compound interest</h2><p>High-interest savings accounts and GICs at banks and credit unions are covered by CDIC (or provincial deposit insurance) up to $100,000 per category. Interest is taxed as income unless you hold it in a <a href="${CA_TFSA}">TFSA</a> or <a href="${CA_RRSP}">RRSP</a>, where it compounds tax-free or tax-deferred.</p></section>`,
+    faq: [{ q: 'Is compound interest taxed in Canada?', a: 'Interest earned outside a registered account is fully taxable every year, even if it stays in the account (GIC interest is reported yearly). Inside a TFSA it is tax-free; inside an RRSP it is taxed only when you withdraw.' }] });
+}
+function auCompoundPage() {
+  return compoundPage({ path: AU_COMPOUND, sym: '$', fmt: AUD.m0, country: 'Australia', title: 'Compound Interest Calculator Australia – Savings & Term Deposits', h1: 'Compound interest calculator (Australia)',
+    crumbs: [['Australia', AU_PAY], ['Compound interest calculator', null]], linksTitle: 'More Australian calculators', linkList: AU_LINKS,
+    extra: `<section><h2>Where Australians earn compound interest</h2><p>High-interest savings accounts and term deposits with banks are protected by the Financial Claims Scheme up to $250,000 per person per bank. Interest is added to your taxable income each year. Super compounds at a lower 15% tax rate; see the <a href="${AU_SUPER_PATH}">super calculator</a>.</p></section>`,
+    faq: [{ q: 'Is interest taxed in Australia?', a: 'Yes. Interest from savings accounts and term deposits is part of your assessable income and taxed at your marginal rate, plus the Medicare levy.' }] });
+}
+function ukCompoundPage() {
+  return compoundPage({ path: UK_COMPOUND, sym: '£', fmt: GBP.m0, country: 'the UK', title: 'Compound Interest Calculator UK – Savings & ISA Growth', h1: 'Compound interest calculator (UK)',
+    crumbs: [['United Kingdom', UK_PAY], ['Compound interest calculator', null]], linksTitle: 'More UK calculators', linkList: UK_LINKS,
+    extra: `<section><h2>Where UK savers earn compound interest</h2><p>Savings accounts and cash ISAs are protected by the FSCS up to £85,000 per person per bank. You can save £20,000 a year into ISAs, where interest and investment growth are tax-free. Outside an ISA, the Personal Savings Allowance covers £1,000 of interest for basic-rate taxpayers and £500 for higher-rate taxpayers.</p></section>`,
+    faq: [{ q: 'Do I pay tax on savings interest in the UK?', a: 'Only above your Personal Savings Allowance: £1,000 a year for basic-rate taxpayers, £500 for higher-rate and nothing for additional-rate taxpayers. Interest in an ISA is always tax-free.' }] });
+}
+
+function caCgtPage() {
+  const ex = caCapitalGains({});
+  const provRows = ['ontario', 'british-columbia', 'alberta', 'quebec', 'manitoba', 'nova-scotia'].map((province) => tr([CA_SALES_TAX[province].name, ...[50000, 100000, 200000].map((income) => CAD.m0(caCapitalGains({ province, income, gain: 10000 }).tax))])).join('');
+  return {
+    path: CA_CGT,
+    title: 'Capital Gains Tax Calculator Canada 2027 – By Province',
+    h1: 'Capital gains tax calculator (Canada)',
+    description: `Free Canadian capital gains tax calculator for 2027. Half of your gain is taxable at your federal and provincial rate. A $20,000 gain on a $75,000 Ontario income costs about ${CAD.m0(ex.tax)} in tax.`,
+    lead: 'Work out the tax on a capital gain from shares, ETFs, crypto or a property that is not your home, in any province or territory.',
+    calc: caCgtForm(),
+    body: `<section><h2>Tax on a $10,000 capital gain by province</h2>${table(['Province', 'Income $50,000', 'Income $100,000', 'Income $200,000'], provRows)}
+<p class="note">Federal and provincial tax on $5,000 of taxable gain (50% inclusion), on top of employment income.</p></section>
+<section><h2>How capital gains are taxed in Canada</h2><ol class="steps">
+<li><b>Capital gain</b> = sale price − adjusted cost base − selling costs.</li>
+<li><b>Taxable capital gain</b> = 50% of the gain. It is added to your other income for the year.</li>
+<li>It is taxed at your <b>marginal federal and provincial rate</b>. Capital losses can offset gains this year, three years back or any year in the future.</li>
+<li>Gains inside a <a href="${CA_TFSA}">TFSA</a> are tax-free, and the sale of your principal residence is usually exempt.</li></ol></section>
+${links('More Canadian calculators', CA_LINKS, CA_CGT)}`,
+    faq: [
+      { q: 'What is the capital gains inclusion rate in Canada?', a: `${CA_INCLUSION * 100}%. The government cancelled the proposed increase to two-thirds in March 2025, so half of every capital gain is taxable.` },
+      { q: 'Do I pay capital gains tax when I sell my home?', a: 'Usually not. The principal residence exemption covers your home for each year it was your principal residence. You must still report the sale on Schedule 3 of your return.' },
+      { q: 'Are crypto gains taxed as capital gains?', a: 'Usually yes, when you sell or trade crypto as an investment. If you trade often as a business, the CRA may treat the profit as business income, which is fully taxable.' },
+    ],
+    crumbs: [['Canada', CA_BASE], ['Capital gains tax calculator', null]],
+  };
+}
+
+function auCgtPage() {
+  const ex = auCapitalGains({});
+  const incRows = [45000, 90000, 135000, 190000, 250000].map((income) => tr([AUD.m0(income), AUD.m0(auCapitalGains({ income, gain: 20000 }).tax), AUD.m0(auCapitalGains({ income, gain: 20000, held12: false }).tax)])).join('');
+  return {
+    path: AU_CGT,
+    title: 'Capital Gains Tax Calculator Australia 2026–27 – With 50% Discount',
+    h1: 'Capital gains tax calculator (Australia)',
+    description: `Free Australian CGT calculator for 2026–27 with the 50% discount. A $20,000 gain held over 12 months on a $90,000 income costs about ${AUD.m0(ex.tax)} in tax and Medicare levy.`,
+    lead: 'Work out the capital gains tax on shares, crypto or an investment property, with or without the 50% CGT discount.',
+    calc: auCgtForm(),
+    body: `<section><h2>Tax on a $20,000 capital gain (2026–27)</h2>${table(['Other taxable income', 'Held 12 months or more', 'Held less than 12 months'], incRows)}
+<p class="note">Resident individual rates, low income tax offset and 2% Medicare levy.</p></section>
+<section><h2>How CGT works in Australia</h2><ol class="steps">
+<li><b>Capital gain</b> = what you sold it for − its cost base (purchase price plus costs like stamp duty and brokerage).</li>
+<li>Subtract any <b>capital losses</b>. If you held the asset for at least 12 months, halve what is left (<b>50% discount</b>).</li>
+<li>The net capital gain is added to your taxable income and taxed at your <b>marginal rate plus the Medicare levy</b>.</li>
+<li>Your main residence is usually exempt. Super funds get a one-third discount instead of a half.</li></ol></section>
+${links('More Australian calculators', AU_LINKS, AU_CGT)}`,
+    faq: [
+      { q: 'What is the CGT discount?', a: 'Australian resident individuals and trusts who hold an asset for at least 12 months pay tax on only 50% of the gain. Companies get no discount and super funds get 33⅓%.' },
+      { q: 'Is there a CGT rate in Australia?', a: 'No separate rate. Your net capital gain is added to your income and taxed at your marginal rate, from 0% to 45% plus the 2% Medicare levy.' },
+      { q: 'Do I pay CGT when I sell my home?', a: 'Not if it was your main residence for the whole time you owned it. Partial exemptions apply if you rented it out or used it to earn income.' },
+    ],
+    crumbs: [['Australia', AU_PAY], ['Capital gains tax calculator', null]],
+  };
+}
+
+function ukCgtPage() {
+  const ex = ukCapitalGains({});
+  const incRows = [20000, 40000, 50270, 80000, 130000].map((income) => tr([GBP.m0(income), ...[10000, 50000, 100000].map((gain) => GBP.m0(ukCapitalGains({ income, gain }).tax))])).join('');
+  return {
+    path: UK_CGT_PATH,
+    title: 'Capital Gains Tax Calculator UK 2026/27 – 18% and 24% Rates',
+    h1: 'Capital Gains Tax calculator',
+    description: `Free UK Capital Gains Tax calculator for 2026/27. £${UK_CGT.exempt.toLocaleString('en-GB')} tax-free, then 18% or 24% depending on your income. A £20,000 gain on a £40,000 salary costs ${GBP.m0(ex.tax)}.`,
+    lead: 'Work out the Capital Gains Tax on shares, funds, crypto or a second property, using the 2026/27 rates and annual exempt amount.',
+    calc: ukCgtForm(),
+    body: `<section><h2>Capital Gains Tax by income and gain (2026/27)</h2>${table(['Taxable income', 'Gain £10,000', 'Gain £50,000', 'Gain £100,000'], incRows)}</section>
+<section><h2>How CGT is worked out</h2><ol class="steps">
+<li>Take your gains for the tax year and subtract allowable losses.</li>
+<li>Subtract the <b>£${UK_CGT.exempt.toLocaleString('en-GB')} annual exempt amount</b>.</li>
+<li>Any part that fits in your unused basic rate band (up to ${GBP.m0(50270)} of total income) is taxed at <b>18%</b>; the rest at <b>24%</b>. The same rates apply to residential property and other assets, and in Scotland.</li>
+<li>Gains in an ISA or pension and on your main home are tax-free.</li></ol></section>
+${links('More UK calculators', UK_LINKS, UK_CGT_PATH)}`,
+    faq: [
+      { q: 'What are the Capital Gains Tax rates for 2026/27?', a: '18% for gains within the basic rate band and 24% above it. Business Asset Disposal Relief rose to 18% from 6 April 2026.' },
+      { q: 'How much can I gain tax-free?', a: `£${UK_CGT.exempt.toLocaleString('en-GB')} a year (the annual exempt amount). It cannot be carried forward.` },
+      { q: 'When do I pay CGT on property?', a: 'For UK residential property you must report and pay within 60 days of completion using the HMRC property account. Other gains are reported on your Self Assessment return by 31 January after the tax year.' },
+    ],
+    crumbs: [['United Kingdom', UK_PAY], ['Capital Gains Tax calculator', null]],
+  };
+}
+
+function ukDivPage() {
+  const dirRows = [10000, 20000, 30000, 40000, 50000].map((d) => { const r = ukDividendTax({ income: 12570, dividends: d }); return tr([GBP.m0(d), GBP.m0(r.tax), `<b>${GBP.m0(12570 + r.net)}</b>`]); }).join('');
+  const ex = ukDividendTax({});
+  return {
+    path: UK_DIV,
+    title: 'Dividend Tax Calculator UK 2026/27 – New 10.75% and 35.75% Rates',
+    h1: 'Dividend tax calculator',
+    description: `Free UK dividend tax calculator for 2026/27 with the new 10.75% and 35.75% rates and £500 allowance. £5,000 of dividends on a £30,000 salary costs ${GBP.m2(ex.tax)}.`,
+    lead: 'Work out the tax on your dividends from shares or your own limited company, with the higher dividend rates that started on 6 April 2026.',
+    calc: ukDivForm(),
+    body: `<section><h2>Company director: £12,570 salary plus dividends</h2>${table(['Dividends', 'Dividend tax', 'Total take-home'], dirRows)}
+<p class="note">A salary at the personal allowance pays no income tax. Corporation Tax is paid by the company before dividends.</p></section>
+<section><h2>Dividend tax rates 2026/27</h2>${table(['Band', 'Dividend rate'], [tr(['Dividend allowance (first £500)', '0%']), tr(['Basic rate', `${(UK_DIVIDEND.basic * 100).toFixed(2)}%`]), tr(['Higher rate', `${(UK_DIVIDEND.higher * 100).toFixed(2)}%`]), tr(['Additional rate', `${(UK_DIVIDEND.additional * 100).toFixed(2)}%`])].join(''))}
+<p class="note">Dividends are taxed on top of your other income, using the UK bands also for Scottish taxpayers.</p></section>
+${links('More UK calculators', UK_LINKS, UK_DIV)}`,
+    faq: [
+      { q: 'What changed for dividend tax in April 2026?', a: 'The basic and higher dividend rates each went up by 2 percentage points, to 10.75% and 35.75%. The additional rate stayed at 39.35% and the dividend allowance stayed at £500.' },
+      { q: 'Do dividends use up my personal allowance?', a: 'Yes. Any personal allowance your salary does not use covers dividends first, then the £500 allowance applies, then the dividend rates.' },
+      { q: 'Do I pay National Insurance on dividends?', a: 'No. That is why many company directors take a small salary and the rest as dividends.' },
+    ],
+    crumbs: [['United Kingdom', UK_PAY], ['Dividend tax calculator', null]],
+  };
+}
+
+function ukSePage() {
+  const profitRows = [15000, 25000, 35000, 50000, 75000, 100000].map((p) => { const r = ukSelfEmployed({ turnover: p, expenses: 0 }); return tr([GBP.m0(p), GBP.m0(r.tax), GBP.m0(r.class4), `<b>${GBP.m0(r.net)}</b>`, `${r.setAside.toFixed(1)}%`]); }).join('');
+  const ex = ukSelfEmployed({});
+  return {
+    path: UK_SE,
+    title: 'Self-Employed Tax Calculator UK 2026/27 – Income Tax & NI',
+    h1: 'Self-employed tax calculator',
+    description: `Free UK self-employed tax calculator for 2026/27. See Income Tax and Class 4 National Insurance on your profit and how much to set aside. £40,000 profit: ${GBP.m0(ex.total)} tax, ${GBP.m0(ex.net)} take-home.`,
+    lead: 'Work out the Income Tax and National Insurance on your sole trader profit for 2026/27, and how much to put aside for your Self Assessment bill.',
+    calc: ukSeForm(),
+    body: `<section><h2>Tax on self-employed profit (2026/27)</h2>${table(['Profit', 'Income Tax', 'Class 4 NI', 'Take-home', 'Set aside'], profitRows)}
+<p class="note">England, Wales and Northern Ireland rates, standard personal allowance, no other income.</p></section>
+<section><h2>National Insurance for the self-employed</h2><p>Class 4 NI is <b>${UK_CLASS4.main * 100}%</b> on profits between ${GBP.m0(UK_CLASS4.lower)} and ${GBP.m0(UK_CLASS4.upper)} and <b>${UK_CLASS4.upper2 * 100}%</b> above. Class 2 is no longer compulsory: with profits over £7,105 you get National Insurance credits automatically; below that you can pay £3.65 a week voluntarily to protect your State Pension.</p></section>
+<section><h2>Paying your tax</h2><p>You pay through Self Assessment by 31 January after the tax year. If your bill is over £1,000 you also make two <b>payments on account</b> towards next year, on 31 January and 31 July, each half of this year’s bill. Your first year can therefore need up to 150% of the bill.</p></section>
+${links('More UK calculators', UK_LINKS, UK_SE)}`,
+    faq: [
+      { q: 'How much tax do I pay when self-employed?', a: `Income Tax at 20%, 40% or 45% on profit above the £12,570 personal allowance, plus Class 4 NI. On £40,000 profit that is ${GBP.m0(ex.tax)} Income Tax and ${GBP.m0(ex.class4)} NI.` },
+      { q: 'How much should I save for tax?', a: 'Setting aside 20% to 30% of your profit usually covers it for basic-rate taxpayers. Remember payments on account in your first years.' },
+      { q: 'What is the trading allowance?', a: 'You can earn £1,000 a year from self-employment tax-free without registering. If your income is higher, you can deduct £1,000 instead of your real expenses.' },
+    ],
+    crumbs: [['United Kingdom', UK_PAY], ['Self-employed tax calculator', null]],
+  };
+}
+
 export function buildIntlPages() {
   return {
-    ca: [caSalesPage(), caCarPage(), rrspPage(), tfsaPage()].map((p) => ({ ...p, region: 'ca', group: 'ca' })),
-    au: [auGstPage(), auCarPage(), superPage()].map((p) => ({ ...p, region: 'au', group: 'au' })),
-    uk: [ukVatPage(), ukCarPage(), ukPensionPage(), redundancyPage()].map((p) => ({ ...p, region: 'uk', group: 'uk' })),
+    ca: [caSalesPage(), caCarPage(), rrspPage(), tfsaPage(), caCompoundPage(), caCgtPage()].map((p) => ({ ...p, region: 'ca', group: 'ca' })),
+    au: [auGstPage(), auCarPage(), superPage(), auCompoundPage(), auCgtPage()].map((p) => ({ ...p, region: 'au', group: 'au' })),
+    uk: [ukVatPage(), ukCarPage(), ukPensionPage(), redundancyPage(), ukCompoundPage(), ukCgtPage(), ukDivPage(), ukSePage()].map((p) => ({ ...p, region: 'uk', group: 'uk' })),
   };
 }
