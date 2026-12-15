@@ -2826,5 +2826,42 @@
    "checked": "2026-12-14"
   }
  },
- "visits": {}
+ "visits": {},
+ "suggested": {
+  "/apy-calculator/": "2026-12-14",
+  "/cagr-calculator/": "2026-12-14",
+  "/cd-calculator/": "2026-12-14",
+  "/dividend-calculator/": "2026-12-14",
+  "/fire-calculator/": "2026-12-14",
+  "/investment-calculator/": "2026-12-14",
+  "/retirement-calculator/": "2026-12-14",
+  "/roi-calculator/": "2026-12-14",
+  "/savings-calculator/": "2026-12-14",
+  "/simple-interest-calculator/": "2026-12-14",
+  "/mortgage-calculator/california/": "2026-12-15",
+  "/mortgage-calculator/texas/": "2026-12-15",
+  "/mortgage-calculator/florida/": "2026-12-15",
+  "/hourly-paycheck-calculator/california/": "2026-12-15",
+  "/overtime-calculator/california/": "2026-12-15",
+  "/bonus-tax-calculator/california/": "2026-12-15",
+  "/mortgage-calculator/georgia/": "2026-12-15",
+  "/hourly-paycheck-calculator/georgia/": "2026-12-15",
+  "/mortgage-calculator/ohio/": "2026-12-15",
+  "/mortgage-calculator/arizona/": "2026-12-15"
+ },
+ "submit": {
+  "date": "2026-12-15",
+  "pages": [
+   "/mortgage-calculator/california/",
+   "/mortgage-calculator/texas/",
+   "/mortgage-calculator/florida/",
+   "/hourly-paycheck-calculator/california/",
+   "/overtime-calculator/california/",
+   "/bonus-tax-calculator/california/",
+   "/mortgage-calculator/georgia/",
+   "/hourly-paycheck-calculator/georgia/",
+   "/mortgage-calculator/ohio/",
+   "/mortgage-calculator/arizona/"
+  ]
+ }
 }

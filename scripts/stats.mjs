@@ -25,7 +25,7 @@ export const today = (d = new Date()) => new Date(d.getTime() - 3 * 3600e3).toIS
 const daysAgo = (n) => today(new Date(Date.now() - n * 86400e3));
 
 export function emptyStats() {
-  return { updated: null, calculators: {}, google: { days: {}, topPages: [], topQueries: [], site: null }, index: {}, visits: {} };
+  return { updated: null, calculators: {}, google: { days: {}, topPages: [], topQueries: [], site: null }, index: {}, visits: {}, submit: { date: null, pages: [] }, suggested: {} };
 }
 
 export function loadStats() {
@@ -137,6 +137,26 @@ async function cloudflare(stats) {
   console.log(`Cloudflare Web Analytics: ${rows.length} days`);
 }
 
+export // Biggest US states first, so the first pages submitted are the ones with the most searches.
+const BIG = ['california', 'texas', 'florida', 'new-york', 'pennsylvania', 'illinois', 'ohio', 'georgia', 'north-carolina', 'michigan', 'new-jersey', 'virginia', 'washington', 'arizona', 'tennessee', 'massachusetts', 'indiana', 'maryland', 'missouri', 'colorado'];
+const rankBig = (p) => { const i = BIG.findIndex((s) => p.includes(`/${s}/`)); return i < 0 ? BIG.length : i; };
+
+// The 10 pages to request indexing for today: not indexed yet, never suggested in the last 14 days
+// (Seba requests them by hand, and Google takes days to reflect it), hubs first, then big states.
+export function pickToSubmit(stats, sitemapPaths, day = today()) {
+  if (stats.submit?.date === day && stats.submit.pages.length) return stats.submit;
+  const since = today(new Date(new Date(day + 'T12:00:00Z').getTime() - 14 * 86400e3));
+  for (const [p, d] of Object.entries(stats.suggested)) if (d < since) delete stats.suggested[p];
+  const impr = Object.fromEntries((stats.google.topPages || []).map((r) => [r.page, r.impressions]));
+  const depth = (p) => p.split('/').filter(Boolean).length;
+  const pages = sitemapPaths.filter((p) => stats.index[p] && !stats.index[p].indexed && !stats.suggested[p])
+    .sort((a, b) => depth(a) - depth(b) || (impr[b] || 0) - (impr[a] || 0) || rankBig(a) - rankBig(b) || a.localeCompare(b))
+    .slice(0, 10);
+  for (const p of pages) stats.suggested[p] = day;
+  stats.submit = { date: day, pages };
+  return stats.submit;
+}
+
 export async function main() {
   const stats = loadStats();
   const dist = new URL('dist/', ROOT);
@@ -154,6 +174,7 @@ export async function main() {
   } else console.log('Search Console: no Google credentials set, skipped');
   try { await cloudflare(stats); } catch (e) { console.log(`::warning::Cloudflare: ${e.message}`); }
 
+  if (Object.keys(stats.index).length) pickToSubmit(stats, sitemapPaths);
   stats.updated = new Date().toISOString();
   mkdirSync(new URL('data/', ROOT), { recursive: true });
   writeFileSync(FILE, JSON.stringify(stats, null, 1) + '\n');

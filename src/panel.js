@@ -58,11 +58,9 @@ export function renderPanel(stats, { calculatorsToday, sitemapPaths, today }) {
   const idx = stats.index || {};
   const known = sitemapPaths.filter((p) => idx[p]);
   const indexed = known.filter((p) => idx[p].indexed);
-  const depth = (p) => p.split('/').filter(Boolean).length;
-  const impr = Object.fromEntries((g.topPages || []).map((r) => [r.page, r.impressions]));
-  // Pages to submit by hand: not indexed yet, hubs first (they link to the rest), then the ones Google already shows.
-  const toSubmit = known.filter((p) => !idx[p].indexed)
-    .sort((a, b) => depth(a) - depth(b) || (impr[b] || 0) - (impr[a] || 0) || a.localeCompare(b)).slice(0, 10);
+  // Chosen once a day by scripts/stats.mjs, which skips pages already listed in the last 14 days.
+  const toSubmit = (stats.submit?.pages || []).filter((p) => !idx[p]?.indexed);
+  const submitDay = stats.submit?.date ? ddmm(stats.submit.date) : '';
 
   const tiles = [
     tile('Calculadoras en la web', num(calculatorsToday), `hoy (${ddmm(today)})`),
@@ -96,9 +94,9 @@ export function renderPanel(stats, { calculatorsToday, sitemapPaths, today }) {
 <div class="pcard"><h3>Veces que Google te mostró, por día</h3>${barChart(impressions, 'impresiones')}</div>
 ${hasVisits ? `<div class="pcard"><h3>Visitas totales por día</h3>${barChart(visitDays.slice(-30).map((d) => ({ label: ddmm(d), value: stats.visits[d] })), 'visitas')}</div>` : ''}
 </div>
-<h2>Pedir indexación hoy</h2>
-<p>Páginas que Google todavía no indexó. Pegá cada una en la barra de arriba de Search Console y pulsá «Solicitar indexación» (unas 10 por día).</p>
-${known.length ? (toSubmit.length ? `<ol>${toSubmit.map((p) => `<li><code>https://cashfigure.com${esc(p)}</code> <span class="psmall">${esc(idx[p].state)}</span></li>`).join('')}</ol>` : '<p><b>Todas las páginas están indexadas.</b> Ya no hace falta pedir nada.</p>') : '<p class="psmall">Aparecerá cuando esté conectado Search Console.</p>'}
+<h2>Pedir indexación hoy${submitDay ? ` (${submitDay})` : ''}</h2>
+<p>Páginas que Google todavía no indexó y que no aparecieron en esta lista en los últimos 14 días. Pegá cada una en la barra de arriba de Search Console y pulsá «Solicitar indexación».</p>
+${known.length ? (toSubmit.length ? `<ol>${toSubmit.map((p) => `<li><code>https://cashfigure.com${esc(p)}</code> <span class="psmall">${esc(idx[p]?.state || '')}</span></li>`).join('')}</ol>` : indexed.length === sitemapPaths.length ? '<p><b>Todas las páginas están indexadas.</b> Ya no hace falta pedir nada.</p>' : '<p>Nada nuevo para pedir hoy: las páginas que faltan ya las pediste en los últimos 14 días. Google tarda unos días.</p>') : '<p class="psmall">Aparecerá cuando esté conectado Search Console.</p>'}
 <h2>Páginas que más visitas traen de Google (28 días)</h2>
 ${table((g.topPages || []).slice(0, 25), ['Página', 'Visitas', 'Impresiones', 'CTR %', 'Posición'], [(r) => link(r.page), (r) => num(r.clicks), (r) => num(r.impressions), (r) => r.ctr, (r) => r.position])}
 <h2>Búsquedas con las que te encuentran (28 días)</h2>
