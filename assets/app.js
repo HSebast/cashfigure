@@ -16,6 +16,7 @@ import { calculateAustraliaPay, stampDuty, australiaMortgage } from './australia
 import { AU_FREQUENCIES } from './data/australia.js';
 import { STAMP_DUTY } from './data/australia-housing.js';
 import { calculateUkPay, propertyTax, ukMortgage } from './uk.js';
+import { caSalesTax, caSalesTaxRate, addRemoveTax, carLoan, rrsp, tfsa, superBalance, ukPension, redundancyPay, UK_REDUNDANCY } from './intl.js';
 import { UK_FREQUENCIES, UK_NATIONS, PROPERTY_TAX as UK_PROPERTY_TAX } from './data/uk.js';
 
 const usd = (n) => (n < 0 ? '-' : '') + '$' + Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -500,7 +501,75 @@ function fireCalc(form, results) {
   out(results, 'fat', usd0(fire({ ...d, expenses: d.expenses * 1.5 }).target));
 }
 
-const HANDLERS = { investment: investmentCalc, retireplan: retirePlanCalc, savings: savingsCalc, cd: cdCalc, apy: apyCalc, simple: simpleCalc, roi: roiCalc, cagr: cagrCalc, dividend: dividendCalc, fire: fireCalc, 'uk-pay': ukPay, 'uk-stamp': ukStamp, 'uk-mortgage': ukMortgageCalc, 'au-pay': auPay, 'au-duty': auDuty, 'au-mortgage': auMortgage, 'ca-overtime': caOvertimeCalc, 'ca-mortgage': caMortgage, 'ca-paycheck': caPaycheck, paycheck, bonus, convert, overtime, federal, selfemployment, mortgage: mortgageCalc, autoloan: autoLoanCalc, loan, compound: compoundCalc, card, retirement: retirementCalc, rentbuy };
+// ---------- Canada, Australia and UK tools ----------
+const money2 = (sym, loc) => (n) => (n < 0 ? '-' : '') + sym + Math.abs(n).toLocaleString(loc, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const money0 = (sym, loc) => (n) => sym + Math.round(n).toLocaleString(loc);
+const cad = money2('$', 'en-CA'), cad0 = money0('$', 'en-CA'), aud2 = money2('$', 'en-AU'), aud00 = money0('$', 'en-AU'), gbp2x = money2('£', 'en-GB'), gbp0x = money0('£', 'en-GB');
+function setWarn(results, text) { const w = results.querySelector('[data-out="warn"]'); if (!w) return; w.hidden = !text; w.textContent = text || ''; }
+function caSalesCalc(form, results) {
+  const d = read(form);
+  const r = caSalesTax(d);
+  out(results, 'grossLabel', d.mode === 'add' ? 'Total with tax' : 'Price before tax');
+  out(results, 'headline', cad(d.mode === 'add' ? r.gross : r.net));
+  out(results, 'rate', `${r.rate}%`);
+  out(results, 'net', cad(r.net)); out(results, 'tax', cad(r.tax)); out(results, 'gross', cad(r.gross));
+  out(results, 'gstLabel', r.hst ? `HST (${r.rate}%)` : 'GST (5%)'); out(results, 'gst', cad(r.gst));
+  out(results, 'pstLabel', r.pstName || 'Provincial tax'); out(results, 'pst', r.hst ? 'Included in HST' : cad(r.pst));
+}
+const vatCalc = (fmt) => (form, results) => {
+  const d = read(form);
+  const r = addRemoveTax(d.amount, Number(d.rate), d.mode);
+  out(results, 'grossLabel', d.mode === 'add' ? 'Total including tax' : 'Amount excluding tax');
+  out(results, 'headline', fmt(d.mode === 'add' ? r.gross : r.net));
+  out(results, 'net', fmt(r.net)); out(results, 'tax', fmt(r.tax)); out(results, 'gross', fmt(r.gross));
+};
+const carCalc = (fmt, fmt0) => (form, results) => {
+  const d = read(form);
+  const taxPct = d.province ? caSalesTaxRate(d.province) : 0;
+  const r = carLoan({ ...d, months: Number(d.months), taxPct });
+  out(results, 'payment', fmt(r.payment)); out(results, 'loan', fmt0(r.loan));
+  out(results, 'tax', fmt(r.tax)); out(results, 'taxRate', `${taxPct}%`); out(results, 'balloon', fmt0(r.balloon));
+  out(results, 'totalInterest', fmt(r.totalInterest)); out(results, 'totalCost', fmt0(r.totalCost));
+};
+function rrspCalc(form, results) {
+  const d = read(form);
+  const r = rrsp(d);
+  out(results, 'refund', cad0(r.refund)); out(results, 'refundPct', `${r.refundPct.toFixed(0)}%`); out(results, 'marginal', `${r.marginalPct.toFixed(1)}%`);
+  out(results, 'limit', cad0(r.limit)); out(results, 'balance', cad0(r.balance)); out(results, 'contributed', cad0(r.contributed));
+  setWarn(results, r.over > 0 ? `Your contribution is ${cad0(r.over)} above 18% of this income. Check your unused room from past years on your Notice of Assessment.` : '');
+  scheduleRows(results, r.yearly, (y) => [y.year, cad0(y.balance), cad0(y.contributed)]);
+}
+function tfsaCalc(form, results) {
+  const d = read(form);
+  const r = tfsa(d);
+  out(results, 'room', cad0(r.room)); out(results, 'start', String(r.start)); out(results, 'total', cad0(r.total));
+  out(results, 'balance', cad0(r.balance)); out(results, 'contributed', cad0(r.contributed)); out(results, 'growth', cad0(r.growth));
+  setWarn(results, r.over > 0 ? `You may have over-contributed by ${cad0(r.over)}. The CRA charges 1% a month on the excess.` : '');
+  scheduleRows(results, r.yearly, (y) => [y.year, cad0(y.balance), cad0(y.contributed)]);
+}
+function superCalc(form, results) {
+  const r = superBalance(read(form));
+  out(results, 'today', aud00(r.today)); out(results, 'balance', aud00(r.balance));
+  out(results, 'concessional', aud00(r.concessional)); out(results, 'drawdown', aud00(r.drawdown)); out(results, 'years', String(r.years));
+  setWarn(results, r.overCap > 0 ? `Your before-tax contributions are ${aud00(r.overCap)} over the $32,500 concessional cap. The excess is taxed at your marginal rate.` : '');
+  scheduleRows(results, r.yearly, (y) => [y.year, aud00(y.balance), aud00(y.contributed)]);
+}
+function ukPensionCalc(form, results) {
+  const r = ukPension(read(form));
+  out(results, 'today', gbp0x(r.today)); out(results, 'balance', gbp0x(r.balance));
+  out(results, 'employee', gbp0x(r.employee)); out(results, 'relief', gbp0x(r.relief)); out(results, 'employer', gbp0x(r.employer));
+  out(results, 'lumpSum', gbp0x(r.lumpSum)); out(results, 'income', gbp0x(r.income)); out(results, 'state', gbp0x(r.state)); out(results, 'totalIncome', gbp0x(r.income + r.state));
+  scheduleRows(results, r.yearly, (y) => [y.year, gbp0x(y.balance), gbp0x(y.contributed)]);
+}
+function redundancyCalc(form, results) {
+  const d = read(form);
+  const r = redundancyPay(d);
+  out(results, 'pay', gbp2x(r.pay)); out(results, 'weeks', String(r.weeks)); out(results, 'week', gbp2x(r.week)); out(results, 'week2', gbp2x(r.week));
+  out(results, 'cap', gbp0x(r.cap)); out(results, 'counted', String(r.counted)); out(results, 'taxFree', gbp2x(Math.min(r.pay, UK_REDUNDANCY.taxFree)));
+  setWarn(results, r.eligible ? '' : 'You need at least 2 full years of continuous service to get statutory redundancy pay. Check your contract for any enhanced scheme.');
+}
+
+const HANDLERS = { investment: investmentCalc, retireplan: retirePlanCalc, savings: savingsCalc, cd: cdCalc, apy: apyCalc, simple: simpleCalc, roi: roiCalc, cagr: cagrCalc, dividend: dividendCalc, fire: fireCalc, 'ca-sales': caSalesCalc, 'uk-vat': vatCalc(gbp2x), 'au-gst': vatCalc(aud2), 'ca-car': carCalc(cad, cad0), 'au-car': carCalc(aud2, aud00), 'uk-car': carCalc(gbp2x, gbp0x), 'ca-rrsp': rrspCalc, 'ca-tfsa': tfsaCalc, 'au-super': superCalc, 'uk-pension': ukPensionCalc, 'uk-redundancy': redundancyCalc, 'uk-pay': ukPay, 'uk-stamp': ukStamp, 'uk-mortgage': ukMortgageCalc, 'au-pay': auPay, 'au-duty': auDuty, 'au-mortgage': auMortgage, 'ca-overtime': caOvertimeCalc, 'ca-mortgage': caMortgage, 'ca-paycheck': caPaycheck, paycheck, bonus, convert, overtime, federal, selfemployment, mortgage: mortgageCalc, autoloan: autoLoanCalc, loan, compound: compoundCalc, card, retirement: retirementCalc, rentbuy };
 
 for (const form of document.querySelectorAll('form.calc')) {
   const results = form.nextElementSibling;

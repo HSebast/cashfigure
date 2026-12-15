@@ -17,6 +17,7 @@ import { buildAustraliaPages, australiaMethodology, AU_PAY, AU_HOURLY, AU_SALARY
 import { AU_STATE_LIST, AU_TAX, AU_YEAR } from './src/data/australia.js';
 import { buildUkPages, ukMethodology, UK_PAY, UK_HOURLY, UK_SALARY, UK_STAMP, UK_MORTGAGE_BASE } from './src/content/uk.js';
 import { INVEST_LINKS } from './src/content/invest.js';
+import { buildIntlPages, CA_SALES, CA_CAR, CA_RRSP, CA_TFSA, AU_GST, AU_CAR, AU_SUPER_PATH, UK_VAT, UK_CAR, UK_PENSION_PATH, UK_REDUNDANCY_PATH } from './src/content/intl.js';
 import { renderPanel } from './src/panel.js';
 import { loadStats, today as statsToday } from './scripts/stats.mjs';
 import { UK_NATION_LIST, UK_TAX, UK_YEAR, PROPERTY_TAX } from './src/data/uk.js';
@@ -87,6 +88,8 @@ const ALTERNATE_PAIRS = [
   { 'en-AU': AU_DUTY, 'en-GB': UK_STAMP },
   { 'en-AU': AU_SALARY, 'en-GB': UK_SALARY },
   { 'en-US': '/overtime-calculator/', 'en-CA': CA_OVERTIME },
+  { 'en-US': '/auto-loan-calculator/', 'en-CA': CA_CAR, 'en-AU': AU_CAR, 'en-GB': UK_CAR },
+  { 'en-CA': CA_SALES, 'en-AU': AU_GST, 'en-GB': UK_VAT },
 ];
 function alternates(path) {
   const set = ALTERNATE_PAIRS.find((p) => Object.values(p).includes(path));
@@ -185,9 +188,9 @@ ${uk ? `<div><b>Property tax by nation</b><ul>${UK_NATION_LIST.map((n) => `<li><
 <li><a href="/bonus-tax-calculator/">Bonus tax calculator</a></li>
 <li><a href="/self-employment-tax-calculator/">1099 self-employment tax</a></li>
 <li><a href="/federal-income-tax-calculator/">Federal income tax</a></li></ul>
-<b>Canada</b><ul><li><a href="${CA_BASE}">Canada paycheck calculator</a></li><li><a href="${CA_HOURLY}">Canada hourly pay</a></li><li><a href="${CA_OVERTIME}">Canada overtime</a></li><li><a href="${CA_MORTGAGE_BASE}">Canada mortgage calculator</a></li></ul>
-<b>Australia</b><ul><li><a href="${AU_PAY}">Australian pay calculator</a></li><li><a href="${AU_SALARY}">Salary after tax</a></li><li><a href="${AU_DUTY}">Stamp duty calculator</a></li><li><a href="${AU_MORTGAGE_BASE}">Australian mortgage calculator</a></li></ul>
-<b>United Kingdom</b><ul><li><a href="${UK_PAY}">UK take-home pay</a></li><li><a href="${UK_SALARY}">UK salary after tax</a></li><li><a href="${UK_PAY}scotland/">Scottish tax calculator</a></li><li><a href="${UK_STAMP}">Stamp Duty calculator</a></li><li><a href="${UK_MORTGAGE_BASE}">UK mortgage calculator</a></li></ul></div>
+<b>Canada</b><ul><li><a href="${CA_BASE}">Canada paycheck calculator</a></li><li><a href="${CA_HOURLY}">Canada hourly pay</a></li><li><a href="${CA_OVERTIME}">Canada overtime</a></li><li><a href="${CA_MORTGAGE_BASE}">Canada mortgage calculator</a></li><li><a href="${CA_SALES}">GST/HST calculator</a></li><li><a href="${CA_RRSP}">RRSP calculator</a></li><li><a href="${CA_TFSA}">TFSA calculator</a></li><li><a href="${CA_CAR}">Canada car loan</a></li></ul>
+<b>Australia</b><ul><li><a href="${AU_PAY}">Australian pay calculator</a></li><li><a href="${AU_SALARY}">Salary after tax</a></li><li><a href="${AU_DUTY}">Stamp duty calculator</a></li><li><a href="${AU_MORTGAGE_BASE}">Australian mortgage calculator</a></li><li><a href="${AU_GST}">GST calculator</a></li><li><a href="${AU_SUPER_PATH}">Super calculator</a></li><li><a href="${AU_CAR}">Australian car loan</a></li></ul>
+<b>United Kingdom</b><ul><li><a href="${UK_PAY}">UK take-home pay</a></li><li><a href="${UK_SALARY}">UK salary after tax</a></li><li><a href="${UK_PAY}scotland/">Scottish tax calculator</a></li><li><a href="${UK_STAMP}">Stamp Duty calculator</a></li><li><a href="${UK_MORTGAGE_BASE}">UK mortgage calculator</a></li><li><a href="${UK_VAT}">VAT calculator</a></li><li><a href="${UK_PENSION_PATH}">Pension calculator</a></li><li><a href="${UK_CAR}">Car finance calculator</a></li><li><a href="${UK_REDUNDANCY_PATH}">Redundancy pay</a></li></ul></div>
 <div><b>Money tools</b><ul>
 <li><a href="/mortgage-calculator/">Mortgage calculator</a></li>
 <li><a href="/loan-calculator/">Loan calculator</a></li>
@@ -214,15 +217,16 @@ const pages = buildPages(YEAR);
 for (const p of pages) {
   write(p.path, layout({ ...p, main: `<div class="calc-card">${p.calc}</div>${p.body}` }));
 }
-const caPages = [...buildCanadaPages(CA_YEAR), ...buildCanadaLaborPages(CA_YEAR), ...buildCanadaMortgagePages(CA_YEAR)];
+const INTL = buildIntlPages();
+const caPages = [...buildCanadaPages(CA_YEAR), ...buildCanadaLaborPages(CA_YEAR), ...buildCanadaMortgagePages(CA_YEAR), ...INTL.ca];
 for (const p of caPages) {
   write(p.path, layout({ ...p, main: `<div class="calc-card">${p.calc}</div>${p.body}` }));
 }
-const auPages = buildAustraliaPages();
+const auPages = [...buildAustraliaPages(), ...INTL.au];
 for (const p of auPages) {
   write(p.path, layout({ ...p, main: `<div class="calc-card">${p.calc}</div>${p.body}` }));
 }
-const ukPages = buildUkPages();
+const ukPages = [...buildUkPages(), ...INTL.uk];
 for (const p of ukPages) {
   write(p.path, layout({ ...p, main: `<div class="calc-card">${p.calc}</div>${p.body}` }));
 }
@@ -240,9 +244,9 @@ write('/', layout({
 <section><h2>Pay &amp; tax tools</h2><ul class="cards">${pages.filter((p) => p.group === 'main' || p.group === 'tools').map(card).join('')}</ul></section>
 <section><h2>Money calculators</h2><ul class="cards">${pages.filter((p) => p.group === 'money').map(card).join('')}</ul></section>
 <section><h2>Investing &amp; savings calculators</h2><ul class="cards">${pages.filter((p) => p.group === 'invest').map(card).join('')}</ul></section>
-<section><h2>Canada</h2><ul class="cards">${caPages.filter((p) => [CA_BASE, CA_HOURLY, CA_OVERTIME, CA_MORTGAGE_BASE].includes(p.path)).map(card).join('')}</ul></section>
-<section><h2>Australia</h2><ul class="cards">${auPages.filter((p) => [AU_PAY, AU_HOURLY, AU_SALARY, AU_DUTY, AU_MORTGAGE_BASE].includes(p.path)).map(card).join('')}</ul></section>
-<section><h2>United Kingdom</h2><ul class="cards">${ukPages.filter((p) => [UK_PAY, UK_HOURLY, UK_SALARY, UK_STAMP, UK_MORTGAGE_BASE].includes(p.path)).map(card).join('')}</ul></section>`,
+<section><h2>Canada</h2><ul class="cards">${caPages.filter((p) => [CA_BASE, CA_HOURLY, CA_OVERTIME, CA_MORTGAGE_BASE, CA_SALES, CA_CAR, CA_RRSP, CA_TFSA].includes(p.path)).map(card).join('')}</ul></section>
+<section><h2>Australia</h2><ul class="cards">${auPages.filter((p) => [AU_PAY, AU_HOURLY, AU_SALARY, AU_DUTY, AU_MORTGAGE_BASE, AU_GST, AU_CAR, AU_SUPER_PATH].includes(p.path)).map(card).join('')}</ul></section>
+<section><h2>United Kingdom</h2><ul class="cards">${ukPages.filter((p) => [UK_PAY, UK_HOURLY, UK_SALARY, UK_STAMP, UK_MORTGAGE_BASE, UK_VAT, UK_CAR, UK_PENSION_PATH, UK_REDUNDANCY_PATH].includes(p.path)).map(card).join('')}</ul></section>`,
 }));
 
 // Static info pages
@@ -295,6 +299,7 @@ cpSync(join(ROOT, 'src/canada.js'), join(OUT, 'js/canada.js'));
 cpSync(join(ROOT, 'src/canada-mortgage.js'), join(OUT, 'js/canada-mortgage.js'));
 cpSync(join(ROOT, 'src/australia.js'), join(OUT, 'js/australia.js'));
 cpSync(join(ROOT, 'src/uk.js'), join(OUT, 'js/uk.js'));
+cpSync(join(ROOT, 'src/intl.js'), join(OUT, 'js/intl.js'));
 
 cpSync(join(ROOT, 'src/data'), join(OUT, 'js/data'), { recursive: true });
 
@@ -326,6 +331,16 @@ const SYNONYMS = [
   ['/hourly-pay-calculator/', 'hourly wage per hour take home minimum wage'],
   ['/salary-after-tax/', 'take home pay salary net income tax'],
   ['/stamp-duty-calculator/', 'transfer duty land conveyance first home buyer property sdlt lbtt ltt'],
+  ['/sales-tax-calculator/', 'gst hst pst qst sales tax'],
+  ['/gst-calculator/', 'gst goods and services tax add remove'],
+  ['/vat-calculator/', 'vat value added tax add remove'],
+  ['/car-loan-calculator/', 'car loan auto vehicle finance balloon'],
+  ['/car-finance-calculator/', 'car finance hp pcp hire purchase auto loan'],
+  ['/rrsp-calculator/', 'rrsp retirement tax refund'],
+  ['/tfsa-calculator/', 'tfsa tax free savings contribution room'],
+  ['/super-calculator/', 'super superannuation retirement salary sacrifice'],
+  ['/pension-calculator/', 'pension retirement state pension tax relief'],
+  ['/redundancy-pay-calculator/', 'redundancy statutory pay laid off'],
   ['/take-home-pay-calculator/', 'take home pay salary net income after tax wage payslip national insurance'],
 ];
 const COUNTRY = {
