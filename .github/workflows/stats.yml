@@ -1,7 +1,7 @@
 name: Daily stats for /panel/
 on:
   schedule:
-    - cron: '0 11 * * *' # 08:00 in Argentina/Chile (UTC-3)
+    - cron: '17 8 * * *' # 05:17 in Argentina (UTC-3), so the panel is fresh by 8:00 even if GitHub starts it late
   workflow_dispatch:
 permissions:
   contents: write
