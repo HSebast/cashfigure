@@ -107,6 +107,45 @@ const NAV_NZ = [
 ];
 const HUBS = ['/', CA_BASE, AU_PAY, UK_PAY, IE_PAY, NZ_PAY, EP.inPay, EP.zaPay, EP.sgPay];
 
+// ---------- top menu: "Country" and "Calculators" panels on every page ----------
+const C_US = [['Paycheck calculator', '/paycheck-calculator/'], ['Hourly paycheck', '/hourly-paycheck-calculator/'], ['Overtime calculator', '/overtime-calculator/'], ['Bonus tax calculator', '/bonus-tax-calculator/'], ['1099 self-employment tax', '/self-employment-tax-calculator/'], ['Federal income tax', '/federal-income-tax-calculator/'], ['Mortgage calculator', '/mortgage-calculator/'], ['Auto loan calculator', '/auto-loan-calculator/'], ['Investment calculator', '/investment-calculator/'], ['Sales tax calculator', '/sales-tax-calculator/']];
+const C_CA = [['Canada paycheck calculator', CA_BASE], ['Canada hourly pay', CA_HOURLY], ['Canada overtime', CA_OVERTIME], ['Canada mortgage calculator', CA_MORTGAGE_BASE], ['GST/HST calculator', CA_SALES], ['RRSP calculator', CA_RRSP], ['TFSA calculator', CA_TFSA], ['Canada car loan', CA_CAR], ['Capital gains tax', CA_CGT], ['Mortgage affordability', TP.caAfford], ['Amortization calculator', TP.caAmort], ['Inflation calculator', TP.caInflation]];
+const C_AU = [['Australian pay calculator', AU_PAY], ['Salary after tax', AU_SALARY], ['Stamp duty calculator', AU_DUTY], ['Australian mortgage calculator', AU_MORTGAGE_BASE], ['GST calculator', AU_GST], ['Super calculator', AU_SUPER_PATH], ['Australian car loan', AU_CAR], ['Capital gains tax', AU_CGT], ['Borrowing power', TP.auBorrow], ['Inflation calculator', TP.auInflation]];
+const C_UK = [['UK take-home pay', UK_PAY], ['UK salary after tax', UK_SALARY], ['Scottish tax calculator', `${UK_PAY}scotland/`], ['Stamp Duty calculator', UK_STAMP], ['UK mortgage calculator', UK_MORTGAGE_BASE], ['VAT calculator', UK_VAT], ['Pension calculator', UK_PENSION_PATH], ['Car finance calculator', UK_CAR], ['Redundancy pay', UK_REDUNDANCY_PATH], ['Self-employed tax', UK_SE], ['Dividend tax', UK_DIV], ['Capital Gains Tax', UK_CGT_PATH], ['Mortgage affordability', TP.ukAfford], ['Inflation calculator', TP.ukInflation]];
+const COUNTRIES = [
+  { c: 'us', name: 'United States', hub: '/paycheck-calculator/', links: C_US },
+  { c: 'ca', name: 'Canada', hub: CA_BASE, links: C_CA },
+  { c: 'uk', name: 'United Kingdom', hub: UK_PAY, links: C_UK },
+  { c: 'au', name: 'Australia', hub: AU_PAY, links: C_AU },
+  { c: 'ie', name: 'Ireland', hub: IE_PAY, links: IE_LINKS },
+  { c: 'nz', name: 'New Zealand', hub: NZ_PAY, links: NZ_LINKS },
+  ...['in', 'za', 'sg'].map((c) => ({ c, name: EM_REGIONS[c].name, hub: EM_REGIONS[c].hub, links: EM_REGIONS[c].links })),
+];
+const TYPE_INFO = {
+  'paycheck-and-tax': ['Take-home pay, hourly, bonus, income tax', 'M4 7h16v10H4zM8 12h8'],
+  'mortgage-and-home': ['Payments, affordability, refinance', 'M4 11l8-7 8 7v9H4zM10 20v-6h4v6'],
+  'loans-and-debt': ['Car, personal loans, credit cards', 'M3 7h18v10H3zM3 11h18'],
+  'investing-and-savings': ['Compound interest, retirement, 401(k)', 'M4 18l6-6 4 4 6-8M14 8h6v6'],
+  'budget-and-everyday': ['Budget, emergency fund, bills', 'M5 5h14v14H5zM9 9h6M9 13h6'],
+  currency: ['Exchange rates, pip value', 'M7 7h11l-3-3M17 17H6l3 3'],
+  business: ['Seller fees, freelance, break-even', 'M4 9h16v10H4zM9 9V6h6v3'],
+};
+const icon = (slug) => `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${(TYPE_INFO[slug] || ['', 'M4 4h16v16H4z'])[1]}"/></svg>`;
+const typeShort = (c) => (c.short === 'Investing & retirement' ? 'Investing & savings' : c.short === 'Budget' ? 'Budget & everyday' : c.short);
+const chev = '<svg class="chev" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
+function topMenu(region, path, nav) {
+  const cur = COUNTRIES.some((x) => x.c === region) ? region : 'us';
+  const tabs = COUNTRIES.map((x) => `<li><button type="button" role="tab" data-c="${x.c}" aria-selected="${x.c === cur}"><i class="cc">${x.c.toUpperCase()}</i>${esc(x.name)}</button></li>`).join('');
+  const lists = COUNTRIES.map((x) => `<ul class="mm-links" data-c="${x.c}"${x.c === cur ? '' : ' hidden'}>${x.links.map(([l, h]) => `<li><a href="${h}">${esc(l)}</a></li>`).join('')}</ul>`).join('');
+  const quick = nav.filter(([, h]) => h !== '/').map(([l, h]) => `<li><a href="${h}"${(HUBS.includes(h) ? path === h : path.startsWith(h)) ? ' aria-current="page"' : ''}>${esc(l)}</a></li>`).join('');
+  const types = CATEGORIES.map((c) => `<li><a href="${catPath(c)}">${icon(c.slug)}<span><b>${esc(typeShort(c))}</b><small>${esc((TYPE_INFO[c.slug] || [''])[0])}</small></span></a></li>`).join('');
+  return [`<nav class="nx-menu" aria-label="Main">
+<button type="button" class="nx-btn" aria-expanded="false" aria-controls="p-country"><i class="cc" data-cur>${cur.toUpperCase()}</i><span class="nx-l">Country</span>${chev}</button>
+<button type="button" class="nx-btn" aria-expanded="false" aria-controls="p-type"><span class="nx-l">Calculators</span>${chev}</button>
+</nav>`, `<div class="nx-panel" id="p-country" hidden><div class="wrap"><p class="mm-h">Choose your country</p><div class="mm-cols"><ul class="mm-tabs" role="tablist" aria-label="Country">${tabs}</ul><div>${lists}</div></div></div></div>
+<div class="nx-panel" id="p-type" hidden><div class="wrap"><p class="mm-h">Calculators by type</p><ul class="mm-types">${types}</ul><p class="mm-h mm-h2">Popular</p><ul class="mm-quick">${quick}</ul><p class="mm-all"><a href="/#all">See every calculator, A–Z</a></p></div></div>`];
+}
+
 // Same calculator for another country: linked with hreflang so Google shows each country its own page.
 const ALTERNATE_PAIRS = [
   { 'en-US': '/paycheck-calculator/', 'en-CA': CA_BASE, 'en-AU': AU_PAY, 'en-GB': UK_PAY, 'en-IE': IE_PAY, 'en-NZ': NZ_PAY, 'en-IN': EP.inPay, 'en-ZA': EP.zaPay, 'en-SG': EP.sgPay },
@@ -154,6 +193,7 @@ function layout({ path, title, description, h1, lead = '', main, faq = [], crumb
   const nz = region === 'nz';
   const em = EM_REGIONS[region];
   const nav = em ? em.nav : ca ? NAV_CA : au ? NAV_AU : uk ? NAV_UK : ie ? NAV_IE : nz ? NAV_NZ : NAV;
+  const [menuNav, menuPanels] = topMenu(region, path, nav);
   const ld = [];
   if (schemaType === 'WebApplication') {
     ld.push({ '@context': 'https://schema.org', '@type': 'WebApplication', name: h1, url, description, applicationCategory: 'FinanceApplication', operatingSystem: 'Any', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: em ? em.cur : ca ? 'CAD' : au ? 'AUD' : uk ? 'GBP' : ie ? 'EUR' : nz ? 'NZD' : 'USD' } });
@@ -207,17 +247,27 @@ ${GSC ? `<meta name="google-site-verification" content="${esc(GSC)}">` : ''}
 ${ld.map((o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`).join('\n')}
 </head>
 <body>
-<header class="site"><div class="wrap"><a class="logo" href="/"><img src="/favicon.svg" width="30" height="30" alt="">CashFigure</a>${searchBox()}<nav>${nav.map(([l, h]) => `<a href="${h}"${(HUBS.includes(h) ? path === h : path.startsWith(h)) ? ' aria-current="page"' : ''}>${l}</a>`).join('')}</nav></div></header>
+<header class="site nx"><div class="wrap"><a class="logo" href="/"><img src="/favicon.svg" width="30" height="30" alt="">CashFigure</a>${menuNav}${searchBox()}</div>
+${menuPanels}</header>
 <main class="wrap">
 ${crumbHtml}
-${path === '/' ? `<div class="hero"><div><h1>${esc(h1)}</h1>
-${lead ? `<p class="lead">${esc(lead)}</p>` : ''}${searchBox({ big: true })}</div><img class="hero-art" src="/hero.webp" width="391" height="647" alt="" decoding="async" fetchpriority="low"></div>` : `<h1>${esc(h1)}</h1>
+${path === '/' ? `<div class="hero2"><h1>${esc(h1)}</h1>
+${lead ? `<p class="lead">${esc(lead)}</p>` : ''}${searchBox({ big: true })}</div>` : `<h1>${esc(h1)}</h1>
 ${lead ? `<p class="lead">${esc(lead)}</p>` : ''}`}
 ${main}
 ${faqHtml}
 <p class="updated">Last updated ${HUMAN_DATE}. ${em ? `${em.updated} Estimates only, not tax or financial advice. <a href="/methodology/#${em.anchor}">How we calculate</a>.` : ie ? `Uses official Revenue, Department of Finance (Budget ${IE_TAX[IE_YEAR].label}) and Department of Social Protection figures. Estimates only, not tax or financial advice. <a href="/methodology/#ireland">How we calculate</a>.` : nz ? `Uses official Inland Revenue, ACC and Employment New Zealand figures for ${NZ_TAX[NZ_YEAR].label}. Estimates only, not tax or financial advice. <a href="/methodology/#new-zealand">How we calculate</a>.` : uk ? `Uses official HMRC, Scottish Government and UK property tax figures for ${UK_TAX[UK_YEAR].label}. Estimates only, not tax or financial advice. <a href="/methodology/#united-kingdom">How we calculate</a>.` : au ? `Uses official Australian Taxation Office and state revenue office figures for ${AU_TAX[AU_YEAR].label}. Estimates only, not tax or financial advice. <a href="/methodology/#australia">How we calculate</a>.` : ca ? `Uses official Canada Revenue Agency and Revenu Québec figures for ${CA_YEAR}. Estimates only, not tax advice. <a href="/methodology/#canada">How we calculate</a>.` : `Uses official IRS figures for ${YEAR_LABEL}. Estimates only, not tax advice. <a href="/methodology/">How we calculate</a>.`}</p>
 </main>
 <footer class="site"><div class="wrap">
+<div class="foot-main">
+<div><b>Countries</b><ul>${COUNTRIES.map((x) => `<li><a href="${x.hub}">${esc(x.name)}</a></li>`).join('')}</ul></div>
+<div><b>Categories</b><ul>${CATEGORIES.map((c) => `<li><a href="${catPath(c)}">${esc(c.name)}</a></li>`).join('')}</ul></div>
+<div><b>${SITE.name}</b><ul><li><a href="mailto:${CONTACT_EMAIL}?subject=Calculator%20request">Request a calculator</a></li><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li><li><a href="/methodology/">Methodology &amp; sources</a></li><li><a href="/privacy/">Privacy policy</a></li><li><a href="/terms/">Terms of use</a></li></ul>
+<p class="small">Free, no sign-up. Every calculation runs in your browser, so the numbers you type never leave your device.</p>
+<p class="small">© ${BUILD_DATE.getFullYear()} ${SITE.name}. Results are estimates for information only and are not tax, legal or financial advice.</p></div>
+
+</div>
+<details class="foot-all"><summary>All calculator links</summary><div class="foot-grid">
 ${em || ie || nz ? `<div><b>${em ? em.name : ie ? 'Ireland' : 'New Zealand'}</b><ul>${(em ? em.links : ie ? IE_LINKS : NZ_LINKS).map(([l, h]) => `<li><a href="${h}">${esc(l)}</a></li>`).join('')}</ul></div>` : uk ? `<div><b>Property tax by nation</b><ul>${UK_NATION_LIST.map((n) => `<li><a href="${UK_STAMP}${n.slug}/">${esc(n.name)} ${esc(PROPERTY_TAX[n.tax].short)}</a></li>`).join('')}</ul><b>Mortgage by nation</b><ul>${UK_NATION_LIST.map((n) => `<li><a href="${UK_MORTGAGE_BASE}${n.slug}/">${esc(n.name)}</a></li>`).join('')}</ul></div>` : au ? `<div><b>Stamp duty by state</b><ul>${AU_STATE_LIST.map((s) => `<li><a href="${AU_DUTY}${s.slug}/">${esc(s.name)}</a></li>`).join('')}</ul><b>Mortgage by state</b><ul>${AU_STATE_LIST.map((s) => `<li><a href="${AU_MORTGAGE_BASE}${s.slug}/">${esc(s.abbr)} mortgage calculator</a></li>`).join('')}</ul></div>` : ca ? `<div><b>Paycheck calculators by province</b><ul>${PROVINCE_LIST.map((p) => `<li><a href="${CA_BASE}${p.slug}/">${esc(p.name)}</a></li>`).join('')}</ul></div>` : `<div><b>Paycheck calculators by state</b><ul>${STATE_LIST.map((s) => `<li><a href="/paycheck-calculator/${s.slug}/">${esc(s.name)}</a></li>`).join('')}</ul></div>`}
 <div><b>Pay tools</b><ul>
 <li><a href="/hourly-paycheck-calculator/">Hourly paycheck calculator</a></li>
@@ -251,13 +301,11 @@ ${RETIRE_LINKS.slice(0, 4).map(([l, h]) => `<li><a href="${h}">${esc(l)}</a></li
 ${FX_LINKS.slice(0, 5).map(([l, h]) => `<li><a href="${h}">${esc(l)}</a></li>`).join('')}</ul>
 <b>Investing &amp; savings</b><ul>
 ${INVEST_LINKS.map(([l, h]) => `<li><a href="${h}">${l}</a></li>`).join('')}</ul></div>
-<div><b>Categories</b><ul>${CATEGORIES.map((c) => `<li><a href="${catPath(c)}">${esc(c.name)}</a></li>`).join('')}</ul>
-<b>${SITE.name}</b><ul><li><a href="mailto:${CONTACT_EMAIL}?subject=Calculator%20request">Request a calculator</a></li><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li><li><a href="/methodology/">Methodology &amp; sources</a></li><li><a href="/privacy/">Privacy policy</a></li><li><a href="/terms/">Terms of use</a></li></ul>
-<p class="small">Free, no sign-up. Every calculation runs in your browser, so the numbers you type never leave your device.</p>
-<p class="small">© ${BUILD_DATE.getFullYear()} ${SITE.name}. Results are estimates for information only and are not tax, legal or financial advice.</p></div>
+</div></details>
 </div></footer>
 <script type="module" src="/js/app.js"></script>
 <script type="module" src="/js/search.js"></script>
+<script type="module" src="/js/menu.js"></script>
 ${CF_BEACON ? `<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"${esc(CF_BEACON)}"}'></script>` : ''}
 </body>
 </html>`;
@@ -295,7 +343,9 @@ for (const p of [...iePages, ...nzPages, ...emPages]) {
 }
 
 // Home
-const card = (p) => `<li><a href="${p.path}"><b>${esc(p.h1)}</b><span>${esc(p.description.split(/\.\s+(?=[A-Z$£€])/)[0].replace(/\.$/, ''))}.</span></a></li>`;
+// Short blurb: the first sentence of the description, skipping one that only states the tax year.
+const blurb = (d) => { const parts = d.split(/\.\s+(?=[A-Z$£€])/); const first = /\b20\d\d\b/.test(parts[0]) && parts[1] ? parts[1] : parts[0]; return first.replace(/\s*(for|in) 20\d\d( ?(&|and|-|\/|–) ?(20)?\d\d)?\b/g, '').replace(/\.$/, ''); };
+const card = (p) => `<li><a href="${p.path}"><b>${esc(p.h1)}</b><span>${esc(blurb(p.description))}.</span></a></li>`;
 const byPath = Object.fromEntries([...pages, ...caPages, ...auPages, ...ukPages, ...iePages, ...nzPages, ...emPages].map((p) => [p.path, p]));
 const catPages = buildCategoryPages(byPath, card);
 for (const p of catPages) write(p.path, layout(p));
@@ -305,10 +355,15 @@ write('/', layout({
   title: `Free Paycheck, Tax & Financial Calculators ${YEAR_LABEL} | CashFigure`,
   description: `Free online calculators for ${YEAR_LABEL}: paycheck and take-home pay by state, income tax, mortgage, compound interest, investment, retirement and savings. Updated with official IRS figures.`,
   h1: 'Free paycheck, tax and financial calculators',
-  lead: `Find out what you really take home, what your house will cost and how your savings will grow. Simple, fast calculators updated with the official IRS and state figures for ${YEAR_LABEL}.`,
+  lead: 'Take-home pay, mortgages, loans and savings. Simple, fast calculators updated with the latest official tax figures.',
   schemaType: 'none',
-  main: `<p class="trust">Free and no sign-up. Every calculation runs in your browser, so your numbers never leave your device.</p>
-<section><h2>Most popular calculators</h2><ul class="cards">${popular.map(card).join('')}</ul></section>
+  main: `<section aria-labelledby="h-type"><h2 id="h-type" class="sr">Calculators by type</h2><ul class="tiles">${CATEGORIES.map((c) => `<li><a href="${catPath(c)}">${icon(c.slug)}<b>${esc(typeShort(c))}</b></a></li>`).join('')}</ul></section>
+<section class="ctry" aria-labelledby="h-c"><h2 id="h-c">Calculators for your country</h2>
+<div class="chips" role="group" aria-label="Country">${COUNTRIES.map((x, i) => `<button type="button" class="chip" data-c="${x.c}" aria-pressed="${i === 0}"><i class="cc">${x.c.toUpperCase()}</i>${esc(x.name)}</button>`).join('')}</div>
+${COUNTRIES.map((x, i) => `<ul class="clinks" data-c="${x.c}"${i ? ' hidden' : ''}>${x.links.slice(0, 8).map(([l, h]) => `<li><a href="${h}">${esc(l)}</a></li>`).join('')}</ul>`).join('')}</section>
+<section><h2>Most popular</h2><ul class="cards">${popular.map(card).join('')}</ul></section>
+<section id="all" class="allcalc"><details><summary><span>All calculators, A–Z</span> <small>Every state, province and country</small></summary>
+<p class="trust">Free and no sign-up. Every calculation runs in your browser, so your numbers never leave your device.</p>
 <section><h2>Browse by category</h2><ul class="cards">${CATEGORIES.map((c) => `<li><a href="${catPath(c)}"><b>${esc(c.name)}</b><span>${esc(c.intro)}</span></a></li>`).join('')}</ul></section>
 <section><h2>Paycheck calculators by state</h2><ul class="cards">${pages.filter((p) => p.group === 'state').map(card).join('')}</ul></section>
 <section><h2>Pay &amp; tax tools</h2><ul class="cards">${pages.filter((p) => p.group === 'main' || p.group === 'tools').map(card).join('')}</ul></section>
@@ -323,6 +378,7 @@ write('/', layout({
 <section><h2>Ireland</h2><ul class="cards">${iePages.filter((p) => !/\d\/$/.test(p.path)).map(card).join('')}</ul></section>
 <section><h2>New Zealand</h2><ul class="cards">${nzPages.filter((p) => !/\d\/$/.test(p.path)).map(card).join('')}</ul></section>
 ${['in', 'za', 'sg'].map((r) => `<section><h2>${EM_REGIONS[r].name}</h2><ul class="cards">${EMP[r].filter((p) => !/\d(-lakh)?\/$/.test(p.path)).map(card).join('')}</ul></section>`).join('\n')}
+</details></section>
 <section><h2>Missing a calculator?</h2><p>Tell us which calculator you would like to see next: <a href="mailto:${CONTACT_EMAIL}?subject=Calculator%20request">request a calculator</a>.</p></section>`,
 }));
 
@@ -371,6 +427,7 @@ cpSync(join(ROOT, 'assets/og.png'), join(OUT, 'og.png'));
 cpSync(join(ROOT, 'assets/logo.png'), join(OUT, 'logo.png'));
 cpSync(join(ROOT, 'assets/fonts'), join(OUT, 'fonts'), { recursive: true });
 cpSync(join(ROOT, 'assets/app.js'), join(OUT, 'js/app.js'));
+cpSync(join(ROOT, 'assets/menu.js'), join(OUT, 'js/menu.js'));
 cpSync(join(ROOT, 'assets/search.js'), join(OUT, 'js/search.js'));
 cpSync(join(ROOT, 'src/engine.js'), join(OUT, 'js/engine.js'));
 cpSync(join(ROOT, 'src/finance.js'), join(OUT, 'js/finance.js'));
