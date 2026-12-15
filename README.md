@@ -48,6 +48,12 @@ src/content/australia.js      Pages under /au/ (pay, hourly, salary after tax, s
 src/data/uk.js                UK: HMRC + Scottish tax bands, NI, student loans, minimum wage, SDLT/LBTT/LTT  <- update each 6 April
 src/uk.js                     UK take-home pay, property tax and mortgage math
 src/content/uk.js             Pages under /uk/ (take-home pay, Scotland, hourly, salary after tax, stamp duty, mortgage)
+src/data/ireland.js           Ireland: income tax bands and credits, USC, PRSI, minimum wage, stamp duty, VAT  <- update after each October Budget
+src/ireland.js                Irish take-home pay, stamp duty and mortgage math
+src/content/ireland.js        Pages under /ie/ (take-home pay, hourly, salary after tax, mortgage, VAT, car loan, compound interest)
+src/data/nz.js                New Zealand: PAYE brackets, ACC levy, KiwiSaver, student loan, IETC, minimum wage  <- update each 1 April
+src/nz.js                     NZ take-home pay, KiwiSaver projection and mortgage math
+src/content/nz.js             Pages under /nz/ (take-home pay, hourly, salary after tax, GST, KiwiSaver, mortgage, car loan, compound interest)
 src/intl.js                   Canada/Australia/UK tools: GST/HST, GST, VAT, car loans, RRSP, TFSA, super, UK pension, redundancy
 src/content/intl.js           Their pages (/ca/, /au/, /uk/)
 src/invest.js                 Investing math: investment, retirement plan, savings goal, CD, APY, simple interest, ROI, CAGR, dividends, FIRE
@@ -62,7 +68,9 @@ test/                 node:test checks
 2. Update state years in `src/data/states.js` (mark `provisional: true` until the state publishes).
 3. Australia: update `src/data/australia.js` and the stamp duty thresholds in `src/data/australia-housing.js` after 1 July (NSW indexes its thresholds every year).
 4. UK: update `src/data/uk.js` after the Budget and the Scottish Budget, for the tax year starting 6 April.
-5. `npm test && npm run build`, then push. Cloudflare redeploys automatically.
+5. Ireland: add the new calendar year to `src/data/ireland.js` after the October Budget and set `IE_YEAR`.
+6. New Zealand: update `src/data/nz.js` for the tax year starting 1 April (ACC levy, student loan threshold, minimum wage, KiwiSaver).
+7. `npm test && npm run build`, then push. Cloudflare redeploys automatically.
 
 ## Sources
 

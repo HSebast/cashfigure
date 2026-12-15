@@ -86,25 +86,27 @@ export const ukVatForm = () => vatForm('uk-vat', select('rate', 'VAT rate', VAT_
 export const auGstForm = () => vatForm('au-gst', '<input type="hidden" name="rate" value="10">', '$');
 
 export const carForm = (country) => {
-  const sym = country === 'uk' ? '£' : '$';
+  const sym = country === 'uk' ? '£' : country === 'ie' ? '€' : '$';
   const ca = country === 'ca';
+  // Defaults per country: [price, deposit, rate, term in months].
+  const d = { ca: [40000, 5000, 7, 72], au: [40000, 5000, 8.5, 60], uk: [25000, 3000, 9.9, 48], ie: [30000, 5000, 7.9, 60], nz: [30000, 5000, 11.9, 60] }[country];
   const fields = [
-    num('price', ca ? 'Vehicle price' : 'Car price', ca ? 40000 : country === 'au' ? 40000 : 25000, { prefix: sym, step: '500' }),
-    num('deposit', country === 'uk' ? 'Deposit' : 'Down payment', ca ? 5000 : country === 'au' ? 5000 : 3000, { prefix: sym, step: '100' }),
+    num('price', ca ? 'Vehicle price' : 'Car price', d[0], { prefix: sym, step: '500' }),
+    num('deposit', country === 'uk' || country === 'ie' || country === 'nz' ? 'Deposit' : 'Down payment', d[1], { prefix: sym, step: '100' }),
     num('tradeIn', country === 'uk' ? 'Part-exchange value' : 'Trade-in value', 0, { prefix: sym, step: '500' }),
-    num('ratePct', country === 'uk' ? 'APR' : 'Interest rate', ca ? 7 : country === 'au' ? 8.5 : 9.9, { suffix: '%', step: '0.1', help: country === 'uk' ? 'The representative APR on the finance quote.' : 'Use the rate your lender or dealer quotes. Your credit history and the age of the car change it most.' }),
-    select('months', 'Term', { 24: '2 years (24 months)', 36: '3 years (36 months)', 48: '4 years (48 months)', 60: '5 years (60 months)', 72: '6 years (72 months)', 84: '7 years (84 months)' }, ca ? 72 : country === 'uk' ? 48 : 60),
+    num('ratePct', country === 'uk' || country === 'ie' ? 'APR' : 'Interest rate', d[2], { suffix: '%', step: '0.1', help: country === 'uk' ? 'The representative APR on the finance quote.' : 'Use the rate your lender or dealer quotes. Your credit history and the age of the car change it most.' }),
+    select('months', 'Term', { 24: '2 years (24 months)', 36: '3 years (36 months)', 48: '4 years (48 months)', 60: '5 years (60 months)', 72: '6 years (72 months)', 84: '7 years (84 months)' }, d[3]),
   ];
   if (ca) {
     fields.push(select('province', 'Province or territory', PROVINCE_OPTIONS, 'ontario'));
     fields.push(num('fees', 'Dealer fees, licence and registration', 1000, { prefix: '$', step: '50' }));
   } else {
-    fields.push(num('balloonPct', country === 'uk' ? 'Final (balloon) payment, PCP' : 'Balloon payment', 0, { suffix: '% of price', step: '1', help: country === 'uk' ? 'Leave at 0 for hire purchase (HP). PCP deals usually leave 30% to 50% of the price as an optional final payment.' : 'A lump sum due at the end that lowers the repayments. Common on novated leases and business car loans.' }));
+    fields.push(num('balloonPct', country === 'uk' || country === 'ie' ? 'Final (balloon) payment, PCP' : 'Balloon payment', 0, { suffix: '% of price', step: '1', help: country === 'uk' || country === 'ie' ? 'Leave at 0 for hire purchase (HP). PCP deals usually leave 30% to 50% of the price as an optional final payment.' : 'A lump sum due at the end that lowers the repayments. Common on novated leases and business car loans.' }));
     fields.push(num('fees', country === 'uk' ? 'Fees (admin, option to purchase)' : 'Establishment and other fees', country === 'uk' ? 10 : 400, { prefix: sym, step: '10' }));
   }
   return form(`${country}-car`, fields, [
     headline('Monthly repayment', 'payment', `Amount borrowed <span data-out="loan"></span>`),
-    breakdown([...(ca ? [['Sales tax (<span data-out="taxRate"></span>)', 'tax']] : [[country === 'uk' ? 'Optional final payment' : 'Balloon payment at the end', 'balloon']]), ['Total interest', 'totalInterest'], ['Total cost of the car (deposit, interest and fees included)', 'totalCost', 'net']]),
+    breakdown([...(ca ? [['Sales tax (<span data-out="taxRate"></span>)', 'tax']] : [[country === 'uk' || country === 'ie' ? 'Optional final payment' : 'Balloon payment at the end', 'balloon']]), ['Total interest', 'totalInterest'], ['Total cost of the car (deposit, interest and fees included)', 'totalCost', 'net']]),
   ].join('\n'));
 };
 
@@ -518,7 +520,7 @@ ${links('More UK calculators', UK_LINKS, UK_REDUNDANCY_PATH)}`,
   };
 }
 
-function compoundPage({ path, sym, fmt, country, crumbs, linksTitle, linkList, title, h1, extra, faq }) {
+export function compoundPage({ path, sym, fmt, country, crumbs, linksTitle, linkList, title, h1, extra, faq, calc }) {
   const ex = compound({ principal: 10000, monthly: 500, ratePct: 7, years: 20 });
   const rowsHtml = [3, 4, 5, 7, 10].map((r) => tr([`${r}%`, ...[5, 10, 20, 30].map((y) => fmt(compound({ principal: 10000, monthly: 0, ratePct: r, years: y }).balance))])).join('');
   const monthlyRows = [100, 250, 500, 1000].map((m) => tr([fmt(m), ...[10, 20, 30].map((y) => fmt(compound({ monthly: m, ratePct: 5, years: y }).balance))])).join('');
@@ -526,7 +528,7 @@ function compoundPage({ path, sym, fmt, country, crumbs, linksTitle, linkList, t
     path, title, h1,
     description: `Free compound interest calculator for ${country}. See how savings and investments grow with monthly deposits. ${fmt(10000)} plus ${fmt(500)} a month at 7% grows to about ${fmt(ex.balance)} in 20 years.`,
     lead: 'See how your savings grow when interest earns interest. Add a starting amount, monthly deposits and a rate.',
-    calc: compoundForm({ sym, calc: `compound-${sym === '£' ? 'gbp' : country === 'Canada' ? 'cad' : 'aud'}` }),
+    calc: compoundForm({ sym, calc: calc || `compound-${sym === '£' ? 'gbp' : country === 'Canada' ? 'cad' : 'aud'}` }),
     body: `<section><h2>What ${fmt(10000)} grows to</h2>${table(['Rate', '5 years', '10 years', '20 years', '30 years'], rowsHtml)}
 <p class="note">One-off deposit, interest compounded monthly.</p></section>
 <section><h2>Monthly saving at 5%</h2>${table(['Each month', '10 years', '20 years', '30 years'], monthlyRows)}</section>

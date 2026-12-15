@@ -18,6 +18,10 @@ import { STAMP_DUTY } from './data/australia-housing.js';
 import { calculateUkPay, propertyTax, ukMortgage } from './uk.js';
 import { caSalesTax, caSalesTaxRate, addRemoveTax, carLoan, rrsp, tfsa, superBalance, ukPension, redundancyPay, UK_REDUNDANCY, ukCapitalGains, ukDividendTax, ukSelfEmployed, caCapitalGains, auCapitalGains } from './intl.js';
 import { UK_FREQUENCIES, UK_NATIONS, PROPERTY_TAX as UK_PROPERTY_TAX } from './data/uk.js';
+import { calculateIePay, ieMortgage } from './ireland.js';
+import { IE_FREQUENCIES } from './data/ireland.js';
+import { calculateNzPay, kiwisaver, nzMortgage } from './nz.js';
+import { NZ_FREQUENCIES } from './data/nz.js';
 
 const usd = (n) => (n < 0 ? '-' : '') + '$' + Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const usd0 = (n) => '$' + Math.round(n).toLocaleString('en-US');
@@ -582,7 +586,67 @@ function ukCgtCalc(form, results) { const r = ukCapitalGains(read(form)); out(re
 function ukDivCalc(form, results) { const r = ukDividendTax(read(form)); out(results, 'tax', gbp2x(r.tax)); out(results, 'effective', pct1x(r.effectivePct)); out(results, 'allowance', gbp0x(r.allowance)); out(results, 'pa', gbp0x(r.taxFreeByPa)); out(results, 'basic', gbp0x(r.slice.basic)); out(results, 'higher', gbp0x(r.slice.higher)); out(results, 'additional', gbp0x(r.slice.additional)); out(results, 'net', gbp0x(r.net)); }
 function ukSeCalc(form, results) { const r = ukSelfEmployed(read(form)); out(results, 'net', gbp0x(r.net)); out(results, 'monthly', gbp0x(r.monthly)); out(results, 'setAside', pct1x(r.setAside)); out(results, 'profit', gbp0x(r.profit)); out(results, 'tax', gbp2x(r.tax)); out(results, 'class4', gbp2x(r.class4)); out(results, 'class2', gbp2x(r.class2)); out(results, 'total', gbp2x(r.total)); }
 
-const HANDLERS = { investment: investmentCalc, retireplan: retirePlanCalc, savings: savingsCalc, cd: cdCalc, apy: apyCalc, simple: simpleCalc, roi: roiCalc, cagr: cagrCalc, dividend: dividendCalc, fire: fireCalc, 'ca-sales': caSalesCalc, 'uk-vat': vatCalc(gbp2x), 'au-gst': vatCalc(aud2), 'ca-car': carCalc(cad, cad0), 'au-car': carCalc(aud2, aud00), 'uk-car': carCalc(gbp2x, gbp0x), 'ca-rrsp': rrspCalc, 'ca-tfsa': tfsaCalc, 'au-super': superCalc, 'uk-pension': ukPensionCalc, 'uk-redundancy': redundancyCalc, 'compound-cad': compoundIntl(cad, cad0), 'compound-aud': compoundIntl(aud2, aud00), 'compound-gbp': compoundIntl(gbp2x, gbp0x), 'ca-cgt': caCgtCalc, 'au-cgt': auCgtCalc, 'uk-cgt': ukCgtCalc, 'uk-dividend': ukDivCalc, 'uk-se': ukSeCalc, 'uk-pay': ukPay, 'uk-stamp': ukStamp, 'uk-mortgage': ukMortgageCalc, 'au-pay': auPay, 'au-duty': auDuty, 'au-mortgage': auMortgage, 'ca-overtime': caOvertimeCalc, 'ca-mortgage': caMortgage, 'ca-paycheck': caPaycheck, paycheck, bonus, convert, overtime, federal, selfemployment, mortgage: mortgageCalc, autoloan: autoLoanCalc, loan, compound: compoundCalc, card, retirement: retirementCalc, rentbuy };
+
+// ---------- Ireland and New Zealand ----------
+const eur2 = money2('€', 'en-IE'), eur0 = money0('€', 'en-IE'), nzd2 = money2('$', 'en-NZ'), nzd0 = money0('$', 'en-NZ');
+function payBar(results, parts, gross) {
+  const bar = results.querySelector('[data-out="bar"]');
+  if (bar && gross > 0) bar.innerHTML = parts.filter(([, v]) => v > 0).map(([c, v]) => `<span class="${c}" style="width:${(v / gross) * 100}%"></span>`).join('');
+}
+function payOut(results, d, r, freqs, fmt) {
+  const per = r.perCheck, an = r.annual;
+  out(results, 'freqLabel', d.frequency === 'annual' ? 'per year' : `per ${({ weekly: 'week', fortnightly: 'fortnight', monthly: 'month' })[d.frequency] || freqs[d.frequency].label.toLowerCase()}`);
+  out(results, 'netPer', fmt(per.net)); out(results, 'netAnnual', fmt(an.net));
+  for (const k of Object.keys(an)) { out(results, 'per.' + k, fmt(per[k])); out(results, 'annual.' + k, fmt(an[k])); }
+  for (const el of results.querySelectorAll('[data-row]')) el.hidden = !an[el.dataset.row];
+  out(results, 'effective', pct(r.effectiveRate)); out(results, 'marginal', pct(r.marginalRate));
+}
+function iePay(form, results) {
+  const d = read(form);
+  form.querySelectorAll('[data-mode]').forEach((el) => { el.hidden = el.dataset.mode !== d.mode; });
+  const r = calculateIePay({ ...d, year: Number(d.taxYear), overtimeRate: parseFloat(d.overtimeRate) || 1.5 });
+  payOut(results, d, r, IE_FREQUENCIES, eur2);
+  const an = r.annual;
+  payBar(results, [['fed', an.tax], ['st', an.usc], ['ss', an.prsi], ['ret', an.pension], ['net', Math.max(0, an.net)]], an.gross);
+}
+function nzPay(form, results) {
+  const d = read(form);
+  form.querySelectorAll('[data-mode]').forEach((el) => { el.hidden = el.dataset.mode !== d.mode; });
+  const r = calculateNzPay({ ...d, year: undefined, kiwisaverPct: Number(d.kiwisaverPct), overtimeRate: parseFloat(d.overtimeRate) || 1.5 });
+  payOut(results, d, r, NZ_FREQUENCIES, nzd2);
+  out(results, 'employerNote', r.employer.gross ? ` · Your employer adds ${nzd0(r.employer.net)} a year to KiwiSaver (after ESCT)` : '');
+  const an = r.annual;
+  payBar(results, [['fed', an.tax], ['ss', an.acc], ['ret', an.kiwisaver], ['st', an.studentLoan], ['net', Math.max(0, an.net)]], an.gross);
+}
+function ieMortgageCalc(form, results) {
+  const d = read(form);
+  const r = ieMortgage({ ...d, years: Number(d.years) });
+  out(results, 'payment', eur2(r.payment)); out(results, 'loan', eur0(r.loan)); out(results, 'ltv', pct(r.ltv));
+  out(results, 'deposit', eur0(r.deposit)); out(results, 'stampDuty', eur0(r.stampDuty)); out(results, 'cash', eur0(r.cashNeeded));
+  out(results, 'totalInterest', eur0(r.totalInterest));
+  const warn = [];
+  if (r.ltv > 0.9 + 1e-9) warn.push('Central Bank rules usually need a deposit of at least 10%.');
+  if (r.maxLoan && r.loan > r.maxLoan) warn.push(`This loan is above the Central Bank limit of ${d.firstTime ? 4 : 3.5}× income (${eur0(r.maxLoan)}). Banks can allow it only as an exception.`);
+  else if (r.maxLoan) warn.push(`You can borrow up to about ${eur0(r.maxLoan)} under the Central Bank income limit.`);
+  setWarn(results, warn.join(' '));
+}
+function nzMortgageCalc(form, results) {
+  const d = read(form);
+  const r = nzMortgage({ ...d, years: Number(d.years) });
+  out(results, 'freqLabel', `per ${({ weekly: 'week', fortnightly: 'fortnight', monthly: 'month' })[d.frequency]}`);
+  out(results, 'payment', nzd2(r.payment)); out(results, 'loan', nzd0(r.loan)); out(results, 'ltv', pct(r.ltv));
+  out(results, 'deposit', nzd0(r.deposit)); out(results, 'monthly', nzd0(r.payment * r.perYear / 12)); out(results, 'totalInterest', nzd0(r.totalInterest));
+}
+function kiwisaverCalc(form, results) {
+  const d = read(form);
+  const r = kiwisaver({ ...d, employeePct: Number(d.employeePct), returnPct: Number(d.returnPct) });
+  out(results, 'retireAge', String(d.retireAge)); out(results, 'balance', nzd0(r.balance)); out(results, 'today', nzd0(r.today));
+  out(results, 'contributed', nzd0(r.contributed)); out(results, 'employer', nzd0(r.employer)); out(results, 'government', nzd0(r.government));
+  out(results, 'growth', nzd0(r.growth)); out(results, 'govThisYear', nzd2(r.govThisYear));
+  scheduleRows(results, r.yearly, (y) => [y.year, nzd0(y.balance), nzd0(y.contributed)]);
+}
+
+const HANDLERS = { investment: investmentCalc, retireplan: retirePlanCalc, savings: savingsCalc, cd: cdCalc, apy: apyCalc, simple: simpleCalc, roi: roiCalc, cagr: cagrCalc, dividend: dividendCalc, fire: fireCalc, 'ca-sales': caSalesCalc, 'uk-vat': vatCalc(gbp2x), 'au-gst': vatCalc(aud2), 'ca-car': carCalc(cad, cad0), 'au-car': carCalc(aud2, aud00), 'uk-car': carCalc(gbp2x, gbp0x), 'ca-rrsp': rrspCalc, 'ca-tfsa': tfsaCalc, 'au-super': superCalc, 'uk-pension': ukPensionCalc, 'uk-redundancy': redundancyCalc, 'compound-cad': compoundIntl(cad, cad0), 'compound-aud': compoundIntl(aud2, aud00), 'compound-gbp': compoundIntl(gbp2x, gbp0x), 'ca-cgt': caCgtCalc, 'au-cgt': auCgtCalc, 'uk-cgt': ukCgtCalc, 'uk-dividend': ukDivCalc, 'uk-se': ukSeCalc, 'uk-pay': ukPay, 'ie-pay': iePay, 'nz-pay': nzPay, 'ie-mortgage': ieMortgageCalc, 'nz-mortgage': nzMortgageCalc, 'nz-kiwisaver': kiwisaverCalc, 'ie-vat': vatCalc(eur2), 'nz-gst': vatCalc(nzd2), 'ie-car': carCalc(eur2, eur0), 'nz-car': carCalc(nzd2, nzd0), 'compound-eur': compoundIntl(eur2, eur0), 'compound-nzd': compoundIntl(nzd2, nzd0), 'uk-stamp': ukStamp, 'uk-mortgage': ukMortgageCalc, 'au-pay': auPay, 'au-duty': auDuty, 'au-mortgage': auMortgage, 'ca-overtime': caOvertimeCalc, 'ca-mortgage': caMortgage, 'ca-paycheck': caPaycheck, paycheck, bonus, convert, overtime, federal, selfemployment, mortgage: mortgageCalc, autoloan: autoLoanCalc, loan, compound: compoundCalc, card, retirement: retirementCalc, rentbuy };
 
 for (const form of document.querySelectorAll('form.calc')) {
   const results = form.nextElementSibling;
