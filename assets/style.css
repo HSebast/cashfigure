@@ -132,3 +132,4 @@ footer.site a:hover{color:var(--foot-ink)}
 header.site nav{order:2}
 @media(max-width:760px){header.site .site-search{order:4;flex:1 1 100%;margin-bottom:10px}}
 .check[hidden]{display:none}
+.trust{margin:-8px 0 28px;color:var(--muted,#6b6b6b);font-size:15px}

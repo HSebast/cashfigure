@@ -23,6 +23,9 @@ import { IE_TAX, IE_YEAR } from './src/data/ireland.js';
 import { buildNzPages, nzMethodology, NZ_PAY, NZ_HOURLY, NZ_SALARY, NZ_GST_PATH, NZ_KIWISAVER, NZ_MORTGAGE_PATH, NZ_CAR, NZ_COMPOUND, NZ_LINKS } from './src/content/nz.js';
 import { NZ_TAX, NZ_YEAR } from './src/data/nz.js';
 import { buildToolPages, TOOL_LINKS, P as TP } from './src/content/tools.js';
+import { buildBizPages, BIZ_LINKS } from './src/content/biz.js';
+import { buildCategoryPages, popularPages, CATEGORIES, catPath } from './src/content/categories.js';
+import { CONTACT_EMAIL } from './src/content/legal.js';
 import { renderPanel } from './src/panel.js';
 import { loadStats, today as statsToday } from './scripts/stats.mjs';
 import { UK_NATION_LIST, UK_TAX, UK_YEAR, PROPERTY_TAX } from './src/data/uk.js';
@@ -230,9 +233,13 @@ ${ie || nz ? `<div><b>${ie ? 'Ireland' : 'New Zealand'}</b><ul>${(ie ? IE_LINKS 
 <li><a href="/credit-card-payoff-calculator/">Credit card payoff</a></li>
 <li><a href="/rent-vs-buy-calculator/">Rent vs. buy</a></li>
 ${TOOL_LINKS.map(([l, h]) => `<li><a href="${h}">${esc(l)}</a></li>`).join('')}</ul>
+<b>Business</b><ul>
+${BIZ_LINKS.map(([l, h]) => `<li><a href="${h}">${esc(l)}</a></li>`).join('')}</ul>
 <b>Investing &amp; savings</b><ul>
 ${INVEST_LINKS.map(([l, h]) => `<li><a href="${h}">${l}</a></li>`).join('')}</ul></div>
-<div><b>${SITE.name}</b><ul><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li><li><a href="/methodology/">Methodology &amp; sources</a></li><li><a href="/privacy/">Privacy policy</a></li><li><a href="/terms/">Terms of use</a></li></ul>
+<div><b>Categories</b><ul>${CATEGORIES.map((c) => `<li><a href="${catPath(c)}">${esc(c.name)}</a></li>`).join('')}</ul>
+<b>${SITE.name}</b><ul><li><a href="mailto:${CONTACT_EMAIL}?subject=Calculator%20request">Request a calculator</a></li><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li><li><a href="/methodology/">Methodology &amp; sources</a></li><li><a href="/privacy/">Privacy policy</a></li><li><a href="/terms/">Terms of use</a></li></ul>
+<p class="small">Free, no sign-up. Every calculation runs in your browser, so the numbers you type never leave your device.</p>
 <p class="small">© ${BUILD_DATE.getFullYear()} ${SITE.name}. Results are estimates for information only and are not tax, legal or financial advice.</p></div>
 </div></footer>
 <script type="module" src="/js/app.js"></script>
@@ -247,7 +254,7 @@ rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT, { recursive: true });
 
 const TOOLS = buildToolPages();
-const pages = [...buildPages(YEAR), ...TOOLS.us];
+const pages = [...buildPages(YEAR), ...TOOLS.us, ...buildBizPages()];
 for (const p of pages) {
   write(p.path, layout({ ...p, main: `<div class="calc-card">${p.calc}</div>${p.body}` }));
 }
@@ -271,7 +278,11 @@ for (const p of [...iePages, ...nzPages]) {
 }
 
 // Home
-const card = (p) => `<li><a href="${p.path}"><b>${esc(p.h1)}</b><span>${esc(p.description.split('.')[0])}.</span></a></li>`;
+const card = (p) => `<li><a href="${p.path}"><b>${esc(p.h1)}</b><span>${esc(p.description.split(/\.\s+(?=[A-Z$£€])/)[0].replace(/\.$/, ''))}.</span></a></li>`;
+const byPath = Object.fromEntries([...pages, ...caPages, ...auPages, ...ukPages, ...iePages, ...nzPages].map((p) => [p.path, p]));
+const catPages = buildCategoryPages(byPath, card);
+for (const p of catPages) write(p.path, layout(p));
+const popular = popularPages(loadStats(), byPath);
 write('/', layout({
   path: '/',
   title: `Free Paycheck, Tax & Financial Calculators ${YEAR_LABEL} | CashFigure`,
@@ -279,15 +290,20 @@ write('/', layout({
   h1: 'Free paycheck, tax and financial calculators',
   lead: `Find out what you really take home, what your house will cost and how your savings will grow. Simple, fast calculators updated with the official IRS and state figures for ${YEAR_LABEL}.`,
   schemaType: 'none',
-  main: `<section><h2>Paycheck calculators by state</h2><ul class="cards">${pages.filter((p) => p.group === 'state').map(card).join('')}</ul></section>
+  main: `<p class="trust">Free and no sign-up. Every calculation runs in your browser, so your numbers never leave your device.</p>
+<section><h2>Most popular calculators</h2><ul class="cards">${popular.map(card).join('')}</ul></section>
+<section><h2>Browse by category</h2><ul class="cards">${CATEGORIES.map((c) => `<li><a href="${catPath(c)}"><b>${esc(c.name)}</b><span>${esc(c.intro)}</span></a></li>`).join('')}</ul></section>
+<section><h2>Paycheck calculators by state</h2><ul class="cards">${pages.filter((p) => p.group === 'state').map(card).join('')}</ul></section>
 <section><h2>Pay &amp; tax tools</h2><ul class="cards">${pages.filter((p) => p.group === 'main' || p.group === 'tools').map(card).join('')}</ul></section>
 <section><h2>Money calculators</h2><ul class="cards">${pages.filter((p) => p.group === 'money').map(card).join('')}</ul></section>
 <section><h2>Investing &amp; savings calculators</h2><ul class="cards">${pages.filter((p) => p.group === 'invest').map(card).join('')}</ul></section>
+<section><h2>Business &amp; side hustle calculators</h2><ul class="cards">${pages.filter((p) => p.group === 'business').map(card).join('')}</ul></section>
 <section><h2>Canada</h2><ul class="cards">${caPages.filter((p) => [CA_BASE, CA_HOURLY, CA_OVERTIME, CA_MORTGAGE_BASE, CA_SALES, CA_CAR, CA_RRSP, CA_TFSA, CA_COMPOUND, CA_CGT, TP.caAmort, TP.caAfford, TP.caInflation, TP.caCard].includes(p.path)).map(card).join('')}</ul></section>
 <section><h2>Australia</h2><ul class="cards">${auPages.filter((p) => [AU_PAY, AU_HOURLY, AU_SALARY, AU_DUTY, AU_MORTGAGE_BASE, AU_GST, AU_CAR, AU_SUPER_PATH, AU_COMPOUND, AU_CGT, TP.auBorrow, TP.auInflation, TP.auCard].includes(p.path)).map(card).join('')}</ul></section>
 <section><h2>United Kingdom</h2><ul class="cards">${ukPages.filter((p) => [UK_PAY, UK_HOURLY, UK_SALARY, UK_STAMP, UK_MORTGAGE_BASE, UK_VAT, UK_CAR, UK_PENSION_PATH, UK_REDUNDANCY_PATH, UK_COMPOUND, UK_CGT_PATH, UK_DIV, UK_SE, TP.ukAfford, TP.ukInflation, TP.ukCard].includes(p.path)).map(card).join('')}</ul></section>
 <section><h2>Ireland</h2><ul class="cards">${iePages.filter((p) => !/\d\/$/.test(p.path)).map(card).join('')}</ul></section>
-<section><h2>New Zealand</h2><ul class="cards">${nzPages.filter((p) => !/\d\/$/.test(p.path)).map(card).join('')}</ul></section>`,
+<section><h2>New Zealand</h2><ul class="cards">${nzPages.filter((p) => !/\d\/$/.test(p.path)).map(card).join('')}</ul></section>
+<section><h2>Missing a calculator?</h2><p>Tell us which calculator you would like to see next: <a href="mailto:${CONTACT_EMAIL}?subject=Calculator%20request">request a calculator</a>.</p></section>`,
 }));
 
 // Static info pages
@@ -346,6 +362,7 @@ cpSync(join(ROOT, 'src/intl.js'), join(OUT, 'js/intl.js'));
 cpSync(join(ROOT, 'src/ireland.js'), join(OUT, 'js/ireland.js'));
 cpSync(join(ROOT, 'src/nz.js'), join(OUT, 'js/nz.js'));
 cpSync(join(ROOT, 'src/tools.js'), join(OUT, 'js/tools.js'));
+cpSync(join(ROOT, 'src/biz.js'), join(OUT, 'js/biz.js'));
 
 cpSync(join(ROOT, 'src/data'), join(OUT, 'js/data'), { recursive: true });
 
@@ -400,6 +417,15 @@ const SYNONYMS = [
   ['/mortgage-payoff-calculator/', 'extra mortgage payment pay off early payoff principal'],
   ['/debt-to-income-ratio-calculator/', 'dti debt to income ratio mortgage qualify'],
   ['/credit-card-interest-calculator/', 'credit card interest apr daily rate minimum payment'],
+  ['/paypal-fee-calculator/', 'paypal fees goods services invoice venmo'],
+  ['/ebay-fee-calculator/', 'ebay fees final value seller profit'],
+  ['/etsy-fee-calculator/', 'etsy fees seller transaction listing profit'],
+  ['/youtube-money-calculator/', 'youtube earnings rpm cpm views youtuber income shorts'],
+  ['/raise-calculator/', 'raise pay increase salary percentage'],
+  ['/freelance-rate-calculator/', 'freelance hourly rate consultant contractor day rate'],
+  ['/break-even-calculator/', 'break even point units contribution margin business'],
+  ['/npv-calculator/', 'npv net present value discount cash flow'],
+  ['/irr-calculator/', 'irr internal rate of return cash flow'],
   ['/kiwisaver-calculator/', 'kiwisaver retirement super savings government contribution'],
 ];
 const COUNTRY = {
@@ -428,7 +454,7 @@ const searchIndex = [...pages, ...caPages, ...auPages, ...ukPages, ...iePages, .
 write('/search-index.json', JSON.stringify(searchIndex));
 
 // SEO files
-const urls = ['/', ...pages.map((p) => p.path), ...caPages.map((p) => p.path), ...auPages.map((p) => p.path), ...ukPages.map((p) => p.path), ...iePages.map((p) => p.path), ...nzPages.map((p) => p.path), ...info.map((p) => p.path)];
+const urls = ['/', ...pages.map((p) => p.path), ...caPages.map((p) => p.path), ...auPages.map((p) => p.path), ...ukPages.map((p) => p.path), ...iePages.map((p) => p.path), ...nzPages.map((p) => p.path), ...catPages.map((p) => p.path), ...info.map((p) => p.path)];
 write('/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map((u) => `  <url><loc>${SITE.url}${u}</loc></url>`).join('\n')}
