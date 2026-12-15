@@ -5,6 +5,7 @@ import { INVEST_LINKS } from './invest.js';
 import { BIZ_LINKS, B } from './biz.js';
 import { P } from './tools.js';
 import { L, PAIRS, pairPath } from './life.js';
+import { LP } from './local.js';
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -19,19 +20,19 @@ export const CATEGORIES = [
     slug: 'mortgage-and-home', name: 'Mortgage & home calculators', short: 'Mortgage & home',
     intro: 'Monthly mortgage payments with property tax, how much house you can afford, amortization schedules, refinancing, paying off early and renting versus buying.',
     us: ['/mortgage-calculator/', P.afford, P.amort, P.refi, P.payoff, '/rent-vs-buy-calculator/'],
-    intl: ['/ca/mortgage-calculator/', P.caAfford, P.caAmort, '/au/mortgage-calculator/', P.auBorrow, '/au/stamp-duty-calculator/', '/uk/mortgage-calculator/', P.ukAfford, '/uk/stamp-duty-calculator/', '/ie/mortgage-calculator/', '/nz/mortgage-calculator/'],
+    intl: ['/ca/mortgage-calculator/', P.caAfford, P.caAmort, '/au/mortgage-calculator/', P.auBorrow, '/au/stamp-duty-calculator/', '/uk/mortgage-calculator/', P.ukAfford, '/uk/stamp-duty-calculator/', '/ie/mortgage-calculator/', '/nz/mortgage-calculator/', LP.caPrepay, LP.auExtra, LP.auRefi, LP.ukOver, LP.ukRemortgage, LP.ieOver, LP.ieAfford, LP.nzExtra, LP.nzAfford],
   },
   {
     slug: 'loans-and-debt', name: 'Loan & debt calculators', short: 'Loans & debt',
     intro: 'Loan and car payments, credit card interest and payoff time, and the debt-to-income ratio lenders look at.',
     us: ['/loan-calculator/', '/auto-loan-calculator/', '/credit-card-payoff-calculator/', P.card, P.dti],
-    intl: ['/ca/car-loan-calculator/', P.caCard, '/au/car-loan-calculator/', P.auCard, '/uk/car-finance-calculator/', P.ukCard, '/ie/car-loan-calculator/', '/nz/car-loan-calculator/'],
+    intl: ['/ca/car-loan-calculator/', P.caCard, '/au/car-loan-calculator/', P.auCard, '/uk/car-finance-calculator/', P.ukCard, '/ie/car-loan-calculator/', '/nz/car-loan-calculator/', LP.ieCard, LP.nzCard, LP.ukStudent, LP.auHelp, LP.nzStudent],
   },
   {
     slug: 'investing-and-savings', name: 'Investing, savings & retirement calculators', short: 'Investing & retirement',
     intro: 'Compound interest, investment growth, retirement and 401(k) savings, Social Security, Roth IRA, RMDs, how long savings last, financial independence and inflation.',
     us: [...INVEST_LINKS.map(([, h]) => h), '/401k-calculator/', L.ss, L.roth, L.rmd, L.withdrawal, P.inflation],
-    intl: ['/ca/compound-interest-calculator/', '/ca/rrsp-calculator/', '/ca/tfsa-calculator/', P.caInflation, '/au/compound-interest-calculator/', '/au/super-calculator/', P.auInflation, '/uk/compound-interest-calculator/', '/uk/pension-calculator/', P.ukInflation, '/ie/compound-interest-calculator/', '/nz/compound-interest-calculator/', '/nz/kiwisaver-calculator/'],
+    intl: ['/ca/compound-interest-calculator/', '/ca/rrsp-calculator/', '/ca/tfsa-calculator/', P.caInflation, '/au/compound-interest-calculator/', '/au/super-calculator/', P.auInflation, '/uk/compound-interest-calculator/', '/uk/pension-calculator/', P.ukInflation, '/ie/compound-interest-calculator/', '/nz/compound-interest-calculator/', '/nz/kiwisaver-calculator/', LP.ieInflation, LP.nzInflation],
   },
   {
     slug: 'budget-and-everyday', name: 'Budget & everyday money calculators', short: 'Budget',

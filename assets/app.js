@@ -12,17 +12,17 @@ import { PROVINCES } from './data/canada.js';
 import { canadaMortgage, CA_PAYMENT_FREQUENCIES } from './canada-mortgage.js';
 import { TRANSFER_TAX } from './data/canada-housing.js';
 import { CA_LABOR, caOvertime } from './data/canada-labor.js';
-import { calculateAustraliaPay, stampDuty, australiaMortgage } from './australia.js';
+import { calculateAustraliaPay, stampDuty, australiaMortgage, helpRepayment } from './australia.js';
 import { AU_FREQUENCIES } from './data/australia.js';
 import { STAMP_DUTY } from './data/australia-housing.js';
-import { calculateUkPay, propertyTax, ukMortgage } from './uk.js';
+import { calculateUkPay, propertyTax, ukMortgage, studentLoan as ukStudentLoan } from './uk.js';
 import { caSalesTax, caSalesTaxRate, addRemoveTax, carLoan, rrsp, tfsa, superBalance, ukPension, redundancyPay, UK_REDUNDANCY, ukCapitalGains, ukDividendTax, ukSelfEmployed, caCapitalGains, auCapitalGains } from './intl.js';
 import { UK_FREQUENCIES, UK_NATIONS, PROPERTY_TAX as UK_PROPERTY_TAX } from './data/uk.js';
 import { calculateIePay, ieMortgage } from './ireland.js';
 import { IE_FREQUENCIES } from './data/ireland.js';
-import { calculateNzPay, kiwisaver, nzMortgage } from './nz.js';
+import { calculateNzPay, kiwisaver, nzMortgage, nzStudentLoan } from './nz.js';
 import { NZ_FREQUENCIES } from './data/nz.js';
-import { amortization, extraPayment, refinance, affordFor, affordMultiple, dti, cardInterest, inflation, salesTax } from './tools.js';
+import { studentLoanPayoff, STUDENT_WRITE_OFF, amortization, extraPayment, refinance, affordFor, affordMultiple, dti, cardInterest, inflation, salesTax } from './tools.js';
 import { SALES_TAX } from './data/sales-tax.js';
 import { budget, savingsChallenge, emergencyFund, electricity, evVsGas, socialSecurity, rmd, rothIra, withdrawal, convert as fxConvert, pipValue } from './life.js';
 import { paypalFee, ebayFee, etsyFee, youtube, raise, freelanceRate, breakEven, cashFlowAnalysis } from './biz.js';
@@ -651,7 +651,7 @@ function kiwisaverCalc(form, results) {
 }
 
 // ---------- amortization, affordability, refinance, DTI, card interest, inflation, sales tax ----------
-const CUR = { usd: ['$', 'en-US'], cad: ['$', 'en-CA'], aud: ['$', 'en-AU'], gbp: ['£', 'en-GB'] };
+const CUR = { usd: ['$', 'en-US'], cad: ['$', 'en-CA'], aud: ['$', 'en-AU'], gbp: ['£', 'en-GB'], eur: ['€', 'en-IE'], nzd: ['$', 'en-NZ'] };
 const fmtFor = (cur) => { const [s, l] = CUR[cur] || CUR.usd; return [money2(s, l), money0(s, l)]; };
 function amortCalc(form, results) {
   const d = read(form); const [f2, f0] = fmtFor(d.cur);
@@ -858,7 +858,19 @@ function pipCalc(form, results) {
   out(results, 'note', `1 pip = ${r.pipSize} ${quote} on ${r.units.toLocaleString('en-US')} units of ${base}. Current ${d.pair} rate used: ${r.price.toPrecision(5)}.`);
 }
 
-const HANDLERS = { budget: budgetCalc, challenge: challengeCalc, emergency: emergencyCalc, electricity: electricityCalc, ev: evCalc, socsec: socsecCalc, rmd: rmdCalc, roth: rothCalc, withdrawal: withdrawalCalc, fx: fxCalc, pip: pipCalc, paypal: paypalCalc, ebay: ebayCalc, etsy: etsyCalc, youtube: youtubeCalc, raise: raiseCalc, freelance: freelanceCalc, breakeven: breakEvenCalc, cashflow: cashFlowCalc, amort: amortCalc, afford: affordCalc, 'afford-multiple': affordMultipleCalc, refinance: refinanceCalc, extra: extraCalc, dti: dtiCalc, 'card-interest': cardInterestCalc, inflation: inflationCalc, 'sales-tax': salesTaxCalc, investment: investmentCalc, retireplan: retirePlanCalc, savings: savingsCalc, cd: cdCalc, apy: apyCalc, simple: simpleCalc, roi: roiCalc, cagr: cagrCalc, dividend: dividendCalc, fire: fireCalc, 'ca-sales': caSalesCalc, 'uk-vat': vatCalc(gbp2x), 'au-gst': vatCalc(aud2), 'ca-car': carCalc(cad, cad0), 'au-car': carCalc(aud2, aud00), 'uk-car': carCalc(gbp2x, gbp0x), 'ca-rrsp': rrspCalc, 'ca-tfsa': tfsaCalc, 'au-super': superCalc, 'uk-pension': ukPensionCalc, 'uk-redundancy': redundancyCalc, 'compound-cad': compoundIntl(cad, cad0), 'compound-aud': compoundIntl(aud2, aud00), 'compound-gbp': compoundIntl(gbp2x, gbp0x), 'ca-cgt': caCgtCalc, 'au-cgt': auCgtCalc, 'uk-cgt': ukCgtCalc, 'uk-dividend': ukDivCalc, 'uk-se': ukSeCalc, 'uk-pay': ukPay, 'ie-pay': iePay, 'nz-pay': nzPay, 'ie-mortgage': ieMortgageCalc, 'nz-mortgage': nzMortgageCalc, 'nz-kiwisaver': kiwisaverCalc, 'ie-vat': vatCalc(eur2), 'nz-gst': vatCalc(nzd2), 'ie-car': carCalc(eur2, eur0), 'nz-car': carCalc(nzd2, nzd0), 'compound-eur': compoundIntl(eur2, eur0), 'compound-nzd': compoundIntl(nzd2, nzd0), 'uk-stamp': ukStamp, 'uk-mortgage': ukMortgageCalc, 'au-pay': auPay, 'au-duty': auDuty, 'au-mortgage': auMortgage, 'ca-overtime': caOvertimeCalc, 'ca-mortgage': caMortgage, 'ca-paycheck': caPaycheck, paycheck, bonus, convert, overtime, federal, selfemployment, mortgage: mortgageCalc, autoloan: autoLoanCalc, loan, compound: compoundCalc, card, retirement: retirementCalc, rentbuy };
+function studentCalc(form, results) {
+  const d = read(form); const [f2, f0] = fmtFor(d.cur);
+  const repayFor = d.country === 'uk' ? (inc) => ukStudentLoan(inc, d.plan === 'postgrad' ? null : d.plan, d.plan === 'postgrad')
+    : d.country === 'au' ? (inc) => helpRepayment(inc) : (inc) => nzStudentLoan(inc);
+  const r = studentLoanPayoff({ ...d, repayFor, writeOffYears: d.country === 'uk' ? STUDENT_WRITE_OFF[d.plan] : 0 });
+  out(results, 'yearly', f0(r.firstYear)); out(results, 'monthly', f2(r.firstYear / 12));
+  out(results, 'outcome', r.cleared ? `paid off in ${r.years} years` : r.writtenOff > 0 && d.country === 'uk' ? `${f0(r.writtenOff)} written off after ${r.years} years` : 'not repaid within 60 years');
+  out(results, 'totalPaid', f0(r.totalPaid)); out(results, 'writtenOff', f0(r.writtenOff)); out(results, 'years', String(r.years));
+  const step = r.rows.length > 20 ? 5 : 1;
+  results.querySelector('[data-out-html="schedule"]').innerHTML = r.rows.filter((y) => y.year % step === 0 || y.year === 1 || y.year === r.rows.length).map((y) => `<tr><td>${y.year}</td><td>${f0(y.income)}</td><td>${f0(y.repaid)}</td><td>${f0(y.balance)}</td></tr>`).join('');
+}
+
+const HANDLERS = { student: studentCalc, budget: budgetCalc, challenge: challengeCalc, emergency: emergencyCalc, electricity: electricityCalc, ev: evCalc, socsec: socsecCalc, rmd: rmdCalc, roth: rothCalc, withdrawal: withdrawalCalc, fx: fxCalc, pip: pipCalc, paypal: paypalCalc, ebay: ebayCalc, etsy: etsyCalc, youtube: youtubeCalc, raise: raiseCalc, freelance: freelanceCalc, breakeven: breakEvenCalc, cashflow: cashFlowCalc, amort: amortCalc, afford: affordCalc, 'afford-multiple': affordMultipleCalc, refinance: refinanceCalc, extra: extraCalc, dti: dtiCalc, 'card-interest': cardInterestCalc, inflation: inflationCalc, 'sales-tax': salesTaxCalc, investment: investmentCalc, retireplan: retirePlanCalc, savings: savingsCalc, cd: cdCalc, apy: apyCalc, simple: simpleCalc, roi: roiCalc, cagr: cagrCalc, dividend: dividendCalc, fire: fireCalc, 'ca-sales': caSalesCalc, 'uk-vat': vatCalc(gbp2x), 'au-gst': vatCalc(aud2), 'ca-car': carCalc(cad, cad0), 'au-car': carCalc(aud2, aud00), 'uk-car': carCalc(gbp2x, gbp0x), 'ca-rrsp': rrspCalc, 'ca-tfsa': tfsaCalc, 'au-super': superCalc, 'uk-pension': ukPensionCalc, 'uk-redundancy': redundancyCalc, 'compound-cad': compoundIntl(cad, cad0), 'compound-aud': compoundIntl(aud2, aud00), 'compound-gbp': compoundIntl(gbp2x, gbp0x), 'ca-cgt': caCgtCalc, 'au-cgt': auCgtCalc, 'uk-cgt': ukCgtCalc, 'uk-dividend': ukDivCalc, 'uk-se': ukSeCalc, 'uk-pay': ukPay, 'ie-pay': iePay, 'nz-pay': nzPay, 'ie-mortgage': ieMortgageCalc, 'nz-mortgage': nzMortgageCalc, 'nz-kiwisaver': kiwisaverCalc, 'ie-vat': vatCalc(eur2), 'nz-gst': vatCalc(nzd2), 'ie-car': carCalc(eur2, eur0), 'nz-car': carCalc(nzd2, nzd0), 'compound-eur': compoundIntl(eur2, eur0), 'compound-nzd': compoundIntl(nzd2, nzd0), 'uk-stamp': ukStamp, 'uk-mortgage': ukMortgageCalc, 'au-pay': auPay, 'au-duty': auDuty, 'au-mortgage': auMortgage, 'ca-overtime': caOvertimeCalc, 'ca-mortgage': caMortgage, 'ca-paycheck': caPaycheck, paycheck, bonus, convert, overtime, federal, selfemployment, mortgage: mortgageCalc, autoloan: autoLoanCalc, loan, compound: compoundCalc, card, retirement: retirementCalc, rentbuy };
 
 for (const form of document.querySelectorAll('form.calc')) {
   const results = form.nextElementSibling;

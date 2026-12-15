@@ -33,12 +33,12 @@ export const P = {
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const money = (sym, loc) => ({ m0: (n) => sym + Math.round(n).toLocaleString(loc), m2: (n) => sym + n.toLocaleString(loc, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) });
-const USD = money('$', 'en-US'), CAD = money('$', 'en-CA'), AUD = money('$', 'en-AU'), GBP = money('£', 'en-GB');
-const tr = (cells) => `<tr>${cells.map((c) => `<td>${c}</td>`).join('')}</tr>`;
-const table = (head, body) => `<div class="table-wrap"><table class="data"><thead><tr>${head.map((h) => `<th>${h}</th>`).join('')}</tr></thead><tbody>${body}</tbody></table></div>`;
+export const USD = money('$', 'en-US'), CAD = money('$', 'en-CA'), AUD = money('$', 'en-AU'), GBP = money('£', 'en-GB'), EUR = money('€', 'en-IE'), NZD = money('$', 'en-NZ');
+export const tr = (cells) => `<tr>${cells.map((c) => `<td>${c}</td>`).join('')}</tr>`;
+export const table = (head, body) => `<div class="table-wrap"><table class="data"><thead><tr>${head.map((h) => `<th>${h}</th>`).join('')}</tr></thead><tbody>${body}</tbody></table></div>`;
 const pct = (n, d = 2) => `${(+n).toFixed(d).replace(/\.?0+$/, '')}%`;
-const linkList = (title, list, current) => `<section><h2>${title}</h2><ul class="link-grid">${list.filter(([, h]) => h !== current).map(([l, h]) => `<li><a href="${h}">${esc(l)}</a></li>`).join('')}</ul></section>`;
-const yrs = (m) => { const y = Math.floor(m / 12), r = m % 12; return `${y} year${y === 1 ? '' : 's'}${r ? ` ${r} month${r === 1 ? '' : 's'}` : ''}`; };
+export const linkList = (title, list, current) => `<section><h2>${title}</h2><ul class="link-grid">${list.filter(([, h]) => h !== current).map(([l, h]) => `<li><a href="${h}">${esc(l)}</a></li>`).join('')}</ul></section>`;
+export const yrs = (m) => { const y = Math.floor(m / 12), r = m % 12; return `${y} year${y === 1 ? '' : 's'}${r ? ` ${r} month${r === 1 ? '' : 's'}` : ''}`; };
 
 const US_LINKS = [
   ['Mortgage calculator', '/mortgage-calculator/'], ['How much house can I afford?', P.afford], ['Amortization calculator', P.amort],
@@ -275,8 +275,10 @@ const COUNTRY_CPI = {
   ca: { fmt: CAD, cur: 'cad', name: 'Canadian', src: 'Statistics Canada consumer price index via the World Bank (yearly averages)' },
   au: { fmt: AUD, cur: 'aud', name: 'Australian', src: 'Australian Bureau of Statistics CPI via the World Bank (yearly averages)' },
   uk: { fmt: GBP, cur: 'gbp', name: 'UK', src: 'Office for National Statistics CPI via the World Bank (yearly averages)' },
+  ie: { fmt: EUR, cur: 'eur', name: 'Irish', src: 'Central Statistics Office CPI via the World Bank (yearly averages)' },
+  nz: { fmt: NZD, cur: 'nzd', name: 'New Zealand', src: 'Stats NZ CPI via the World Bank (yearly averages)' },
 };
-function inflationPage({ path, country, region, title, h1, crumbs, links, extra = '', faq = [] }) {
+export function inflationPage({ path, country, region, title, h1, crumbs, links, extra = '', faq = [] }) {
   const c = COUNTRY_CPI[country];
   const years = cpiYears(country);
   const last = years[years.length - 1];
@@ -383,7 +385,7 @@ ${linkList('More calculators', US_LINKS, P.dti)}`,
 }
 
 // ---------- credit card interest ----------
-function cardPage({ path, region, cur, fmt, apr, title, h1, crumbs, links, extra = '', faq = [], aprNote }) {
+export function cardPage({ path, region, cur, fmt, apr, title, h1, crumbs, links, extra = '', faq = [], aprNote }) {
   const rowsHtml = [500, 1000, 2500, 5000, 10000].map((b) => { const r = cardInterest({ balance: b, aprPct: apr }); return tr([fmt.m0(b), fmt.m2(r.thisMonth), fmt.m0(r.perYear), r.never ? '-' : yrs(r.months), r.never ? '-' : fmt.m0(r.totalInterest)]); }).join('');
   const aprRows = [15, 20, 25, 30].map((a) => tr([`${a}%`, fmt.m2(cardInterest({ balance: 3000, aprPct: a }).thisMonth), fmt.m0(3000 * a / 100)])).join('');
   const ex = cardInterest({ balance: 3000, aprPct: apr });

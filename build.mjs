@@ -27,6 +27,7 @@ import { buildBizPages, BIZ_LINKS } from './src/content/biz.js';
 import { buildCategoryPages, popularPages, CATEGORIES, catPath } from './src/content/categories.js';
 import { CONTACT_EMAIL } from './src/content/legal.js';
 import { buildLifePages, BUDGET_LINKS, RETIRE_LINKS, FX_LINKS } from './src/content/life.js';
+import { buildLocalPages, LP } from './src/content/local.js';
 import { renderPanel } from './src/panel.js';
 import { loadStats, today as statsToday } from './scripts/stats.mjs';
 import { UK_NATION_LIST, UK_TAX, UK_YEAR, PROPERTY_TAX } from './src/data/uk.js';
@@ -119,9 +120,12 @@ const ALTERNATE_PAIRS = [
   { 'en-CA': CA_CGT, 'en-AU': AU_CGT, 'en-GB': UK_CGT_PATH },
   { 'en-US': '/self-employment-tax-calculator/', 'en-GB': UK_SE },
   { 'en-US': TP.amort, 'en-CA': TP.caAmort },
-  { 'en-US': TP.afford, 'en-CA': TP.caAfford, 'en-AU': TP.auBorrow, 'en-GB': TP.ukAfford },
-  { 'en-US': TP.inflation, 'en-CA': TP.caInflation, 'en-AU': TP.auInflation, 'en-GB': TP.ukInflation },
-  { 'en-US': TP.card, 'en-CA': TP.caCard, 'en-AU': TP.auCard, 'en-GB': TP.ukCard },
+  { 'en-US': TP.payoff, 'en-CA': LP.caPrepay, 'en-AU': LP.auExtra, 'en-GB': LP.ukOver, 'en-IE': LP.ieOver, 'en-NZ': LP.nzExtra },
+  { 'en-US': TP.refi, 'en-AU': LP.auRefi, 'en-GB': LP.ukRemortgage },
+  { 'en-GB': LP.ukStudent, 'en-AU': LP.auHelp, 'en-NZ': LP.nzStudent },
+  { 'en-US': TP.afford, 'en-CA': TP.caAfford, 'en-AU': TP.auBorrow, 'en-GB': TP.ukAfford, 'en-IE': LP.ieAfford, 'en-NZ': LP.nzAfford },
+  { 'en-US': TP.inflation, 'en-CA': TP.caInflation, 'en-AU': TP.auInflation, 'en-GB': TP.ukInflation, 'en-IE': LP.ieInflation, 'en-NZ': LP.nzInflation },
+  { 'en-US': TP.card, 'en-CA': TP.caCard, 'en-AU': TP.auCard, 'en-GB': TP.ukCard, 'en-IE': LP.ieCard, 'en-NZ': LP.nzCard },
 ];
 function alternates(path) {
   const set = ALTERNATE_PAIRS.find((p) => Object.values(p).includes(path));
@@ -261,25 +265,26 @@ rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT, { recursive: true });
 
 const TOOLS = buildToolPages();
+const LOCAL = buildLocalPages();
 const pages = [...buildPages(YEAR), ...TOOLS.us, ...buildBizPages(), ...buildLifePages()];
 for (const p of pages) {
   write(p.path, layout({ ...p, main: `<div class="calc-card">${p.calc}</div>${p.body}` }));
 }
 const INTL = buildIntlPages();
-const caPages = [...buildCanadaPages(CA_YEAR), ...buildCanadaLaborPages(CA_YEAR), ...buildCanadaMortgagePages(CA_YEAR), ...INTL.ca, ...TOOLS.ca];
+const caPages = [...buildCanadaPages(CA_YEAR), ...buildCanadaLaborPages(CA_YEAR), ...buildCanadaMortgagePages(CA_YEAR), ...INTL.ca, ...TOOLS.ca, ...LOCAL.ca];
 for (const p of caPages) {
   write(p.path, layout({ ...p, main: `<div class="calc-card">${p.calc}</div>${p.body}` }));
 }
-const auPages = [...buildAustraliaPages(), ...INTL.au, ...TOOLS.au];
+const auPages = [...buildAustraliaPages(), ...INTL.au, ...TOOLS.au, ...LOCAL.au];
 for (const p of auPages) {
   write(p.path, layout({ ...p, main: `<div class="calc-card">${p.calc}</div>${p.body}` }));
 }
-const ukPages = [...buildUkPages(), ...INTL.uk, ...TOOLS.uk];
+const ukPages = [...buildUkPages(), ...INTL.uk, ...TOOLS.uk, ...LOCAL.uk];
 for (const p of ukPages) {
   write(p.path, layout({ ...p, main: `<div class="calc-card">${p.calc}</div>${p.body}` }));
 }
-const iePages = buildIrelandPages();
-const nzPages = buildNzPages();
+const iePages = [...buildIrelandPages(), ...LOCAL.ie];
+const nzPages = [...buildNzPages(), ...LOCAL.nz];
 for (const p of [...iePages, ...nzPages]) {
   write(p.path, layout({ ...p, main: `<div class="calc-card">${p.calc}</div>${p.body}` }));
 }
@@ -307,9 +312,9 @@ write('/', layout({
 <section><h2>Budget &amp; everyday calculators</h2><ul class="cards">${pages.filter((p) => p.group === 'budget').map(card).join('')}</ul></section>
 <section><h2>Currency</h2><ul class="cards">${pages.filter((p) => p.group === 'fx').map(card).join('')}</ul></section>
 <section><h2>Business &amp; side hustle calculators</h2><ul class="cards">${pages.filter((p) => p.group === 'business').map(card).join('')}</ul></section>
-<section><h2>Canada</h2><ul class="cards">${caPages.filter((p) => [CA_BASE, CA_HOURLY, CA_OVERTIME, CA_MORTGAGE_BASE, CA_SALES, CA_CAR, CA_RRSP, CA_TFSA, CA_COMPOUND, CA_CGT, TP.caAmort, TP.caAfford, TP.caInflation, TP.caCard].includes(p.path)).map(card).join('')}</ul></section>
-<section><h2>Australia</h2><ul class="cards">${auPages.filter((p) => [AU_PAY, AU_HOURLY, AU_SALARY, AU_DUTY, AU_MORTGAGE_BASE, AU_GST, AU_CAR, AU_SUPER_PATH, AU_COMPOUND, AU_CGT, TP.auBorrow, TP.auInflation, TP.auCard].includes(p.path)).map(card).join('')}</ul></section>
-<section><h2>United Kingdom</h2><ul class="cards">${ukPages.filter((p) => [UK_PAY, UK_HOURLY, UK_SALARY, UK_STAMP, UK_MORTGAGE_BASE, UK_VAT, UK_CAR, UK_PENSION_PATH, UK_REDUNDANCY_PATH, UK_COMPOUND, UK_CGT_PATH, UK_DIV, UK_SE, TP.ukAfford, TP.ukInflation, TP.ukCard].includes(p.path)).map(card).join('')}</ul></section>
+<section><h2>Canada</h2><ul class="cards">${caPages.filter((p) => [CA_BASE, CA_HOURLY, CA_OVERTIME, CA_MORTGAGE_BASE, CA_SALES, CA_CAR, CA_RRSP, CA_TFSA, CA_COMPOUND, CA_CGT, TP.caAmort, TP.caAfford, TP.caInflation, TP.caCard, LP.caPrepay].includes(p.path)).map(card).join('')}</ul></section>
+<section><h2>Australia</h2><ul class="cards">${auPages.filter((p) => [AU_PAY, AU_HOURLY, AU_SALARY, AU_DUTY, AU_MORTGAGE_BASE, AU_GST, AU_CAR, AU_SUPER_PATH, AU_COMPOUND, AU_CGT, TP.auBorrow, TP.auInflation, TP.auCard, LP.auExtra, LP.auRefi, LP.auHelp].includes(p.path)).map(card).join('')}</ul></section>
+<section><h2>United Kingdom</h2><ul class="cards">${ukPages.filter((p) => [UK_PAY, UK_HOURLY, UK_SALARY, UK_STAMP, UK_MORTGAGE_BASE, UK_VAT, UK_CAR, UK_PENSION_PATH, UK_REDUNDANCY_PATH, UK_COMPOUND, UK_CGT_PATH, UK_DIV, UK_SE, TP.ukAfford, TP.ukInflation, TP.ukCard, LP.ukOver, LP.ukRemortgage, LP.ukStudent].includes(p.path)).map(card).join('')}</ul></section>
 <section><h2>Ireland</h2><ul class="cards">${iePages.filter((p) => !/\d\/$/.test(p.path)).map(card).join('')}</ul></section>
 <section><h2>New Zealand</h2><ul class="cards">${nzPages.filter((p) => !/\d\/$/.test(p.path)).map(card).join('')}</ul></section>
 <section><h2>Missing a calculator?</h2><p>Tell us which calculator you would like to see next: <a href="mailto:${CONTACT_EMAIL}?subject=Calculator%20request">request a calculator</a>.</p></section>`,
@@ -447,6 +452,14 @@ const SYNONYMS = [
   ['/retirement-withdrawal-calculator/', 'how long will my money last retirement withdrawal 4% rule drawdown'],
   ['/currency-converter/', 'currency converter exchange rate fx dollar euro pound peso rupee'],
   ['/pip-calculator/', 'pip forex lot size value trading'],
+  ['/mortgage-overpayment-calculator/', 'overpay overpayment mortgage early repayment'],
+  ['/extra-repayment-calculator/', 'extra repayment home loan pay off early offset'],
+  ['/mortgage-prepayment-calculator/', 'prepayment lump sum mortgage pay off early'],
+  ['/remortgage-calculator/', 'remortgage switch deal product transfer fixed rate ending'],
+  ['/refinance-calculator/', 'refinance refi switch home loan rate break even'],
+  ['/student-loan-repayment-calculator/', 'student loan plan 1 plan 2 plan 4 plan 5 postgraduate repayment'],
+  ['/hecs-help-calculator/', 'hecs help study loan repayment indexation'],
+  ['/student-loan-calculator/', 'student loan repayment ird'],
   ['/kiwisaver-calculator/', 'kiwisaver retirement super savings government contribution'],
 ];
 const COUNTRY = {
