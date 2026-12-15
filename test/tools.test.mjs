@@ -47,3 +47,12 @@ test('DTI, card interest, inflation and sales tax', () => {
   assert.deepEqual(salesTax({ amount: 108.25, ratePct: 8.25, mode: 'remove' }), { net: 100, tax: 8.25, gross: 108.25 });
   for (const s of STATE_LIST) assert.ok(SALES_TAX[s.slug], s.slug);
 });
+
+test('studentLoanPayoff writes off or clears', async () => {
+  const { studentLoanPayoff } = await import('../src/tools.js');
+  const repay = (i) => Math.max(0, (i - 28470) * 0.09);
+  const big = studentLoanPayoff({ balance: 50000, income: 35000, ratePct: 6, growthPct: 2, writeOffYears: 30, repayFor: repay });
+  assert.equal(big.cleared, false); assert.ok(big.writtenOff > 0);
+  const small = studentLoanPayoff({ balance: 5000, income: 60000, ratePct: 4, growthPct: 2, writeOffYears: 30, repayFor: repay });
+  assert.equal(small.cleared, true); assert.equal(small.writtenOff, 0);
+});

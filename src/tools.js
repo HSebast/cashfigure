@@ -50,9 +50,9 @@ export function amortization({ principal, ratePct, years, extraMonthly = 0, extr
 }
 
 /** What extra payments save compared with the regular schedule. */
-export function extraPayment({ principal, ratePct, years, extraMonthly = 0, extraYearly = 0, lumpSum = 0 }) {
-  const base = amortization({ principal, ratePct, years });
-  const fast = amortization({ principal, ratePct, years, extraMonthly, extraYearly, lumpSum });
+export function extraPayment({ principal, ratePct, years, extraMonthly = 0, extraYearly = 0, lumpSum = 0, compounding = 'monthly' }) {
+  const base = amortization({ principal, ratePct, years, compounding });
+  const fast = amortization({ principal, ratePct, years, extraMonthly, extraYearly, lumpSum, compounding });
   return {
     payment: base.payment, baseMonths: base.months, months: fast.months, monthsSaved: base.months - fast.months,
     baseInterest: base.totalInterest, interest: fast.totalInterest, interestSaved: r2(base.totalInterest - fast.totalInterest),
@@ -189,4 +189,26 @@ export function salesTax({ amount, ratePct, mode = 'add' }) {
   const net = mode === 'add' ? amount : amount / (1 + ratePct / 100);
   const tax = net * ratePct / 100;
   return { net: r2(net), tax: r2(tax), gross: r2(net + tax) };
+}
+
+/** UK write-off periods in years (England/Wales plans; Plan 4 is Scotland). */
+export const STUDENT_WRITE_OFF = { plan1: 25, plan2: 30, plan4: 30, plan5: 40, postgrad: 30 };
+
+/**
+ * Student loan payoff with income-based repayments (UK plans, Australian HELP, NZ student loan).
+ * repayFor(income): the compulsory repayment for a year's income. Income grows each year; the balance grows with
+ * interest or indexation. Stops when repaid or written off.
+ */
+export function studentLoanPayoff({ balance, income, ratePct = 0, growthPct = 3, writeOffYears = 0, repayFor }) {
+  let bal = balance, inc = income, paid = 0, y = 0;
+  const rows = [];
+  while (bal > 0.5 && y < 60 && (!writeOffYears || y < writeOffYears)) {
+    y++;
+    bal *= 1 + ratePct / 100;
+    const pay = Math.min(bal, repayFor(inc));
+    bal -= pay; paid += pay;
+    rows.push({ year: y, income: r2(inc), repaid: r2(pay), balance: r2(Math.max(0, bal)) });
+    inc *= 1 + growthPct / 100;
+  }
+  return { years: y, totalPaid: r2(paid), writtenOff: bal > 0.5 ? r2(bal) : 0, cleared: bal <= 0.5, firstYear: rows[0] ? rows[0].repaid : 0, rows };
 }

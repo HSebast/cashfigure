@@ -5,7 +5,7 @@ import { STATE_LIST } from './data/states.js';
 import { SALES_TAX } from './data/sales-tax.js';
 import { cpiYears } from './tools.js';
 
-const SYM = { usd: '$', cad: '$', aud: '$', gbp: '£' };
+export const SYM = { usd: '$', cad: '$', aud: '$', gbp: '£', eur: '€', nzd: '$' };
 const rows = (list) => list.map(([label, key, cls = '']) => `<tr${cls ? ` class="${cls}"` : ''}><td>${label}</td><td data-out="${key}"></td></tr>`).join('');
 const hidden = (name, value) => `<input type="hidden" name="${name}" value="${value}">`;
 const warn = '<p class="meta warn" data-out="warn" hidden></p>';
@@ -81,19 +81,20 @@ export function affordAuForm({ rate }) {
 </form>${affordResults('$', [['Assessment rate (rate + 3%)', 'testRate'], ['Repayment at the assessment rate', 'testPayment'], ['Repayment budget per month', 'budget']])}`;
 }
 
-export function affordUkForm({ rate }) {
-  return `<form class="calc" data-calc="afford-multiple" novalidate>${hidden('cur', 'gbp')}
+export function affordUkForm({ rate, cur = 'gbp', income = 60000, deposit = 30000, years = 25, multiples = { 4: '4 times income', 4.5: '4.5 times (most lenders)', 5: '5 times', 5.5: '5.5 times (some lenders, high earners)' }, multiple = 4.5 }) {
+  const s = SYM[cur];
+  return `<form class="calc" data-calc="afford-multiple" novalidate>${hidden('cur', cur)}
   <div class="grid">
-    ${num('income', 'Household income per year (before tax)', 60000, { prefix: '£', step: '1000', help: 'Add both incomes for a joint mortgage.' })}
-    ${select('multiple', 'Income multiple', { 4: '4 times income', 4.5: '4.5 times (most lenders)', 5: '5 times', 5.5: '5.5 times (some lenders, high earners)' }, 4.5)}
-    ${num('deposit', 'Deposit', 30000, { prefix: '£', step: '1000' })}
-    ${num('debts', 'Other debt payments per month', 0, { prefix: '£', step: '50' })}
+    ${num('income', 'Household income per year (before tax)', income, { prefix: s, step: '1000', help: 'Add both incomes for a joint mortgage.' })}
+    ${select('multiple', 'Income multiple', multiples, multiple)}
+    ${num('deposit', 'Deposit', deposit, { prefix: s, step: '1000' })}
+    ${num('debts', 'Other debt payments per month', 0, { prefix: s, step: '50' })}
     ${num('ratePct', 'Mortgage rate', rate, { suffix: '%', step: '0.01' })}
-    ${num('years', 'Mortgage term (years)', 25, { step: '1' })}
+    ${num('years', 'Mortgage term (years)', years, { step: '1' })}
   </div>
 </form>
 <div class="results" aria-live="polite">
-  <div class="headline"><span class="label">You could buy a home up to</span><strong data-out="price">£0</strong><span class="sub">Mortgage <span data-out="loan"></span> · <span data-out="payment"></span> a month</span></div>
+  <div class="headline"><span class="label">You could buy a home up to</span><strong data-out="price">${s}0</strong><span class="sub">Mortgage <span data-out="loan"></span> · <span data-out="payment"></span> a month</span></div>
   <table class="breakdown"><tbody>${rows([['Monthly repayment', 'payment2'], ['Repayment if rates rise 3%', 'stressPayment'], ['Deposit as a share of the price', 'depositPct']])}</tbody></table>
 </div>`;
 }
@@ -137,38 +138,40 @@ export function inflationForm({ country = 'us', cur = 'usd', from = 2000 } = {})
 </div>`;
 }
 
-export function refinanceForm() {
-  return `<form class="calc" data-calc="refinance" novalidate>${hidden('cur', 'usd')}
+export function refinanceForm({ cur = 'usd', balance = 300000, current = 7.5, left = 27, rate = 6.25, terms = { 30: '30 years', 20: '20 years', 15: '15 years', 10: '10 years' }, term = 30, costs = 6000, costsLabel = 'Closing costs', costsHelp = 'Usually 2% to 5% of the loan.' } = {}) {
+  const s = SYM[cur];
+  return `<form class="calc" data-calc="refinance" novalidate>${hidden('cur', cur)}
   <div class="grid">
-    ${num('balance', 'Current loan balance', 300000, { prefix: '$', step: '1000' })}
-    ${num('currentRatePct', 'Current interest rate', 7.5, { suffix: '%', step: '0.01' })}
-    ${num('remainingYears', 'Years left on current loan', 27, { step: '1' })}
-    ${num('newRatePct', 'New interest rate', 6.25, { suffix: '%', step: '0.01' })}
-    ${select('newYears', 'New loan term', { 30: '30 years', 20: '20 years', 15: '15 years', 10: '10 years' }, 30)}
-    ${num('closingCosts', 'Closing costs', 6000, { prefix: '$', step: '100', help: 'Usually 2% to 5% of the loan.' })}
+    ${num('balance', 'Current loan balance', balance, { prefix: s, step: '1000' })}
+    ${num('currentRatePct', 'Current interest rate', current, { suffix: '%', step: '0.01' })}
+    ${num('remainingYears', 'Years left on current loan', left, { step: '1' })}
+    ${num('newRatePct', 'New interest rate', rate, { suffix: '%', step: '0.01' })}
+    ${select('newYears', 'New loan term', terms, term)}
+    ${num('closingCosts', costsLabel, costs, { prefix: s, step: '100', help: costsHelp })}
   </div>
-  <label class="check"><input type="checkbox" name="rollCosts"> Add the closing costs to the new loan</label>
+  <label class="check"><input type="checkbox" name="rollCosts"> Add the costs to the new loan</label>
 </form>
 <div class="results" aria-live="polite">
-  <div class="headline"><span class="label">Monthly savings</span><strong data-out="monthlySavings">$0</strong><span class="sub">Break-even in <span data-out="breakEven"></span></span></div>
-  <table class="breakdown"><tbody>${rows([['Current payment (principal &amp; interest)', 'oldPayment'], ['New payment', 'newPayment'], ['Interest left on current loan', 'oldInterest'], ['Interest on new loan', 'newInterest'], ['Lifetime savings after closing costs', 'lifetimeSavings', 'net']])}</tbody></table>
+  <div class="headline"><span class="label">Monthly savings</span><strong data-out="monthlySavings">${s}0</strong><span class="sub">Break-even in <span data-out="breakEven"></span></span></div>
+  <table class="breakdown"><tbody>${rows([['Current payment (principal &amp; interest)', 'oldPayment'], ['New payment', 'newPayment'], ['Interest left on current loan', 'oldInterest'], ['Interest on new loan', 'newInterest'], ['Lifetime savings after costs', 'lifetimeSavings', 'net']])}</tbody></table>
   ${warn}
 </div>`;
 }
 
-export function extraPaymentForm() {
-  return `<form class="calc" data-calc="extra" novalidate>${hidden('cur', 'usd')}
+export function extraPaymentForm({ cur = 'usd', principal = 320000, rate = 7, years = 30, extra = 200, semi = false, word = 'payment' } = {}) {
+  const s = SYM[cur];
+  return `<form class="calc" data-calc="extra" novalidate>${hidden('cur', cur)}${hidden('compounding', semi ? 'semi' : 'monthly')}
   <div class="grid">
-    ${num('principal', 'Mortgage balance', 320000, { prefix: '$', step: '1000' })}
-    ${num('ratePct', 'Interest rate', 7, { suffix: '%', step: '0.01' })}
-    ${num('years', 'Years left', 30, { step: '1' })}
-    ${num('extraMonthly', 'Extra each month', 200, { prefix: '$', step: '25' })}
-    ${num('extraYearly', 'Extra once a year', 0, { prefix: '$', step: '100', help: 'A tax refund or bonus, for example.' })}
-    ${num('lumpSum', 'One-time extra payment now', 0, { prefix: '$', step: '500' })}
+    ${num('principal', 'Mortgage balance', principal, { prefix: s, step: '1000' })}
+    ${num('ratePct', 'Interest rate', rate, { suffix: '%', step: '0.01' })}
+    ${num('years', 'Years left', years, { step: '1' })}
+    ${num('extraMonthly', `Extra ${word} each month`, extra, { prefix: s, step: '25' })}
+    ${num('extraYearly', `Extra ${word} once a year`, 0, { prefix: s, step: '100', help: 'A bonus or tax refund, for example.' })}
+    ${num('lumpSum', `One-off ${word} now`, 0, { prefix: s, step: '500' })}
   </div>
 </form>
 <div class="results" aria-live="polite">
-  <div class="headline"><span class="label">Interest saved</span><strong data-out="interestSaved">$0</strong><span class="sub">Paid off <span data-out="timeSaved"></span> sooner</span></div>
+  <div class="headline"><span class="label">Interest saved</span><strong data-out="interestSaved">${s}0</strong><span class="sub">Paid off <span data-out="timeSaved"></span> sooner</span></div>
   <table class="breakdown"><tbody>${rows([['Regular monthly payment', 'payment'], ['Payoff without extra payments', 'basePayoff'], ['Payoff with extra payments', 'payoff'], ['Total interest without extra payments', 'baseInterest'], ['Total interest with extra payments', 'interest', 'net']])}</tbody></table>
 </div>`;
 }
@@ -204,5 +207,23 @@ export function cardInterestForm({ cur = 'usd', apr = 22 } = {}) {
   <div class="headline"><span class="label">Interest this month</span><strong data-out="thisMonth">${s}0</strong><span class="sub">Daily rate <span data-out="daily"></span></span></div>
   <table class="breakdown"><tbody>${rows([['Interest over a year if the balance stays the same', 'perYear'], ['First payment', 'firstPayment'], ['Time to pay off', 'time'], ['Total interest until paid off', 'totalInterest', 'net']])}</tbody></table>
   ${warn}
+</div>`;
+}
+
+export function studentLoanForm({ country, plans = null, cur, balance, income, rate, growth = 3, plan = null }) {
+  const s = SYM[cur];
+  return `<form class="calc" data-calc="student" novalidate>${hidden('cur', cur)}${hidden('country', country)}
+  <div class="grid">
+    ${plans ? select('plan', 'Loan plan', plans, plan) : ''}
+    ${num('income', 'Your income per year (before tax)', income, { prefix: s, step: '1000' })}
+    ${num('balance', 'Loan balance', balance, { prefix: s, step: '500' })}
+    ${num('ratePct', country === 'au' ? 'Indexation per year' : 'Interest rate', rate, { suffix: '%', step: '0.1' })}
+    ${num('growthPct', 'Pay rise per year', growth, { suffix: '%', step: '0.5' })}
+  </div>
+</form>
+<div class="results" aria-live="polite">
+  <div class="headline"><span class="label">Repayment this year</span><strong data-out="yearly">${s}0</strong><span class="sub"><span data-out="monthly"></span> a month · <span data-out="outcome"></span></span></div>
+  <table class="breakdown"><tbody>${rows([['Total you repay', 'totalPaid'], ['Written off at the end', 'writtenOff'], ['Years of repayments', 'years']])}</tbody></table>
+  <div class="table-wrap"><table class="data"><thead><tr><th>Year</th><th>Income</th><th>Repaid</th><th>Balance left</th></tr></thead><tbody data-out-html="schedule"></tbody></table></div>
 </div>`;
 }
