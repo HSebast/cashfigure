@@ -22,6 +22,7 @@ import { buildIrelandPages, irelandMethodology, IE_PAY, IE_HOURLY, IE_SALARY, IE
 import { IE_TAX, IE_YEAR } from './src/data/ireland.js';
 import { buildNzPages, nzMethodology, NZ_PAY, NZ_HOURLY, NZ_SALARY, NZ_GST_PATH, NZ_KIWISAVER, NZ_MORTGAGE_PATH, NZ_CAR, NZ_COMPOUND, NZ_LINKS } from './src/content/nz.js';
 import { NZ_TAX, NZ_YEAR } from './src/data/nz.js';
+import { buildToolPages, TOOL_LINKS, P as TP } from './src/content/tools.js';
 import { renderPanel } from './src/panel.js';
 import { loadStats, today as statsToday } from './scripts/stats.mjs';
 import { UK_NATION_LIST, UK_TAX, UK_YEAR, PROPERTY_TAX } from './src/data/uk.js';
@@ -113,6 +114,10 @@ const ALTERNATE_PAIRS = [
   { 'en-US': '/compound-interest-calculator/', 'en-CA': CA_COMPOUND, 'en-AU': AU_COMPOUND, 'en-GB': UK_COMPOUND, 'en-IE': IE_COMPOUND, 'en-NZ': NZ_COMPOUND },
   { 'en-CA': CA_CGT, 'en-AU': AU_CGT, 'en-GB': UK_CGT_PATH },
   { 'en-US': '/self-employment-tax-calculator/', 'en-GB': UK_SE },
+  { 'en-US': TP.amort, 'en-CA': TP.caAmort },
+  { 'en-US': TP.afford, 'en-CA': TP.caAfford, 'en-AU': TP.auBorrow, 'en-GB': TP.ukAfford },
+  { 'en-US': TP.inflation, 'en-CA': TP.caInflation, 'en-AU': TP.auInflation, 'en-GB': TP.ukInflation },
+  { 'en-US': TP.card, 'en-CA': TP.caCard, 'en-AU': TP.auCard, 'en-GB': TP.ukCard },
 ];
 function alternates(path) {
   const set = ALTERNATE_PAIRS.find((p) => Object.values(p).includes(path));
@@ -213,9 +218,9 @@ ${ie || nz ? `<div><b>${ie ? 'Ireland' : 'New Zealand'}</b><ul>${(ie ? IE_LINKS 
 <li><a href="/bonus-tax-calculator/">Bonus tax calculator</a></li>
 <li><a href="/self-employment-tax-calculator/">1099 self-employment tax</a></li>
 <li><a href="/federal-income-tax-calculator/">Federal income tax</a></li></ul>
-<b>Canada</b><ul><li><a href="${CA_BASE}">Canada paycheck calculator</a></li><li><a href="${CA_HOURLY}">Canada hourly pay</a></li><li><a href="${CA_OVERTIME}">Canada overtime</a></li><li><a href="${CA_MORTGAGE_BASE}">Canada mortgage calculator</a></li><li><a href="${CA_SALES}">GST/HST calculator</a></li><li><a href="${CA_RRSP}">RRSP calculator</a></li><li><a href="${CA_TFSA}">TFSA calculator</a></li><li><a href="${CA_CAR}">Canada car loan</a></li><li><a href="${CA_CGT}">Capital gains tax</a></li></ul>
-<b>Australia</b><ul><li><a href="${AU_PAY}">Australian pay calculator</a></li><li><a href="${AU_SALARY}">Salary after tax</a></li><li><a href="${AU_DUTY}">Stamp duty calculator</a></li><li><a href="${AU_MORTGAGE_BASE}">Australian mortgage calculator</a></li><li><a href="${AU_GST}">GST calculator</a></li><li><a href="${AU_SUPER_PATH}">Super calculator</a></li><li><a href="${AU_CAR}">Australian car loan</a></li><li><a href="${AU_CGT}">Capital gains tax</a></li></ul>
-<b>United Kingdom</b><ul><li><a href="${UK_PAY}">UK take-home pay</a></li><li><a href="${UK_SALARY}">UK salary after tax</a></li><li><a href="${UK_PAY}scotland/">Scottish tax calculator</a></li><li><a href="${UK_STAMP}">Stamp Duty calculator</a></li><li><a href="${UK_MORTGAGE_BASE}">UK mortgage calculator</a></li><li><a href="${UK_VAT}">VAT calculator</a></li><li><a href="${UK_PENSION_PATH}">Pension calculator</a></li><li><a href="${UK_CAR}">Car finance calculator</a></li><li><a href="${UK_REDUNDANCY_PATH}">Redundancy pay</a></li><li><a href="${UK_SE}">Self-employed tax</a></li><li><a href="${UK_DIV}">Dividend tax</a></li><li><a href="${UK_CGT_PATH}">Capital Gains Tax</a></li></ul>
+<b>Canada</b><ul><li><a href="${CA_BASE}">Canada paycheck calculator</a></li><li><a href="${CA_HOURLY}">Canada hourly pay</a></li><li><a href="${CA_OVERTIME}">Canada overtime</a></li><li><a href="${CA_MORTGAGE_BASE}">Canada mortgage calculator</a></li><li><a href="${CA_SALES}">GST/HST calculator</a></li><li><a href="${CA_RRSP}">RRSP calculator</a></li><li><a href="${CA_TFSA}">TFSA calculator</a></li><li><a href="${CA_CAR}">Canada car loan</a></li><li><a href="${CA_CGT}">Capital gains tax</a></li><li><a href="${TP.caAfford}">Mortgage affordability</a></li><li><a href="${TP.caAmort}">Amortization calculator</a></li><li><a href="${TP.caInflation}">Inflation calculator</a></li></ul>
+<b>Australia</b><ul><li><a href="${AU_PAY}">Australian pay calculator</a></li><li><a href="${AU_SALARY}">Salary after tax</a></li><li><a href="${AU_DUTY}">Stamp duty calculator</a></li><li><a href="${AU_MORTGAGE_BASE}">Australian mortgage calculator</a></li><li><a href="${AU_GST}">GST calculator</a></li><li><a href="${AU_SUPER_PATH}">Super calculator</a></li><li><a href="${AU_CAR}">Australian car loan</a></li><li><a href="${AU_CGT}">Capital gains tax</a></li><li><a href="${TP.auBorrow}">Borrowing power</a></li><li><a href="${TP.auInflation}">Inflation calculator</a></li></ul>
+<b>United Kingdom</b><ul><li><a href="${UK_PAY}">UK take-home pay</a></li><li><a href="${UK_SALARY}">UK salary after tax</a></li><li><a href="${UK_PAY}scotland/">Scottish tax calculator</a></li><li><a href="${UK_STAMP}">Stamp Duty calculator</a></li><li><a href="${UK_MORTGAGE_BASE}">UK mortgage calculator</a></li><li><a href="${UK_VAT}">VAT calculator</a></li><li><a href="${UK_PENSION_PATH}">Pension calculator</a></li><li><a href="${UK_CAR}">Car finance calculator</a></li><li><a href="${UK_REDUNDANCY_PATH}">Redundancy pay</a></li><li><a href="${UK_SE}">Self-employed tax</a></li><li><a href="${UK_DIV}">Dividend tax</a></li><li><a href="${UK_CGT_PATH}">Capital Gains Tax</a></li><li><a href="${TP.ukAfford}">Mortgage affordability</a></li><li><a href="${TP.ukInflation}">Inflation calculator</a></li></ul>
 <b>Ireland</b><ul><li><a href="${IE_PAY}">Ireland take-home pay</a></li><li><a href="${IE_SALARY}">Ireland salary after tax</a></li><li><a href="${IE_MORTGAGE_PATH}">Ireland mortgage calculator</a></li><li><a href="${IE_VAT}">Ireland VAT calculator</a></li></ul>
 <b>New Zealand</b><ul><li><a href="${NZ_PAY}">NZ PAYE calculator</a></li><li><a href="${NZ_SALARY}">NZ salary after tax</a></li><li><a href="${NZ_GST_PATH}">NZ GST calculator</a></li><li><a href="${NZ_KIWISAVER}">KiwiSaver calculator</a></li><li><a href="${NZ_MORTGAGE_PATH}">NZ mortgage calculator</a></li></ul></div>
 <div><b>Money tools</b><ul>
@@ -223,7 +228,8 @@ ${ie || nz ? `<div><b>${ie ? 'Ireland' : 'New Zealand'}</b><ul>${(ie ? IE_LINKS 
 <li><a href="/loan-calculator/">Loan calculator</a></li>
 <li><a href="/auto-loan-calculator/">Auto loan calculator</a></li>
 <li><a href="/credit-card-payoff-calculator/">Credit card payoff</a></li>
-<li><a href="/rent-vs-buy-calculator/">Rent vs. buy</a></li></ul>
+<li><a href="/rent-vs-buy-calculator/">Rent vs. buy</a></li>
+${TOOL_LINKS.map(([l, h]) => `<li><a href="${h}">${esc(l)}</a></li>`).join('')}</ul>
 <b>Investing &amp; savings</b><ul>
 ${INVEST_LINKS.map(([l, h]) => `<li><a href="${h}">${l}</a></li>`).join('')}</ul></div>
 <div><b>${SITE.name}</b><ul><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li><li><a href="/methodology/">Methodology &amp; sources</a></li><li><a href="/privacy/">Privacy policy</a></li><li><a href="/terms/">Terms of use</a></li></ul>
@@ -240,20 +246,21 @@ ${CF_BEACON ? `<script defer src="https://static.cloudflareinsights.com/beacon.m
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT, { recursive: true });
 
-const pages = buildPages(YEAR);
+const TOOLS = buildToolPages();
+const pages = [...buildPages(YEAR), ...TOOLS.us];
 for (const p of pages) {
   write(p.path, layout({ ...p, main: `<div class="calc-card">${p.calc}</div>${p.body}` }));
 }
 const INTL = buildIntlPages();
-const caPages = [...buildCanadaPages(CA_YEAR), ...buildCanadaLaborPages(CA_YEAR), ...buildCanadaMortgagePages(CA_YEAR), ...INTL.ca];
+const caPages = [...buildCanadaPages(CA_YEAR), ...buildCanadaLaborPages(CA_YEAR), ...buildCanadaMortgagePages(CA_YEAR), ...INTL.ca, ...TOOLS.ca];
 for (const p of caPages) {
   write(p.path, layout({ ...p, main: `<div class="calc-card">${p.calc}</div>${p.body}` }));
 }
-const auPages = [...buildAustraliaPages(), ...INTL.au];
+const auPages = [...buildAustraliaPages(), ...INTL.au, ...TOOLS.au];
 for (const p of auPages) {
   write(p.path, layout({ ...p, main: `<div class="calc-card">${p.calc}</div>${p.body}` }));
 }
-const ukPages = [...buildUkPages(), ...INTL.uk];
+const ukPages = [...buildUkPages(), ...INTL.uk, ...TOOLS.uk];
 for (const p of ukPages) {
   write(p.path, layout({ ...p, main: `<div class="calc-card">${p.calc}</div>${p.body}` }));
 }
@@ -276,9 +283,9 @@ write('/', layout({
 <section><h2>Pay &amp; tax tools</h2><ul class="cards">${pages.filter((p) => p.group === 'main' || p.group === 'tools').map(card).join('')}</ul></section>
 <section><h2>Money calculators</h2><ul class="cards">${pages.filter((p) => p.group === 'money').map(card).join('')}</ul></section>
 <section><h2>Investing &amp; savings calculators</h2><ul class="cards">${pages.filter((p) => p.group === 'invest').map(card).join('')}</ul></section>
-<section><h2>Canada</h2><ul class="cards">${caPages.filter((p) => [CA_BASE, CA_HOURLY, CA_OVERTIME, CA_MORTGAGE_BASE, CA_SALES, CA_CAR, CA_RRSP, CA_TFSA, CA_COMPOUND, CA_CGT].includes(p.path)).map(card).join('')}</ul></section>
-<section><h2>Australia</h2><ul class="cards">${auPages.filter((p) => [AU_PAY, AU_HOURLY, AU_SALARY, AU_DUTY, AU_MORTGAGE_BASE, AU_GST, AU_CAR, AU_SUPER_PATH, AU_COMPOUND, AU_CGT].includes(p.path)).map(card).join('')}</ul></section>
-<section><h2>United Kingdom</h2><ul class="cards">${ukPages.filter((p) => [UK_PAY, UK_HOURLY, UK_SALARY, UK_STAMP, UK_MORTGAGE_BASE, UK_VAT, UK_CAR, UK_PENSION_PATH, UK_REDUNDANCY_PATH, UK_COMPOUND, UK_CGT_PATH, UK_DIV, UK_SE].includes(p.path)).map(card).join('')}</ul></section>
+<section><h2>Canada</h2><ul class="cards">${caPages.filter((p) => [CA_BASE, CA_HOURLY, CA_OVERTIME, CA_MORTGAGE_BASE, CA_SALES, CA_CAR, CA_RRSP, CA_TFSA, CA_COMPOUND, CA_CGT, TP.caAmort, TP.caAfford, TP.caInflation, TP.caCard].includes(p.path)).map(card).join('')}</ul></section>
+<section><h2>Australia</h2><ul class="cards">${auPages.filter((p) => [AU_PAY, AU_HOURLY, AU_SALARY, AU_DUTY, AU_MORTGAGE_BASE, AU_GST, AU_CAR, AU_SUPER_PATH, AU_COMPOUND, AU_CGT, TP.auBorrow, TP.auInflation, TP.auCard].includes(p.path)).map(card).join('')}</ul></section>
+<section><h2>United Kingdom</h2><ul class="cards">${ukPages.filter((p) => [UK_PAY, UK_HOURLY, UK_SALARY, UK_STAMP, UK_MORTGAGE_BASE, UK_VAT, UK_CAR, UK_PENSION_PATH, UK_REDUNDANCY_PATH, UK_COMPOUND, UK_CGT_PATH, UK_DIV, UK_SE, TP.ukAfford, TP.ukInflation, TP.ukCard].includes(p.path)).map(card).join('')}</ul></section>
 <section><h2>Ireland</h2><ul class="cards">${iePages.filter((p) => !/\d\/$/.test(p.path)).map(card).join('')}</ul></section>
 <section><h2>New Zealand</h2><ul class="cards">${nzPages.filter((p) => !/\d\/$/.test(p.path)).map(card).join('')}</ul></section>`,
 }));
@@ -338,6 +345,7 @@ cpSync(join(ROOT, 'src/uk.js'), join(OUT, 'js/uk.js'));
 cpSync(join(ROOT, 'src/intl.js'), join(OUT, 'js/intl.js'));
 cpSync(join(ROOT, 'src/ireland.js'), join(OUT, 'js/ireland.js'));
 cpSync(join(ROOT, 'src/nz.js'), join(OUT, 'js/nz.js'));
+cpSync(join(ROOT, 'src/tools.js'), join(OUT, 'js/tools.js'));
 
 cpSync(join(ROOT, 'src/data'), join(OUT, 'js/data'), { recursive: true });
 
@@ -369,7 +377,7 @@ const SYNONYMS = [
   ['/hourly-pay-calculator/', 'hourly wage per hour take home minimum wage'],
   ['/salary-after-tax/', 'take home pay salary net income tax'],
   ['/stamp-duty-calculator/', 'transfer duty land conveyance first home buyer property sdlt lbtt ltt'],
-  ['/sales-tax-calculator/', 'gst hst pst qst sales tax'],
+  ['/sales-tax-calculator/', 'gst hst pst qst sales tax state local rate add remove'],
   ['/gst-calculator/', 'gst goods and services tax add remove'],
   ['/vat-calculator/', 'vat value added tax add remove'],
   ['/car-loan-calculator/', 'car loan auto vehicle finance balloon'],
@@ -383,6 +391,15 @@ const SYNONYMS = [
   ['/self-employed-tax-calculator/', 'self employed sole trader freelance self assessment class 4 national insurance'],
   ['/redundancy-pay-calculator/', 'redundancy statutory pay laid off'],
   ['/take-home-pay-calculator/', 'take home pay salary net income after tax wage payslip national insurance paye usc prsi acc'],
+  ['/amortization-calculator/', 'amortization schedule amortisation loan mortgage table principal interest'],
+  ['/how-much-house-can-i-afford/', 'afford affordability home price mortgage qualify 28/36'],
+  ['/mortgage-affordability-calculator/', 'afford affordability how much house borrow stress test qualify'],
+  ['/borrowing-power-calculator/', 'borrowing power how much can i borrow home loan afford serviceability'],
+  ['/inflation-calculator/', 'inflation cpi buying power value of money dollar pound then now'],
+  ['/refinance-calculator/', 'refinance refi mortgage rate break even closing costs'],
+  ['/mortgage-payoff-calculator/', 'extra mortgage payment pay off early payoff principal'],
+  ['/debt-to-income-ratio-calculator/', 'dti debt to income ratio mortgage qualify'],
+  ['/credit-card-interest-calculator/', 'credit card interest apr daily rate minimum payment'],
   ['/kiwisaver-calculator/', 'kiwisaver retirement super savings government contribution'],
 ];
 const COUNTRY = {

@@ -22,6 +22,8 @@ import { calculateIePay, ieMortgage } from './ireland.js';
 import { IE_FREQUENCIES } from './data/ireland.js';
 import { calculateNzPay, kiwisaver, nzMortgage } from './nz.js';
 import { NZ_FREQUENCIES } from './data/nz.js';
+import { amortization, extraPayment, refinance, affordFor, affordMultiple, dti, cardInterest, inflation, salesTax } from './tools.js';
+import { SALES_TAX } from './data/sales-tax.js';
 
 const usd = (n) => (n < 0 ? '-' : '') + '$' + Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const usd0 = (n) => '$' + Math.round(n).toLocaleString('en-US');
@@ -646,7 +648,87 @@ function kiwisaverCalc(form, results) {
   scheduleRows(results, r.yearly, (y) => [y.year, nzd0(y.balance), nzd0(y.contributed)]);
 }
 
-const HANDLERS = { investment: investmentCalc, retireplan: retirePlanCalc, savings: savingsCalc, cd: cdCalc, apy: apyCalc, simple: simpleCalc, roi: roiCalc, cagr: cagrCalc, dividend: dividendCalc, fire: fireCalc, 'ca-sales': caSalesCalc, 'uk-vat': vatCalc(gbp2x), 'au-gst': vatCalc(aud2), 'ca-car': carCalc(cad, cad0), 'au-car': carCalc(aud2, aud00), 'uk-car': carCalc(gbp2x, gbp0x), 'ca-rrsp': rrspCalc, 'ca-tfsa': tfsaCalc, 'au-super': superCalc, 'uk-pension': ukPensionCalc, 'uk-redundancy': redundancyCalc, 'compound-cad': compoundIntl(cad, cad0), 'compound-aud': compoundIntl(aud2, aud00), 'compound-gbp': compoundIntl(gbp2x, gbp0x), 'ca-cgt': caCgtCalc, 'au-cgt': auCgtCalc, 'uk-cgt': ukCgtCalc, 'uk-dividend': ukDivCalc, 'uk-se': ukSeCalc, 'uk-pay': ukPay, 'ie-pay': iePay, 'nz-pay': nzPay, 'ie-mortgage': ieMortgageCalc, 'nz-mortgage': nzMortgageCalc, 'nz-kiwisaver': kiwisaverCalc, 'ie-vat': vatCalc(eur2), 'nz-gst': vatCalc(nzd2), 'ie-car': carCalc(eur2, eur0), 'nz-car': carCalc(nzd2, nzd0), 'compound-eur': compoundIntl(eur2, eur0), 'compound-nzd': compoundIntl(nzd2, nzd0), 'uk-stamp': ukStamp, 'uk-mortgage': ukMortgageCalc, 'au-pay': auPay, 'au-duty': auDuty, 'au-mortgage': auMortgage, 'ca-overtime': caOvertimeCalc, 'ca-mortgage': caMortgage, 'ca-paycheck': caPaycheck, paycheck, bonus, convert, overtime, federal, selfemployment, mortgage: mortgageCalc, autoloan: autoLoanCalc, loan, compound: compoundCalc, card, retirement: retirementCalc, rentbuy };
+// ---------- amortization, affordability, refinance, DTI, card interest, inflation, sales tax ----------
+const CUR = { usd: ['$', 'en-US'], cad: ['$', 'en-CA'], aud: ['$', 'en-AU'], gbp: ['£', 'en-GB'] };
+const fmtFor = (cur) => { const [s, l] = CUR[cur] || CUR.usd; return [money2(s, l), money0(s, l)]; };
+function amortCalc(form, results) {
+  const d = read(form); const [f2, f0] = fmtFor(d.cur);
+  const a = amortization(d);
+  const b = d.extraMonthly ? amortization({ ...d, extraMonthly: 0 }) : a;
+  out(results, 'payment', f2(a.payment)); out(results, 'payoff', months(a.months));
+  out(results, 'totalInterest', f2(a.totalInterest)); out(results, 'totalPaid', f2(a.totalPaid));
+  out(results, 'saved', f2(b.totalInterest - a.totalInterest));
+  results.querySelector('[data-out-html="schedule"]').innerHTML = a.yearly.map((y) => `<tr><td>${y.year}</td><td>${f0(y.principal)}</td><td>${f0(y.interest)}</td><td>${f0(y.balance)}</td></tr>`).join('');
+  const mt = results.querySelector('[data-out-html="monthly"]');
+  const fill = () => { mt.innerHTML = a.monthly.map((m) => `<tr><td>${m.month}</td><td>${f2(m.payment)}</td><td>${f2(m.principal)}</td><td>${f2(m.interest)}</td><td>${f2(m.balance)}</td></tr>`).join(''); };
+  const det = mt.closest('details');
+  if (det.open) fill(); else { mt.innerHTML = ''; det.ontoggle = () => { if (det.open) fill(); }; }
+}
+function affordCalc(form, results) {
+  const d = read(form); const [f2, f0] = fmtFor(d.cur);
+  const r = affordFor(d.country, d);
+  out(results, 'price', f0(r.price)); out(results, 'loan', f0(r.loan)); out(results, 'payment', f0(r.payment));
+  for (const k of ['budget', 'frontLimit', 'backLimit', 'extras', 'testPayment', 'premium']) out(results, k, f2(Math.max(0, r[k] || 0)));
+  if (r.testRate) out(results, 'testRate', `${r.testRate.toFixed(2)}%`);
+  setWarn(results, r.price <= d.down ? 'Your other debts use up the payment lenders allow, so the loan would be zero. Pay down debts or raise income to qualify.' : '');
+}
+function affordMultipleCalc(form, results) {
+  const d = read(form); const [f2, f0] = fmtFor(d.cur);
+  const r = affordMultiple({ ...d, multiple: Number(d.multiple) });
+  out(results, 'price', f0(r.price)); out(results, 'loan', f0(r.loan)); out(results, 'payment', f0(r.payment));
+  out(results, 'payment2', f2(r.payment)); out(results, 'stressPayment', f2(r.stressPayment));
+  out(results, 'depositPct', r.price > 0 ? `${(d.deposit / r.price * 100).toFixed(1)}%` : '0%');
+}
+function refinanceCalc(form, results) {
+  const d = read(form); const [f2] = fmtFor(d.cur);
+  const r = refinance({ ...d, newYears: Number(d.newYears) });
+  out(results, 'monthlySavings', f2(r.monthlySavings));
+  out(results, 'breakEven', r.breakEven === null ? 'never (the payment does not go down)' : r.breakEven === 0 ? 'right away' : months(r.breakEven));
+  for (const k of ['oldPayment', 'newPayment', 'oldInterest', 'newInterest', 'lifetimeSavings']) out(results, k, f2(r[k]));
+  setWarn(results, r.lifetimeSavings < 0 && r.monthlySavings > 0 ? 'The payment drops, but you pay more interest in total because the new loan runs longer.' : '');
+}
+function extraCalc(form, results) {
+  const d = read(form); const [f2] = fmtFor(d.cur);
+  const r = extraPayment(d);
+  out(results, 'interestSaved', f2(r.interestSaved)); out(results, 'timeSaved', r.monthsSaved ? months(r.monthsSaved) : '0 months');
+  out(results, 'payment', f2(r.payment)); out(results, 'basePayoff', months(r.baseMonths)); out(results, 'payoff', months(r.months));
+  out(results, 'baseInterest', f2(r.baseInterest)); out(results, 'interest', f2(r.interest));
+}
+const DTI_TEXT = { good: 'Good: 36% or less is what most lenders like to see.', ok: 'OK: most lenders accept up to 43% for a mortgage.', high: 'High: only some loan programs accept up to 50%.', 'very-high': 'Very high: above 50% most lenders will say no.' };
+function dtiCalc(form, results) {
+  const d = read(form); const [f2] = fmtFor(d.cur);
+  const r = dti(d);
+  out(results, 'back', `${r.back.toFixed(1)}%`); out(results, 'front', `${r.front.toFixed(1)}%`); out(results, 'verdict', DTI_TEXT[r.rating]);
+  for (const k of ['gross', 'total']) out(results, k, f2(r[k]));
+  out(results, 'room36', r.room36 >= 0 ? f2(r.room36) : `over by ${f2(-r.room36)}`); out(results, 'room43', r.room43 >= 0 ? f2(r.room43) : `over by ${f2(-r.room43)}`);
+}
+function cardInterestCalc(form, results) {
+  const d = read(form); const [f2] = fmtFor(d.cur);
+  const r = cardInterest(d);
+  out(results, 'thisMonth', f2(r.thisMonth)); out(results, 'daily', `${r.daily.toFixed(4)}%`); out(results, 'perYear', f2(r.perYear)); out(results, 'firstPayment', f2(r.firstPayment));
+  out(results, 'time', r.never ? 'Never' : months(r.months)); out(results, 'totalInterest', r.never ? '-' : f2(r.totalInterest));
+  setWarn(results, r.never ? 'This payment does not cover the monthly interest, so the balance never goes down.' : '');
+}
+function inflationCalc(form, results) {
+  const d = read(form); const [f2] = fmtFor(d.cur);
+  const r = inflation({ amount: d.amount, from: Number(d.from), to: Number(d.to), country: d.country });
+  if (!r) return;
+  out(results, 'value', f2(r.value)); out(results, 'change', `${r.change > 0 ? '+' : ''}${r.change.toFixed(1)}%`);
+  out(results, 'yearly', `${r.yearly.toFixed(2)}%`); out(results, 'years', String(r.years));
+  out(results, 'sentence', `${f2(d.amount)} in ${d.from} buys the same as ${f2(r.value)} in ${d.to}`);
+}
+function salesTaxCalc(form, results) {
+  const sel = form.querySelector('select[name="state"]');
+  if (sel && form.dataset.lastState !== sel.value) {
+    if (form.dataset.lastState !== undefined && sel.value) { const t = SALES_TAX[sel.value]; form.querySelector('input[name="ratePct"]').value = +(t[0] + t[1]).toFixed(3); }
+    form.dataset.lastState = sel.value;
+  }
+  const d = read(form);
+  const r = salesTax(d);
+  out(results, 'tax', usd(r.tax)); out(results, 'tax2', usd(r.tax)); out(results, 'gross', usd(r.gross)); out(results, 'gross2', usd(r.gross)); out(results, 'net', usd(r.net));
+}
+
+const HANDLERS = { amort: amortCalc, afford: affordCalc, 'afford-multiple': affordMultipleCalc, refinance: refinanceCalc, extra: extraCalc, dti: dtiCalc, 'card-interest': cardInterestCalc, inflation: inflationCalc, 'sales-tax': salesTaxCalc, investment: investmentCalc, retireplan: retirePlanCalc, savings: savingsCalc, cd: cdCalc, apy: apyCalc, simple: simpleCalc, roi: roiCalc, cagr: cagrCalc, dividend: dividendCalc, fire: fireCalc, 'ca-sales': caSalesCalc, 'uk-vat': vatCalc(gbp2x), 'au-gst': vatCalc(aud2), 'ca-car': carCalc(cad, cad0), 'au-car': carCalc(aud2, aud00), 'uk-car': carCalc(gbp2x, gbp0x), 'ca-rrsp': rrspCalc, 'ca-tfsa': tfsaCalc, 'au-super': superCalc, 'uk-pension': ukPensionCalc, 'uk-redundancy': redundancyCalc, 'compound-cad': compoundIntl(cad, cad0), 'compound-aud': compoundIntl(aud2, aud00), 'compound-gbp': compoundIntl(gbp2x, gbp0x), 'ca-cgt': caCgtCalc, 'au-cgt': auCgtCalc, 'uk-cgt': ukCgtCalc, 'uk-dividend': ukDivCalc, 'uk-se': ukSeCalc, 'uk-pay': ukPay, 'ie-pay': iePay, 'nz-pay': nzPay, 'ie-mortgage': ieMortgageCalc, 'nz-mortgage': nzMortgageCalc, 'nz-kiwisaver': kiwisaverCalc, 'ie-vat': vatCalc(eur2), 'nz-gst': vatCalc(nzd2), 'ie-car': carCalc(eur2, eur0), 'nz-car': carCalc(nzd2, nzd0), 'compound-eur': compoundIntl(eur2, eur0), 'compound-nzd': compoundIntl(nzd2, nzd0), 'uk-stamp': ukStamp, 'uk-mortgage': ukMortgageCalc, 'au-pay': auPay, 'au-duty': auDuty, 'au-mortgage': auMortgage, 'ca-overtime': caOvertimeCalc, 'ca-mortgage': caMortgage, 'ca-paycheck': caPaycheck, paycheck, bonus, convert, overtime, federal, selfemployment, mortgage: mortgageCalc, autoloan: autoLoanCalc, loan, compound: compoundCalc, card, retirement: retirementCalc, rentbuy };
 
 for (const form of document.querySelectorAll('form.calc')) {
   const results = form.nextElementSibling;

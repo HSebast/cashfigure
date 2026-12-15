@@ -58,6 +58,11 @@ src/intl.js                   Canada/Australia/UK tools: GST/HST, GST, VAT, car 
 src/content/intl.js           Their pages (/ca/, /au/, /uk/)
 src/invest.js                 Investing math: investment, retirement plan, savings goal, CD, APY, simple interest, ROI, CAGR, dividends, FIRE
 src/forms-invest.js           Forms for those calculators
+src/tools.js                  Amortization, affordability (US/CA/AU/UK), refinance, mortgage payoff, DTI, card interest, inflation, sales tax
+src/forms-tools.js            Forms for those calculators
+src/content/tools.js          Their pages (US, sales tax by state, and /ca/ /au/ /uk/ versions)
+src/data/sales-tax.js         State + average local sales tax rates (Tax Foundation, July 2026)  <- update each January and July
+src/data/cpi.js               CPI by year for the inflation calculators (BLS; World Bank for CA/AU/UK)  <- add each year
 src/content/invest.js         Their pages (one per "X calculator" search), plus the shared investing links
 test/                 node:test checks
 ```
