@@ -6,6 +6,7 @@ import { BIZ_LINKS, B } from './biz.js';
 import { P } from './tools.js';
 import { L, PAIRS, pairPath } from './life.js';
 import { LP } from './local.js';
+import { EP } from './emerging.js';
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -53,9 +54,16 @@ export const CATEGORIES = [
     intl: ['/uk/redundancy-pay-calculator/'],
   },
 ];
+const EM_EXTRA = {
+  'paycheck-and-tax': [EP.inPay, EP.inTax, EP.zaPay, EP.zaTax, EP.sgPay, EP.sgTax],
+  'mortgage-and-home': [EP.inHome, EP.zaBond, EP.sgHome],
+  'loans-and-debt': [EP.inCar, EP.inEmi, EP.zaCar, EP.sgCar],
+  'investing-and-savings': [EP.inCompound, EP.zaCompound, EP.sgCompound],
+};
+for (const c of CATEGORIES) if (EM_EXTRA[c.slug]) c.intl = [...(c.intl || []), ...EM_EXTRA[c.slug]];
 export const catPath = (c) => `/calculators/${c.slug}/`;
 
-const COUNTRY = [['/ca/', 'Canada'], ['/au/', 'Australia'], ['/uk/', 'United Kingdom'], ['/ie/', 'Ireland'], ['/nz/', 'New Zealand']];
+const COUNTRY = [['/ca/', 'Canada'], ['/au/', 'Australia'], ['/uk/', 'United Kingdom'], ['/ie/', 'Ireland'], ['/nz/', 'New Zealand'], ['/in/', 'India'], ['/za/', 'South Africa'], ['/sg/', 'Singapore']];
 
 export function buildCategoryPages(byPath, card) {
   return CATEGORIES.map((c) => {

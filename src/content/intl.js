@@ -86,13 +86,13 @@ export const ukVatForm = () => vatForm('uk-vat', select('rate', 'VAT rate', VAT_
 export const auGstForm = () => vatForm('au-gst', '<input type="hidden" name="rate" value="10">', '$');
 
 export const carForm = (country) => {
-  const sym = country === 'uk' ? '£' : country === 'ie' ? '€' : '$';
+  const sym = country === 'uk' ? '£' : country === 'ie' ? '€' : country === 'za' ? 'R' : '$';
   const ca = country === 'ca';
   // Defaults per country: [price, deposit, rate, term in months].
-  const d = { ca: [40000, 5000, 7, 72], au: [40000, 5000, 8.5, 60], uk: [25000, 3000, 9.9, 48], ie: [30000, 5000, 7.9, 60], nz: [30000, 5000, 11.9, 60] }[country];
+  const d = { ca: [40000, 5000, 7, 72], au: [40000, 5000, 8.5, 60], uk: [25000, 3000, 9.9, 48], ie: [30000, 5000, 7.9, 60], nz: [30000, 5000, 11.9, 60], za: [350000, 35000, 12.75, 72] }[country];
   const fields = [
     num('price', ca ? 'Vehicle price' : 'Car price', d[0], { prefix: sym, step: '500' }),
-    num('deposit', country === 'uk' || country === 'ie' || country === 'nz' ? 'Deposit' : 'Down payment', d[1], { prefix: sym, step: '100' }),
+    num('deposit', country === 'uk' || country === 'ie' || country === 'nz' || country === 'za' ? 'Deposit' : 'Down payment', d[1], { prefix: sym, step: '100' }),
     num('tradeIn', country === 'uk' ? 'Part-exchange value' : 'Trade-in value', 0, { prefix: sym, step: '500' }),
     num('ratePct', country === 'uk' || country === 'ie' ? 'APR' : 'Interest rate', d[2], { suffix: '%', step: '0.1', help: country === 'uk' ? 'The representative APR on the finance quote.' : 'Use the rate your lender or dealer quotes. Your credit history and the age of the car change it most.' }),
     select('months', 'Term', { 24: '2 years (24 months)', 36: '3 years (36 months)', 48: '4 years (48 months)', 60: '5 years (60 months)', 72: '6 years (72 months)', 84: '7 years (84 months)' }, d[3]),
@@ -101,8 +101,8 @@ export const carForm = (country) => {
     fields.push(select('province', 'Province or territory', PROVINCE_OPTIONS, 'ontario'));
     fields.push(num('fees', 'Dealer fees, licence and registration', 1000, { prefix: '$', step: '50' }));
   } else {
-    fields.push(num('balloonPct', country === 'uk' || country === 'ie' ? 'Final (balloon) payment, PCP' : 'Balloon payment', 0, { suffix: '% of price', step: '1', help: country === 'uk' || country === 'ie' ? 'Leave at 0 for hire purchase (HP). PCP deals usually leave 30% to 50% of the price as an optional final payment.' : 'A lump sum due at the end that lowers the repayments. Common on novated leases and business car loans.' }));
-    fields.push(num('fees', country === 'uk' ? 'Fees (admin, option to purchase)' : 'Establishment and other fees', country === 'uk' ? 10 : 400, { prefix: sym, step: '10' }));
+    fields.push(num('balloonPct', country === 'uk' || country === 'ie' ? 'Final (balloon) payment, PCP' : 'Balloon payment', 0, { suffix: '% of price', step: '1', help: country === 'uk' || country === 'ie' ? 'Leave at 0 for hire purchase (HP). PCP deals usually leave 30% to 50% of the price as an optional final payment.' : country === 'za' ? 'A residual (balloon) of up to about 35% lowers the instalment but is due in full at the end.' : 'A lump sum due at the end that lowers the repayments. Common on novated leases and business car loans.' }));
+    fields.push(num('fees', country === 'uk' ? 'Fees (admin, option to purchase)' : 'Establishment and other fees', country === 'uk' ? 10 : country === 'za' ? 1200 : 400, { prefix: sym, step: '10' }));
   }
   return form(`${country}-car`, fields, [
     headline('Monthly repayment', 'payment', `Amount borrowed <span data-out="loan"></span>`),

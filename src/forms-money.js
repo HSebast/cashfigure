@@ -50,12 +50,12 @@ export function loanForm() {
 </div>`;
 }
 
-export function compoundForm({ sym = '$', calc = 'compound' } = {}) {
+export function compoundForm({ sym = '$', calc = 'compound', principal = 10000, monthly = 500, ratePct = 7 } = {}) {
   return `<form class="calc" data-calc="${calc}" novalidate>
   <div class="grid">
-    ${num('principal', 'Starting amount', 10000, { prefix: sym, step: '100' })}
-    ${num('monthly', 'Monthly contribution', 500, { prefix: sym, step: '10' })}
-    ${num('ratePct', 'Yearly interest rate / return', 7, { suffix: '%', step: '0.1' })}
+    ${num('principal', 'Starting amount', principal, { prefix: sym, step: '100' })}
+    ${num('monthly', 'Monthly contribution', monthly, { prefix: sym, step: '10' })}
+    ${num('ratePct', 'Yearly interest rate / return', ratePct, { suffix: '%', step: '0.1' })}
     ${num('years', 'Years', 20, { step: '1' })}
     ${select('compounding', 'Compounding', { 12: 'Monthly', 365: 'Daily', 4: 'Quarterly', 1: 'Yearly' }, 12)}
   </div>
