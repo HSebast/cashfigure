@@ -8,6 +8,7 @@ import { L, PAIRS, pairPath } from './life.js';
 import { LP } from './local.js';
 import { EP } from './emerging.js';
 import { UT } from './ustax.js';
+import { GP } from './gaps.js';
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -15,8 +16,8 @@ export const CATEGORIES = [
   {
     slug: 'paycheck-and-tax', name: 'Paycheck & tax calculators', short: 'Paycheck & tax',
     intro: 'Take-home pay after federal, state and local taxes, hourly and overtime pay, bonuses, self-employment tax and sales tax.',
-    us: ['/paycheck-calculator/', UT.refund, UT.cgt, '/hourly-paycheck-calculator/', '/salary-to-hourly-calculator/', '/hourly-to-salary-calculator/', '/overtime-calculator/', '/no-tax-on-overtime-calculator/', '/bonus-tax-calculator/', '/self-employment-tax-calculator/', '/federal-income-tax-calculator/', B.raise, P.sales],
-    intl: ['/ca/paycheck-calculator/', '/ca/sales-tax-calculator/', '/ca/capital-gains-tax-calculator/', '/au/pay-calculator/', '/au/salary-after-tax/', '/au/gst-calculator/', '/au/capital-gains-tax-calculator/', '/uk/take-home-pay-calculator/', '/uk/salary-after-tax/', '/uk/vat-calculator/', '/uk/self-employed-tax-calculator/', '/uk/dividend-tax-calculator/', '/uk/capital-gains-tax-calculator/', '/ie/take-home-pay-calculator/', '/ie/vat-calculator/', '/nz/take-home-pay-calculator/', '/nz/gst-calculator/'],
+    us: ['/paycheck-calculator/', UT.refund, UT.cgt, GP.usEstate, '/hourly-paycheck-calculator/', '/salary-to-hourly-calculator/', '/hourly-to-salary-calculator/', '/overtime-calculator/', '/no-tax-on-overtime-calculator/', '/bonus-tax-calculator/', '/self-employment-tax-calculator/', '/federal-income-tax-calculator/', B.raise, P.sales],
+    intl: ['/ca/paycheck-calculator/', GP.caTax, GP.caEi, GP.auTax, GP.auSacrifice, GP.ukTax, GP.ukIht, GP.ukHoliday, GP.ukProRata, GP.ukMaternity, '/ca/sales-tax-calculator/', '/ca/capital-gains-tax-calculator/', '/au/pay-calculator/', '/au/salary-after-tax/', '/au/gst-calculator/', '/au/capital-gains-tax-calculator/', '/uk/take-home-pay-calculator/', '/uk/salary-after-tax/', '/uk/vat-calculator/', '/uk/self-employed-tax-calculator/', '/uk/dividend-tax-calculator/', '/uk/capital-gains-tax-calculator/', '/ie/take-home-pay-calculator/', '/ie/vat-calculator/', '/nz/take-home-pay-calculator/', '/nz/gst-calculator/'],
   },
   {
     slug: 'mortgage-and-home', name: 'Mortgage & home calculators', short: 'Mortgage & home',
@@ -28,13 +29,13 @@ export const CATEGORIES = [
     slug: 'loans-and-debt', name: 'Loan & debt calculators', short: 'Loans & debt',
     intro: 'Loan and car payments, credit card interest and payoff time, and the debt-to-income ratio lenders look at.',
     us: ['/loan-calculator/', '/auto-loan-calculator/', '/credit-card-payoff-calculator/', P.card, P.dti],
-    intl: ['/ca/car-loan-calculator/', P.caCard, '/au/car-loan-calculator/', P.auCard, '/uk/car-finance-calculator/', P.ukCard, '/ie/car-loan-calculator/', '/nz/car-loan-calculator/', LP.ieCard, LP.nzCard, LP.ukStudent, LP.auHelp, LP.nzStudent],
+    intl: ['/ca/car-loan-calculator/', GP.auNovated, P.caCard, '/au/car-loan-calculator/', P.auCard, '/uk/car-finance-calculator/', P.ukCard, '/ie/car-loan-calculator/', '/nz/car-loan-calculator/', LP.ieCard, LP.nzCard, LP.ukStudent, LP.auHelp, LP.nzStudent],
   },
   {
     slug: 'investing-and-savings', name: 'Investing, savings & retirement calculators', short: 'Investing & retirement',
     intro: 'Compound interest, investment growth, retirement and 401(k) savings, Social Security, Roth IRA, RMDs, how long savings last, financial independence and inflation.',
     us: [...INVEST_LINKS.map(([, h]) => h), '/401k-calculator/', L.ss, L.roth, L.rmd, L.withdrawal, P.inflation],
-    intl: ['/ca/compound-interest-calculator/', '/ca/rrsp-calculator/', '/ca/tfsa-calculator/', P.caInflation, '/au/compound-interest-calculator/', '/au/super-calculator/', P.auInflation, '/uk/compound-interest-calculator/', '/uk/pension-calculator/', P.ukInflation, '/ie/compound-interest-calculator/', '/nz/compound-interest-calculator/', '/nz/kiwisaver-calculator/', LP.ieInflation, LP.nzInflation],
+    intl: ['/ca/compound-interest-calculator/', GP.caFhsa, GP.caResp, '/ca/rrsp-calculator/', '/ca/tfsa-calculator/', P.caInflation, '/au/compound-interest-calculator/', '/au/super-calculator/', P.auInflation, '/uk/compound-interest-calculator/', '/uk/pension-calculator/', P.ukInflation, '/ie/compound-interest-calculator/', '/nz/compound-interest-calculator/', '/nz/kiwisaver-calculator/', LP.ieInflation, LP.nzInflation],
   },
   {
     slug: 'budget-and-everyday', name: 'Budget & everyday money calculators', short: 'Budget',
