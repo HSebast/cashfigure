@@ -94,7 +94,7 @@ test/                 node:test checks
 
 ## Visits dashboard (`/panel/`)
 
-Private page (noindex, blocked in robots.txt, not in the sitemap) with calculators per day, visits and impressions from Google per day, indexed pages, the 10 pages to submit for indexing today, and the top pages and searches from Google. It is built from `data/stats.json`, which `.github/workflows/stats.yml` refreshes every day at 08:00 (UTC-3) with `scripts/stats.mjs`. The raw data is at `/panel/stats.json`, for the future "factory".
+Private page (noindex, blocked in robots.txt, not in the sitemap) with calculators per day, visits and impressions from Google per day, indexed pages, the 10 pages to submit for indexing today, and the top pages and searches from Google. It is built from `data/stats.json`, which `.github/workflows/stats.yml` refreshes every day before 06:00 (UTC-3, with backup runs) with `scripts/stats.mjs`. The raw data is at `/panel/stats.json`, for the future "factory".
 
 Repository secrets (Settings → Secrets and variables → Actions):
 
