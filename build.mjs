@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { buildPages, YEAR_LABEL } from './src/content/pages.js';
 import { legalPages } from './src/content/legal.js';
 import { defaultYear } from './src/engine.js';
-import { FEDERAL } from './src/data/federal.js';
+import { FEDERAL, YEARS } from './src/data/federal.js';
 import { STATE_LIST } from './src/data/states.js';
 import { buildCanadaPages, canadaMethodology, CA_BASE, CA_HOURLY } from './src/content/canada.js';
 import { PROVINCE_LIST } from './src/data/canada.js';
@@ -25,6 +25,7 @@ import { NZ_TAX, NZ_YEAR } from './src/data/nz.js';
 import { buildEmergingPages, emergingMethodology, EM_REGIONS, EP } from './src/content/emerging.js';
 import { buildToolPages, TOOL_LINKS, P as TP } from './src/content/tools.js';
 import { buildBizPages, BIZ_LINKS } from './src/content/biz.js';
+import { buildUsTaxPages, UT_LINKS } from './src/content/ustax.js';
 import { buildCategoryPages, popularPages, CATEGORIES, catPath } from './src/content/categories.js';
 import { CONTACT_EMAIL } from './src/content/legal.js';
 import { buildLifePages, BUDGET_LINKS, RETIRE_LINKS, FX_LINKS } from './src/content/life.js';
@@ -108,7 +109,7 @@ const NAV_NZ = [
 const HUBS = ['/', CA_BASE, AU_PAY, UK_PAY, IE_PAY, NZ_PAY, EP.inPay, EP.zaPay, EP.sgPay];
 
 // ---------- top menu: "Country" and "Calculators" panels on every page ----------
-const C_US = [['Paycheck calculator', '/paycheck-calculator/'], ['Hourly paycheck', '/hourly-paycheck-calculator/'], ['Overtime calculator', '/overtime-calculator/'], ['Bonus tax calculator', '/bonus-tax-calculator/'], ['1099 self-employment tax', '/self-employment-tax-calculator/'], ['Federal income tax', '/federal-income-tax-calculator/'], ['Mortgage calculator', '/mortgage-calculator/'], ['Auto loan calculator', '/auto-loan-calculator/'], ['Investment calculator', '/investment-calculator/'], ['Sales tax calculator', '/sales-tax-calculator/']];
+const C_US = [['Paycheck calculator', '/paycheck-calculator/'], ['Hourly paycheck', '/hourly-paycheck-calculator/'], ['Overtime calculator', '/overtime-calculator/'], ['Bonus tax calculator', '/bonus-tax-calculator/'], ['1099 self-employment tax', '/self-employment-tax-calculator/'], ['Federal income tax', '/federal-income-tax-calculator/'], ['Tax refund calculator', '/tax-refund-calculator/'], ['Capital gains tax', '/capital-gains-tax-calculator/'], ['Property tax', '/property-tax-calculator/'], ['Mortgage calculator', '/mortgage-calculator/'], ['Auto loan calculator', '/auto-loan-calculator/'], ['Investment calculator', '/investment-calculator/'], ['Sales tax calculator', '/sales-tax-calculator/']];
 const C_CA = [['Canada paycheck calculator', CA_BASE], ['Canada hourly pay', CA_HOURLY], ['Canada overtime', CA_OVERTIME], ['Canada mortgage calculator', CA_MORTGAGE_BASE], ['GST/HST calculator', CA_SALES], ['RRSP calculator', CA_RRSP], ['TFSA calculator', CA_TFSA], ['Canada car loan', CA_CAR], ['Capital gains tax', CA_CGT], ['Mortgage affordability', TP.caAfford], ['Amortization calculator', TP.caAmort], ['Inflation calculator', TP.caInflation]];
 const C_AU = [['Australian pay calculator', AU_PAY], ['Salary after tax', AU_SALARY], ['Stamp duty calculator', AU_DUTY], ['Australian mortgage calculator', AU_MORTGAGE_BASE], ['GST calculator', AU_GST], ['Super calculator', AU_SUPER_PATH], ['Australian car loan', AU_CAR], ['Capital gains tax', AU_CGT], ['Borrowing power', TP.auBorrow], ['Inflation calculator', TP.auInflation]];
 const C_UK = [['UK take-home pay', UK_PAY], ['UK salary after tax', UK_SALARY], ['Scottish tax calculator', `${UK_PAY}scotland/`], ['Stamp Duty calculator', UK_STAMP], ['UK mortgage calculator', UK_MORTGAGE_BASE], ['VAT calculator', UK_VAT], ['Pension calculator', UK_PENSION_PATH], ['Car finance calculator', UK_CAR], ['Redundancy pay', UK_REDUNDANCY_PATH], ['Self-employed tax', UK_SE], ['Dividend tax', UK_DIV], ['Capital Gains Tax', UK_CGT_PATH], ['Mortgage affordability', TP.ukAfford], ['Inflation calculator', TP.ukInflation]];
@@ -277,7 +278,8 @@ ${em || ie || nz ? `<div><b>${em ? em.name : ie ? 'Ireland' : 'New Zealand'}</b>
 <li><a href="/no-tax-on-overtime-calculator/">No tax on overtime</a></li>
 <li><a href="/bonus-tax-calculator/">Bonus tax calculator</a></li>
 <li><a href="/self-employment-tax-calculator/">1099 self-employment tax</a></li>
-<li><a href="/federal-income-tax-calculator/">Federal income tax</a></li></ul>
+<li><a href="/federal-income-tax-calculator/">Federal income tax</a></li>
+${UT_LINKS.map(([l, h]) => `<li><a href="${h}">${esc(l)}</a></li>`).join('')}</ul>
 <b>Canada</b><ul><li><a href="${CA_BASE}">Canada paycheck calculator</a></li><li><a href="${CA_HOURLY}">Canada hourly pay</a></li><li><a href="${CA_OVERTIME}">Canada overtime</a></li><li><a href="${CA_MORTGAGE_BASE}">Canada mortgage calculator</a></li><li><a href="${CA_SALES}">GST/HST calculator</a></li><li><a href="${CA_RRSP}">RRSP calculator</a></li><li><a href="${CA_TFSA}">TFSA calculator</a></li><li><a href="${CA_CAR}">Canada car loan</a></li><li><a href="${CA_CGT}">Capital gains tax</a></li><li><a href="${TP.caAfford}">Mortgage affordability</a></li><li><a href="${TP.caAmort}">Amortization calculator</a></li><li><a href="${TP.caInflation}">Inflation calculator</a></li></ul>
 <b>Australia</b><ul><li><a href="${AU_PAY}">Australian pay calculator</a></li><li><a href="${AU_SALARY}">Salary after tax</a></li><li><a href="${AU_DUTY}">Stamp duty calculator</a></li><li><a href="${AU_MORTGAGE_BASE}">Australian mortgage calculator</a></li><li><a href="${AU_GST}">GST calculator</a></li><li><a href="${AU_SUPER_PATH}">Super calculator</a></li><li><a href="${AU_CAR}">Australian car loan</a></li><li><a href="${AU_CGT}">Capital gains tax</a></li><li><a href="${TP.auBorrow}">Borrowing power</a></li><li><a href="${TP.auInflation}">Inflation calculator</a></li></ul>
 <b>United Kingdom</b><ul><li><a href="${UK_PAY}">UK take-home pay</a></li><li><a href="${UK_SALARY}">UK salary after tax</a></li><li><a href="${UK_PAY}scotland/">Scottish tax calculator</a></li><li><a href="${UK_STAMP}">Stamp Duty calculator</a></li><li><a href="${UK_MORTGAGE_BASE}">UK mortgage calculator</a></li><li><a href="${UK_VAT}">VAT calculator</a></li><li><a href="${UK_PENSION_PATH}">Pension calculator</a></li><li><a href="${UK_CAR}">Car finance calculator</a></li><li><a href="${UK_REDUNDANCY_PATH}">Redundancy pay</a></li><li><a href="${UK_SE}">Self-employed tax</a></li><li><a href="${UK_DIV}">Dividend tax</a></li><li><a href="${UK_CGT_PATH}">Capital Gains Tax</a></li><li><a href="${TP.ukAfford}">Mortgage affordability</a></li><li><a href="${TP.ukInflation}">Inflation calculator</a></li></ul>
@@ -317,7 +319,9 @@ mkdirSync(OUT, { recursive: true });
 
 const TOOLS = buildToolPages();
 const LOCAL = buildLocalPages();
-const pages = [...buildPages(YEAR), ...TOOLS.us, ...buildBizPages(), ...buildLifePages()];
+// The refund calculator is for the return filed this spring: last year's taxes from January to October.
+const REFUND_YEAR = Math.min(Math.max(BUILD_DATE.getFullYear() - (BUILD_DATE.getMonth() <= 9 ? 1 : 0), YEARS[0]), YEARS[YEARS.length - 1]);
+const pages = [...buildPages(YEAR), ...TOOLS.us, ...buildBizPages(), ...buildLifePages(), ...buildUsTaxPages(YEAR, YEAR_LABEL, REFUND_YEAR)];
 for (const p of pages) {
   write(p.path, layout({ ...p, main: `<div class="calc-card">${p.calc}</div>${p.body}` }));
 }
@@ -442,6 +446,7 @@ cpSync(join(ROOT, 'src/nz.js'), join(OUT, 'js/nz.js'));
 cpSync(join(ROOT, 'src/emerging.js'), join(OUT, 'js/emerging.js'));
 cpSync(join(ROOT, 'src/tools.js'), join(OUT, 'js/tools.js'));
 cpSync(join(ROOT, 'src/biz.js'), join(OUT, 'js/biz.js'));
+cpSync(join(ROOT, 'src/ustax.js'), join(OUT, 'js/ustax.js'));
 cpSync(join(ROOT, 'src/life.js'), join(OUT, 'js/life.js'));
 
 cpSync(join(ROOT, 'src/data'), join(OUT, 'js/data'), { recursive: true });
@@ -483,7 +488,9 @@ const SYNONYMS = [
   ['/tfsa-calculator/', 'tfsa tax free savings contribution room'],
   ['/super-calculator/', 'super superannuation retirement salary sacrifice'],
   ['/pension-calculator/', 'pension retirement state pension tax relief'],
-  ['/capital-gains-tax-calculator/', 'cgt capital gains shares crypto property sale'],
+  ['/capital-gains-tax-calculator/', 'cgt capital gains shares crypto property sale stocks home sale long term short term'],
+  ['/tax-refund-calculator/', 'tax refund irs return eitc child tax credit w-2 withholding'],
+  ['/property-tax-calculator/', 'property tax real estate tax home tax rate county escrow'],
   ['/dividend-tax-calculator/', 'dividend tax limited company director'],
   ['/self-employed-tax-calculator/', 'self employed sole trader freelance self assessment class 4 national insurance'],
   ['/redundancy-pay-calculator/', 'redundancy statutory pay laid off'],
