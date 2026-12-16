@@ -1,7 +1,11 @@
 name: Daily stats for /panel/
 on:
   schedule:
-    - cron: '17 8 * * *' # 05:17 in Argentina (UTC-3), so the panel is fresh by 8:00 even if GitHub starts it late
+    # GitHub often starts scheduled runs late or skips them, so there are backups.
+    # The first run of the day picks the list; later runs keep the same list (only refresh numbers).
+    - cron: '7 7 * * *'  # 04:07 in Argentina (UTC-3): panel fresh well before 6:00
+    - cron: '37 8 * * *' # 05:37 backup
+    - cron: '23 11 * * *' # 08:23 backup
   workflow_dispatch:
 permissions:
   contents: write
@@ -34,4 +38,4 @@ jobs:
           git add data/stats.json data/fx.json
           git diff --cached --quiet && exit 0
           git commit -m "Daily stats $(date -u +%F)"
-          git push
+          git pull --rebase -q && git push

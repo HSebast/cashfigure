@@ -1,0 +1,10 @@
+# Pages requested by hand in Search Console outside the panel's list: "YYYY-MM-DD /path/".
+# The panel won't suggest them again for 14 days from that date.
+2026-12-16 /property-tax-calculator/new-york/
+2026-12-16 /capital-gains-tax-calculator/pennsylvania/
+2026-12-16 /property-tax-calculator/pennsylvania/
+2026-12-16 /capital-gains-tax-calculator/illinois/
+2026-12-16 /property-tax-calculator/illinois/
+2026-12-16 /capital-gains-tax-calculator/ohio/
+2026-12-16 /property-tax-calculator/ohio/
+2026-12-16 /capital-gains-tax-calculator/georgia/
