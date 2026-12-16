@@ -141,17 +141,28 @@ export // Biggest US states first, so the first pages submitted are the ones wit
 const BIG = ['california', 'texas', 'florida', 'new-york', 'pennsylvania', 'illinois', 'ohio', 'georgia', 'north-carolina', 'michigan', 'new-jersey', 'virginia', 'washington', 'arizona', 'tennessee', 'massachusetts', 'indiana', 'maryland', 'missouri', 'colorado'];
 const rankBig = (p) => { const i = BIG.findIndex((s) => p.includes(`/${s}/`)); return i < 0 ? BIG.length : i; };
 
+// Optional list of paths to request first (one per line, # for comments). Missing file = normal order.
+export function loadPriority() {
+  try { return readFileSync(new URL('data/priority.txt', ROOT), 'utf8').split('\n').map((l) => l.trim()).filter((l) => l && !l.startsWith('#')); }
+  catch { return []; }
+}
+
 // The 10 pages to request indexing for today: not indexed yet, never suggested in the last 14 days
 // (Seba requests them by hand, and Google takes days to reflect it), hubs first, then big states.
-export function pickToSubmit(stats, sitemapPaths, day = today()) {
+export function pickToSubmit(stats, sitemapPaths, day = today(), priority = loadPriority()) {
   if (stats.submit?.date === day && stats.submit.pages.length) return stats.submit;
   const since = today(new Date(new Date(day + 'T12:00:00Z').getTime() - 14 * 86400e3));
   for (const [p, d] of Object.entries(stats.suggested)) if (d < since) delete stats.suggested[p];
   const impr = Object.fromEntries((stats.google.topPages || []).map((r) => [r.page, r.impressions]));
   const depth = (p) => p.split('/').filter(Boolean).length;
-  const pages = sitemapPaths.filter((p) => stats.index[p] && !stats.index[p].indexed && !stats.suggested[p])
+  const open = (p) => !stats.suggested[p] && !stats.index[p]?.indexed;
+  // Priority pages (data/priority.txt, in order) go first; once indexed they drop out and the normal order takes over.
+  const inSitemap = new Set(sitemapPaths);
+  const first = priority.filter((p) => inSitemap.has(p) && open(p)).slice(0, 10);
+  const rest = sitemapPaths.filter((p) => stats.index[p] && !stats.index[p].indexed && !stats.suggested[p] && !first.includes(p))
     .sort((a, b) => depth(a) - depth(b) || (impr[b] || 0) - (impr[a] || 0) || rankBig(a) - rankBig(b) || a.localeCompare(b))
-    .slice(0, 10);
+    .slice(0, 10 - first.length);
+  const pages = [...first, ...rest];
   for (const p of pages) stats.suggested[p] = day;
   stats.submit = { date: day, pages };
   return stats.submit;
