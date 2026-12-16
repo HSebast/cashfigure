@@ -7,6 +7,7 @@ import { P } from './tools.js';
 import { L, PAIRS, pairPath } from './life.js';
 import { LP } from './local.js';
 import { EP } from './emerging.js';
+import { UT } from './ustax.js';
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -14,13 +15,13 @@ export const CATEGORIES = [
   {
     slug: 'paycheck-and-tax', name: 'Paycheck & tax calculators', short: 'Paycheck & tax',
     intro: 'Take-home pay after federal, state and local taxes, hourly and overtime pay, bonuses, self-employment tax and sales tax.',
-    us: ['/paycheck-calculator/', '/hourly-paycheck-calculator/', '/salary-to-hourly-calculator/', '/hourly-to-salary-calculator/', '/overtime-calculator/', '/no-tax-on-overtime-calculator/', '/bonus-tax-calculator/', '/self-employment-tax-calculator/', '/federal-income-tax-calculator/', B.raise, P.sales],
+    us: ['/paycheck-calculator/', UT.refund, UT.cgt, '/hourly-paycheck-calculator/', '/salary-to-hourly-calculator/', '/hourly-to-salary-calculator/', '/overtime-calculator/', '/no-tax-on-overtime-calculator/', '/bonus-tax-calculator/', '/self-employment-tax-calculator/', '/federal-income-tax-calculator/', B.raise, P.sales],
     intl: ['/ca/paycheck-calculator/', '/ca/sales-tax-calculator/', '/ca/capital-gains-tax-calculator/', '/au/pay-calculator/', '/au/salary-after-tax/', '/au/gst-calculator/', '/au/capital-gains-tax-calculator/', '/uk/take-home-pay-calculator/', '/uk/salary-after-tax/', '/uk/vat-calculator/', '/uk/self-employed-tax-calculator/', '/uk/dividend-tax-calculator/', '/uk/capital-gains-tax-calculator/', '/ie/take-home-pay-calculator/', '/ie/vat-calculator/', '/nz/take-home-pay-calculator/', '/nz/gst-calculator/'],
   },
   {
     slug: 'mortgage-and-home', name: 'Mortgage & home calculators', short: 'Mortgage & home',
     intro: 'Monthly mortgage payments with property tax, how much house you can afford, amortization schedules, refinancing, paying off early and renting versus buying.',
-    us: ['/mortgage-calculator/', P.afford, P.amort, P.refi, P.payoff, '/rent-vs-buy-calculator/'],
+    us: ['/mortgage-calculator/', UT.prop, P.afford, P.amort, P.refi, P.payoff, '/rent-vs-buy-calculator/'],
     intl: ['/ca/mortgage-calculator/', P.caAfford, P.caAmort, '/au/mortgage-calculator/', P.auBorrow, '/au/stamp-duty-calculator/', '/uk/mortgage-calculator/', P.ukAfford, '/uk/stamp-duty-calculator/', '/ie/mortgage-calculator/', '/nz/mortgage-calculator/', LP.caPrepay, LP.auExtra, LP.auRefi, LP.ukOver, LP.ukRemortgage, LP.ieOver, LP.ieAfford, LP.nzExtra, LP.nzAfford],
   },
   {
