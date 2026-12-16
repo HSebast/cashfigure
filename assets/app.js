@@ -9,7 +9,8 @@ import { PROPERTY_TAX, US_PROPERTY_TAX } from './data/housing.js';
 import { investment, retirementPlan, savingsGoal, cd, apyFromApr, simpleInterest, cagr, roi, dividends, fire } from './invest.js';
 import { calculateCanadaPaycheck, CA_FREQUENCIES } from './canada.js';
 import { PROVINCES } from './data/canada.js';
-import { canadaMortgage, CA_PAYMENT_FREQUENCIES } from './canada-mortgage.js';
+import { canadaMortgage, landTransferTax, CA_PAYMENT_FREQUENCIES } from './canada-mortgage.js';
+import { fr0, fr2, frPct, QC_FREQ, QC_PAY_FREQ } from './fr.js';
 import { TRANSFER_TAX } from './data/canada-housing.js';
 import { CA_LABOR, caOvertime } from './data/canada-labor.js';
 import { calculateAustraliaPay, stampDuty, australiaMortgage, helpRepayment } from './australia.js';
@@ -999,7 +1000,76 @@ function nlBox3Calc(form, results) {
   out(results, 'effective', pct(r.effectiveRate));
 }
 
-const HANDLERS = { 'nl-pay': nlPayCalc, 'nl-tax': nlTaxCalc, 'nl-box2': nlBox2Calc, 'nl-box3': nlBox3Calc, 'nl-vat': vatCalc(eur2), 'nl-car': carCalc(eur2, eur0), refund: refundCalc, capgains: capGainsCalc, proptax: propTaxCalc, 'in-pay': inPayCalc, 'in-tax': inTaxCalc, 'za-pay': zaPayCalc, 'za-tax': zaTaxCalc, 'sg-pay': sgPayCalc, 'sg-tax': sgTaxCalc, 'sg-car': sgCarCalc, 'za-car': carCalc(zar2, zar0), 'compound-inr': compoundIntl(inr0, inr0), 'compound-zar': compoundIntl(zar2, zar0), 'compound-sgd': compoundIntl(sgd2, sgd0), student: studentCalc, budget: budgetCalc, challenge: challengeCalc, emergency: emergencyCalc, electricity: electricityCalc, ev: evCalc, socsec: socsecCalc, rmd: rmdCalc, roth: rothCalc, withdrawal: withdrawalCalc, fx: fxCalc, pip: pipCalc, paypal: paypalCalc, ebay: ebayCalc, etsy: etsyCalc, youtube: youtubeCalc, raise: raiseCalc, freelance: freelanceCalc, breakeven: breakEvenCalc, cashflow: cashFlowCalc, amort: amortCalc, afford: affordCalc, 'afford-multiple': affordMultipleCalc, refinance: refinanceCalc, extra: extraCalc, dti: dtiCalc, 'card-interest': cardInterestCalc, inflation: inflationCalc, 'sales-tax': salesTaxCalc, investment: investmentCalc, retireplan: retirePlanCalc, savings: savingsCalc, cd: cdCalc, apy: apyCalc, simple: simpleCalc, roi: roiCalc, cagr: cagrCalc, dividend: dividendCalc, fire: fireCalc, 'ca-sales': caSalesCalc, 'uk-vat': vatCalc(gbp2x), 'au-gst': vatCalc(aud2), 'ca-car': carCalc(cad, cad0), 'au-car': carCalc(aud2, aud00), 'uk-car': carCalc(gbp2x, gbp0x), 'ca-rrsp': rrspCalc, 'ca-tfsa': tfsaCalc, 'au-super': superCalc, 'uk-pension': ukPensionCalc, 'uk-redundancy': redundancyCalc, 'compound-cad': compoundIntl(cad, cad0), 'compound-aud': compoundIntl(aud2, aud00), 'compound-gbp': compoundIntl(gbp2x, gbp0x), 'ca-cgt': caCgtCalc, 'au-cgt': auCgtCalc, 'uk-cgt': ukCgtCalc, 'uk-dividend': ukDivCalc, 'uk-se': ukSeCalc, 'uk-pay': ukPay, 'ie-pay': iePay, 'nz-pay': nzPay, 'ie-mortgage': ieMortgageCalc, 'nz-mortgage': nzMortgageCalc, 'nz-kiwisaver': kiwisaverCalc, 'ie-vat': vatCalc(eur2), 'nz-gst': vatCalc(nzd2), 'ie-car': carCalc(eur2, eur0), 'nz-car': carCalc(nzd2, nzd0), 'compound-eur': compoundIntl(eur2, eur0), 'compound-nzd': compoundIntl(nzd2, nzd0), 'uk-stamp': ukStamp, 'uk-mortgage': ukMortgageCalc, 'au-pay': auPay, 'au-duty': auDuty, 'au-mortgage': auMortgage, 'ca-overtime': caOvertimeCalc, 'ca-mortgage': caMortgage, 'ca-paycheck': caPaycheck, paycheck, bonus, convert, overtime, federal, selfemployment, mortgage: mortgageCalc, autoloan: autoLoanCalc, loan, compound: compoundCalc, card, retirement: retirementCalc, rentbuy };
+
+// ---------- Quebec in French (/qc/) ----------
+function qcPayCalc(form, results) {
+  const d = read(form);
+  form.querySelectorAll('[data-mode]').forEach((el) => { el.hidden = el.dataset.mode !== d.mode; });
+  const r = calculateCanadaPaycheck({ ...d, province: 'quebec' });
+  const per = r.perCheck, an = r.annual;
+  out(results, 'freqLabel', d.frequency === 'annual' ? 'par année' : `par paie (${QC_FREQ[d.frequency]})`);
+  out(results, 'netPer', fr2(per.net)); out(results, 'netAnnual', fr2(an.net));
+  for (const k of Object.keys(an)) { out(results, 'per.' + k, fr2(per[k])); out(results, 'annual.' + k, fr2(an[k])); }
+  for (const k of ['retirement', 'postTax']) results.querySelector(`[data-row="${k}"]`).hidden = !an[k];
+  out(results, 'effective', frPct(r.effectiveRate)); out(results, 'marginal', frPct(r.marginalCombined));
+  payBar(results, [['fed', an.federal], ['st', an.provincial], ['ss', an.cpp], ['med', an.ei], ['loc', an.qpip], ['ret', an.retirement], ['pt', an.postTax], ['net', Math.max(0, an.net)]], an.gross);
+}
+function qcTaxCalc(form, results) {
+  const d = read(form);
+  const r = calculateCanadaPaycheck({ year: d.year, province: 'quebec', frequency: 'annual', mode: 'salary', salary: d.income, pretaxPensionPct: d.pretaxPensionPct });
+  const a = r.annual, tax = a.federal + a.provincial, contrib = a.cpp + a.ei + a.qpip;
+  out(results, 'total', fr0(tax)); out(results, 'monthly', fr0(tax / 12)); out(results, 'effective', frPct(d.income ? tax / d.income : 0));
+  out(results, 'taxable', fr0(r.taxable)); out(results, 'federal', fr0(a.federal)); out(results, 'provincial', fr0(a.provincial));
+  out(results, 'contrib', fr0(contrib)); out(results, 'net', fr0(a.net + a.retirement));
+  out(results, 'marginal', frPct(r.marginalCombined));
+}
+function qcMortgageCalc(form, results) {
+  const d = read(form);
+  const m = canadaMortgage({ ...d, province: 'quebec', years: Number(d.years) });
+  out(results, 'freqLabel', QC_PAY_FREQ[d.frequency] ? `(${QC_PAY_FREQ[d.frequency]})` : '');
+  out(results, 'payment', fr2(m.payment)); out(results, 'loan', fr0(m.loan)); out(results, 'years', `${d.years} ans`);
+  out(results, 'down', fr2(m.down)); out(results, 'premium', `${fr2(m.premium)} (${frPct(m.premiumRate, 2)})`);
+  out(results, 'ltt', fr2(m.ltt.total)); out(results, 'premiumTax', fr2(m.premiumTax)); out(results, 'cash', fr2(m.cashToClose));
+  out(results, 'monthlyTotal', fr2(m.monthlyTotal));
+  results.querySelector('[data-row="premium"]').hidden = !m.premium;
+  results.querySelector('[data-row="premiumTax"]').hidden = !m.premiumTax;
+  results.querySelector('[data-row="monthlyTotal"]').hidden = !(d.propertyTaxYear || d.condoMonthly);
+  out(results, 'totalInterest', Number.isFinite(m.totalInterest) ? fr0(m.totalInterest) : '-');
+  const msgs = [];
+  if (m.issues.includes('below-minimum')) msgs.push(`La mise de fonds minimale pour ce prix est de ${fr0(m.minDown)}.`);
+  if (m.issues.includes('over-cap')) msgs.push('Les propriétés de 1,5 million de dollars ou plus exigent une mise de fonds d’au moins 20 %.');
+  if (m.issues.includes('thirty-insured')) msgs.push('Avec moins de 20 % de mise de fonds, l’amortissement de 30 ans est réservé aux premiers acheteurs et aux constructions neuves.');
+  setWarn(results, msgs.join(' '));
+}
+function qcWelcomeCalc(form, results) {
+  const d = read(form);
+  const t = landTransferTax({ province: 'quebec', price: d.price });
+  const b = TRANSFER_TAX.quebec.brackets;
+  const part = (lo, hi) => Math.max(0, Math.min(d.price, hi) - lo);
+  out(results, 'b1', fr2(part(0, b[0][0]) * b[0][1])); out(results, 'b2', fr2(part(b[0][0], b[1][0]) * b[1][1])); out(results, 'b3', fr2(part(b[1][0], Infinity) * b[2][1]));
+  out(results, 'total', fr2(t.total)); out(results, 'effective', frPct(d.price ? t.total / d.price : 0, 2));
+}
+function qcCarCalc(form, results) {
+  const d = read(form);
+  const r = carLoan({ ...d, months: Number(d.months), taxPct: 14.975 });
+  out(results, 'payment', fr2(r.payment)); out(results, 'loan', fr0(r.loan)); out(results, 'tax', fr2(r.tax));
+  out(results, 'totalInterest', fr2(r.totalInterest)); out(results, 'totalCost', fr0(r.totalCost));
+}
+function qcCompoundCalc(form, results) {
+  const d = read(form);
+  const c = compound({ ...d, compounding: Number(d.compounding) });
+  out(results, 'balance', fr2(c.balance)); out(results, 'contributed', fr2(c.contributed)); out(results, 'contributed2', fr2(c.contributed)); out(results, 'interest', fr2(c.interest));
+  scheduleRows(results, c.yearly, (y) => [y.year, fr0(y.balance), fr0(y.interest)]);
+}
+function qcSalesCalc(form, results) {
+  const d = read(form);
+  const r = addRemoveTax(d.amount, 14.975, d.mode);
+  out(results, 'grossLabel', d.mode === 'add' ? 'Total avec taxes' : 'Prix avant taxes');
+  out(results, 'headline', fr2(d.mode === 'add' ? r.gross : r.net));
+  out(results, 'net', fr2(r.net)); out(results, 'gst', fr2(r.net * 0.05)); out(results, 'qst', fr2(r.net * 0.09975)); out(results, 'tax', fr2(r.tax)); out(results, 'gross', fr2(r.gross));
+}
+
+const HANDLERS = { 'qc-pay': qcPayCalc, 'qc-tax': qcTaxCalc, 'qc-mortgage': qcMortgageCalc, 'qc-welcome': qcWelcomeCalc, 'qc-car': qcCarCalc, 'qc-compound': qcCompoundCalc, 'qc-sales': qcSalesCalc, 'nl-pay': nlPayCalc, 'nl-tax': nlTaxCalc, 'nl-box2': nlBox2Calc, 'nl-box3': nlBox3Calc, 'nl-vat': vatCalc(eur2), 'nl-car': carCalc(eur2, eur0), refund: refundCalc, capgains: capGainsCalc, proptax: propTaxCalc, 'in-pay': inPayCalc, 'in-tax': inTaxCalc, 'za-pay': zaPayCalc, 'za-tax': zaTaxCalc, 'sg-pay': sgPayCalc, 'sg-tax': sgTaxCalc, 'sg-car': sgCarCalc, 'za-car': carCalc(zar2, zar0), 'compound-inr': compoundIntl(inr0, inr0), 'compound-zar': compoundIntl(zar2, zar0), 'compound-sgd': compoundIntl(sgd2, sgd0), student: studentCalc, budget: budgetCalc, challenge: challengeCalc, emergency: emergencyCalc, electricity: electricityCalc, ev: evCalc, socsec: socsecCalc, rmd: rmdCalc, roth: rothCalc, withdrawal: withdrawalCalc, fx: fxCalc, pip: pipCalc, paypal: paypalCalc, ebay: ebayCalc, etsy: etsyCalc, youtube: youtubeCalc, raise: raiseCalc, freelance: freelanceCalc, breakeven: breakEvenCalc, cashflow: cashFlowCalc, amort: amortCalc, afford: affordCalc, 'afford-multiple': affordMultipleCalc, refinance: refinanceCalc, extra: extraCalc, dti: dtiCalc, 'card-interest': cardInterestCalc, inflation: inflationCalc, 'sales-tax': salesTaxCalc, investment: investmentCalc, retireplan: retirePlanCalc, savings: savingsCalc, cd: cdCalc, apy: apyCalc, simple: simpleCalc, roi: roiCalc, cagr: cagrCalc, dividend: dividendCalc, fire: fireCalc, 'ca-sales': caSalesCalc, 'uk-vat': vatCalc(gbp2x), 'au-gst': vatCalc(aud2), 'ca-car': carCalc(cad, cad0), 'au-car': carCalc(aud2, aud00), 'uk-car': carCalc(gbp2x, gbp0x), 'ca-rrsp': rrspCalc, 'ca-tfsa': tfsaCalc, 'au-super': superCalc, 'uk-pension': ukPensionCalc, 'uk-redundancy': redundancyCalc, 'compound-cad': compoundIntl(cad, cad0), 'compound-aud': compoundIntl(aud2, aud00), 'compound-gbp': compoundIntl(gbp2x, gbp0x), 'ca-cgt': caCgtCalc, 'au-cgt': auCgtCalc, 'uk-cgt': ukCgtCalc, 'uk-dividend': ukDivCalc, 'uk-se': ukSeCalc, 'uk-pay': ukPay, 'ie-pay': iePay, 'nz-pay': nzPay, 'ie-mortgage': ieMortgageCalc, 'nz-mortgage': nzMortgageCalc, 'nz-kiwisaver': kiwisaverCalc, 'ie-vat': vatCalc(eur2), 'nz-gst': vatCalc(nzd2), 'ie-car': carCalc(eur2, eur0), 'nz-car': carCalc(nzd2, nzd0), 'compound-eur': compoundIntl(eur2, eur0), 'compound-nzd': compoundIntl(nzd2, nzd0), 'uk-stamp': ukStamp, 'uk-mortgage': ukMortgageCalc, 'au-pay': auPay, 'au-duty': auDuty, 'au-mortgage': auMortgage, 'ca-overtime': caOvertimeCalc, 'ca-mortgage': caMortgage, 'ca-paycheck': caPaycheck, paycheck, bonus, convert, overtime, federal, selfemployment, mortgage: mortgageCalc, autoloan: autoLoanCalc, loan, compound: compoundCalc, card, retirement: retirementCalc, rentbuy };
 
 for (const form of document.querySelectorAll('form.calc')) {
   const results = form.nextElementSibling;
