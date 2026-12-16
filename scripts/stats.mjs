@@ -147,10 +147,20 @@ export function loadPriority() {
   catch { return []; }
 }
 
+// Pages Seba requested by hand outside the panel's list ("YYYY-MM-DD /path/" per line, # for comments).
+// They count as suggested on that date, so the panel doesn't offer them again for 14 days.
+export function loadRequested() {
+  try {
+    return readFileSync(new URL('data/requested.txt', ROOT), 'utf8').split('\n').map((l) => l.trim().split(/\s+/))
+      .filter(([d, p]) => /^\d{4}-\d{2}-\d{2}$/.test(d || '') && p?.startsWith('/'));
+  } catch { return []; }
+}
+
 // The 10 pages to request indexing for today: not indexed yet, never suggested in the last 14 days
 // (Seba requests them by hand, and Google takes days to reflect it), hubs first, then big states.
-export function pickToSubmit(stats, sitemapPaths, day = today(), priority = loadPriority()) {
+export function pickToSubmit(stats, sitemapPaths, day = today(), priority = loadPriority(), requested = loadRequested()) {
   if (stats.submit?.date === day && stats.submit.pages.length) return stats.submit;
+  for (const [d, p] of requested) if (!stats.suggested[p] || stats.suggested[p] < d) stats.suggested[p] = d;
   const since = today(new Date(new Date(day + 'T12:00:00Z').getTime() - 14 * 86400e3));
   for (const [p, d] of Object.entries(stats.suggested)) if (d < since) delete stats.suggested[p];
   const impr = Object.fromEntries((stats.google.topPages || []).map((r) => [r.page, r.impressions]));

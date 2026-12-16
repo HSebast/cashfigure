@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { pickToSubmit, emptyStats, loadPriority } from '../scripts/stats.mjs';
+import { pickToSubmit, emptyStats, loadPriority, loadRequested } from '../scripts/stats.mjs';
 
 const mk = (paths, indexed = []) => {
   const s = emptyStats();
@@ -40,4 +40,16 @@ test('data/priority.txt lists the new tax pages first', () => {
   const p = loadPriority();
   assert.deepEqual(p.slice(0, 3), ['/tax-refund-calculator/', '/capital-gains-tax-calculator/', '/property-tax-calculator/']);
   assert.equal(p[3], '/capital-gains-tax-calculator/california/');
+});
+
+test('pages requested by hand are skipped for 14 days', () => {
+  const s = mk(sitemap);
+  const { pages } = pickToSubmit(s, sitemap, '2026-12-17', ['/z/', '/y/', '/x/'], [['2026-12-16', '/z/']]);
+  assert.equal(pages[0], '/y/');
+  const later = mk(sitemap);
+  assert.equal(pickToSubmit(later, sitemap, '2027-01-05', ['/z/'], [['2026-12-16', '/z/']]).pages[0], '/z/');
+});
+
+test('data/requested.txt parses', () => {
+  assert.ok(loadRequested().every(([d, p]) => d.length === 10 && p.startsWith('/')));
 });
