@@ -218,3 +218,93 @@ export function sgCarLoan({ price = 150000, downPct = 30, ratePct = SG_TAX.carFl
 
 /** Max loan-to-value on a Singapore car loan: 70% if the OMV is $20,000 or less, 60% above. */
 export const sgCarMaxLtv = (omv) => (omv <= 20000 ? 70 : 60);
+
+// ---------------- Netherlands ----------------
+// Box 1 rates include the national insurance premiums (premies volksverzekeringen), below the AOW age.
+// 2026 figures are final (Belastingdienst, Belastingplan 2026). The 27% ruling from 2027 is law; other 2027 amounts were still provisional in December 2026.
+
+export const NL_TAX = {
+  label: '2026', year: 2026,
+  brackets: [[38883, 0.3575], [78426, 0.3756], [Infinity, 0.495]],
+  ahk: { max: 3115, start: 29736, rate: 0.06398 },
+  ak: { b1: 11965, r1: 0.08324, b2: 25845, r2: 0.31009, b3: 45592, r3: 0.0195, max: 5685, phaseOut: 0.0651 },
+  mortgageDeductionRate: 0.3756,
+  box2: { limit: 68843, low: 0.245, high: 0.31 },
+  box3: { exempt: 59357, savings: 0.0128, other: 0.06, debts: 0.027, debtThreshold: 3800, rate: 0.36 },
+  ruling: { norm: 48013, normYoung: 36497, cap: 262000, pct: 30, pct2027: 27 },
+  vat: { high: 21, low: 9 },
+  mortgageRate: 3.8, carRate: 7,
+};
+
+/** General tax credit (algemene heffingskorting), based on total income, below the AOW age. */
+export const nlAhk = (income) => {
+  const a = NL_TAX.ahk;
+  return Math.max(0, income <= a.start ? a.max : a.max - a.rate * (income - a.start));
+};
+/** Labour tax credit (arbeidskorting), based on income from work, below the AOW age. */
+export const nlAk = (income) => {
+  const k = NL_TAX.ak;
+  if (income <= 0) return 0;
+  if (income <= k.b1) return k.r1 * income;
+  const a1 = k.r1 * k.b1;
+  if (income <= k.b2) return a1 + k.r2 * (income - k.b1);
+  const a2 = a1 + k.r2 * (k.b2 - k.b1);
+  if (income <= k.b3) return Math.min(k.max, a2 + k.r3 * (income - k.b2));
+  return Math.max(0, k.max - k.phaseOut * (income - k.b3));
+};
+
+/**
+ * Box 1 income tax for someone below the AOW age. income: taxable income from work (after the 30% allowance and pension).
+ * mortgageInterest: deductible mortgage interest (hypotheekrenteaftrek); relief is limited to 37.56%, so the part above bracket 2 gets less than the top rate.
+ */
+export function nlIncomeTax({ income = 0, mortgageInterest = 0 }) {
+  const T = NL_TAX;
+  const ded = Math.min(Math.max(0, mortgageInterest), Math.max(0, income));
+  const taxable = Math.max(0, income - ded);
+  const topStart = T.brackets[1][0];
+  const inTop = Math.min(ded, Math.max(0, income - topStart));
+  const bracketTax = bandTax(taxable, T.brackets) + inTop * (T.brackets[2][1] - T.mortgageDeductionRate);
+  const ahk = Math.min(nlAhk(taxable), bracketTax), ak = Math.min(nlAk(income), Math.max(0, bracketTax - ahk));
+  const total = Math.max(0, bracketTax - ahk - ak);
+  return { income, deduction: ded, taxable, bracketTax: r2(bracketTax), ahk: r2(ahk), ak: r2(ak), total: Math.round(total), effectiveRate: income ? total / income : 0, marginalRate: marginalOf(taxable, T.brackets) };
+}
+
+/** 30% ruling (27% for new rulings from 2027): the tax-free allowance, limited so the taxable salary stays above the salary norm. */
+export function nlRuling({ gross = 0, pct = 30, young = false }) {
+  const R = NL_TAX.ruling;
+  const norm = young ? R.normYoung : R.norm;
+  const allowance = Math.max(0, Math.min(gross * pct / 100, gross - norm, R.cap * pct / 100));
+  return { allowance: r2(allowance), norm, taxableSalary: r2(gross - allowance) };
+}
+
+/** Gross-to-net salary. ruling: 'none' | '30' | '27'. pensionPct: employee pension contribution (deducted before tax). */
+export function nlPay({ gross = 60000, ruling = 'none', young = false, pensionPct = 0 }) {
+  const rl = ruling === 'none' ? { allowance: 0, norm: 0, taxableSalary: gross } : nlRuling({ gross, pct: Number(ruling), young });
+  const pension = gross * pensionPct / 100;
+  const income = Math.max(0, rl.taxableSalary - pension);
+  const t = nlIncomeTax({ income });
+  const annual = { gross, allowance: rl.allowance, pension, tax: t.total, net: gross - pension - t.total };
+  for (const k of Object.keys(annual)) annual[k] = r2(annual[k]);
+  const perCheck = Object.fromEntries(Object.entries(annual).map(([k, v]) => [k, r2(v / 12)]));
+  return { annual, perCheck, tax: t, ruling: rl, effectiveRate: gross ? t.total / gross : 0, marginalRate: t.marginalRate };
+}
+
+/** Box 2: income from a substantial interest (5% or more of a company). Fiscal partners share the lower-rate band. */
+export function nlBox2({ income = 0, partner = false }) {
+  const B = NL_TAX.box2, limit = B.limit * (partner ? 2 : 1);
+  const low = Math.min(income, limit), high = Math.max(0, income - limit);
+  const total = low * B.low + high * B.high;
+  return { low: r2(low * B.low), high: r2(high * B.high), total: r2(total), effectiveRate: income ? total / income : 0 };
+}
+
+/** Box 3 (savings and investments): deemed return on net assets above the tax-free allowance. */
+export function nlBox3({ savings = 0, other = 0, debts = 0, partner = false }) {
+  const B = NL_TAX.box3, k = partner ? 2 : 1;
+  const debtsAbove = Math.max(0, debts - B.debtThreshold * k);
+  const base = savings + other - debtsAbove;
+  const deemed = savings * B.savings + other * B.other - debtsAbove * B.debts;
+  const exempt = B.exempt * k;
+  const taxableReturn = base > exempt && deemed > 0 ? deemed * (base - exempt) / base : 0;
+  const tax = taxableReturn * B.rate;
+  return { base: r2(base), exempt, deemed: r2(Math.max(0, deemed)), taxableReturn: r2(taxableReturn), total: r2(tax), effectiveRate: base > 0 ? tax / base : 0, deemedRate: base > 0 ? Math.max(0, deemed) / base : 0 };
+}

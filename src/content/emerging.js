@@ -1,6 +1,7 @@
 // India (/in/), South Africa (/za/) and Singapore (/sg/): take-home pay, income tax, salary pages,
 // home loan, car loan and compound interest. All numbers come from src/emerging.js, the same engine the browser uses.
-import { IN_TAX, ZA_TAX, SG_TAX, inSalary, inIncomeTax, inCompare, zaPay, zaIncomeTax, sgPay, sgIncomeTax, sgCarLoan } from '../emerging.js';
+import { IN_TAX, ZA_TAX, SG_TAX, NL_TAX, inSalary, inIncomeTax, inCompare, zaPay, zaIncomeTax, sgPay, sgIncomeTax, sgCarLoan, nlPay, nlIncomeTax, nlBox2, nlBox3, nlRuling } from '../emerging.js';
+import { addRemoveTax } from '../intl.js';
 import { amortization } from '../tools.js';
 import { compound } from '../finance.js';
 import { amortForm } from '../forms-tools.js';
@@ -9,7 +10,7 @@ import { carForm } from './intl.js';
 import { select, num } from '../forms.js';
 
 const money = (sym, loc) => ({ m0: (n) => sym + Math.round(n).toLocaleString(loc), m2: (n) => sym + n.toLocaleString(loc, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) });
-export const INR = money('₹', 'en-IN'), ZAR = money('R', 'en-GB'), SGD = money('$', 'en-SG');
+export const INR = money('₹', 'en-IN'), ZAR = money('R', 'en-GB'), SGD = money('$', 'en-SG'), EUR = money('€', 'en-IE');
 const table = (head, body) => `<div class="table-wrap"><table class="data"><thead><tr>${head.map((h) => `<th>${h}</th>`).join('')}</tr></thead><tbody>${body}</tbody></table></div>`;
 const tr = (cells) => `<tr>${cells.map((c) => `<td>${c}</td>`).join('')}</tr>`;
 const rows = (list) => list.map(([label, key, cls = '']) => `<tr${cls ? ` class="${cls}"` : ''}><td>${label}</td><td data-out="${key}"></td></tr>`).join('');
@@ -21,11 +22,13 @@ const linkSection = (title, list, self) => `<section><h2>${title}</h2><ul class=
 export const EP = {
   inPay: '/in/salary-calculator/', inTax: '/in/income-tax-calculator/', inHome: '/in/home-loan-emi-calculator/', inCar: '/in/car-loan-emi-calculator/', inEmi: '/in/emi-calculator/', inCompound: '/in/compound-interest-calculator/',
   zaPay: '/za/take-home-pay-calculator/', zaSalary: '/za/salary-after-tax/', zaTax: '/za/income-tax-calculator/', zaBond: '/za/bond-repayment-calculator/', zaCar: '/za/car-finance-calculator/', zaCompound: '/za/compound-interest-calculator/',
+  nlPay: '/nl/salary-calculator/', nlRuling: '/nl/30-ruling-calculator/', nlSalary: '/nl/salary-after-tax/', nlTax: '/nl/income-tax-calculator/', nlBox2: '/nl/box-2-tax-calculator/', nlBox3: '/nl/box-3-tax-calculator/', nlHome: '/nl/mortgage-calculator/', nlCar: '/nl/car-loan-calculator/', nlVat: '/nl/vat-calculator/', nlCompound: '/nl/compound-interest-calculator/',
   sgPay: '/sg/take-home-pay-calculator/', sgSalary: '/sg/salary-after-tax/', sgTax: '/sg/income-tax-calculator/', sgHome: '/sg/mortgage-calculator/', sgCar: '/sg/car-loan-calculator/', sgCompound: '/sg/compound-interest-calculator/',
 };
 const IN_LINKS = [['In-hand salary calculator', EP.inPay], ['Income tax calculator (new vs old regime)', EP.inTax], ['Home loan EMI calculator', EP.inHome], ['Car loan EMI calculator', EP.inCar], ['EMI calculator (personal loan)', EP.inEmi], ['Compound interest calculator', EP.inCompound]];
 const ZA_LINKS = [['Take-home pay calculator', EP.zaPay], ['Salary after tax', EP.zaSalary], ['Income tax calculator (SARS)', EP.zaTax], ['Bond repayment calculator', EP.zaBond], ['Car finance calculator', EP.zaCar], ['Compound interest calculator', EP.zaCompound]];
 const SG_LINKS = [['Take-home pay calculator (CPF)', EP.sgPay], ['Salary after tax', EP.sgSalary], ['Income tax calculator', EP.sgTax], ['Mortgage calculator', EP.sgHome], ['Car loan calculator', EP.sgCar], ['Compound interest calculator', EP.sgCompound]];
+const NL_LINKS = [['Salary calculator (gross to net)', EP.nlPay], ['30% ruling calculator', EP.nlRuling], ['Salary after tax', EP.nlSalary], ['Income tax calculator (Box 1)', EP.nlTax], ['Box 2 tax calculator', EP.nlBox2], ['Box 3 tax calculator', EP.nlBox3], ['Mortgage calculator', EP.nlHome], ['Car loan calculator', EP.nlCar], ['BTW (VAT) calculator', EP.nlVat], ['Compound interest calculator', EP.nlCompound]];
 
 // Region settings used by the page layout (language, currency, menu, footer, sources line).
 export const EM_REGIONS = {
@@ -38,6 +41,9 @@ export const EM_REGIONS = {
   sg: { name: 'Singapore', lang: 'en-SG', og: 'en_SG', cur: 'SGD', anchor: 'singapore', links: SG_LINKS, hub: EP.sgPay,
     nav: [['Take-home pay', EP.sgPay], ['Salary after tax', EP.sgSalary], ['Income tax', EP.sgTax], ['Mortgage', EP.sgHome], ['U.S. calculators', '/']],
     updated: `Uses official IRAS (${SG_TAX.label}) and CPF Board figures for ${SG_TAX.incomeYear}.` },
+  nl: { name: 'Netherlands', lang: 'en-NL', og: 'en_NL', cur: 'EUR', anchor: 'netherlands', links: NL_LINKS, hub: EP.nlPay,
+    nav: [['Salary', EP.nlPay], ['30% ruling', EP.nlRuling], ['Salary after tax', EP.nlSalary], ['Income tax', EP.nlTax], ['Mortgage', EP.nlHome], ['U.S. calculators', '/']],
+    updated: `Uses official Belastingdienst figures for ${NL_TAX.label} (Box 1, 2 and 3, tax credits and the 30% ruling).` },
 };
 
 // ======================= India =======================
@@ -616,6 +622,319 @@ ${linkSection('More Singapore calculators', SG_LINKS, EP.sgCar)}`,
   return [home, car];
 }
 
+// ======================= Netherlands =======================
+
+const NL_CRUMB = ['Netherlands', EP.nlPay];
+const NL_RULING = { none: 'No ruling', 30: '30% ruling', 27: '27% ruling (from 2027)' };
+const NL_SAL = [30000, 35000, 40000, 45000, 50000, 55000, 60000, 65000, 70000, 80000, 90000, 100000, 120000, 150000];
+const nlK = (n) => `€${n / 1000}k`;
+
+export function nlPayForm({ gross = 60000, ruling = 'none' } = {}) {
+  return `<form class="calc" data-calc="nl-pay" novalidate>
+  <div class="grid">
+    ${num('gross', 'Gross yearly salary', gross, { prefix: '€', step: '1000', help: 'Including holiday allowance (8%) and any 13th month.' })}
+    ${select('ruling', '30% ruling (expat tax facility)', NL_RULING, ruling)}
+    ${num('pensionPct', 'Your pension contribution', 0, { suffix: '% of gross', step: '0.5', help: 'The employee share of the workplace pension, deducted before tax.' })}
+  </div>
+  <label class="check"><input type="checkbox" name="young"> I am under 30 with a Dutch master’s degree (lower salary norm for the ruling)</label>
+</form>
+<div class="results" aria-live="polite">
+  <div class="headline"><span class="label">Net salary per month</span><strong data-out="netPer">€0</strong><span class="sub"><span data-out="netAnnual">€0</span> per year</span></div>
+  <div class="bar" data-out="bar" aria-hidden="true"></div>
+  <table class="breakdown">
+    <thead><tr><th></th><th>Per month</th><th>Per year</th></tr></thead>
+    <tbody>${rows2([['Gross salary', 'gross'], ['Tax-free allowance (30% ruling)', 'allowance', '', 'allowance'], ['<i class="dot fed"></i>Income tax and social premiums (Box 1)', 'tax', 'tax'], ['<i class="dot ret"></i>Pension (your share)', 'pension', '', 'pension'], ['<i class="dot net"></i>Net salary', 'net', 'net']])}</tbody>
+  </table>
+  <p class="meta">Average tax rate: <b data-out="effective"></b> · Marginal rate: <b data-out="marginal"></b><span data-out="rulingNote"></span></p>
+</div>`;
+}
+
+export function nlTaxForm({ income = 60000 } = {}) {
+  return `<form class="calc" data-calc="nl-tax" novalidate>
+  <div class="grid">
+    ${num('income', 'Taxable income from work', income, { prefix: '€', step: '1000', help: 'Salary or profit after any 30% allowance and pension contributions.' })}
+    ${num('mortgageInterest', 'Mortgage interest paid (owner-occupied home)', 0, { prefix: '€', step: '500', help: 'Deductible in Box 1. The tax relief is capped at 37.56%.' })}
+  </div>
+</form>
+<div class="results" aria-live="polite">
+  <div class="headline"><span class="label">Box 1 income tax for ${NL_TAX.label}</span><strong data-out="total">€0</strong><span class="sub"><span data-out="monthly">€0</span> a month · average rate <span data-out="effective"></span></span></div>
+  <table class="breakdown"><tbody>${rows([['Taxable income after deductions', 'taxable'], ['Tax and premiums on the brackets', 'bracketTax'], ['Less: general tax credit', 'ahk'], ['Less: labour tax credit', 'ak'], ['Tax payable', 'total', 'net']])}</tbody></table>
+  <p class="meta">Marginal rate: <b data-out="marginal"></b></p>
+</div>`;
+}
+
+export function nlBox2Form() {
+  return `<form class="calc" data-calc="nl-box2" novalidate>
+  <div class="grid">
+    ${num('income', 'Dividend or gain from your company shares', 100000, { prefix: '€', step: '1000', help: 'Income from a substantial interest: you own 5% or more of a company.' })}
+  </div>
+  <label class="check"><input type="checkbox" name="partner"> I have a fiscal partner (the lower rate applies to twice the amount)</label>
+</form>
+<div class="results" aria-live="polite">
+  <div class="headline"><span class="label">Box 2 tax for ${NL_TAX.label}</span><strong data-out="total">€0</strong><span class="sub">Average rate <span data-out="effective"></span></span></div>
+  <table class="breakdown"><tbody>${rows([['Tax at 24.5%', 'low'], ['Tax at 31%', 'high'], ['Total Box 2 tax', 'total', 'net']])}</tbody></table>
+</div>`;
+}
+
+export function nlBox3Form() {
+  return `<form class="calc" data-calc="nl-box3" novalidate>
+  <div class="grid">
+    ${num('savings', 'Savings and bank balances', 100000, { prefix: '€', step: '1000', help: 'On 1 January.' })}
+    ${num('other', 'Investments and other assets', 50000, { prefix: '€', step: '1000', help: 'Shares, funds, crypto, second home, loans you gave. Not your own home.' })}
+    ${num('debts', 'Debts', 0, { prefix: '€', step: '1000', help: `Only the part above ${EUR.m0(NL_TAX.box3.debtThreshold)} counts. The mortgage on your own home does not count.` })}
+  </div>
+  <label class="check"><input type="checkbox" name="partner"> I have a fiscal partner</label>
+</form>
+<div class="results" aria-live="polite">
+  <div class="headline"><span class="label">Box 3 tax for ${NL_TAX.label}</span><strong data-out="total">€0</strong><span class="sub">That is <span data-out="effective"></span> of your net assets</span></div>
+  <table class="breakdown"><tbody>${rows([['Net assets (savings and investments minus debts)', 'base'], ['Tax-free allowance', 'exempt'], ['Deemed return', 'deemed'], ['Deemed return above the allowance', 'taxableReturn'], ['Box 3 tax (36%)', 'total', 'net']])}</tbody></table>
+</div>`;
+}
+
+export function nlVatForm() {
+  return `<form class="calc" data-calc="nl-vat" novalidate>
+  <div class="grid">
+    ${num('amount', 'Amount', 100, { prefix: '€', step: '0.01' })}
+    ${select('rate', 'BTW (VAT) rate', { 21: 'Standard rate (21%)', 9: 'Reduced rate (9%)', 0: 'Zero rate (0%)' }, 21)}
+    ${select('mode', 'The amount is', { add: 'Excluding BTW (add BTW)', remove: 'Including BTW (remove BTW)' }, 'add')}
+  </div>
+</form>
+<div class="results" aria-live="polite">
+  <div class="headline"><span class="label"><span data-out="grossLabel">Total</span></span><strong data-out="headline">-</strong></div>
+  <table class="breakdown"><tbody><tr><td>Amount excluding BTW</td><td data-out="net"></td></tr><tr><td>BTW</td><td data-out="tax"></td></tr><tr class="net"><td>Amount including BTW</td><td data-out="gross"></td></tr></tbody></table>
+</div>`;
+}
+
+const nlSalaryRows = (list) => list.map((g) => {
+  const a = nlPay({ gross: g }), b = nlPay({ gross: g, ruling: '30' });
+  return tr([`<a href="${EP.nlSalary}${g}/">${EUR.m0(g)}</a>`, EUR.m0(a.annual.tax), `<b>${EUR.m0(a.perCheck.net)}</b>`, EUR.m0(a.annual.net), `<b>${EUR.m0(b.perCheck.net)}</b>`]);
+}).join('');
+const nlSalaryTable = (list) => table(['Gross per year', 'Tax and premiums', 'Net per month', 'Net per year', 'Net per month with 30% ruling'], nlSalaryRows(list));
+
+function nlBracketSection() {
+  const T = NL_TAX;
+  const b = T.brackets;
+  return `<section><h2>Box 1 tax rates ${T.label}</h2>
+${table(['Taxable income', 'Rate (tax and national insurance together)'], [tr([`Up to ${EUR.m0(b[0][0])}`, pct1(b[0][1])]), tr([`${EUR.m0(b[0][0])} to ${EUR.m0(b[1][0])}`, pct1(b[1][1])]), tr([`Above ${EUR.m0(b[1][0])}`, pct1(b[2][1])])].join(''))}
+<p class="note">For people below the state pension (AOW) age. Social insurance premiums for pensions, widows and long-term care are included in the first bracket rate. Employee-insurance premiums (unemployment, disability) are paid by your employer, so they do not come out of your salary.</p>
+<h3>Tax credits</h3>
+<ul><li><b>General tax credit (algemene heffingskorting):</b> up to ${EUR.m0(T.ahk.max)}, reduced by ${(T.ahk.rate * 100).toFixed(3)}% of income above ${EUR.m0(T.ahk.start)}. It reaches zero at ${EUR.m0(b[1][0])}.</li>
+<li><b>Labour tax credit (arbeidskorting):</b> up to ${EUR.m0(T.ak.max)} at an income from work of ${EUR.m0(T.ak.b3)}, reduced by ${(T.ak.phaseOut * 100).toFixed(2)}% above that. It is zero from about ${EUR.m0(Math.round(T.ak.b3 + T.ak.max / T.ak.phaseOut))}.</li></ul></section>`;
+}
+
+function nlRulingSection() {
+  const R = NL_TAX.ruling;
+  return `<section><h2>The 30% ruling for expats</h2>
+<p>The 30% ruling (the “expat facility”) lets your employer pay up to ${R.pct}% of your gross salary as a tax-free allowance for the extra costs of working abroad. You are taxed on only the remaining 70%. It lasts up to 5 years and the Belastingdienst must approve it, together with your employer, within 4 months of your start date.</p>
+<ul>
+<li><b>Salary norm ${NL_TAX.label}:</b> your taxable salary, after the allowance, must be at least ${EUR.m0(R.norm)} (${EUR.m0(R.normYoung)} if you are under 30 with a Dutch master’s degree). A gross salary of roughly ${EUR.m0(Math.round(R.norm / 0.7))} or more gets the full 30%.</li>
+<li><b>Salary cap:</b> the allowance is calculated on a salary of at most ${EUR.m0(R.cap)}, so the maximum tax-free allowance is ${EUR.m0(R.cap * R.pct / 100)} a year.</li>
+<li><b>From 1 January 2027:</b> the tax-free part falls to ${R.pct2027}% for new rulings (and for those who started in 2024), and the salary norm rises. Ruling holders who started before 2024 keep 30% for the rest of their ruling. Choose the ${R.pct2027}% option in the calculator to compare; the 2027 salary norm is not final yet, so the calculator uses the ${NL_TAX.label} norm.</li>
+<li><b>Tax residence:</b> the option to be taxed as a partial non-resident has been abolished (transitional rules end after the 2026 tax year), so you are taxed as a normal resident.</li></ul></section>`;
+}
+
+const nlFaq = () => {
+  const a = nlPay({ gross: 60000 }), b = nlPay({ gross: 60000, ruling: '30' });
+  return [
+    { q: `What is the net salary for €60,000 gross in the Netherlands?`, a: `About ${EUR.m0(a.perCheck.net)} a month (${EUR.m0(a.annual.net)} a year) in ${NL_TAX.label}, after ${EUR.m0(a.annual.tax)} of tax and social premiums and including the general and labour tax credits. With the 30% ruling it is about ${EUR.m0(b.perCheck.net)} a month.` },
+    { q: 'Is the 8% holiday allowance included?', a: 'Enter your gross yearly salary including holiday allowance. The holiday allowance is normally paid in May or June, so your monthly payslips are lower than the average shown, which is spread evenly over 12 months.' },
+    { q: 'Do I pay social security separately?', a: 'No. The first Box 1 rate already includes the national insurance premiums, and your employer pays unemployment and disability premiums on top of your gross salary. Pension contributions depend on your employer’s plan.' },
+  ];
+};
+
+function nlPayHub() {
+  const ex = nlPay({ gross: 60000 });
+  return {
+    path: EP.nlPay,
+    title: `Netherlands Salary Calculator ${NL_TAX.label} – Gross to Net (with 30% Ruling)`,
+    h1: 'Netherlands salary calculator (gross to net)',
+    description: `Free Dutch salary calculator for ${NL_TAX.label}. Turn your gross salary into net pay after Box 1 tax and tax credits, with or without the 30% ruling. €60,000 gross is about ${EUR.m0(ex.perCheck.net)} net a month.`,
+    lead: 'Enter your gross yearly salary to see your net monthly pay in the Netherlands. Switch on the 30% ruling if you moved to the Netherlands to work.',
+    calc: nlPayForm(),
+    body: `<section><h2>Net salary by gross salary (${NL_TAX.label})</h2>${nlSalaryTable(NL_SAL)}
+<p class="note">Below the state pension age, no pension contribution, spread over 12 months. The 30% ruling column assumes you qualify for the full 30%. Pick a salary for the full breakdown.</p></section>
+${nlBracketSection()}
+${nlRulingSection()}
+${linkSection('More Netherlands calculators', NL_LINKS, EP.nlPay)}`,
+    faq: nlFaq(), crumbs: [['Netherlands', null]],
+  };
+}
+
+function nlRulingPage() {
+  const R = NL_TAX.ruling;
+  const a = nlPay({ gross: 70000 }), b = nlPay({ gross: 70000, ruling: '30' });
+  const rows = [50000, 60000, 70000, 80000, 100000, 150000].map((g) => { const x = nlPay({ gross: g }), y = nlPay({ gross: g, ruling: '30' }); return tr([EUR.m0(g), EUR.m0(y.annual.allowance), `${EUR.m0(x.perCheck.net)}`, `<b>${EUR.m0(y.perCheck.net)}</b>`, `+${EUR.m0(y.perCheck.net - x.perCheck.net)}`]); }).join('');
+  return {
+    path: EP.nlRuling,
+    title: `30% Ruling Calculator Netherlands ${NL_TAX.label} – Net Salary for Expats`,
+    h1: '30% ruling calculator (Netherlands)',
+    description: `Free 30% ruling calculator for expats in the Netherlands, ${NL_TAX.label}. See your net salary with the tax-free allowance. €70,000 gross is ${EUR.m0(b.perCheck.net)} a month with the ruling, against ${EUR.m0(a.perCheck.net)} without.`,
+    lead: 'Compare your net salary with and without the 30% ruling. Includes the salary norm, the salary cap and the 27% rate that starts in 2027.',
+    calc: nlPayForm({ gross: 70000, ruling: '30' }),
+    body: `<section><h2>How much does the 30% ruling add?</h2>${table(['Gross per year', 'Tax-free allowance', 'Net per month without', 'Net per month with 30% ruling', 'Extra per month'], rows)}</section>
+${nlRulingSection()}
+<section><h2>Who qualifies?</h2><ul><li>You were recruited from abroad (or sent by your employer) and live more than 150 km from the Dutch border for most of the 24 months before you started.</li><li>You have specific expertise that is scarce on the Dutch labour market, which is met by earning above the salary norm.</li><li>You and your employer apply together to the Belastingdienst, ideally within 4 months of your start date.</li></ul></section>
+${linkSection('More Netherlands calculators', NL_LINKS, EP.nlRuling)}`,
+    faq: [
+      { q: 'How much is the 30% ruling worth?', a: `At ${EUR.m0(70000)} gross, the ruling adds about ${EUR.m0(b.perCheck.net - a.perCheck.net)} a month to your net pay in ${NL_TAX.label}.` },
+      { q: 'Is the 30% ruling going down to 27%?', a: 'Yes. From 1 January 2027 the tax-free allowance is 27% of gross salary for new rulings and for those who started in 2024. People who started before 2024 keep 30% for the rest of their 5 years.' },
+      { q: 'What happens if my salary is below the norm?', a: `The taxable salary after the allowance may not fall below ${EUR.m0(R.norm)} (${NL_TAX.label}), so the allowance is reduced. Below that salary level, you do not qualify.` },
+    ],
+    crumbs: [NL_CRUMB, ['30% ruling calculator', null]],
+  };
+}
+
+function nlSalaryHub() {
+  return {
+    path: EP.nlSalary,
+    title: `Salary After Tax Netherlands ${NL_TAX.label} – Net Salary Table`,
+    h1: 'Salary after tax in the Netherlands',
+    description: `Net salary for every gross salary from €30,000 to €150,000 in the Netherlands in ${NL_TAX.label}, with and without the 30% ruling.`,
+    lead: 'How much you keep from your gross salary after Dutch income tax and tax credits. Pick a salary for the full breakdown.',
+    calc: nlPayForm(),
+    body: `<section><h2>Salary after tax</h2>${nlSalaryTable(NL_SAL)}<p class="note">Below the state pension age, spread over 12 months.</p></section>
+${linkSection('More Netherlands calculators', NL_LINKS, EP.nlSalary)}`,
+    faq: [], crumbs: [NL_CRUMB, ['Salary after tax', null]],
+  };
+}
+
+function nlSalaryPage(g) {
+  const r = nlPay({ gross: g }), x = nlPay({ gross: g, ruling: '30' });
+  const i = NL_SAL.indexOf(g), k = EUR.m0(g);
+  return {
+    path: `${EP.nlSalary}${g}/`,
+    title: `${k} Salary After Tax Netherlands (${NL_TAX.label}) – Net Monthly Pay`,
+    h1: `${k} salary after tax in the Netherlands`,
+    description: `On a gross salary of ${k} you take home ${EUR.m0(r.perCheck.net)} a month in the Netherlands (${NL_TAX.label}), or ${EUR.m0(x.perCheck.net)} with the 30% ruling.`,
+    lead: `A gross salary of ${k} leaves ${EUR.m0(r.annual.net)} a year after tax, which is ${EUR.m0(r.perCheck.net)} a month. With the 30% ruling you keep ${EUR.m0(x.perCheck.net)} a month.`,
+    calc: nlPayForm({ gross: g }),
+    body: `<section><h2>${k} salary breakdown</h2>${table(['', 'Per month', 'Per year'], [tr(['Gross salary', EUR.m0(g / 12), k]), tr(['Income tax and social premiums', EUR.m0(r.perCheck.tax), EUR.m0(r.annual.tax)]), tr(['<b>Net salary</b>', `<b>${EUR.m0(r.perCheck.net)}</b>`, `<b>${EUR.m0(r.annual.net)}</b>`])].join(''))}
+<p class="note">Average tax rate ${pct1(r.effectiveRate)}, marginal rate ${pct1(r.marginalRate)}. Includes the general tax credit (${EUR.m0(r.tax.ahk)}) and the labour tax credit (${EUR.m0(r.tax.ak)}).</p></section>
+<section><h2>With the 30% ruling</h2>${x.annual.allowance > 0 ? `<p>The ruling makes ${EUR.m0(x.annual.allowance)} of your salary tax-free, so you pay ${EUR.m0(x.annual.tax)} tax and take home ${EUR.m0(x.perCheck.net)} a month (${EUR.m0(x.annual.net)} a year). From 2027 the allowance falls to 27% for new rulings.` : `At ${k} you are below the salary norm of ${EUR.m0(NL_TAX.ruling.norm)} after the allowance, so the ruling gives little or nothing.`}</p></section>
+<section><h2>Nearby salaries</h2><ul class="link-grid">${NL_SAL.slice(Math.max(0, i - 3), i + 4).filter((a) => a !== g).map((a) => `<li><a href="${EP.nlSalary}${a}/">${EUR.m0(a)} after tax</a></li>`).join('')}<li><a href="${EP.nlSalary}">All salaries</a></li></ul></section>
+${linkSection('More Netherlands calculators', NL_LINKS, null)}`,
+    faq: [{ q: `What is the net salary for ${k} gross in the Netherlands?`, a: `${EUR.m0(r.perCheck.net)} a month (${EUR.m0(r.annual.net)} a year) in ${NL_TAX.label}, with ${EUR.m0(r.annual.tax)} of income tax and social premiums.` }],
+    crumbs: [NL_CRUMB, ['Salary after tax', EP.nlSalary], [k, null]],
+  };
+}
+
+function nlTaxPage() {
+  const ex = nlIncomeTax({ income: 60000 });
+  const sample = [30000, 40000, 50000, 60000, 80000, 100000, 150000].map((inc) => { const t = nlIncomeTax({ income: inc }); return tr([EUR.m0(inc), EUR.m0(t.total), EUR.m0(t.total / 12), pct1(t.effectiveRate)]); }).join('');
+  return {
+    path: EP.nlTax,
+    title: `Income Tax Calculator Netherlands ${NL_TAX.label} – Box 1 Rates & Tax Credits`,
+    h1: 'Income tax calculator (Netherlands, Box 1)',
+    description: `Free Dutch income tax calculator for ${NL_TAX.label}. Box 1 tax on €60,000 is ${EUR.m0(ex.total)} after the general and labour tax credits. Add mortgage interest relief.`,
+    lead: 'Enter your taxable income from work to see your Box 1 income tax, including national insurance premiums, the tax credits and mortgage interest relief.',
+    calc: nlTaxForm(),
+    body: `<section><h2>Box 1 tax by income</h2>${table(['Taxable income', 'Tax per year', 'Per month', 'Average rate'], sample)}</section>
+${nlBracketSection()}
+<section><h2>Box 2 and Box 3</h2><p>The Dutch system has three boxes. Box 1 taxes work and home. <a href="${EP.nlBox2}">Box 2</a> taxes income from a substantial interest in a company (24.5% and 31%). <a href="${EP.nlBox3}">Box 3</a> taxes savings and investments through a deemed return (36%).</p></section>
+<section><h2>Mortgage interest deduction</h2><p>Interest on a mortgage for your own home is deductible in Box 1 for up to 30 years. The relief is limited to 37.56% in ${NL_TAX.label}, so the part of your income taxed at 49.5% gets less relief than the rate you pay.</p></section>
+${linkSection('More Netherlands calculators', NL_LINKS, EP.nlTax)}`,
+    faq: [
+      { q: 'How much income tax do I pay in the Netherlands?', a: `${pct1(NL_TAX.brackets[0][1])} on income up to ${EUR.m0(NL_TAX.brackets[0][0])}, ${pct1(NL_TAX.brackets[1][1])} up to ${EUR.m0(NL_TAX.brackets[1][0])} and ${pct1(NL_TAX.brackets[2][1])} above that, less the general and labour tax credits.` },
+      { q: 'Do I have to file a Dutch tax return?', a: 'Usually yes if you have income in Box 2 or Box 3, if you were an expat, or if the Belastingdienst invites you. Employees with only a salary are normally taxed through payroll, but filing can bring a refund.' },
+    ],
+    crumbs: [NL_CRUMB, ['Income tax calculator', null]],
+  };
+}
+
+function nlBox2Page() {
+  const B = NL_TAX.box2;
+  const rows = [25000, 50000, 100000, 250000, 500000].map((i) => { const b = nlBox2({ income: i }); return tr([EUR.m0(i), EUR.m0(b.total), pct1(b.effectiveRate)]); }).join('');
+  return {
+    path: EP.nlBox2,
+    title: `Box 2 Tax Calculator Netherlands ${NL_TAX.label} – Dividend & Substantial Interest`,
+    h1: 'Box 2 tax calculator (Netherlands)',
+    description: `Free Box 2 calculator for ${NL_TAX.label}: tax on dividends and share sales from a company you own 5% or more of. €100,000 pays ${EUR.m0(nlBox2({ income: 100000 }).total)}.`,
+    lead: 'If you own a Dutch BV (or 5% or more of any company), dividends and gains on the shares are taxed in Box 2. See what you pay.',
+    calc: nlBox2Form(),
+    body: `<section><h2>Box 2 tax by income</h2>${table(['Box 2 income', 'Tax', 'Average rate'], rows)}
+<p class="note">${(B.low * 100).toFixed(1)}% up to ${EUR.m0(B.limit)} (${EUR.m0(B.limit * 2)} with a fiscal partner) and ${(B.high * 100)}% above. No tax credits apply in Box 2.</p></section>
+<section><h2>What counts as a substantial interest?</h2><p>A holding of 5% or more of the shares (or rights to them) of a company. Typical cases are the director-major shareholder (DGA) of a BV, who is taxed when the BV pays a dividend or the shares are sold.</p></section>
+${linkSection('More Netherlands calculators', NL_LINKS, EP.nlBox2)}`,
+    faq: [{ q: 'What is the Box 2 rate in the Netherlands?', a: `${(B.low * 100).toFixed(1)}% on the first ${EUR.m0(B.limit)} of income from a substantial interest and ${B.high * 100}% above that in ${NL_TAX.label}.` }],
+    crumbs: [NL_CRUMB, ['Box 2 tax calculator', null]],
+  };
+}
+
+function nlBox3Page() {
+  const B = NL_TAX.box3;
+  const rows = [[60000, 0], [100000, 0], [150000, 50000], [250000, 100000], [500000, 250000], [1000000, 500000]].map(([s, o]) => { const b = nlBox3({ savings: s, other: o }); return tr([EUR.m0(s), EUR.m0(o), EUR.m0(b.total)]); }).join('');
+  return {
+    path: EP.nlBox3,
+    title: `Box 3 Tax Calculator Netherlands ${NL_TAX.label} – Wealth Tax on Savings & Investments`,
+    h1: 'Box 3 tax calculator (Netherlands)',
+    description: `Free Box 3 wealth tax calculator for ${NL_TAX.label}. €100,000 in savings and €50,000 invested pays ${EUR.m0(nlBox3({ savings: 100000, other: 50000 }).total)}. Tax-free allowance ${EUR.m0(B.exempt)}.`,
+    lead: 'Enter your savings, investments and debts on 1 January to see your Dutch Box 3 tax on the deemed return.',
+    calc: nlBox3Form(),
+    body: `<section><h2>Box 3 tax examples</h2>${table(['Savings', 'Investments and other assets', 'Box 3 tax'], rows)}</section>
+<section><h2>How Box 3 works in ${NL_TAX.label}</h2><ul>
+<li><b>Tax-free allowance:</b> ${EUR.m0(B.exempt)} per person (${EUR.m0(B.exempt * 2)} for fiscal partners).</li>
+<li><b>Deemed return:</b> ${(B.savings * 100).toFixed(2)}% on savings, ${(B.other * 100).toFixed(2)}% on investments and other assets, and ${(B.debts * 100).toFixed(2)}% on debts above ${EUR.m0(B.debtThreshold)}.</li>
+<li><b>Tax rate:</b> ${(B.rate * 100)}% on the deemed return above the allowance.</li>
+<li><b>Actual return:</b> if your real return was lower than the deemed return, you can ask the Belastingdienst to tax the real return instead. This calculator uses the deemed return only.</li></ul></section>
+${linkSection('More Netherlands calculators', NL_LINKS, EP.nlBox3)}`,
+    faq: [{ q: 'How is Box 3 tax calculated?', a: `The Belastingdienst assumes a return on your assets (${(B.savings * 100).toFixed(2)}% on savings, ${(B.other * 100).toFixed(0)}% on investments), subtracts the part below the ${EUR.m0(B.exempt)} allowance and taxes the result at ${B.rate * 100}%.` }, { q: 'Does my home count in Box 3?', a: 'No. Your own home is taxed in Box 1 and its mortgage does not count as a debt for Box 3. A second home does count.' }],
+    crumbs: [NL_CRUMB, ['Box 3 tax calculator', null]],
+  };
+}
+
+function nlVatPage() {
+  const T = NL_TAX.vat;
+  const rows = [10, 50, 100, 500, 1000].map((a) => tr([EUR.m0(a), EUR.m2(addRemoveTax(a, T.high).gross), EUR.m2(addRemoveTax(a, T.low).gross), EUR.m2(addRemoveTax(a, T.high, 'remove').net)])).join('');
+  return {
+    path: EP.nlVat,
+    title: 'BTW Calculator Netherlands – Add or Remove VAT at 21% and 9%',
+    h1: 'BTW (VAT) calculator for the Netherlands',
+    description: 'Free Dutch BTW calculator. Add VAT to a price or remove it at 21%, 9% or 0%. €100 plus 21% BTW is €121.',
+    lead: 'Add BTW (Dutch VAT) to a price or take it out, at any Dutch VAT rate.',
+    calc: nlVatForm(),
+    body: `<section><h2>BTW on common amounts</h2>${table(['Excluding BTW', '+21%', '+9%', 'Remove 21% from this amount'], rows)}</section>
+<section><h2>Dutch BTW rates</h2>${table(['Rate', 'Applies to (examples)'], [tr(['21%', 'Most goods and services: electronics, clothing, cars, alcohol, hairdressers, professional services']), tr(['9%', 'Food and non-alcoholic drinks, medicines, books, public transport, hotels and many cultural events']), tr(['0%', 'Exports outside the EU and certain intra-EU supplies'])].join(''))}
+<p class="note">Check the exact rate for your product with the Belastingdienst, as some items are exempt or taxed differently.</p></section>
+<section><h2>How to calculate BTW</h2><ol class="steps"><li><b>Add BTW:</b> price × (1 + rate). €100 at 21% = €121.</li><li><b>Remove BTW:</b> price ÷ (1 + rate). €121 ÷ 1.21 = €100.</li></ol></section>
+${linkSection('More Netherlands calculators', NL_LINKS, EP.nlVat)}`,
+    faq: [{ q: 'What is the BTW rate in the Netherlands?', a: 'The standard rate is 21%. A reduced rate of 9% applies to food, medicines, books and some services, and there is a 0% rate for exports.' }, { q: 'Do small businesses pay BTW?', a: 'Entrepreneurs with a yearly turnover under €20,000 can use the small business scheme (KOR) and do not charge BTW.' }],
+    crumbs: [NL_CRUMB, ['BTW (VAT) calculator', null]],
+  };
+}
+
+function nlLoans() {
+  const T = NL_TAX;
+  const home = loanPage({ path: EP.nlHome, cur: 'eur', fmt: EUR, principal: 400000, rate: T.mortgageRate, years: 30,
+    title: 'Mortgage Calculator Netherlands – Monthly Payment, Annuity & Tax Relief', h1: 'Mortgage calculator (Netherlands)',
+    description: (a) => `Free Dutch mortgage calculator. A €400,000 annuity mortgage at ${T.mortgageRate}% over 30 years costs ${EUR.m0(a.payment)} a month before tax relief. See interest and the yearly schedule.`,
+    lead: 'Enter the mortgage amount, interest rate and term to see your monthly gross payment, the total interest and how the loan is paid down each year.',
+    body: `<section><h2>Monthly payment by mortgage size (30-year annuity)</h2>${emiTable(EUR.m0, [250000, 300000, 400000, 500000, 600000], [3, T.mortgageRate, 4.5, 5], 30)}
+<p class="note">Gross monthly payment, before the mortgage interest deduction. Rates shown are for illustration; check current offers, which depend on the fixed period and on the loan-to-value and NHG.</p></section>
+<section><h2>How Dutch mortgages work</h2><ul>
+<li><b>Annuity or linear:</b> new mortgages with tax relief must be paid down in full over at most 30 years, as an annuity (a constant total payment) or linear (falling payments).</li>
+<li><b>Mortgage interest deduction:</b> interest on the home you live in is deductible in Box 1, with relief limited to ${(T.mortgageDeductionRate * 100).toFixed(2)}% in ${T.label}. At a ${T.mortgageRate}% rate and a high income that can lower the effective monthly cost by around a third.</li>
+<li><b>Borrowing limits:</b> banks lend up to 100% of the home value and base the maximum on your gross income and the mortgage rate. Use the <a href="${EP.nlTax}">income tax calculator</a> to see the effect of the deduction.</li>
+<li><b>Buying costs:</b> allow for transfer tax (normally 2% for a home you live in), a notary, a valuation and an advisor.</li></ul></section>
+${linkSection('More Netherlands calculators', NL_LINKS, EP.nlHome)}`,
+    faq: [{ q: 'How much mortgage can I get in the Netherlands?', a: 'Lenders use your gross income (and your partner’s), the interest rate and your debts to set a maximum. As a rough guide, expect between four and five times gross income, depending on the rate. Ask a mortgage advisor for an exact figure.' }, { q: 'Can expats get a mortgage?', a: 'Yes, with a permanent or sufficiently long employment contract and often a residence permit. Many banks also accept a 30% ruling salary, counting the full gross salary.' }],
+    crumbs: [NL_CRUMB, ['Mortgage calculator', null]] });
+  const car = {
+    path: EP.nlCar,
+    title: 'Car Loan Calculator Netherlands – Monthly Payment & Total Cost',
+    h1: 'Car loan calculator (Netherlands)',
+    description: 'Free Dutch car loan calculator. Work out your monthly payment for an autolening with a down payment, trade-in and balloon payment, and see the total cost of the car.',
+    lead: 'Enter the price, down payment, interest rate and term to see your monthly car loan payment and the total interest.',
+    calc: carForm('nl'),
+    body: `<section><h2>Monthly payment by price (60 months)</h2>${table(['Car price', '5%', `${T.carRate}%`, '9%'], [15000, 25000, 35000, 50000].map((p) => tr([EUR.m0(p), ...[5, T.carRate, 9].map((r) => EUR.m0(amortization({ principal: p, ratePct: r, years: 5 }).payment))])).join(''))}
+<p class="note">No down payment, no balloon. Personal car loans in the Netherlands usually cost between 5% and 10% a year; check the offer for the real annual rate (JKP).</p></section>
+<section><h2>Costs to add</h2><p>Besides the loan, a car in the Netherlands has motor vehicle tax (motorrijtuigenbelasting), compulsory third-party insurance and, for a new car, a registration tax (BPM) already included in the price. Electric cars have lower taxes.</p></section>
+${linkSection('More Netherlands calculators', NL_LINKS, EP.nlCar)}`,
+    faq: [{ q: 'What interest rate will I get on a car loan?', a: 'Typically 5% to 10%, depending on the amount, the term and your income. Financing through the dealer can cost more than a personal loan from a bank.' }],
+    crumbs: [NL_CRUMB, ['Car loan calculator', null]],
+  };
+  return [home, car];
+}
+
 // ======================= compound interest (all three) =======================
 
 function compoundLocal({ path, fmt, sym, calc, principal, monthly, rate, country, crumbs, links, extra, faq = [] }) {
@@ -655,6 +974,9 @@ export function buildEmergingPages() {
     sg: [sgPayHub(), sgSalaryHub(), ...SG_MONTHLY.map(sgSalaryPage), sgTaxPage(), ...sgLoans(),
       compoundLocal({ path: EP.sgCompound, fmt: SGD.m0, sym: '$', calc: 'compound-sgd', principal: 10000, monthly: 500, rate: 4, country: 'Singapore', crumbs: [SG_CRUMB, ['Compound interest', null]], links: SG_LINKS,
         extra: '<section><h2>CPF interest</h2><p>CPF pays at least 2.5% a year on the Ordinary Account and 4% on the Special, MediSave and Retirement Accounts, with extra interest on the first $60,000. Interest earned in Singapore bank accounts is not taxed for individuals.</p></section>' })].map(tag('sg')),
+    nl: [nlPayHub(), nlRulingPage(), nlSalaryHub(), ...NL_SAL.map(nlSalaryPage), nlTaxPage(), nlBox2Page(), nlBox3Page(), ...nlLoans(), nlVatPage(),
+      compoundLocal({ path: EP.nlCompound, fmt: EUR.m0, sym: '€', calc: 'compound-eur', principal: 10000, monthly: 500, rate: 4, country: 'Netherlands', crumbs: [NL_CRUMB, ['Compound interest', null]], links: NL_LINKS,
+        extra: '<section><h2>Saving and investing in the Netherlands</h2><p>Interest on savings is not taxed as such; savings and investments are taxed together in Box 3 through a deemed return above a tax-free allowance, so a high rate does not change your tax bill. Dutch savings accounts usually pay a variable rate that follows the European Central Bank.</p></section>' })].map(tag('nl')),
   };
 }
 
@@ -666,6 +988,11 @@ export function emergingMethodology() {
 <section id="south-africa"><h2>South Africa</h2><ul>
 <li><b>Sources:</b> SARS rates of tax for individuals for the ${ZA_TAX.taxYear}, Budget 2026 medical tax credits and retirement deduction cap; UIF contribution ceiling.</li>
 <li><b>PAYE:</b> yearly tax on salary plus bonus after deductible retirement contributions, less age rebates and medical scheme fees credits, divided by 12. UIF is 1% of pay up to the monthly ceiling.</li></ul></section>
+<section id="netherlands"><h2>Netherlands</h2><ul>
+<li><b>Sources:</b> Belastingdienst Box 1, 2 and 3 rates and tax credits for ${NL_TAX.label}; the 30% ruling (expat scheme) conditions from the Belastingdienst and business.gov.nl.</li>
+<li><b>Salary:</b> gross salary minus the 30% allowance (if chosen) and your pension share is taxed in Box 1 at the combined rate (tax plus national insurance premiums, below the state pension age), then the general and labour tax credits are subtracted. Holiday allowance is spread over 12 months. Pension, health insurance premiums and allowances are not modelled beyond the pension percentage you enter.</li>
+<li><b>Box 3:</b> deemed return on savings, other assets and debts, above the tax-free allowance, taxed at 36%. The 2026 return percentages for savings and debts are provisional until the Belastingdienst confirms them in early 2027, and the actual-return option is not modelled.</li>
+<li><b>2027:</b> the 27% ruling rate is announced and applies from 1 January 2027; other 2027 amounts were not final when this page was built, so these calculators use the ${NL_TAX.label} figures.</li></ul></section>
 <section id="singapore"><h2>Singapore</h2><ul>
 <li><b>Sources:</b> IRAS resident income tax rates and reliefs; CPF Board contribution rates and wage ceilings from 1 January ${SG_TAX.incomeYear}.</li>
 <li><b>Take-home pay:</b> employee CPF on ordinary wages up to the monthly ceiling and on bonuses up to the annual ceiling. Income tax uses resident rates after CPF relief, earned income relief and any other reliefs entered, capped at $80,000.</li>
