@@ -88,7 +88,7 @@ export function carLoan({ price = 30000, deposit = 0, tradeIn = 0, taxPct = 0, t
 // ---------- growth helper ----------
 
 /** Yearly growth with yearly contributions (added during the year, half a year of growth on them). */
-function grow({ balance, years, contribution, contributionGrowthPct = 0, returnPct, contributionTax = 0 }) {
+export function grow({ balance, years, contribution, contributionGrowthPct = 0, returnPct, contributionTax = 0 }) {
   let bal = balance, contributed = 0, c = contribution;
   const yearly = [];
   for (let y = 1; y <= years; y++) {

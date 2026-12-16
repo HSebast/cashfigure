@@ -65,6 +65,8 @@ src/forms-tools.js            Forms for those calculators
 src/content/tools.js          Their pages (US, sales tax by state, and /ca/ /au/ /uk/ versions)
 src/data/sales-tax.js         State + average local sales tax rates (Tax Foundation, July 2026)  <- update each January and July
 src/data/cpi.js               CPI by year for the inflation calculators (BLS; World Bank for CA/AU/UK)  <- add each year
+src/gaps.js                   Income tax (CA/UK/AU), FHSA, RESP, EI, UK inheritance tax, holiday/pro rata/maternity pay, AU salary sacrifice and novated lease, US estate tax
+src/content/gaps.js           Their pages (figures: CRA, Service Canada, HMRC, GOV.UK, ATO, IRS)  <- update each tax year
 src/content/invest.js         Their pages (one per "X calculator" search), plus the shared investing links
 test/                 node:test checks
 ```

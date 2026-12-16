@@ -33,15 +33,15 @@ export const UK_CGT_PATH = '/uk/capital-gains-tax-calculator/';
 export const UK_DIV = '/uk/dividend-tax-calculator/';
 export const UK_SE = '/uk/self-employed-tax-calculator/';
 
-const money = (sym, loc) => ({
+export const money = (sym, loc) => ({
   m0: (n) => sym + Math.round(n).toLocaleString(loc),
   m2: (n) => sym + n.toLocaleString(loc, { minimumFractionDigits: 2, maximumFractionDigits: 2 }),
 });
 const CAD = money('$', 'en-CA'), AUD = money('$', 'en-AU'), GBP = money('£', 'en-GB');
-const table = (head, body) => `<div class="table-wrap"><table class="data"><thead><tr>${head.map((h) => `<th>${h}</th>`).join('')}</tr></thead><tbody>${body}</tbody></table></div>`;
-const tr = (cells) => `<tr>${cells.map((c) => `<td>${c}</td>`).join('')}</tr>`;
-const rows = (list) => list.map(([label, key, cls = '']) => `<tr${cls ? ` class="${cls}"` : ''}><td>${label}</td><td data-out="${key}"></td></tr>`).join('');
-const form = (calc, fields, results, extra = '') => `<form class="calc" data-calc="${calc}" novalidate>
+export const table = (head, body) => `<div class="table-wrap"><table class="data"><thead><tr>${head.map((h) => `<th>${h}</th>`).join('')}</tr></thead><tbody>${body}</tbody></table></div>`;
+export const tr = (cells) => `<tr>${cells.map((c) => `<td>${c}</td>`).join('')}</tr>`;
+export const rows = (list) => list.map(([label, key, cls = '']) => `<tr${cls ? ` class="${cls}"` : ''}><td>${label}</td><td data-out="${key}"></td></tr>`).join('');
+export const form = (calc, fields, results, extra = '') => `<form class="calc" data-calc="${calc}" novalidate>
   <div class="grid">
     ${fields.join('\n    ')}
   </div>${extra}
@@ -49,12 +49,12 @@ const form = (calc, fields, results, extra = '') => `<form class="calc" data-cal
 <div class="results" aria-live="polite">
 ${results}
 </div>`;
-const headline = (label, key, sub = '') => `  <div class="headline"><span class="label">${label}</span><strong data-out="${key}">-</strong>${sub ? `<span class="sub">${sub}</span>` : ''}</div>`;
-const breakdown = (list) => `  <table class="breakdown"><tbody>${rows(list)}</tbody></table>`;
-const schedule = (head) => `  <div class="table-wrap"><table class="data"><thead><tr>${head.map((h) => `<th>${h}</th>`).join('')}</tr></thead><tbody data-out-html="schedule"></tbody></table></div>`;
-const warn = '  <p class="meta warn" data-out="warn" hidden></p>';
-const check = (name, label, checked = false) => `\n  <label class="check"><input type="checkbox" name="${name}"${checked ? ' checked' : ''}> ${label}</label>`;
-const links = (title, list, self) => `<section><h2>${title}</h2><ul class="link-grid">${list.filter(([, h]) => h !== self).map(([l, h]) => `<li><a href="${h}">${l}</a></li>`).join('')}</ul></section>`;
+export const headline = (label, key, sub = '') => `  <div class="headline"><span class="label">${label}</span><strong data-out="${key}">-</strong>${sub ? `<span class="sub">${sub}</span>` : ''}</div>`;
+export const breakdown = (list) => `  <table class="breakdown"><tbody>${rows(list)}</tbody></table>`;
+export const schedule = (head) => `  <div class="table-wrap"><table class="data"><thead><tr>${head.map((h) => `<th>${h}</th>`).join('')}</tr></thead><tbody data-out-html="schedule"></tbody></table></div>`;
+export const warn = '  <p class="meta warn" data-out="warn" hidden></p>';
+export const check = (name, label, checked = false) => `\n  <label class="check"><input type="checkbox" name="${name}"${checked ? ' checked' : ''}> ${label}</label>`;
+export const links = (title, list, self) => `<section><h2>${title}</h2><ul class="link-grid">${list.filter(([, h]) => h !== self).map(([l, h]) => `<li><a href="${h}">${l}</a></li>`).join('')}</ul></section>`;
 
 const CA_LINKS = [['Canada paycheck calculator', CA_BASE], ['Sales tax calculator (GST/HST)', CA_SALES], ['Car loan calculator', CA_CAR], ['RRSP calculator', CA_RRSP], ['TFSA calculator', CA_TFSA], ['Compound interest calculator', CA_COMPOUND], ['Capital gains tax calculator', CA_CGT], ['Mortgage calculator', CA_MORTGAGE_BASE]];
 const AU_LINKS = [['Pay calculator', AU_PAY], ['GST calculator', AU_GST], ['Car loan calculator', AU_CAR], ['Super calculator', AU_SUPER_PATH], ['Compound interest calculator', AU_COMPOUND], ['Capital gains tax calculator', AU_CGT], ['Salary after tax', AU_SALARY], ['Stamp duty calculator', AU_DUTY], ['Mortgage calculator', AU_MORTGAGE_BASE]];
