@@ -54,6 +54,8 @@ src/content/ireland.js        Pages under /ie/ (take-home pay, hourly, salary af
 src/data/nz.js                New Zealand: PAYE brackets, ACC levy, KiwiSaver, student loan, IETC, minimum wage  <- update each 1 April
 src/nz.js                     NZ take-home pay, KiwiSaver projection and mortgage math
 src/content/nz.js             Pages under /nz/ (take-home pay, hourly, salary after tax, GST, KiwiSaver, mortgage, car loan, compound interest)
+src/fr.js                     French (Canada) number formats and pay-frequency labels for the Quebec pages
+src/content/quebec.js         Quebec in French under /qc/ (net salary, tax, mortgage, welcome tax, car loan, compound interest, GST/QST, salary pages)
 src/intl.js                   Canada/Australia/UK tools: GST/HST, GST, VAT, car loans, RRSP, TFSA, super, UK pension, redundancy
 src/content/intl.js           Their pages (/ca/, /au/, /uk/)
 src/invest.js                 Investing math: investment, retirement plan, savings goal, CD, APY, simple interest, ROI, CAGR, dividends, FIRE
