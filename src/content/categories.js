@@ -56,15 +56,15 @@ export const CATEGORIES = [
   },
 ];
 const EM_EXTRA = {
-  'paycheck-and-tax': [EP.inPay, EP.inTax, EP.zaPay, EP.zaTax, EP.sgPay, EP.sgTax],
-  'mortgage-and-home': [EP.inHome, EP.zaBond, EP.sgHome],
-  'loans-and-debt': [EP.inCar, EP.inEmi, EP.zaCar, EP.sgCar],
-  'investing-and-savings': [EP.inCompound, EP.zaCompound, EP.sgCompound],
+  'paycheck-and-tax': [EP.inPay, EP.inTax, EP.zaPay, EP.zaTax, EP.sgPay, EP.sgTax, EP.nlPay, EP.nlRuling, EP.nlSalary, EP.nlTax, EP.nlBox2, EP.nlBox3],
+  'mortgage-and-home': [EP.inHome, EP.zaBond, EP.sgHome, EP.nlHome],
+  'loans-and-debt': [EP.inCar, EP.inEmi, EP.zaCar, EP.sgCar, EP.nlCar],
+  'investing-and-savings': [EP.inCompound, EP.zaCompound, EP.sgCompound, EP.nlCompound],
 };
 for (const c of CATEGORIES) if (EM_EXTRA[c.slug]) c.intl = [...(c.intl || []), ...EM_EXTRA[c.slug]];
 export const catPath = (c) => `/calculators/${c.slug}/`;
 
-const COUNTRY = [['/ca/', 'Canada'], ['/au/', 'Australia'], ['/uk/', 'United Kingdom'], ['/ie/', 'Ireland'], ['/nz/', 'New Zealand'], ['/in/', 'India'], ['/za/', 'South Africa'], ['/sg/', 'Singapore']];
+const COUNTRY = [['/ca/', 'Canada'], ['/au/', 'Australia'], ['/uk/', 'United Kingdom'], ['/ie/', 'Ireland'], ['/nz/', 'New Zealand'], ['/in/', 'India'], ['/za/', 'South Africa'], ['/sg/', 'Singapore'], ['/nl/', 'Netherlands']];
 
 export function buildCategoryPages(byPath, card) {
   return CATEGORIES.map((c) => {

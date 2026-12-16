@@ -86,13 +86,13 @@ export const ukVatForm = () => vatForm('uk-vat', select('rate', 'VAT rate', VAT_
 export const auGstForm = () => vatForm('au-gst', '<input type="hidden" name="rate" value="10">', '$');
 
 export const carForm = (country) => {
-  const sym = country === 'uk' ? '£' : country === 'ie' ? '€' : country === 'za' ? 'R' : '$';
+  const sym = country === 'uk' ? '£' : (country === 'ie' || country === 'nl') ? '€' : country === 'za' ? 'R' : '$';
   const ca = country === 'ca';
   // Defaults per country: [price, deposit, rate, term in months].
-  const d = { ca: [40000, 5000, 7, 72], au: [40000, 5000, 8.5, 60], uk: [25000, 3000, 9.9, 48], ie: [30000, 5000, 7.9, 60], nz: [30000, 5000, 11.9, 60], za: [350000, 35000, 12.75, 72] }[country];
+  const d = { ca: [40000, 5000, 7, 72], au: [40000, 5000, 8.5, 60], uk: [25000, 3000, 9.9, 48], ie: [30000, 5000, 7.9, 60], nz: [30000, 5000, 11.9, 60], za: [350000, 35000, 12.75, 72], nl: [30000, 5000, 7, 60] }[country];
   const fields = [
     num('price', ca ? 'Vehicle price' : 'Car price', d[0], { prefix: sym, step: '500' }),
-    num('deposit', country === 'uk' || country === 'ie' || country === 'nz' || country === 'za' ? 'Deposit' : 'Down payment', d[1], { prefix: sym, step: '100' }),
+    num('deposit', country === 'uk' || country === 'ie' || country === 'nz' || country === 'za' || country === 'nl' ? 'Deposit' : 'Down payment', d[1], { prefix: sym, step: '100' }),
     num('tradeIn', country === 'uk' ? 'Part-exchange value' : 'Trade-in value', 0, { prefix: sym, step: '500' }),
     num('ratePct', country === 'uk' || country === 'ie' ? 'APR' : 'Interest rate', d[2], { suffix: '%', step: '0.1', help: country === 'uk' ? 'The representative APR on the finance quote.' : 'Use the rate your lender or dealer quotes. Your credit history and the age of the car change it most.' }),
     select('months', 'Term', { 24: '2 years (24 months)', 36: '3 years (36 months)', 48: '4 years (48 months)', 60: '5 years (60 months)', 72: '6 years (72 months)', 84: '7 years (84 months)' }, d[3]),
