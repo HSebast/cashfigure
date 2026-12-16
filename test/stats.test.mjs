@@ -1,0 +1,43 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { pickToSubmit, emptyStats, loadPriority } from '../scripts/stats.mjs';
+
+const mk = (paths, indexed = []) => {
+  const s = emptyStats();
+  for (const p of paths) s.index[p] = { indexed: indexed.includes(p) };
+  return s;
+};
+const sitemap = ['/', '/a/', '/b/', '/c/', '/x/', '/y/', '/z/'];
+
+test('priority pages come first, in order, then the normal order', () => {
+  const s = mk(sitemap);
+  const { pages } = pickToSubmit(s, sitemap, '2026-12-17', ['/z/', '/y/']);
+  assert.deepEqual(pages.slice(0, 2), ['/z/', '/y/']);
+  assert.equal(pages.length, 7);
+});
+
+test('indexed or recently suggested priority pages are skipped', () => {
+  const s = mk(sitemap, ['/z/']);
+  s.suggested['/y/'] = '2026-12-16';
+  const { pages } = pickToSubmit(s, sitemap, '2026-12-17', ['/z/', '/y/', '/x/']);
+  assert.equal(pages[0], '/x/');
+  assert.ok(!pages.includes('/z/') && !pages.includes('/y/'));
+});
+
+test('priority pages not inspected yet are still suggested; paths not in the sitemap are ignored', () => {
+  const s = mk(['/a/']);
+  const { pages } = pickToSubmit(s, [...sitemap], '2026-12-17', ['/nope/', '/x/']);
+  assert.equal(pages[0], '/x/');
+  assert.ok(!pages.includes('/nope/'));
+});
+
+test('no priority list keeps the old behaviour', () => {
+  const s = mk(sitemap);
+  assert.equal(pickToSubmit(s, sitemap, '2026-12-17', []).pages.length, 7);
+});
+
+test('data/priority.txt lists the new tax pages first', () => {
+  const p = loadPriority();
+  assert.deepEqual(p.slice(0, 3), ['/tax-refund-calculator/', '/capital-gains-tax-calculator/', '/property-tax-calculator/']);
+  assert.equal(p[3], '/capital-gains-tax-calculator/california/');
+});
