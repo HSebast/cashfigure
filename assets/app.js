@@ -29,6 +29,7 @@ import { budget, savingsChallenge, emergencyFund, electricity, evVsGas, socialSe
 import { inSalary, inCompare, zaPay, zaIncomeTax, sgPay, sgIncomeTax, sgCarLoan, nlPay, nlIncomeTax, nlBox2, nlBox3 } from './emerging.js';
 import { taxRefund, capitalGains, homePropertyTax } from './ustax.js';
 import { caIncomeTaxSummary, fhsa, resp, eiBenefit, ukIncomeTaxSummary, ukInheritanceTax, ukHolidayPay, proRataSalary, maternityPay, UK_SMP, auIncomeTaxSummary, salarySacrifice, novatedLease, usEstateTax, EI } from './gaps.js';
+import { auTaxReturn, medicareSurcharge, soleTraderTax, negativeGearing, mortgageOffset, personalLoan, auRedundancy, rentalYield, nzIncomeTaxSummary, secondaryTax, nzRedundancy, nzHolidayPay, nzTaxRefund, pieTax } from './oceania.js';
 import { paypalFee, ebayFee, etsyFee, youtube, raise, freelanceRate, breakEven, cashFlowAnalysis } from './biz.js';
 
 const usd = (n) => (n < 0 ? '-' : '') + '$' + Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -1152,7 +1153,95 @@ const usEstateCalc = (form, results) => {
   out(results, 'tax', usd0(r.tax)); out(results, 'effective', pct1x(r.effectivePct)); out(results, 'exemption', usd0(r.exemption)); out(results, 'shield', usd0(r.shield)); out(results, 'taxableEstate', usd0(r.taxableEstate)); out(results, 'over', usd0(r.over)); out(results, 'heirs', usd0(r.heirs));
 };
 
-const HANDLERS = { 'ca-income-tax': caIncomeTaxCalc, 'ca-fhsa': fhsaCalc, 'ca-resp': respCalc, 'ca-ei': eiCalc, 'uk-income-tax': ukIncomeTaxCalc, 'uk-iht': ukIhtCalc, 'uk-holiday': ukHolidayCalc, 'uk-prorata': proRataCalc, 'uk-maternity': maternityCalc, 'au-income-tax': auIncomeTaxCalc, 'au-sacrifice': auSacrificeCalc, 'au-novated': auNovatedCalc, 'us-estate': usEstateCalc, 'qc-pay': qcPayCalc, 'qc-tax': qcTaxCalc, 'qc-mortgage': qcMortgageCalc, 'qc-welcome': qcWelcomeCalc, 'qc-car': qcCarCalc, 'qc-compound': qcCompoundCalc, 'qc-sales': qcSalesCalc, 'nl-pay': nlPayCalc, 'nl-tax': nlTaxCalc, 'nl-box2': nlBox2Calc, 'nl-box3': nlBox3Calc, 'nl-vat': vatCalc(eur2), 'nl-car': carCalc(eur2, eur0), refund: refundCalc, capgains: capGainsCalc, proptax: propTaxCalc, 'in-pay': inPayCalc, 'in-tax': inTaxCalc, 'za-pay': zaPayCalc, 'za-tax': zaTaxCalc, 'sg-pay': sgPayCalc, 'sg-tax': sgTaxCalc, 'sg-car': sgCarCalc, 'za-car': carCalc(zar2, zar0), 'compound-inr': compoundIntl(inr0, inr0), 'compound-zar': compoundIntl(zar2, zar0), 'compound-sgd': compoundIntl(sgd2, sgd0), student: studentCalc, budget: budgetCalc, challenge: challengeCalc, emergency: emergencyCalc, electricity: electricityCalc, ev: evCalc, socsec: socsecCalc, rmd: rmdCalc, roth: rothCalc, withdrawal: withdrawalCalc, fx: fxCalc, pip: pipCalc, paypal: paypalCalc, ebay: ebayCalc, etsy: etsyCalc, youtube: youtubeCalc, raise: raiseCalc, freelance: freelanceCalc, breakeven: breakEvenCalc, cashflow: cashFlowCalc, amort: amortCalc, afford: affordCalc, 'afford-multiple': affordMultipleCalc, refinance: refinanceCalc, extra: extraCalc, dti: dtiCalc, 'card-interest': cardInterestCalc, inflation: inflationCalc, 'sales-tax': salesTaxCalc, investment: investmentCalc, retireplan: retirePlanCalc, savings: savingsCalc, cd: cdCalc, apy: apyCalc, simple: simpleCalc, roi: roiCalc, cagr: cagrCalc, dividend: dividendCalc, fire: fireCalc, 'ca-sales': caSalesCalc, 'uk-vat': vatCalc(gbp2x), 'au-gst': vatCalc(aud2), 'ca-car': carCalc(cad, cad0), 'au-car': carCalc(aud2, aud00), 'uk-car': carCalc(gbp2x, gbp0x), 'ca-rrsp': rrspCalc, 'ca-tfsa': tfsaCalc, 'au-super': superCalc, 'uk-pension': ukPensionCalc, 'uk-redundancy': redundancyCalc, 'compound-cad': compoundIntl(cad, cad0), 'compound-aud': compoundIntl(aud2, aud00), 'compound-gbp': compoundIntl(gbp2x, gbp0x), 'ca-cgt': caCgtCalc, 'au-cgt': auCgtCalc, 'uk-cgt': ukCgtCalc, 'uk-dividend': ukDivCalc, 'uk-se': ukSeCalc, 'uk-pay': ukPay, 'ie-pay': iePay, 'nz-pay': nzPay, 'ie-mortgage': ieMortgageCalc, 'nz-mortgage': nzMortgageCalc, 'nz-kiwisaver': kiwisaverCalc, 'ie-vat': vatCalc(eur2), 'nz-gst': vatCalc(nzd2), 'ie-car': carCalc(eur2, eur0), 'nz-car': carCalc(nzd2, nzd0), 'compound-eur': compoundIntl(eur2, eur0), 'compound-nzd': compoundIntl(nzd2, nzd0), 'uk-stamp': ukStamp, 'uk-mortgage': ukMortgageCalc, 'au-pay': auPay, 'au-duty': auDuty, 'au-mortgage': auMortgage, 'ca-overtime': caOvertimeCalc, 'ca-mortgage': caMortgage, 'ca-paycheck': caPaycheck, paycheck, bonus, convert, overtime, federal, selfemployment, mortgage: mortgageCalc, autoloan: autoLoanCalc, loan, compound: compoundCalc, card, retirement: retirementCalc, rentbuy };
+// ---------- Australia and New Zealand: tax return, MLS, sole trader, negative gearing, offset, personal loan, redundancy, rental yield, NZ tax pages ----------
+const yes = (v) => v === 'yes';
+const signed = (fmt) => (n) => (n < 0 ? '-' : '') + fmt(Math.abs(n));
+const auReturnCalc = (form, results) => {
+  const d = read(form);
+  const r = auTaxReturn({ ...d, privateCover: yes(d.privateCover), help: yes(d.help) });
+  out(results, 'label', r.owe ? 'Estimated tax to pay' : 'Estimated refund'); out(results, 'refund', aud00(Math.abs(r.refund)));
+  out(results, 'payable', aud00(r.payable)); out(results, 'taxable', aud00(r.taxable)); out(results, 'tax', aud00(r.tax)); out(results, 'lito', aud00(r.lito));
+  out(results, 'medicare', aud00(r.medicare)); out(results, 'mls', aud00(r.mls)); out(results, 'help', aud00(r.help)); out(results, 'deductionSaving', aud00(r.deductionSaving));
+  setWarn(results, r.mls > 0 ? 'Without private hospital cover you pay the Medicare levy surcharge at this income.' : '');
+};
+const auMlsCalc = (form, results) => {
+  const d = read(form);
+  const r = medicareSurcharge({ ...d, family: d.family === 'family' });
+  out(results, 'total', aud00(r.total)); out(results, 'rate', `${(r.rate * 100).toFixed(2)}%`); out(results, 'tierLabel', r.tier ? `tier ${r.tier}` : 'base tier, no surcharge');
+  out(results, 'surcharge', aud00(r.surcharge)); out(results, 'partner', aud00(r.partner)); out(results, 'threshold', aud00(r.thresholds[0])); out(results, 'saving', aud00(Math.max(0, r.saving)));
+  setWarn(results, r.tier === 0 ? `You are under the threshold by ${aud00(r.headroom)}. No surcharge.` : r.cheaper ? 'A basic hospital policy costs less than the surcharge.' : 'The surcharge costs less than the policy price you entered.');
+};
+const auSoleCalc = (form, results) => {
+  const d = read(form);
+  const r = soleTraderTax({ ...d, smallBusiness: yes(d.smallBusiness) });
+  out(results, 'onBusiness', aud00(r.onBusiness)); out(results, 'setAside', pct1x(r.setAside)); out(results, 'quarterly', aud00(r.quarterly));
+  out(results, 'incomeTax', aud00(r.incomeTax)); out(results, 'medicare', aud00(r.medicare)); out(results, 'sbito', aud00(r.sbito)); out(results, 'total', aud00(r.total)); out(results, 'net', aud00(r.net));
+};
+const auGearingCalc = (form, results) => {
+  const r = negativeGearing(read(form));
+  const s = signed(aud00);
+  out(results, 'taxSaved', s(r.taxSaved)); out(results, 'marginal', pct1x(r.marginalPct)); out(results, 'rent', aud00(r.rent)); out(results, 'cash', s(r.cash)); out(results, 'net', s(r.net)); out(results, 'afterTax', s(r.afterTax)); out(results, 'weekly', s(r.weekly));
+  setWarn(results, r.negative ? '' : 'The property makes a profit for tax, so it is positively geared: you pay tax on the profit instead of saving tax.');
+};
+const yrsMths = (m) => `${Math.floor(m / 12)} years ${m % 12} months`;
+const auOffsetCalc = (form, results) => {
+  const r = mortgageOffset(read(form));
+  out(results, 'saved', aud00(r.saved)); out(results, 'timeSaved', yrsMths(r.monthsSaved)); out(results, 'payment', aud2(r.payment)); out(results, 'interest', aud00(r.interest)); out(results, 'interestWith', aud00(r.interestWith)); out(results, 'firstYear', aud00(r.firstYear));
+};
+const FREQ_LABEL = { weekly: 'per week', fortnightly: 'per fortnight', monthly: 'per month' };
+const auPersonalCalc = (form, results) => {
+  const d = read(form);
+  const r = personalLoan({ ...d, months: Number(d.months) });
+  out(results, 'freqLabel', FREQ_LABEL[d.frequency] || 'per month'); out(results, 'perPeriod', aud2(r.perPeriod)); out(results, 'realRate', pct2(r.realRatePct));
+  out(results, 'payment', aud2(r.payment)); out(results, 'totalInterest', aud00(r.totalInterest)); out(results, 'fees', aud00(r.fees)); out(results, 'totalRepaid', aud00(r.totalRepaid));
+};
+const auRedundancyCalc = (form, results) => {
+  const d = read(form);
+  const r = auRedundancy({ ...d, age60: yes(d.age60) });
+  out(results, 'net', aud00(r.net)); out(results, 'weeks', String(r.weeks)); out(results, 'tax', aud00(r.tax)); out(results, 'nes', aud00(r.nes)); out(results, 'total', aud00(r.total));
+  out(results, 'taxFreeLimit', aud00(r.taxFreeLimit)); out(results, 'taxFree', aud00(r.taxFree)); out(results, 'etp', aud00(r.etp));
+  setWarn(results, r.weeks === 0 && !d.payout ? 'Under 1 year of service there is no minimum redundancy pay.' : r.belowNes ? 'The amount offered is less than the legal minimum for your years of service.' : '');
+};
+const yieldCalc = (m2, m0) => (form, results) => {
+  const r = rentalYield(read(form));
+  out(results, 'netPct', pct2(r.netPct)); out(results, 'grossPct', pct2(r.grossPct)); out(results, 'gross', m0(r.gross)); out(results, 'collected', m0(r.collected)); out(results, 'net', signed(m0)(r.net)); out(results, 'monthly', signed(m0)(r.monthly)); out(results, 'rentFor5', m0(r.rentFor5));
+};
+const nzTaxCalc = (form, results) => {
+  const d = read(form);
+  const r = nzIncomeTaxSummary({ ...d, ietcEligible: yes(d.ietcEligible) });
+  out(results, 'tax', nzd2(r.tax)); out(results, 'avg', pct1x(r.avgPct)); out(results, 'marginal', pct1x(r.marginalPct)); out(results, 'acc', nzd2(r.acc)); out(results, 'ietc', nzd2(r.ietc)); out(results, 'total', nzd2(r.total)); out(results, 'net', nzd2(r.net)); out(results, 'monthly', nzd2(r.monthly));
+  const tb = results.querySelector('[data-out-html="schedule"]');
+  if (tb) tb.innerHTML = r.bands.map((b) => `<tr><td>${nzd0(b.from)} – ${b.to === Infinity ? 'over' : nzd0(b.to)}</td><td>${(b.rate * 100).toFixed(1)}%</td><td>${nzd0(b.slice)}</td><td>${nzd2(b.tax)}</td></tr>`).join('');
+};
+const nzSecondaryCalc = (form, results) => {
+  const r = secondaryTax(read(form));
+  out(results, 'best', r.best); out(results, 'total', nzd0(r.total)); out(results, 'code', r.code); out(results, 'rateWithAcc', `${r.rateWithAcc.toFixed(2)}%`);
+  out(results, 'secondTax', nzd0(r.secondTax)); out(results, 'secondNet', nzd0(r.secondNet)); out(results, 'owed', nzd0(r.owed));
+  out(results, 'diffLabel', r.diff >= 0 ? 'Over-deducted (refund after 31 March)' : 'Under-deducted (tax to pay)'); out(results, 'diff', nzd0(Math.abs(r.diff)));
+  setWarn(results, r.code !== r.best ? `For your total income the right code is ${r.best}.` : '');
+};
+const nzRedundancyCalc = (form, results) => {
+  const r = nzRedundancy(read(form));
+  out(results, 'net', nzd0(r.net)); out(results, 'weeks', String(r.weeks)); out(results, 'rate', `${(r.rate * 100).toFixed(1)}%`); out(results, 'total', nzd0(r.total)); out(results, 'weekly', nzd2(r.weekly)); out(results, 'tax', nzd0(r.tax)); out(results, 'yearEnd', nzd0(r.yearEnd));
+};
+const nzHolidayCalc = (form, results) => {
+  const r = nzHolidayPay(read(form));
+  out(results, 'pay', nzd2(r.pay)); out(results, 'weeklyRate', nzd2(r.weeklyRate)); out(results, 'basis', r.usesAwe ? 'average weekly earnings (higher)' : 'ordinary weekly pay (higher)');
+  out(results, 'awe', nzd2(r.awe)); out(results, 'daily', nzd2(r.daily || r.weeklyRate / 5)); out(results, 'untaken', nzd2(r.untaken || 0)); out(results, 'accrued', nzd2(r.accrued || 0));
+};
+const nzRefundCalc = (form, results) => {
+  const d = read(form);
+  const r2x = nzTaxRefund({ ...d, ietcEligible: yes(d.ietcEligible) });
+  out(results, 'label', r2x.owe ? 'Estimated tax to pay' : 'Estimated refund'); out(results, 'refund', nzd0(Math.abs(r2x.refund))); out(results, 'owed', nzd0(r2x.owed)); out(results, 'income', nzd0(r2x.income));
+  out(results, 'deducted', nzd0(r2x.deducted)); out(results, 'ietc', nzd0(r2x.ietc)); out(results, 'donation', nzd0(r2x.donation));
+};
+const nzPieCalc = (form, results) => {
+  const r = pieTax(read(form));
+  out(results, 'pir', `${(r.pir * 100).toFixed(1)}%`); out(results, 'tax', nzd2(r.tax)); out(results, 'correct', nzd2(r.correct)); out(results, 'marginal', nzd2(r.marginal)); out(results, 'saved', nzd2(Math.max(0, r.saved))); out(results, 'net', nzd2(r.net));
+  setWarn(results, r.tooHigh ? `Your fund uses a rate that is too high: you lose ${nzd2(r.extra)} a year that is not refunded.` : r.tooLow ? `Your fund uses a rate that is too low: Inland Revenue will ask for ${nzd2(r.shortfall)} more.` : '');
+};
+
+const HANDLERS = { 'au-return': auReturnCalc, 'au-mls': auMlsCalc, 'au-sole': auSoleCalc, 'au-gearing': auGearingCalc, 'au-offset': auOffsetCalc, 'au-personal': auPersonalCalc, 'au-redundancy': auRedundancyCalc, 'au-yield': yieldCalc(aud2, aud00), 'nz-yield': yieldCalc(nzd2, nzd0), 'nz-tax': nzTaxCalc, 'nz-secondary': nzSecondaryCalc, 'nz-redundancy': nzRedundancyCalc, 'nz-holiday': nzHolidayCalc, 'nz-refund': nzRefundCalc, 'nz-pie': nzPieCalc, 'ca-income-tax': caIncomeTaxCalc, 'ca-fhsa': fhsaCalc, 'ca-resp': respCalc, 'ca-ei': eiCalc, 'uk-income-tax': ukIncomeTaxCalc, 'uk-iht': ukIhtCalc, 'uk-holiday': ukHolidayCalc, 'uk-prorata': proRataCalc, 'uk-maternity': maternityCalc, 'au-income-tax': auIncomeTaxCalc, 'au-sacrifice': auSacrificeCalc, 'au-novated': auNovatedCalc, 'us-estate': usEstateCalc, 'qc-pay': qcPayCalc, 'qc-tax': qcTaxCalc, 'qc-mortgage': qcMortgageCalc, 'qc-welcome': qcWelcomeCalc, 'qc-car': qcCarCalc, 'qc-compound': qcCompoundCalc, 'qc-sales': qcSalesCalc, 'nl-pay': nlPayCalc, 'nl-tax': nlTaxCalc, 'nl-box2': nlBox2Calc, 'nl-box3': nlBox3Calc, 'nl-vat': vatCalc(eur2), 'nl-car': carCalc(eur2, eur0), refund: refundCalc, capgains: capGainsCalc, proptax: propTaxCalc, 'in-pay': inPayCalc, 'in-tax': inTaxCalc, 'za-pay': zaPayCalc, 'za-tax': zaTaxCalc, 'sg-pay': sgPayCalc, 'sg-tax': sgTaxCalc, 'sg-car': sgCarCalc, 'za-car': carCalc(zar2, zar0), 'compound-inr': compoundIntl(inr0, inr0), 'compound-zar': compoundIntl(zar2, zar0), 'compound-sgd': compoundIntl(sgd2, sgd0), student: studentCalc, budget: budgetCalc, challenge: challengeCalc, emergency: emergencyCalc, electricity: electricityCalc, ev: evCalc, socsec: socsecCalc, rmd: rmdCalc, roth: rothCalc, withdrawal: withdrawalCalc, fx: fxCalc, pip: pipCalc, paypal: paypalCalc, ebay: ebayCalc, etsy: etsyCalc, youtube: youtubeCalc, raise: raiseCalc, freelance: freelanceCalc, breakeven: breakEvenCalc, cashflow: cashFlowCalc, amort: amortCalc, afford: affordCalc, 'afford-multiple': affordMultipleCalc, refinance: refinanceCalc, extra: extraCalc, dti: dtiCalc, 'card-interest': cardInterestCalc, inflation: inflationCalc, 'sales-tax': salesTaxCalc, investment: investmentCalc, retireplan: retirePlanCalc, savings: savingsCalc, cd: cdCalc, apy: apyCalc, simple: simpleCalc, roi: roiCalc, cagr: cagrCalc, dividend: dividendCalc, fire: fireCalc, 'ca-sales': caSalesCalc, 'uk-vat': vatCalc(gbp2x), 'au-gst': vatCalc(aud2), 'ca-car': carCalc(cad, cad0), 'au-car': carCalc(aud2, aud00), 'uk-car': carCalc(gbp2x, gbp0x), 'ca-rrsp': rrspCalc, 'ca-tfsa': tfsaCalc, 'au-super': superCalc, 'uk-pension': ukPensionCalc, 'uk-redundancy': redundancyCalc, 'compound-cad': compoundIntl(cad, cad0), 'compound-aud': compoundIntl(aud2, aud00), 'compound-gbp': compoundIntl(gbp2x, gbp0x), 'ca-cgt': caCgtCalc, 'au-cgt': auCgtCalc, 'uk-cgt': ukCgtCalc, 'uk-dividend': ukDivCalc, 'uk-se': ukSeCalc, 'uk-pay': ukPay, 'ie-pay': iePay, 'nz-pay': nzPay, 'ie-mortgage': ieMortgageCalc, 'nz-mortgage': nzMortgageCalc, 'nz-kiwisaver': kiwisaverCalc, 'ie-vat': vatCalc(eur2), 'nz-gst': vatCalc(nzd2), 'ie-car': carCalc(eur2, eur0), 'nz-car': carCalc(nzd2, nzd0), 'compound-eur': compoundIntl(eur2, eur0), 'compound-nzd': compoundIntl(nzd2, nzd0), 'uk-stamp': ukStamp, 'uk-mortgage': ukMortgageCalc, 'au-pay': auPay, 'au-duty': auDuty, 'au-mortgage': auMortgage, 'ca-overtime': caOvertimeCalc, 'ca-mortgage': caMortgage, 'ca-paycheck': caPaycheck, paycheck, bonus, convert, overtime, federal, selfemployment, mortgage: mortgageCalc, autoloan: autoLoanCalc, loan, compound: compoundCalc, card, retirement: retirementCalc, rentbuy };
 
 for (const form of document.querySelectorAll('form.calc')) {
   const results = form.nextElementSibling;

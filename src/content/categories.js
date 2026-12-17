@@ -9,6 +9,7 @@ import { LP } from './local.js';
 import { EP } from './emerging.js';
 import { UT } from './ustax.js';
 import { GP } from './gaps.js';
+import { OP } from './oceania.js';
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -56,6 +57,13 @@ export const CATEGORIES = [
     intl: ['/uk/redundancy-pay-calculator/'],
   },
 ];
+const OC_EXTRA = {
+  'paycheck-and-tax': [OP.auReturn, OP.auMls, OP.auSole, OP.auRedundancy, OP.nzTax, OP.nzSecondary, OP.nzRefund, OP.nzHoliday, OP.nzRedundancy],
+  'mortgage-and-home': [OP.auOffset, OP.auGearing, OP.auYield, OP.nzYield],
+  'loans-and-debt': [OP.auPersonal],
+  'investing-and-savings': [OP.nzPie],
+};
+for (const c of CATEGORIES) if (OC_EXTRA[c.slug]) c.intl = [...(c.intl || []), ...OC_EXTRA[c.slug]];
 const EM_EXTRA = {
   'paycheck-and-tax': [EP.inPay, EP.inTax, EP.zaPay, EP.zaTax, EP.sgPay, EP.sgTax, EP.nlPay, EP.nlRuling, EP.nlSalary, EP.nlTax, EP.nlBox2, EP.nlBox3],
   'mortgage-and-home': [EP.inHome, EP.zaBond, EP.sgHome, EP.nlHome],
