@@ -598,7 +598,7 @@ function sgLoans() {
 <section><h2>Loan rules in Singapore</h2><ul>
 <li><b>TDSR:</b> all your monthly debt repayments, worked out at ${T.stressRate}% for home loans, may not exceed 55% of your gross monthly income.</li>
 <li><b>MSR:</b> for HDB flats and new executive condominiums, the mortgage may not exceed 30% of gross monthly income.</li>
-<li><b>Loan-to-value:</b> up to 75% from a bank for your first housing loan, or up to 80% with an HDB loan. At least 5% of the price must be paid in cash for bank loans.</li>
+<li><b>Loan-to-value:</b> up to 75% from a bank for your first housing loan, or up to 75% with an HDB loan (80% before 20 August 2024). At least 5% of the price must be paid in cash for bank loans.</li>
 <li><b>Tenure:</b> up to 25 years for HDB flats with a bank loan or HDB loan, and up to 30 years for private property.</li></ul></section>
 ${linkSection('More Singapore calculators', SG_LINKS, EP.sgHome)}`,
     faq: [{ q: 'HDB loan or bank loan?', a: `An HDB loan charges ${T.hdbRate}% (0.1% above the CPF Ordinary Account rate) and lends more, but you cannot switch back to it once you take a bank loan. Bank loans are often cheaper when SORA is low, but the rate floats.` }],
@@ -996,5 +996,13 @@ export function emergingMethodology() {
 <section id="singapore"><h2>Singapore</h2><ul>
 <li><b>Sources:</b> IRAS resident income tax rates and reliefs; CPF Board contribution rates and wage ceilings from 1 January ${SG_TAX.incomeYear}.</li>
 <li><b>Take-home pay:</b> employee CPF on ordinary wages up to the monthly ceiling and on bonuses up to the annual ceiling. Income tax uses resident rates after CPF relief, earned income relief and any other reliefs entered, capped at $80,000.</li>
-<li><b>Car loans:</b> flat-rate interest on the original loan; the effective rate is the monthly rate that makes the instalments equal the loan.</li></ul></section>`;
+<li><b>Car loans:</b> flat-rate interest on the original loan; the effective rate is the monthly rate that makes the instalments equal the loan.</li>
+<li><b>CPF calculator:</b> CPF Board contribution and allocation rates for 2026 and 2027 (wages above $750 a month), total rounded to the dollar and the employee share rounded down.</li>
+<li><b>Property:</b> IRAS buyer’s stamp duty (from 15 February 2023) and ABSD (from 27 April 2023); MAS TDSR of 55% with the 4% medium-term rate floor (3% for HDB loans) and the 30% MSR; HDB loans at 2.6% and up to 75% loan-to-value.</li>
+<li><b>SRS:</b> tax with and without the top-up at resident rates, with the $15,300 / $35,700 caps and the $80,000 relief cap.</li></ul></section>
+<section id="india-savings"><h2>India: savings, investments and allowances</h2><ul>
+<li><b>Rates:</b> PPF and Sukanya Samriddhi rates set each quarter by the Ministry of Finance; EPF rate declared by EPFO for the latest year; GST rates after the September 2025 reform.</li>
+<li><b>SIP:</b> instalments at the start of each month, compounded monthly. Lumpsum, PPF and SSY compound yearly; FD and RD compound quarterly, as banks do.</li>
+<li><b>HRA:</b> the least of actual HRA, rent minus 10% of basic + DA, and 50% (8 metro cities under the Income-tax Rules 2026) or 40% of basic + DA.</li>
+<li><b>Gratuity:</b> 15/26 of the last monthly wages per year of service (a part year over 6 months counts), tax-free up to ₹20 lakh. EPF splits the employer’s 12% into EPS (8.33% of wages up to ₹15,000) and EPF. NPS uses the December 2025 exit rules (at least 20% annuity).</li></ul></section>`;
 }
