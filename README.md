@@ -60,6 +60,8 @@ src/intl.js                   Canada/Australia/UK tools: GST/HST, GST, VAT, car 
 src/content/intl.js           Their pages (/ca/, /au/, /uk/)
 src/oceania.js                Australia + NZ extras: tax return, MLS, sole trader, negative gearing, offset, personal loan, redundancy, rental yield, NZ income/secondary tax, holiday pay, tax refund, PIE tax
 src/content/oceania.js        Their pages (/au/, /nz/)
+src/asia.js                   Singapore + India extras: CPF, stamp duty (BSD/ABSD), TDSR/MSR, HDB loan, SRS; SIP, lumpsum, PPF, FD, RD, GST, HRA, gratuity, EPF, NPS, Sukanya Samriddhi  <- update PPF/SSY rates each quarter
+src/content/asia.js           Their pages (/sg/, /in/)
 src/invest.js                 Investing math: investment, retirement plan, savings goal, CD, APY, simple interest, ROI, CAGR, dividends, FIRE
 src/forms-invest.js           Forms for those calculators
 src/tools.js                  Amortization, affordability (US/CA/AU/UK), refinance, mortgage payoff, DTI, card interest, inflation, sales tax

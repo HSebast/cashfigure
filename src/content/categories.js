@@ -10,6 +10,7 @@ import { EP } from './emerging.js';
 import { UT } from './ustax.js';
 import { GP } from './gaps.js';
 import { OP } from './oceania.js';
+import { AP } from './asia.js';
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -64,6 +65,12 @@ const OC_EXTRA = {
   'investing-and-savings': [OP.nzPie],
 };
 for (const c of CATEGORIES) if (OC_EXTRA[c.slug]) c.intl = [...(c.intl || []), ...OC_EXTRA[c.slug]];
+const ASIA_EXTRA = {
+  'paycheck-and-tax': [AP.sgCpf, AP.sgSrs, AP.sgGst, AP.inHra, AP.inGratuity, AP.inGst],
+  'mortgage-and-home': [AP.sgStamp, AP.sgTdsr, AP.sgHdb],
+  'investing-and-savings': [AP.inSip, AP.inLump, AP.inPpf, AP.inFd, AP.inRd, AP.inEpf, AP.inNps, AP.inSsy],
+};
+for (const c of CATEGORIES) if (ASIA_EXTRA[c.slug]) c.intl = [...(c.intl || []), ...ASIA_EXTRA[c.slug]];
 const EM_EXTRA = {
   'paycheck-and-tax': [EP.inPay, EP.inTax, EP.zaPay, EP.zaTax, EP.sgPay, EP.sgTax, EP.nlPay, EP.nlRuling, EP.nlSalary, EP.nlTax, EP.nlBox2, EP.nlBox3],
   'mortgage-and-home': [EP.inHome, EP.zaBond, EP.sgHome, EP.nlHome],

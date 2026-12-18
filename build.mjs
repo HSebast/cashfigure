@@ -29,6 +29,7 @@ import { buildBizPages, BIZ_LINKS } from './src/content/biz.js';
 import { buildUsTaxPages, UT_LINKS } from './src/content/ustax.js';
 import { buildGapPages, GAP_LINKS, GP } from './src/content/gaps.js';
 import { buildOceaniaPages, OCEANIA_LINKS } from './src/content/oceania.js';
+import { buildAsiaPages, AP } from './src/content/asia.js';
 import { buildCategoryPages, popularPages, CATEGORIES, catPath } from './src/content/categories.js';
 import { CONTACT_EMAIL } from './src/content/legal.js';
 import { buildLifePages, BUDGET_LINKS, RETIRE_LINKS, FX_LINKS } from './src/content/life.js';
@@ -166,11 +167,11 @@ const ALTERNATE_PAIRS = [
   { 'en-US': '/paycheck-calculator/', 'en-CA': CA_BASE, 'fr-CA': QC.pay, 'en-AU': AU_PAY, 'en-GB': UK_PAY, 'en-IE': IE_PAY, 'en-NZ': NZ_PAY, 'en-IN': EP.inPay, 'en-ZA': EP.zaPay, 'en-SG': EP.sgPay, 'en-NL': EP.nlPay },
   { 'en-US': '/hourly-paycheck-calculator/', 'en-CA': CA_HOURLY, 'fr-CA': QC.hourly, 'en-AU': AU_HOURLY, 'en-GB': UK_HOURLY, 'en-IE': IE_HOURLY, 'en-NZ': NZ_HOURLY },
   { 'en-US': '/mortgage-calculator/', 'en-CA': CA_MORTGAGE_BASE, 'fr-CA': QC.mortgage, 'en-AU': AU_MORTGAGE_BASE, 'en-GB': UK_MORTGAGE_BASE, 'en-IE': IE_MORTGAGE_PATH, 'en-NZ': NZ_MORTGAGE_PATH, 'en-IN': EP.inHome, 'en-ZA': EP.zaBond, 'en-SG': EP.sgHome, 'en-NL': EP.nlHome },
-  { 'en-AU': AU_DUTY, 'en-GB': UK_STAMP },
+  { 'en-AU': AU_DUTY, 'en-GB': UK_STAMP, 'en-SG': AP.sgStamp },
   { 'en-AU': AU_SALARY, 'en-GB': UK_SALARY, 'en-IE': IE_SALARY, 'en-NZ': NZ_SALARY, 'en-ZA': EP.zaSalary, 'en-SG': EP.sgSalary, 'en-NL': EP.nlSalary },
   { 'en-US': '/overtime-calculator/', 'en-CA': CA_OVERTIME },
   { 'en-US': '/auto-loan-calculator/', 'en-CA': CA_CAR, 'fr-CA': QC.car, 'en-AU': AU_CAR, 'en-GB': UK_CAR, 'en-IE': IE_CAR, 'en-NZ': NZ_CAR, 'en-IN': EP.inCar, 'en-ZA': EP.zaCar, 'en-SG': EP.sgCar, 'en-NL': EP.nlCar },
-  { 'en-CA': CA_SALES, 'fr-CA': QC.sales, 'en-AU': AU_GST, 'en-GB': UK_VAT, 'en-IE': IE_VAT, 'en-NZ': NZ_GST_PATH, 'en-NL': EP.nlVat },
+  { 'en-CA': CA_SALES, 'fr-CA': QC.sales, 'en-AU': AU_GST, 'en-GB': UK_VAT, 'en-IE': IE_VAT, 'en-NZ': NZ_GST_PATH, 'en-NL': EP.nlVat, 'en-SG': AP.sgGst, 'en-IN': AP.inGst },
   { 'en-US': '/compound-interest-calculator/', 'en-CA': CA_COMPOUND, 'fr-CA': QC.compound, 'en-AU': AU_COMPOUND, 'en-GB': UK_COMPOUND, 'en-IE': IE_COMPOUND, 'en-NZ': NZ_COMPOUND, 'en-IN': EP.inCompound, 'en-ZA': EP.zaCompound, 'en-SG': EP.sgCompound, 'en-NL': EP.nlCompound },
   { 'en-CA': `${CA_BASE}quebec/`, 'fr-CA': QC.salary },
   { 'en-CA': CA_CGT, 'en-AU': AU_CGT, 'en-GB': UK_CGT_PATH },
@@ -310,7 +311,7 @@ ${[...UT_LINKS, ...GAP_LINKS.us].map(([l, h]) => `<li><a href="${h}">${esc(l)}</
 <b>United Kingdom</b><ul><li><a href="${UK_PAY}">UK take-home pay</a></li><li><a href="${UK_SALARY}">UK salary after tax</a></li><li><a href="${UK_PAY}scotland/">Scottish tax calculator</a></li><li><a href="${UK_STAMP}">Stamp Duty calculator</a></li><li><a href="${UK_MORTGAGE_BASE}">UK mortgage calculator</a></li><li><a href="${UK_VAT}">VAT calculator</a></li><li><a href="${UK_PENSION_PATH}">Pension calculator</a></li><li><a href="${UK_CAR}">Car finance calculator</a></li><li><a href="${UK_REDUNDANCY_PATH}">Redundancy pay</a></li><li><a href="${UK_SE}">Self-employed tax</a></li><li><a href="${UK_DIV}">Dividend tax</a></li><li><a href="${UK_CGT_PATH}">Capital Gains Tax</a></li><li><a href="${TP.ukAfford}">Mortgage affordability</a></li><li><a href="${TP.ukInflation}">Inflation calculator</a></li>${GAP_LINKS.uk.map(([l, h]) => `<li><a href="${h}">${esc(l)}</a></li>`).join('')}</ul>
 <b>Ireland</b><ul><li><a href="${IE_PAY}">Ireland take-home pay</a></li><li><a href="${IE_SALARY}">Ireland salary after tax</a></li><li><a href="${IE_MORTGAGE_PATH}">Ireland mortgage calculator</a></li><li><a href="${IE_VAT}">Ireland VAT calculator</a></li></ul>
 <b>New Zealand</b><ul><li><a href="${NZ_PAY}">NZ PAYE calculator</a></li><li><a href="${NZ_SALARY}">NZ salary after tax</a></li><li><a href="${NZ_GST_PATH}">NZ GST calculator</a></li><li><a href="${NZ_KIWISAVER}">KiwiSaver calculator</a></li><li><a href="${NZ_MORTGAGE_PATH}">NZ mortgage calculator</a></li>${OCEANIA_LINKS.nz.map(([l, h]) => `<li><a href="${h}">NZ ${esc(l.replace(/^NZ /, ''))}</a></li>`).join('')}</ul>
-<b>India, South Africa, Singapore</b><ul><li><a href="${EP.inPay}">India in-hand salary</a></li><li><a href="${EP.inTax}">India income tax</a></li><li><a href="${EP.zaPay}">South Africa take-home pay</a></li><li><a href="${EP.zaTax}">SARS tax calculator</a></li><li><a href="${EP.sgPay}">Singapore take-home pay</a></li><li><a href="${EP.sgTax}">Singapore income tax</a></li></ul>
+<b>India, South Africa, Singapore</b><ul><li><a href="${EP.inPay}">India in-hand salary</a></li><li><a href="${EP.inTax}">India income tax</a></li><li><a href="${EP.zaPay}">South Africa take-home pay</a></li><li><a href="${EP.zaTax}">SARS tax calculator</a></li><li><a href="${AP.inSip}">SIP calculator</a></li><li><a href="${AP.inPpf}">PPF calculator</a></li><li><a href="${AP.inGst}">India GST calculator</a></li><li><a href="${AP.inHra}">HRA calculator</a></li><li><a href="${EP.sgPay}">Singapore take-home pay</a></li><li><a href="${EP.sgTax}">Singapore income tax</a></li><li><a href="${AP.sgCpf}">CPF calculator</a></li><li><a href="${AP.sgStamp}">Singapore stamp duty</a></li><li><a href="${AP.sgTdsr}">TDSR calculator</a></li></ul>
 <b>Netherlands</b><ul><li><a href="${EP.nlPay}">Netherlands salary calculator</a></li><li><a href="${EP.nlRuling}">30% ruling calculator</a></li><li><a href="${EP.nlTax}">Dutch income tax</a></li><li><a href="${EP.nlBox3}">Box 3 tax</a></li></ul></div>
 <div><b>Money tools</b><ul>
 <li><a href="/mortgage-calculator/">Mortgage calculator</a></li>
@@ -373,6 +374,8 @@ for (const p of qcPages) {
 const iePages = [...buildIrelandPages(), ...LOCAL.ie];
 const nzPages = [...buildNzPages(), ...OCE.nz, ...LOCAL.nz];
 const EMP = buildEmergingPages();
+const ASIA = buildAsiaPages();
+EMP.sg.push(...ASIA.sg); EMP.in.push(...ASIA.in);
 const emPages = [...EMP.in, ...EMP.za, ...EMP.sg, ...EMP.nl];
 for (const p of [...iePages, ...nzPages, ...emPages]) {
   write(p.path, layout({ ...p, main: `<div class="calc-card">${p.calc}</div>${p.body}` }));
@@ -484,6 +487,7 @@ cpSync(join(ROOT, 'src/biz.js'), join(OUT, 'js/biz.js'));
 cpSync(join(ROOT, 'src/ustax.js'), join(OUT, 'js/ustax.js'));
 cpSync(join(ROOT, 'src/gaps.js'), join(OUT, 'js/gaps.js'));
 cpSync(join(ROOT, 'src/oceania.js'), join(OUT, 'js/oceania.js'));
+cpSync(join(ROOT, 'src/asia.js'), join(OUT, 'js/asia.js'));
 cpSync(join(ROOT, 'src/life.js'), join(OUT, 'js/life.js'));
 
 cpSync(join(ROOT, 'src/data'), join(OUT, 'js/data'), { recursive: true });
