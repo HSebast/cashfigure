@@ -11,6 +11,8 @@ import { calculateCanadaPaycheck, CA_FREQUENCIES } from './canada.js';
 import { PROVINCES } from './data/canada.js';
 import { canadaMortgage, landTransferTax, CA_PAYMENT_FREQUENCIES } from './canada-mortgage.js';
 import { fr0, fr2, frPct, QC_FREQ, QC_PAY_FREQ } from './fr.js';
+import { norwayTax, norwayMarginal, holidayPay, norwayLoan, effectiveRate, borrowingCapacity, percent, nok0, nok2, noNum, noPct } from './norway.js';
+import { NO_KPI, NO_LENDING } from './data/norway.js';
 import { TRANSFER_TAX } from './data/canada-housing.js';
 import { CA_LABOR, caOvertime } from './data/canada-labor.js';
 import { calculateAustraliaPay, stampDuty, australiaMortgage, helpRepayment } from './australia.js';
@@ -1333,7 +1335,130 @@ const inSsyCalc = (form, results) => {
   setWarn(results, !r.eligible ? 'The account must be opened before your daughter turns 10.' : r.overMax ? 'Deposits are limited to ₹1,50,000 a financial year; the calculator uses that.' : '');
 };
 
-const HANDLERS = { 'sg-cpf': sgCpfCalc, 'sg-gst': vatCalc(sgd2), 'sg-stamp': sgStampCalc, 'sg-tdsr': sgTdsrCalc, 'sg-hdb': sgHdbCalc, 'sg-srs': sgSrsCalc, 'in-sip': growthCalc(sip), 'in-lump': growthCalc(lumpsum), 'in-ppf': inPpfCalc, 'in-fd': inFdCalc, 'in-rd': inRdCalc, 'in-gst': inGstCalc, 'in-hra': inHraCalc, 'in-gratuity': inGratuityCalc, 'in-epf': inEpfCalc, 'in-nps': inNpsCalc, 'in-ssy': inSsyCalc, 'au-return': auReturnCalc, 'au-mls': auMlsCalc, 'au-sole': auSoleCalc, 'au-gearing': auGearingCalc, 'au-offset': auOffsetCalc, 'au-personal': auPersonalCalc, 'au-redundancy': auRedundancyCalc, 'au-yield': yieldCalc(aud2, aud00), 'nz-yield': yieldCalc(nzd2, nzd0), 'nz-tax': nzTaxCalc, 'nz-secondary': nzSecondaryCalc, 'nz-redundancy': nzRedundancyCalc, 'nz-holiday': nzHolidayCalc, 'nz-refund': nzRefundCalc, 'nz-pie': nzPieCalc, 'ca-income-tax': caIncomeTaxCalc, 'ca-fhsa': fhsaCalc, 'ca-resp': respCalc, 'ca-ei': eiCalc, 'uk-income-tax': ukIncomeTaxCalc, 'uk-iht': ukIhtCalc, 'uk-holiday': ukHolidayCalc, 'uk-prorata': proRataCalc, 'uk-maternity': maternityCalc, 'au-income-tax': auIncomeTaxCalc, 'au-sacrifice': auSacrificeCalc, 'au-novated': auNovatedCalc, 'us-estate': usEstateCalc, 'qc-pay': qcPayCalc, 'qc-tax': qcTaxCalc, 'qc-mortgage': qcMortgageCalc, 'qc-welcome': qcWelcomeCalc, 'qc-car': qcCarCalc, 'qc-compound': qcCompoundCalc, 'qc-sales': qcSalesCalc, 'nl-pay': nlPayCalc, 'nl-tax': nlTaxCalc, 'nl-box2': nlBox2Calc, 'nl-box3': nlBox3Calc, 'nl-vat': vatCalc(eur2), 'nl-car': carCalc(eur2, eur0), refund: refundCalc, capgains: capGainsCalc, proptax: propTaxCalc, 'in-pay': inPayCalc, 'in-tax': inTaxCalc, 'za-pay': zaPayCalc, 'za-tax': zaTaxCalc, 'sg-pay': sgPayCalc, 'sg-tax': sgTaxCalc, 'sg-car': sgCarCalc, 'za-car': carCalc(zar2, zar0), 'compound-inr': compoundIntl(inr0, inr0), 'compound-zar': compoundIntl(zar2, zar0), 'compound-sgd': compoundIntl(sgd2, sgd0), student: studentCalc, budget: budgetCalc, challenge: challengeCalc, emergency: emergencyCalc, electricity: electricityCalc, ev: evCalc, socsec: socsecCalc, rmd: rmdCalc, roth: rothCalc, withdrawal: withdrawalCalc, fx: fxCalc, pip: pipCalc, paypal: paypalCalc, ebay: ebayCalc, etsy: etsyCalc, youtube: youtubeCalc, raise: raiseCalc, freelance: freelanceCalc, breakeven: breakEvenCalc, cashflow: cashFlowCalc, amort: amortCalc, afford: affordCalc, 'afford-multiple': affordMultipleCalc, refinance: refinanceCalc, extra: extraCalc, dti: dtiCalc, 'card-interest': cardInterestCalc, inflation: inflationCalc, 'sales-tax': salesTaxCalc, investment: investmentCalc, retireplan: retirePlanCalc, savings: savingsCalc, cd: cdCalc, apy: apyCalc, simple: simpleCalc, roi: roiCalc, cagr: cagrCalc, dividend: dividendCalc, fire: fireCalc, 'ca-sales': caSalesCalc, 'uk-vat': vatCalc(gbp2x), 'au-gst': vatCalc(aud2), 'ca-car': carCalc(cad, cad0), 'au-car': carCalc(aud2, aud00), 'uk-car': carCalc(gbp2x, gbp0x), 'ca-rrsp': rrspCalc, 'ca-tfsa': tfsaCalc, 'au-super': superCalc, 'uk-pension': ukPensionCalc, 'uk-redundancy': redundancyCalc, 'compound-cad': compoundIntl(cad, cad0), 'compound-aud': compoundIntl(aud2, aud00), 'compound-gbp': compoundIntl(gbp2x, gbp0x), 'ca-cgt': caCgtCalc, 'au-cgt': auCgtCalc, 'uk-cgt': ukCgtCalc, 'uk-dividend': ukDivCalc, 'uk-se': ukSeCalc, 'uk-pay': ukPay, 'ie-pay': iePay, 'nz-pay': nzPay, 'ie-mortgage': ieMortgageCalc, 'nz-mortgage': nzMortgageCalc, 'nz-kiwisaver': kiwisaverCalc, 'ie-vat': vatCalc(eur2), 'nz-gst': vatCalc(nzd2), 'ie-car': carCalc(eur2, eur0), 'nz-car': carCalc(nzd2, nzd0), 'compound-eur': compoundIntl(eur2, eur0), 'compound-nzd': compoundIntl(nzd2, nzd0), 'uk-stamp': ukStamp, 'uk-mortgage': ukMortgageCalc, 'au-pay': auPay, 'au-duty': auDuty, 'au-mortgage': auMortgage, 'ca-overtime': caOvertimeCalc, 'ca-mortgage': caMortgage, 'ca-paycheck': caPaycheck, paycheck, bonus, convert, overtime, federal, selfemployment, mortgage: mortgageCalc, autoloan: autoLoanCalc, loan, compound: compoundCalc, card, retirement: retirementCalc, rentbuy };
+
+// ---------- Norway in Norwegian (/no/) ----------
+function noPayCalc(form, results) {
+  const d = read(form);
+  form.querySelectorAll('[data-mode]').forEach((el) => { el.hidden = el.dataset.mode !== d.mode; });
+  const income = d.mode === 'hourly' ? d.rate * d.hoursPerWeek * 52 : d.salary;
+  const r = norwayTax({ income, year: d.year });
+  const vals = { gross: r.gross, ordinary: r.ordinary, bracket: r.bracket, insurance: r.insurance, total: r.total, net: r.net };
+  for (const [k, v] of Object.entries(vals)) { out(results, 'm.' + k, nok0(v / 12)); out(results, 'y.' + k, nok0(v)); }
+  out(results, 'netMonth', nok0(r.monthlyNet)); out(results, 'netYear', nok0(r.net));
+  out(results, 'average', noPct(r.averageRate)); out(results, 'marginal', noPct(norwayMarginal({ income, year: d.year })));
+}
+function noTaxCalc(form, results) {
+  const d = read(form);
+  const r = norwayTax({ income: d.income, year: d.year });
+  out(results, 'total', nok0(r.total)); out(results, 'total2', nok0(r.total)); out(results, 'monthly', nok0(r.total / 12)); out(results, 'average', noPct(r.averageRate));
+  for (const k of ['minDeduction', 'personalAllowance', 'ordinaryIncome', 'ordinary', 'bracket', 'insurance', 'net']) out(results, k, nok0(r[k]));
+  out(results, 'marginal', noPct(norwayMarginal({ income: d.income, year: d.year })));
+}
+function noMortgageCalc(form, results) {
+  const d = read(form);
+  const loan = Math.max(0, d.price - d.equity);
+  const r = norwayLoan({ principal: loan, ratePct: d.ratePct, years: Number(d.years), type: d.type, fee: d.fee });
+  out(results, 'payment', nok0(r.payment)); out(results, 'loan', nok0(loan)); out(results, 'loan2', nok0(loan));
+  out(results, 'equityShare', `${nok0(d.equity)} (${noPct(d.price ? d.equity / d.price : 0)})`);
+  out(results, 'first', nok0(r.payment)); out(results, 'last', nok0(r.lastPayment));
+  out(results, 'interest', nok0(r.totalInterest)); out(results, 'fees', nok0(r.totalFees)); out(results, 'total', nok0(r.totalPaid));
+  setWarn(results, d.price && d.equity / d.price < 1 - NO_LENDING.maxLtv ? `Egenkapitalen er under 10 %. Du trenger minst ${nok0(d.price * (1 - NO_LENDING.maxLtv))} for denne boligen.` : '');
+}
+function noAffordCalc(form, results) {
+  const d = read(form);
+  const r = borrowingCapacity({ income: d.income, debt: d.debt, equity: d.equity, ratePct: d.ratePct });
+  out(results, 'loan', nok0(r.loan)); out(results, 'price', nok0(r.price));
+  out(results, 'byIncome', nok0(r.byIncome)); out(results, 'byEquity', nok0(r.byEquity)); out(results, 'payment', nok0(r.payment));
+  out(results, 'stressRate', noPct(r.stressRate, 1, true)); out(results, 'stressPayment', nok0(r.stressPayment));
+  out(results, 'limit', r.limit === 'income' ? 'Inntekten begrenser lånet: samlet gjeld kan ikke være mer enn 5 ganger årsinntekten.' : 'Egenkapitalen begrenser lånet: du må ha minst 10 % av kjøpesummen.');
+}
+const noTime = (m) => { const y = Math.floor(m / 12), mo = m % 12; return [y ? `${y} år` : '', mo ? `${mo} mnd` : ''].filter(Boolean).join(' ') || '0 mnd'; };
+function noLoanCalc(form, results) {
+  const d = read(form);
+  const r = norwayLoan({ principal: d.principal, ratePct: d.ratePct, years: d.years, type: d.type, extra: d.extra });
+  const plain = norwayLoan({ principal: d.principal, ratePct: d.ratePct, years: d.years, type: d.type });
+  out(results, 'payment', nok0(r.payment)); out(results, 'interest', nok0(r.totalInterest)); out(results, 'total', nok0(r.totalPaid));
+  out(results, 'time', noTime(r.months)); out(results, 'saved', nok0(plain.totalInterest - r.totalInterest));
+}
+function noCarCalc(form, results) {
+  const d = read(form);
+  const loan = Math.max(0, d.price - d.equity - d.tradeIn);
+  const years = Number(d.years);
+  const r = norwayLoan({ principal: loan, ratePct: d.ratePct, years, fee: d.fee });
+  out(results, 'payment', nok0(r.payment)); out(results, 'loan', nok0(loan));
+  out(results, 'effective', noPct(effectiveRate({ principal: loan, ratePct: d.ratePct, years, setupFee: d.setupFee, monthlyFee: d.fee }), 2));
+  out(results, 'interest', nok0(r.totalInterest)); out(results, 'fees', nok0(r.totalFees + d.setupFee)); out(results, 'total', nok0(r.totalPaid + d.setupFee));
+  const share = d.price ? (d.equity + d.tradeIn) / d.price : 0;
+  setWarn(results, d.price && share < 0.35 ? 'Mange banker krever rundt 35 % egenkapital for billån. Med mindre egenkapital kan renten bli høyere.' : '');
+}
+function noConsumerCalc(form, results) {
+  const d = read(form);
+  const years = Number(d.years);
+  const r = norwayLoan({ principal: d.principal, ratePct: d.ratePct, years, fee: d.fee });
+  out(results, 'payment', nok0(r.payment));
+  out(results, 'effective', noPct(effectiveRate({ principal: d.principal, ratePct: d.ratePct, years, setupFee: d.setupFee, monthlyFee: d.fee }), 2));
+  out(results, 'interest', nok0(r.totalInterest)); out(results, 'fees', nok0(r.totalFees + d.setupFee));
+  out(results, 'cost', nok0(r.totalInterest + r.totalFees + d.setupFee)); out(results, 'total', nok0(r.totalPaid + d.setupFee));
+}
+function noCompoundCalc(form, results) {
+  const d = read(form);
+  const c = compound({ ...d, compounding: Number(d.compounding) });
+  out(results, 'balance', nok0(c.balance)); out(results, 'contributed', nok0(c.contributed)); out(results, 'contributed2', nok0(c.contributed)); out(results, 'interest', nok0(c.interest));
+  scheduleRows(results, c.yearly, (y) => [y.year, nok0(y.balance), nok0(y.interest)]);
+}
+function noSavingsCalc(form, results) {
+  const d = read(form);
+  const n = Math.max(1, Math.round(d.years * 12)), i = d.ratePct / 100 / 12;
+  const need = Math.max(0, d.goal - d.saved * Math.pow(1 + i, n));
+  const monthly = i === 0 ? need / n : (need * i) / (Math.pow(1 + i, n) - 1);
+  const contributed = d.saved + monthly * n;
+  out(results, 'monthly', nok0(monthly)); out(results, 'goal', nok0(d.goal));
+  out(results, 'contributed', nok0(contributed)); out(results, 'interest', nok0(Math.max(d.goal, d.saved * Math.pow(1 + i, n)) - contributed)); out(results, 'balance', nok0(Math.max(d.goal, d.saved * Math.pow(1 + i, n))));
+}
+function noFundCalc(form, results) {
+  const d = read(form);
+  const c = compound({ principal: d.principal, monthly: d.monthly, ratePct: d.ratePct - d.feePct, years: d.years, compounding: 12 });
+  const free = compound({ principal: d.principal, monthly: d.monthly, ratePct: d.ratePct, years: d.years, compounding: 12 });
+  out(results, 'balance', nok0(c.balance)); out(results, 'contributed', nok0(c.contributed)); out(results, 'interest', nok0(c.interest));
+  out(results, 'cost', nok0(free.balance - c.balance)); out(results, 'noFee', nok0(free.balance));
+  scheduleRows(results, c.yearly, (y) => [y.year, nok0(y.balance), nok0(y.interest)]);
+}
+function noInflationCalc(form, results) {
+  const d = read(form);
+  const a = NO_KPI[d.from], b = NO_KPI[d.to];
+  const value = (d.amount * b) / a, yrs = Math.abs(d.to - d.from);
+  out(results, 'value', nok0(value));
+  out(results, 'desc', `${nok0(d.amount)} i ${d.from} tilsvarer ${nok0(value)} i ${d.to}`);
+  out(results, 'change', noPct(b / a - 1));
+  out(results, 'yearly', yrs ? noPct(Math.pow(Math.max(a, b) / Math.min(a, b), 1 / yrs) - 1) : '-');
+  out(results, 'kpi', `${noNum(a, 1)} → ${noNum(b, 1)}`);
+}
+function noPensionCalc(form, results) {
+  const d = read(form);
+  const yearsLeft = Math.max(0, Math.round(d.retireAge - d.age));
+  const c = compound({ principal: d.saved, monthly: d.monthly, ratePct: d.ratePct, years: yearsLeft, compounding: 12 });
+  const n = Math.max(1, Math.round(d.payoutYears * 12)), i = d.ratePct / 100 / 12;
+  const payout = i === 0 ? c.balance / n : (c.balance * i) / (1 - Math.pow(1 + i, -n));
+  out(results, 'balance', nok0(c.balance)); out(results, 'payout', nok0(payout));
+  out(results, 'contributed', nok0(c.contributed)); out(results, 'interest', nok0(c.interest)); out(results, 'yearsLeft', `${yearsLeft} år`);
+}
+function noPercentCalc(form, results) {
+  const d = read(form);
+  const v = percent({ mode: d.mode, a: d.a, b: d.b });
+  const n = (x) => noNum(x, Number.isInteger(x) ? 0 : 2);
+  if (d.mode === 'of') { out(results, 'label', 'Svar'); out(results, 'answer', n(v)); out(results, 'sentence', `${n(d.a)} % av ${n(d.b)} er ${n(v)}`); }
+  else if (d.mode === 'share') { out(results, 'label', 'Andel'); out(results, 'answer', noPct(v, 2, true)); out(results, 'sentence', `${n(d.a)} er ${noPct(v, 2, true)} av ${n(d.b)}`); }
+  else { out(results, 'label', v >= 0 ? 'Økning' : 'Nedgang'); out(results, 'answer', noPct(v, 2, true)); out(results, 'sentence', `Fra ${n(d.a)} til ${n(d.b)}`); }
+}
+function noHolidayCalc(form, results) {
+  const d = read(form);
+  const r = holidayPay({ base: d.base, fiveWeeks: d.rate === '12', over60: d.over60 });
+  out(results, 'total', nok0(r.total)); out(results, 'ordinary', nok0(r.ordinary)); out(results, 'extra', nok0(r.extra));
+  out(results, 'rate', noPct(r.totalRate, 1));
+  results.querySelector('[data-row="extra"]').hidden = !d.over60;
+}
+
+const HANDLERS = { 'no-pay': noPayCalc, 'no-tax': noTaxCalc, 'no-mortgage': noMortgageCalc, 'no-afford': noAffordCalc, 'no-loan': noLoanCalc, 'no-car': noCarCalc, 'no-consumer': noConsumerCalc, 'no-compound': noCompoundCalc, 'no-savings': noSavingsCalc, 'no-fund': noFundCalc, 'no-inflation': noInflationCalc, 'no-pension': noPensionCalc, 'no-percent': noPercentCalc, 'no-holiday': noHolidayCalc, 'sg-cpf': sgCpfCalc, 'sg-gst': vatCalc(sgd2), 'sg-stamp': sgStampCalc, 'sg-tdsr': sgTdsrCalc, 'sg-hdb': sgHdbCalc, 'sg-srs': sgSrsCalc, 'in-sip': growthCalc(sip), 'in-lump': growthCalc(lumpsum), 'in-ppf': inPpfCalc, 'in-fd': inFdCalc, 'in-rd': inRdCalc, 'in-gst': inGstCalc, 'in-hra': inHraCalc, 'in-gratuity': inGratuityCalc, 'in-epf': inEpfCalc, 'in-nps': inNpsCalc, 'in-ssy': inSsyCalc, 'au-return': auReturnCalc, 'au-mls': auMlsCalc, 'au-sole': auSoleCalc, 'au-gearing': auGearingCalc, 'au-offset': auOffsetCalc, 'au-personal': auPersonalCalc, 'au-redundancy': auRedundancyCalc, 'au-yield': yieldCalc(aud2, aud00), 'nz-yield': yieldCalc(nzd2, nzd0), 'nz-tax': nzTaxCalc, 'nz-secondary': nzSecondaryCalc, 'nz-redundancy': nzRedundancyCalc, 'nz-holiday': nzHolidayCalc, 'nz-refund': nzRefundCalc, 'nz-pie': nzPieCalc, 'ca-income-tax': caIncomeTaxCalc, 'ca-fhsa': fhsaCalc, 'ca-resp': respCalc, 'ca-ei': eiCalc, 'uk-income-tax': ukIncomeTaxCalc, 'uk-iht': ukIhtCalc, 'uk-holiday': ukHolidayCalc, 'uk-prorata': proRataCalc, 'uk-maternity': maternityCalc, 'au-income-tax': auIncomeTaxCalc, 'au-sacrifice': auSacrificeCalc, 'au-novated': auNovatedCalc, 'us-estate': usEstateCalc, 'qc-pay': qcPayCalc, 'qc-tax': qcTaxCalc, 'qc-mortgage': qcMortgageCalc, 'qc-welcome': qcWelcomeCalc, 'qc-car': qcCarCalc, 'qc-compound': qcCompoundCalc, 'qc-sales': qcSalesCalc, 'nl-pay': nlPayCalc, 'nl-tax': nlTaxCalc, 'nl-box2': nlBox2Calc, 'nl-box3': nlBox3Calc, 'nl-vat': vatCalc(eur2), 'nl-car': carCalc(eur2, eur0), refund: refundCalc, capgains: capGainsCalc, proptax: propTaxCalc, 'in-pay': inPayCalc, 'in-tax': inTaxCalc, 'za-pay': zaPayCalc, 'za-tax': zaTaxCalc, 'sg-pay': sgPayCalc, 'sg-tax': sgTaxCalc, 'sg-car': sgCarCalc, 'za-car': carCalc(zar2, zar0), 'compound-inr': compoundIntl(inr0, inr0), 'compound-zar': compoundIntl(zar2, zar0), 'compound-sgd': compoundIntl(sgd2, sgd0), student: studentCalc, budget: budgetCalc, challenge: challengeCalc, emergency: emergencyCalc, electricity: electricityCalc, ev: evCalc, socsec: socsecCalc, rmd: rmdCalc, roth: rothCalc, withdrawal: withdrawalCalc, fx: fxCalc, pip: pipCalc, paypal: paypalCalc, ebay: ebayCalc, etsy: etsyCalc, youtube: youtubeCalc, raise: raiseCalc, freelance: freelanceCalc, breakeven: breakEvenCalc, cashflow: cashFlowCalc, amort: amortCalc, afford: affordCalc, 'afford-multiple': affordMultipleCalc, refinance: refinanceCalc, extra: extraCalc, dti: dtiCalc, 'card-interest': cardInterestCalc, inflation: inflationCalc, 'sales-tax': salesTaxCalc, investment: investmentCalc, retireplan: retirePlanCalc, savings: savingsCalc, cd: cdCalc, apy: apyCalc, simple: simpleCalc, roi: roiCalc, cagr: cagrCalc, dividend: dividendCalc, fire: fireCalc, 'ca-sales': caSalesCalc, 'uk-vat': vatCalc(gbp2x), 'au-gst': vatCalc(aud2), 'ca-car': carCalc(cad, cad0), 'au-car': carCalc(aud2, aud00), 'uk-car': carCalc(gbp2x, gbp0x), 'ca-rrsp': rrspCalc, 'ca-tfsa': tfsaCalc, 'au-super': superCalc, 'uk-pension': ukPensionCalc, 'uk-redundancy': redundancyCalc, 'compound-cad': compoundIntl(cad, cad0), 'compound-aud': compoundIntl(aud2, aud00), 'compound-gbp': compoundIntl(gbp2x, gbp0x), 'ca-cgt': caCgtCalc, 'au-cgt': auCgtCalc, 'uk-cgt': ukCgtCalc, 'uk-dividend': ukDivCalc, 'uk-se': ukSeCalc, 'uk-pay': ukPay, 'ie-pay': iePay, 'nz-pay': nzPay, 'ie-mortgage': ieMortgageCalc, 'nz-mortgage': nzMortgageCalc, 'nz-kiwisaver': kiwisaverCalc, 'ie-vat': vatCalc(eur2), 'nz-gst': vatCalc(nzd2), 'ie-car': carCalc(eur2, eur0), 'nz-car': carCalc(nzd2, nzd0), 'compound-eur': compoundIntl(eur2, eur0), 'compound-nzd': compoundIntl(nzd2, nzd0), 'uk-stamp': ukStamp, 'uk-mortgage': ukMortgageCalc, 'au-pay': auPay, 'au-duty': auDuty, 'au-mortgage': auMortgage, 'ca-overtime': caOvertimeCalc, 'ca-mortgage': caMortgage, 'ca-paycheck': caPaycheck, paycheck, bonus, convert, overtime, federal, selfemployment, mortgage: mortgageCalc, autoloan: autoLoanCalc, loan, compound: compoundCalc, card, retirement: retirementCalc, rentbuy };
 
 for (const form of document.querySelectorAll('form.calc')) {
   const results = form.nextElementSibling;

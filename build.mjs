@@ -23,6 +23,7 @@ import { IE_TAX, IE_YEAR } from './src/data/ireland.js';
 import { buildNzPages, nzMethodology, NZ_PAY, NZ_HOURLY, NZ_SALARY, NZ_GST_PATH, NZ_KIWISAVER, NZ_MORTGAGE_PATH, NZ_CAR, NZ_COMPOUND, NZ_LINKS } from './src/content/nz.js';
 import { NZ_TAX, NZ_YEAR } from './src/data/nz.js';
 import { buildQuebecPages, quebecMethodology, QC, QC_LINKS } from './src/content/quebec.js';
+import { buildNorwayPages, norwayMethodology, NO, NO_LINKS } from './src/content/norway.js';
 import { buildEmergingPages, emergingMethodology, EM_REGIONS, EP } from './src/content/emerging.js';
 import { buildToolPages, TOOL_LINKS, P as TP } from './src/content/tools.js';
 import { buildBizPages, BIZ_LINKS } from './src/content/biz.js';
@@ -43,6 +44,7 @@ const OUT = join(ROOT, 'dist');
 const SITE = { name: 'CashFigure', url: 'https://cashfigure.com', tagline: 'Free paycheck, tax and financial calculators' };
 const BUILD_DATE = new Date();
 const HUMAN_DATE_FR = BUILD_DATE.toLocaleDateString('fr-CA', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+const HUMAN_DATE_NB = BUILD_DATE.toLocaleDateString('nb-NO', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 const HUMAN_DATE = BUILD_DATE.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 const YEAR = defaultYear(BUILD_DATE);
 const CA_YEAR = caDefaultYear(BUILD_DATE);
@@ -119,7 +121,28 @@ const NAV_QC = [
   ['TPS et TVQ', QC.sales],
   ['Calculatrices (en anglais)', '/'],
 ];
-const HUBS = ['/', QC.pay, QC.salary, CA_BASE, AU_PAY, UK_PAY, IE_PAY, NZ_PAY, EP.inPay, EP.zaPay, EP.sgPay, EP.nlPay];
+const NAV_NO = [
+  ['Lønnskalkulator', NO.pay],
+  ['Skattekalkulator', NO.tax],
+  ['Boliglån', NO.mortgage],
+  ['Låneevne', NO.afford],
+  ['Feriepenger', NO.holiday],
+  ['Kalkulatorer (på engelsk)', '/'],
+];
+// Pages in another language: the strings the shared layout needs (menu, crumbs, FAQ heading, footer).
+const LOCALE = {
+  qc: { lang: 'fr-CA', og: 'fr_CA', cur: 'CAD', nav: NAV_QC, links: QC_LINKS, country: 'Pays', calcs: 'Calculateurs', choose: 'Choisissez votre pays', local: 'Calculateurs du Québec', all: 'Tous les calculateurs (en anglais)',
+    search: 'Rechercher un calculateur', home: 'Accueil', crumb: 'Chemin de navigation', faq: 'Questions fréquentes', others: 'Autres pays (en anglais)', subject: 'Demande%20de%20calculateur', suggest: 'Proposer un calculateur',
+    about: 'À propos (en anglais)', contact: 'Nous joindre (en anglais)', method: 'Méthode et sources (en anglais)', privacy: 'Confidentialité (en anglais)', anchor: 'quebec',
+    free: 'Gratuit, sans inscription. Tous les calculs se font dans votre navigateur : les chiffres que vous entrez ne quittent jamais votre appareil.',
+    rights: 'Les résultats sont des estimations à titre informatif et ne constituent pas un conseil fiscal, juridique ou financier.' },
+  no: { lang: 'nb-NO', og: 'nb_NO', cur: 'NOK', nav: NAV_NO, links: NO_LINKS, country: 'Land', calcs: 'Kalkulatorer', choose: 'Velg land', local: 'Kalkulatorer for Norge', all: 'Alle kalkulatorer (på engelsk)',
+    search: 'Søk etter kalkulator', home: 'Forside', crumb: 'Brødsmulesti', faq: 'Ofte stilte spørsmål', others: 'Andre land (på engelsk)', subject: 'Forslag%20til%20kalkulator', suggest: 'Foreslå en kalkulator',
+    about: 'Om oss (på engelsk)', contact: 'Kontakt (på engelsk)', method: 'Metode og kilder (på engelsk)', privacy: 'Personvern (på engelsk)', anchor: 'norway',
+    free: 'Gratis, uten registrering. Alle beregninger skjer i nettleseren din, så tallene du skriver inn forlater aldri enheten din.',
+    rights: 'Resultatene er anslag til informasjon og er ikke skatte-, juridisk eller økonomisk rådgivning.' },
+};
+const HUBS = ['/', QC.pay, NO.pay, QC.salary, CA_BASE, AU_PAY, UK_PAY, IE_PAY, NZ_PAY, EP.inPay, EP.zaPay, EP.sgPay, EP.nlPay];
 
 // ---------- top menu: "Country" and "Calculators" panels on every page ----------
 const C_US = [['Paycheck calculator', '/paycheck-calculator/'], ['Hourly paycheck', '/hourly-paycheck-calculator/'], ['Overtime calculator', '/overtime-calculator/'], ['Bonus tax calculator', '/bonus-tax-calculator/'], ['1099 self-employment tax', '/self-employment-tax-calculator/'], ['Federal income tax', '/federal-income-tax-calculator/'], ['Tax refund calculator', '/tax-refund-calculator/'], ['Capital gains tax', '/capital-gains-tax-calculator/'], ['Property tax', '/property-tax-calculator/'], ['Estate tax calculator', GP.usEstate], ['Mortgage calculator', '/mortgage-calculator/'], ['Auto loan calculator', '/auto-loan-calculator/'], ['Investment calculator', '/investment-calculator/'], ['Sales tax calculator', '/sales-tax-calculator/']];
@@ -130,6 +153,7 @@ const COUNTRIES = [
   { c: 'us', name: 'United States', hub: '/paycheck-calculator/', links: C_US },
   { c: 'ca', name: 'Canada', hub: CA_BASE, links: C_CA },
   { c: 'qc', name: 'Québec (français)', hub: QC.pay, links: QC_LINKS },
+  { c: 'no', name: 'Norge (norsk)', hub: NO.pay, links: NO_LINKS },
   { c: 'uk', name: 'United Kingdom', hub: UK_PAY, links: C_UK },
   { c: 'au', name: 'Australia', hub: AU_PAY, links: C_AU },
   { c: 'ie', name: 'Ireland', hub: IE_PAY, links: IE_LINKS },
@@ -149,40 +173,44 @@ const icon = (slug) => `<svg viewBox="0 0 24 24" width="22" height="22" fill="no
 const typeShort = (c) => (c.short === 'Investing & retirement' ? 'Investing & savings' : c.short === 'Budget' ? 'Budget & everyday' : c.short);
 const chev = '<svg class="chev" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
 function topMenu(region, path, nav) {
-  const fr = region === 'qc';
+  const L = LOCALE[region];
   const cur = COUNTRIES.some((x) => x.c === region) ? region : 'us';
   const tabs = COUNTRIES.map((x) => `<li><button type="button" role="tab" data-c="${x.c}" aria-selected="${x.c === cur}"><i class="cc">${x.c.toUpperCase()}</i>${esc(x.name)}</button></li>`).join('');
   const lists = COUNTRIES.map((x) => `<ul class="mm-links" data-c="${x.c}"${x.c === cur ? '' : ' hidden'}>${x.links.map(([l, h]) => `<li><a href="${h}">${esc(l)}</a></li>`).join('')}</ul>`).join('');
   const quick = nav.filter(([, h]) => h !== '/').map(([l, h]) => `<li><a href="${h}"${(HUBS.includes(h) ? path === h : path.startsWith(h)) ? ' aria-current="page"' : ''}>${esc(l)}</a></li>`).join('');
   const types = CATEGORIES.map((c) => `<li><a href="${catPath(c)}">${icon(c.slug)}<span><b>${esc(typeShort(c))}</b><small>${esc((TYPE_INFO[c.slug] || [''])[0])}</small></span></a></li>`).join('');
   return [`<nav class="nx-menu" aria-label="Main">
-<button type="button" class="nx-btn" aria-expanded="false" aria-controls="p-country"><i class="cc" data-cur>${cur.toUpperCase()}</i><span class="nx-l">${fr ? 'Pays' : 'Country'}</span>${chev}</button>
-<button type="button" class="nx-btn" aria-expanded="false" aria-controls="p-type"><span class="nx-l">${fr ? 'Calculateurs' : 'Calculators'}</span>${chev}</button>
-</nav>`, `<div class="nx-panel" id="p-country" hidden><div class="wrap"><p class="mm-h">${fr ? 'Choisissez votre pays' : 'Choose your country'}</p><div class="mm-cols"><ul class="mm-tabs" role="tablist" aria-label="Country">${tabs}</ul><div>${lists}</div></div></div></div>
-<div class="nx-panel" id="p-type" hidden><div class="wrap">${fr ? `<p class="mm-h">Calculateurs du Québec</p><ul class="mm-quick">${QC_LINKS.map(([l, h]) => `<li><a href="${h}"${path === h ? ' aria-current="page"' : ''}>${esc(l)}</a></li>`).join('')}</ul><p class="mm-all"><a href="/#all">Tous les calculateurs (en anglais)</a></p>` : `<p class="mm-h">Calculators by type</p><ul class="mm-types">${types}</ul><p class="mm-h mm-h2">Popular</p><ul class="mm-quick">${quick}</ul><p class="mm-all"><a href="/#all">See every calculator, A–Z</a></p>`}</div></div>`];
+<button type="button" class="nx-btn" aria-expanded="false" aria-controls="p-country"><i class="cc" data-cur>${cur.toUpperCase()}</i><span class="nx-l">${L ? L.country : 'Country'}</span>${chev}</button>
+<button type="button" class="nx-btn" aria-expanded="false" aria-controls="p-type"><span class="nx-l">${L ? L.calcs : 'Calculators'}</span>${chev}</button>
+</nav>`, `<div class="nx-panel" id="p-country" hidden><div class="wrap"><p class="mm-h">${L ? L.choose : 'Choose your country'}</p><div class="mm-cols"><ul class="mm-tabs" role="tablist" aria-label="Country">${tabs}</ul><div>${lists}</div></div></div></div>
+<div class="nx-panel" id="p-type" hidden><div class="wrap">${L ? `<p class="mm-h">${L.local}</p><ul class="mm-quick">${L.links.map(([l, h]) => `<li><a href="${h}"${path === h ? ' aria-current="page"' : ''}>${esc(l)}</a></li>`).join('')}</ul><p class="mm-all"><a href="/#all">${L.all}</a></p>` : `<p class="mm-h">Calculators by type</p><ul class="mm-types">${types}</ul><p class="mm-h mm-h2">Popular</p><ul class="mm-quick">${quick}</ul><p class="mm-all"><a href="/#all">See every calculator, A–Z</a></p>`}</div></div>`];
 }
 
 // Same calculator for another country: linked with hreflang so Google shows each country its own page.
 const ALTERNATE_PAIRS = [
-  { 'en-US': '/paycheck-calculator/', 'en-CA': CA_BASE, 'fr-CA': QC.pay, 'en-AU': AU_PAY, 'en-GB': UK_PAY, 'en-IE': IE_PAY, 'en-NZ': NZ_PAY, 'en-IN': EP.inPay, 'en-ZA': EP.zaPay, 'en-SG': EP.sgPay, 'en-NL': EP.nlPay },
+  { 'en-US': '/paycheck-calculator/', 'en-CA': CA_BASE, 'fr-CA': QC.pay, 'nb-NO': NO.pay, 'en-AU': AU_PAY, 'en-GB': UK_PAY, 'en-IE': IE_PAY, 'en-NZ': NZ_PAY, 'en-IN': EP.inPay, 'en-ZA': EP.zaPay, 'en-SG': EP.sgPay, 'en-NL': EP.nlPay },
   { 'en-US': '/hourly-paycheck-calculator/', 'en-CA': CA_HOURLY, 'fr-CA': QC.hourly, 'en-AU': AU_HOURLY, 'en-GB': UK_HOURLY, 'en-IE': IE_HOURLY, 'en-NZ': NZ_HOURLY },
-  { 'en-US': '/mortgage-calculator/', 'en-CA': CA_MORTGAGE_BASE, 'fr-CA': QC.mortgage, 'en-AU': AU_MORTGAGE_BASE, 'en-GB': UK_MORTGAGE_BASE, 'en-IE': IE_MORTGAGE_PATH, 'en-NZ': NZ_MORTGAGE_PATH, 'en-IN': EP.inHome, 'en-ZA': EP.zaBond, 'en-SG': EP.sgHome, 'en-NL': EP.nlHome },
+  { 'en-US': '/mortgage-calculator/', 'en-CA': CA_MORTGAGE_BASE, 'fr-CA': QC.mortgage, 'nb-NO': NO.mortgage, 'en-AU': AU_MORTGAGE_BASE, 'en-GB': UK_MORTGAGE_BASE, 'en-IE': IE_MORTGAGE_PATH, 'en-NZ': NZ_MORTGAGE_PATH, 'en-IN': EP.inHome, 'en-ZA': EP.zaBond, 'en-SG': EP.sgHome, 'en-NL': EP.nlHome },
   { 'en-AU': AU_DUTY, 'en-GB': UK_STAMP, 'en-SG': AP.sgStamp },
   { 'en-AU': AU_SALARY, 'en-GB': UK_SALARY, 'en-IE': IE_SALARY, 'en-NZ': NZ_SALARY, 'en-ZA': EP.zaSalary, 'en-SG': EP.sgSalary, 'en-NL': EP.nlSalary },
   { 'en-US': '/overtime-calculator/', 'en-CA': CA_OVERTIME },
-  { 'en-US': '/auto-loan-calculator/', 'en-CA': CA_CAR, 'fr-CA': QC.car, 'en-AU': AU_CAR, 'en-GB': UK_CAR, 'en-IE': IE_CAR, 'en-NZ': NZ_CAR, 'en-IN': EP.inCar, 'en-ZA': EP.zaCar, 'en-SG': EP.sgCar, 'en-NL': EP.nlCar },
+  { 'en-US': '/auto-loan-calculator/', 'en-CA': CA_CAR, 'fr-CA': QC.car, 'nb-NO': NO.car, 'en-AU': AU_CAR, 'en-GB': UK_CAR, 'en-IE': IE_CAR, 'en-NZ': NZ_CAR, 'en-IN': EP.inCar, 'en-ZA': EP.zaCar, 'en-SG': EP.sgCar, 'en-NL': EP.nlCar },
   { 'en-CA': CA_SALES, 'fr-CA': QC.sales, 'en-AU': AU_GST, 'en-GB': UK_VAT, 'en-IE': IE_VAT, 'en-NZ': NZ_GST_PATH, 'en-NL': EP.nlVat, 'en-SG': AP.sgGst, 'en-IN': AP.inGst },
-  { 'en-US': '/compound-interest-calculator/', 'en-CA': CA_COMPOUND, 'fr-CA': QC.compound, 'en-AU': AU_COMPOUND, 'en-GB': UK_COMPOUND, 'en-IE': IE_COMPOUND, 'en-NZ': NZ_COMPOUND, 'en-IN': EP.inCompound, 'en-ZA': EP.zaCompound, 'en-SG': EP.sgCompound, 'en-NL': EP.nlCompound },
+  { 'en-US': '/compound-interest-calculator/', 'en-CA': CA_COMPOUND, 'fr-CA': QC.compound, 'nb-NO': NO.compound, 'en-AU': AU_COMPOUND, 'en-GB': UK_COMPOUND, 'en-IE': IE_COMPOUND, 'en-NZ': NZ_COMPOUND, 'en-IN': EP.inCompound, 'en-ZA': EP.zaCompound, 'en-SG': EP.sgCompound, 'en-NL': EP.nlCompound },
   { 'en-CA': `${CA_BASE}quebec/`, 'fr-CA': QC.salary },
   { 'en-CA': CA_CGT, 'en-AU': AU_CGT, 'en-GB': UK_CGT_PATH },
+  { 'en-US': '/loan-calculator/', 'nb-NO': NO.loan },
+  { 'en-US': '/savings-calculator/', 'nb-NO': NO.savings },
+  { 'en-US': '/investment-calculator/', 'nb-NO': NO.fund },
+  { 'en-US': '/retirement-calculator/', 'nb-NO': NO.pension },
   { 'en-US': '/self-employment-tax-calculator/', 'en-GB': UK_SE },
-  { 'en-CA': GP.caTax, 'en-AU': GP.auTax, 'en-GB': GP.ukTax },
+  { 'en-CA': GP.caTax, 'en-AU': GP.auTax, 'en-GB': GP.ukTax, 'nb-NO': NO.tax },
   { 'en-US': TP.amort, 'en-CA': TP.caAmort },
   { 'en-US': TP.payoff, 'en-CA': LP.caPrepay, 'en-AU': LP.auExtra, 'en-GB': LP.ukOver, 'en-IE': LP.ieOver, 'en-NZ': LP.nzExtra },
   { 'en-US': TP.refi, 'en-AU': LP.auRefi, 'en-GB': LP.ukRemortgage },
   { 'en-GB': LP.ukStudent, 'en-AU': LP.auHelp, 'en-NZ': LP.nzStudent },
-  { 'en-US': TP.afford, 'en-CA': TP.caAfford, 'en-AU': TP.auBorrow, 'en-GB': TP.ukAfford, 'en-IE': LP.ieAfford, 'en-NZ': LP.nzAfford },
-  { 'en-US': TP.inflation, 'en-CA': TP.caInflation, 'en-AU': TP.auInflation, 'en-GB': TP.ukInflation, 'en-IE': LP.ieInflation, 'en-NZ': LP.nzInflation },
+  { 'en-US': TP.afford, 'nb-NO': NO.afford, 'en-CA': TP.caAfford, 'en-AU': TP.auBorrow, 'en-GB': TP.ukAfford, 'en-IE': LP.ieAfford, 'en-NZ': LP.nzAfford },
+  { 'en-US': TP.inflation, 'nb-NO': NO.inflation, 'en-CA': TP.caInflation, 'en-AU': TP.auInflation, 'en-GB': TP.ukInflation, 'en-IE': LP.ieInflation, 'en-NZ': LP.nzInflation },
   { 'en-US': TP.card, 'en-CA': TP.caCard, 'en-AU': TP.auCard, 'en-GB': TP.ukCard, 'en-IE': LP.ieCard, 'en-NZ': LP.nzCard },
 ];
 function alternates(path) {
@@ -193,11 +221,11 @@ function alternates(path) {
 }
 
 let searchId = 0;
-function searchBox({ big = false, fr = false } = {}) {
+function searchBox({ big = false, L = null } = {}) {
   const id = `q${++searchId}`;
   return `<form class="site-search${big ? ' big' : ''}" role="search" action="/" autocomplete="off">
-<label class="sr" for="${id}">${fr ? 'Rechercher un calculateur' : 'Search calculators'}</label>
-<input id="${id}" type="search" name="q" placeholder="${fr ? 'Rechercher un calculateur…' : big ? 'Search a state, province or calculator…' : 'Search state, province, tool…'}" role="combobox" aria-expanded="false" aria-controls="${id}-list" aria-autocomplete="list" enterkeyhint="go">
+<label class="sr" for="${id}">${L ? L.search : 'Search calculators'}</label>
+<input id="${id}" type="search" name="q" placeholder="${L ? `${L.search}…` : big ? 'Search a state, province or calculator…' : 'Search state, province, tool…'}" role="combobox" aria-expanded="false" aria-controls="${id}-list" aria-autocomplete="list" enterkeyhint="go">
 <ul id="${id}-list" class="search-results" role="listbox" hidden></ul>
 </form>`;
 }
@@ -211,14 +239,15 @@ function layout({ path, title, description, h1, lead = '', main, faq = [], crumb
   const nz = region === 'nz';
   const em = EM_REGIONS[region];
   const fr = region === 'qc';
-  const nav = fr ? NAV_QC : em ? em.nav : ca ? NAV_CA : au ? NAV_AU : uk ? NAV_UK : ie ? NAV_IE : nz ? NAV_NZ : NAV;
+  const L = LOCALE[region];
+  const nav = L ? L.nav : em ? em.nav : ca ? NAV_CA : au ? NAV_AU : uk ? NAV_UK : ie ? NAV_IE : nz ? NAV_NZ : NAV;
   const [menuNav, menuPanels] = topMenu(region, path, nav);
   const ld = [];
   if (schemaType === 'WebApplication') {
-    ld.push({ '@context': 'https://schema.org', '@type': 'WebApplication', name: h1, url, description, applicationCategory: 'FinanceApplication', operatingSystem: 'Any', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: fr ? 'CAD' : em ? em.cur : ca ? 'CAD' : au ? 'AUD' : uk ? 'GBP' : ie ? 'EUR' : nz ? 'NZD' : 'USD' } });
+    ld.push({ '@context': 'https://schema.org', '@type': 'WebApplication', name: h1, url, description, applicationCategory: 'FinanceApplication', operatingSystem: 'Any', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: L ? L.cur : em ? em.cur : ca ? 'CAD' : au ? 'AUD' : uk ? 'GBP' : ie ? 'EUR' : nz ? 'NZD' : 'USD' } });
   }
   if (crumbs.length) {
-    const items = [[fr ? 'Accueil' : 'Home', '/'], ...crumbs].map(([name, href], i) => ({ '@type': 'ListItem', position: i + 1, name, ...(href ? { item: SITE.url + href } : { item: url }) }));
+    const items = [[L ? L.home : 'Home', '/'], ...crumbs].map(([name, href], i) => ({ '@type': 'ListItem', position: i + 1, name, ...(href ? { item: SITE.url + href } : { item: url }) }));
     ld.push({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: items });
   }
   if (faq.length) {
@@ -230,14 +259,14 @@ function layout({ path, title, description, h1, lead = '', main, faq = [], crumb
   }
 
   const crumbHtml = crumbs.length
-    ? `<nav class="crumbs" aria-label="${fr ? 'Chemin de navigation' : 'Breadcrumb'}"><a href="/">${fr ? 'Accueil' : 'Home'}</a>${crumbs.map(([n, h]) => ` <span>›</span> ${h ? `<a href="${h}">${esc(n)}</a>` : `<span aria-current="page">${esc(n)}</span>`}`).join('')}</nav>`
+    ? `<nav class="crumbs" aria-label="${L ? L.crumb : 'Breadcrumb'}"><a href="/">${L ? L.home : 'Home'}</a>${crumbs.map(([n, h]) => ` <span>›</span> ${h ? `<a href="${h}">${esc(n)}</a>` : `<span aria-current="page">${esc(n)}</span>`}`).join('')}</nav>`
     : '';
   const faqHtml = faq.length
-    ? `<section class="faq"><h2>${fr ? 'Questions fréquentes' : 'Frequently asked questions'}</h2>${faq.map(({ q, a }) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</section>`
+    ? `<section class="faq"><h2>${L ? L.faq : 'Frequently asked questions'}</h2>${faq.map(({ q, a }) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</section>`
     : '';
 
   return `<!doctype html>
-<html lang="${fr ? 'fr-CA' : em ? em.lang : ca ? 'en-CA' : au ? 'en-AU' : uk ? 'en-GB' : ie ? 'en-IE' : nz ? 'en-NZ' : 'en-US'}">
+<html lang="${L ? L.lang : em ? em.lang : ca ? 'en-CA' : au ? 'en-AU' : uk ? 'en-GB' : ie ? 'en-IE' : nz ? 'en-NZ' : 'en-US'}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -252,7 +281,7 @@ ${GSC ? `<meta name="google-site-verification" content="${esc(GSC)}">` : ''}
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${url}">
-<meta property="og:locale" content="${fr ? 'fr_CA' : em ? em.og : ca ? 'en_CA' : au ? 'en_AU' : uk ? 'en_GB' : ie ? 'en_IE' : nz ? 'en_NZ' : 'en_US'}">
+<meta property="og:locale" content="${L ? L.og : em ? em.og : ca ? 'en_CA' : au ? 'en_AU' : uk ? 'en_GB' : ie ? 'en_IE' : nz ? 'en_NZ' : 'en_US'}">
 <meta property="og:image" content="${SITE.url}/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -266,7 +295,7 @@ ${GSC ? `<meta name="google-site-verification" content="${esc(GSC)}">` : ''}
 ${ld.map((o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`).join('\n')}
 </head>
 <body>
-<header class="site nx"><div class="wrap"><a class="logo" href="/"><img src="/favicon.svg" width="30" height="30" alt="">CashFigure</a>${menuNav}${searchBox({ fr })}</div>
+<header class="site nx"><div class="wrap"><a class="logo" href="/"><img src="/favicon.svg" width="30" height="30" alt="">CashFigure</a>${menuNav}${searchBox({ L })}</div>
 ${menuPanels}</header>
 <main class="wrap">
 ${crumbHtml}
@@ -275,15 +304,15 @@ ${lead ? `<p class="lead">${esc(lead)}</p>` : ''}${searchBox({ big: true })}</di
 ${lead ? `<p class="lead">${esc(lead)}</p>` : ''}`}
 ${main}
 ${faqHtml}
-<p class="updated">${fr ? `Dernière mise à jour : ${HUMAN_DATE_FR}. Chiffres officiels de Revenu Québec et de l’Agence du revenu du Canada pour ${CA_YEAR}. Estimations seulement, ce qui ne constitue pas un conseil fiscal ou financier. <a href="/methodology/#quebec" hreflang="en">Méthode de calcul (en anglais)</a>.` : `Last updated ${HUMAN_DATE}. ${em ? `${em.updated} Estimates only, not tax or financial advice. <a href="/methodology/#${em.anchor}">How we calculate</a>.` : ie ? `Uses official Revenue, Department of Finance (Budget ${IE_TAX[IE_YEAR].label}) and Department of Social Protection figures. Estimates only, not tax or financial advice. <a href="/methodology/#ireland">How we calculate</a>.` : nz ? `Uses official Inland Revenue, ACC and Employment New Zealand figures for ${NZ_TAX[NZ_YEAR].label}. Estimates only, not tax or financial advice. <a href="/methodology/#new-zealand">How we calculate</a>.` : uk ? `Uses official HMRC, Scottish Government and UK property tax figures for ${UK_TAX[UK_YEAR].label}. Estimates only, not tax or financial advice. <a href="/methodology/#united-kingdom">How we calculate</a>.` : au ? `Uses official Australian Taxation Office and state revenue office figures for ${AU_TAX[AU_YEAR].label}. Estimates only, not tax or financial advice. <a href="/methodology/#australia">How we calculate</a>.` : ca ? `Uses official Canada Revenue Agency and Revenu Québec figures for ${CA_YEAR}. Estimates only, not tax advice. <a href="/methodology/#canada">How we calculate</a>.` : `Uses official IRS figures for ${YEAR_LABEL}. Estimates only, not tax advice. <a href="/methodology/">How we calculate</a>.`}`}</p>
+<p class="updated">${region === 'no' ? `Sist oppdatert ${HUMAN_DATE_NB}. Skattesatser fra regjeringen, regler fra utlånsforskriften og ferieloven, KPI fra SSB. Resultatene er anslag og ikke skatte- eller økonomisk rådgivning. <a href="/methodology/#norway" hreflang="en">Slik beregner vi (på engelsk)</a>.` : fr ? `Dernière mise à jour : ${HUMAN_DATE_FR}. Chiffres officiels de Revenu Québec et de l’Agence du revenu du Canada pour ${CA_YEAR}. Estimations seulement, ce qui ne constitue pas un conseil fiscal ou financier. <a href="/methodology/#quebec" hreflang="en">Méthode de calcul (en anglais)</a>.` : `Last updated ${HUMAN_DATE}. ${em ? `${em.updated} Estimates only, not tax or financial advice. <a href="/methodology/#${em.anchor}">How we calculate</a>.` : ie ? `Uses official Revenue, Department of Finance (Budget ${IE_TAX[IE_YEAR].label}) and Department of Social Protection figures. Estimates only, not tax or financial advice. <a href="/methodology/#ireland">How we calculate</a>.` : nz ? `Uses official Inland Revenue, ACC and Employment New Zealand figures for ${NZ_TAX[NZ_YEAR].label}. Estimates only, not tax or financial advice. <a href="/methodology/#new-zealand">How we calculate</a>.` : uk ? `Uses official HMRC, Scottish Government and UK property tax figures for ${UK_TAX[UK_YEAR].label}. Estimates only, not tax or financial advice. <a href="/methodology/#united-kingdom">How we calculate</a>.` : au ? `Uses official Australian Taxation Office and state revenue office figures for ${AU_TAX[AU_YEAR].label}. Estimates only, not tax or financial advice. <a href="/methodology/#australia">How we calculate</a>.` : ca ? `Uses official Canada Revenue Agency and Revenu Québec figures for ${CA_YEAR}. Estimates only, not tax advice. <a href="/methodology/#canada">How we calculate</a>.` : `Uses official IRS figures for ${YEAR_LABEL}. Estimates only, not tax advice. <a href="/methodology/">How we calculate</a>.`}`}</p>
 </main>
-${fr ? `<footer class="site"><div class="wrap">
+${L ? `<footer class="site"><div class="wrap">
 <div class="foot-main">
-<div><b>Calculateurs du Québec</b><ul>${QC_LINKS.map(([l, h]) => `<li><a href="${h}">${esc(l)}</a></li>`).join('')}</ul></div>
-<div><b>Autres pays (en anglais)</b><ul>${COUNTRIES.filter((x) => x.c !== 'qc').map((x) => `<li><a href="${x.hub}">${esc(x.name)}</a></li>`).join('')}</ul></div>
-<div><b>${SITE.name}</b><ul><li><a href="mailto:${CONTACT_EMAIL}?subject=Demande%20de%20calculateur">Proposer un calculateur</a></li><li><a href="/about/" hreflang="en">À propos (en anglais)</a></li><li><a href="/contact/" hreflang="en">Nous joindre (en anglais)</a></li><li><a href="/methodology/#quebec" hreflang="en">Méthode et sources (en anglais)</a></li><li><a href="/privacy/" hreflang="en">Confidentialité (en anglais)</a></li></ul>
-<p class="small">Gratuit, sans inscription. Tous les calculs se font dans votre navigateur : les chiffres que vous entrez ne quittent jamais votre appareil.</p>
-<p class="small">© ${BUILD_DATE.getFullYear()} ${SITE.name}. Les résultats sont des estimations à titre informatif et ne constituent pas un conseil fiscal, juridique ou financier.</p></div>
+<div><b>${L.local}</b><ul>${L.links.map(([l, h]) => `<li><a href="${h}">${esc(l)}</a></li>`).join('')}</ul></div>
+<div><b>${L.others}</b><ul>${COUNTRIES.filter((x) => x.c !== region).map((x) => `<li><a href="${x.hub}">${esc(x.name)}</a></li>`).join('')}</ul></div>
+<div><b>${SITE.name}</b><ul><li><a href="mailto:${CONTACT_EMAIL}?subject=${L.subject}">${L.suggest}</a></li><li><a href="/about/" hreflang="en">${L.about}</a></li><li><a href="/contact/" hreflang="en">${L.contact}</a></li><li><a href="/methodology/#${L.anchor}" hreflang="en">${L.method}</a></li><li><a href="/privacy/" hreflang="en">${L.privacy}</a></li></ul>
+<p class="small">${L.free}</p>
+<p class="small">© ${BUILD_DATE.getFullYear()} ${SITE.name}. ${L.rights}</p></div>
 </div>
 </div></footer>` : `<footer class="site"><div class="wrap">
 <div class="foot-main">
@@ -371,6 +400,10 @@ const qcPages = buildQuebecPages();
 for (const p of qcPages) {
   write(p.path, layout({ ...p, main: `<div class="calc-card">${p.calc}</div>${p.body}` }));
 }
+const noPages = buildNorwayPages();
+for (const p of noPages) {
+  write(p.path, layout({ ...p, main: `<div class="calc-card">${p.calc}</div>${p.body}` }));
+}
 const iePages = [...buildIrelandPages(), ...LOCAL.ie];
 const nzPages = [...buildNzPages(), ...OCE.nz, ...LOCAL.nz];
 const EMP = buildEmergingPages();
@@ -385,7 +418,7 @@ for (const p of [...iePages, ...nzPages, ...emPages]) {
 // Short blurb: the first sentence of the description, skipping one that only states the tax year.
 const blurb = (d) => { const parts = d.split(/\.\s+(?=[A-Z$£€])/); const first = /\b20\d\d\b/.test(parts[0]) && parts[1] ? parts[1] : parts[0]; return first.replace(/\s*(for|in) 20\d\d( ?(&|and|-|\/|–) ?(20)?\d\d)?\b/g, '').replace(/\.$/, ''); };
 const card = (p) => `<li><a href="${p.path}"><b>${esc(p.h1)}</b><span>${esc(blurb(p.description))}.</span></a></li>`;
-const byPath = Object.fromEntries([...pages, ...caPages, ...auPages, ...ukPages, ...iePages, ...nzPages, ...emPages, ...qcPages].map((p) => [p.path, p]));
+const byPath = Object.fromEntries([...pages, ...caPages, ...auPages, ...ukPages, ...iePages, ...nzPages, ...emPages, ...qcPages, ...noPages].map((p) => [p.path, p]));
 const catPages = buildCategoryPages(byPath, card);
 for (const p of catPages) write(p.path, layout(p));
 const popular = popularPages(loadStats(), byPath);
@@ -413,6 +446,7 @@ ${COUNTRIES.map((x, i) => `<ul class="clinks" data-c="${x.c}"${i ? ' hidden' : '
 <section><h2>Business &amp; side hustle calculators</h2><ul class="cards">${pages.filter((p) => p.group === 'business').map(card).join('')}</ul></section>
 <section><h2>Canada</h2><ul class="cards">${caPages.filter((p) => [CA_BASE, CA_HOURLY, CA_OVERTIME, CA_MORTGAGE_BASE, CA_SALES, CA_CAR, CA_RRSP, CA_TFSA, CA_COMPOUND, CA_CGT, TP.caAmort, TP.caAfford, TP.caInflation, TP.caCard, LP.caPrepay].includes(p.path)).map(card).join('')}</ul></section>
 <section><h2>Québec (français)</h2><ul class="cards">${qcPages.filter((p) => !/\d\/$/.test(p.path)).map(card).join('')}</ul></section>
+<section><h2>Norge (norsk)</h2><ul class="cards">${noPages.map(card).join('')}</ul></section>
 <section><h2>Australia</h2><ul class="cards">${auPages.filter((p) => [AU_PAY, AU_HOURLY, AU_SALARY, AU_DUTY, AU_MORTGAGE_BASE, AU_GST, AU_CAR, AU_SUPER_PATH, AU_COMPOUND, AU_CGT, TP.auBorrow, TP.auInflation, TP.auCard, LP.auExtra, LP.auRefi, LP.auHelp].includes(p.path)).map(card).join('')}</ul></section>
 <section><h2>United Kingdom</h2><ul class="cards">${ukPages.filter((p) => [UK_PAY, UK_HOURLY, UK_SALARY, UK_STAMP, UK_MORTGAGE_BASE, UK_VAT, UK_CAR, UK_PENSION_PATH, UK_REDUNDANCY_PATH, UK_COMPOUND, UK_CGT_PATH, UK_DIV, UK_SE, TP.ukAfford, TP.ukInflation, TP.ukCard, LP.ukOver, LP.ukRemortgage, LP.ukStudent].includes(p.path)).map(card).join('')}</ul></section>
 <section><h2>Ireland</h2><ul class="cards">${iePages.filter((p) => !/\d\/$/.test(p.path)).map(card).join('')}</ul></section>
@@ -449,9 +483,10 @@ ${irelandMethodology()}
 ${nzMethodology()}
 ${emergingMethodology()}
 ${quebecMethodology()}
+${norwayMethodology()}
 <section id="canada-labour"><h2>Canada minimum wage and overtime</h2><p>Minimum wages and overtime thresholds are the general rules for adult employees in each province and territory, from the ${esc(CA_LABOR_SOURCE)}. The overtime calculators count weekly overtime only and assume the same week all year when estimating tax.</p></section>`,
   },
-  ...legalPages({ date: HUMAN_DATE, pageCount: pages.length + caPages.length + auPages.length + ukPages.length + iePages.length + nzPages.length + emPages.length + qcPages.length }),
+  ...legalPages({ date: HUMAN_DATE, pageCount: pages.length + caPages.length + auPages.length + ukPages.length + iePages.length + nzPages.length + emPages.length + qcPages.length + noPages.length }),
 ];
 for (const p of info) write(p.path, layout({ ...p, schemaType: 'none', crumbs: [[p.h1, null]] }));
 
@@ -482,6 +517,7 @@ cpSync(join(ROOT, 'src/ireland.js'), join(OUT, 'js/ireland.js'));
 cpSync(join(ROOT, 'src/nz.js'), join(OUT, 'js/nz.js'));
 cpSync(join(ROOT, 'src/emerging.js'), join(OUT, 'js/emerging.js'));
 cpSync(join(ROOT, 'src/fr.js'), join(OUT, 'js/fr.js'));
+cpSync(join(ROOT, 'src/norway.js'), join(OUT, 'js/norway.js'));
 cpSync(join(ROOT, 'src/tools.js'), join(OUT, 'js/tools.js'));
 cpSync(join(ROOT, 'src/biz.js'), join(OUT, 'js/biz.js'));
 cpSync(join(ROOT, 'src/ustax.js'), join(OUT, 'js/ustax.js'));
@@ -617,9 +653,10 @@ const COUNTRY = {
   sg: ['Singapore', 'singapore sg cpf'],
   nl: ['Netherlands', 'netherlands dutch holland nl amsterdam belastingdienst expat'],
   qc: ['Québec (français)', 'quebec québec qc montreal montréal francais français canada'],
+  no: ['Norge (norsk)', 'norway norge norwegian norsk no oslo bergen'],
 };
-const searchIndex = [...pages, ...caPages, ...auPages, ...ukPages, ...iePages, ...nzPages, ...emPages, ...qcPages].map((p) => {
-  const region = ['ca', 'au', 'uk', 'ie', 'nz', 'in', 'za', 'sg', 'nl', 'qc'].find((r) => p.path.startsWith(`/${r}/`)) || 'us';
+const searchIndex = [...pages, ...caPages, ...auPages, ...ukPages, ...iePages, ...nzPages, ...emPages, ...qcPages, ...noPages].map((p) => {
+  const region = ['ca', 'au', 'uk', 'ie', 'nz', 'in', 'za', 'sg', 'nl', 'qc', 'no'].find((r) => p.path.startsWith(`/${r}/`)) || 'us';
   const rest = region === 'us' ? p.path : p.path.slice(3);
   const slug = rest.split('/').filter(Boolean)[1];
   const syn = SYNONYMS.find(([pre]) => rest.startsWith(pre));
@@ -636,7 +673,7 @@ const searchIndex = [...pages, ...caPages, ...auPages, ...ukPages, ...iePages, .
 write('/search-index.json', JSON.stringify(searchIndex));
 
 // SEO files
-const urls = ['/', ...pages.map((p) => p.path), ...caPages.map((p) => p.path), ...auPages.map((p) => p.path), ...ukPages.map((p) => p.path), ...iePages.map((p) => p.path), ...nzPages.map((p) => p.path), ...emPages.map((p) => p.path), ...qcPages.map((p) => p.path), ...catPages.map((p) => p.path), ...info.map((p) => p.path)];
+const urls = ['/', ...pages.map((p) => p.path), ...caPages.map((p) => p.path), ...auPages.map((p) => p.path), ...ukPages.map((p) => p.path), ...iePages.map((p) => p.path), ...nzPages.map((p) => p.path), ...emPages.map((p) => p.path), ...qcPages.map((p) => p.path), ...noPages.map((p) => p.path), ...catPages.map((p) => p.path), ...info.map((p) => p.path)];
 write('/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map((u) => `  <url><loc>${SITE.url}${u}</loc></url>`).join('\n')}
@@ -644,7 +681,7 @@ ${urls.map((u) => `  <url><loc>${SITE.url}${u}</loc></url>`).join('\n')}
 `);
 write('/robots.txt', `User-agent: *\nAllow: /\nDisallow: /panel/\n\nSitemap: ${SITE.url}/sitemap.xml\n`);
 // Private dashboard (not in the sitemap, noindex, blocked in robots.txt). Data comes from scripts/stats.mjs.
-const calculatorCount = pages.length + caPages.length + auPages.length + ukPages.length + iePages.length + nzPages.length + emPages.length + qcPages.length;
+const calculatorCount = pages.length + caPages.length + auPages.length + ukPages.length + iePages.length + nzPages.length + emPages.length + qcPages.length + noPages.length;
 write('/build-info.json', JSON.stringify({ calculators: calculatorCount, pages: urls.length }));
 const stats = loadStats();
 write('/panel/stats.json', JSON.stringify(stats));
