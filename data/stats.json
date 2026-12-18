@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T15:22:50.175Z",
+ "updated": "2026-12-18T16:55:13.920Z",
  "calculators": {
   "2026-12-12": 17,
   "2026-12-13": 440,
@@ -36,7 +36,7 @@
    },
    "2026-12-18": {
     "clicks": 0,
-    "impressions": 341
+    "impressions": 529
    }
   },
   "topPages": [
@@ -176,7 +176,7 @@
    {
     "page": "http://cashfigure.com/bonus-tax-calculator/georgia/",
     "clicks": 0,
-    "impressions": 50,
+    "impressions": 51,
     "ctr": 0,
     "position": 7.8
    },
@@ -253,9 +253,9 @@
    {
     "page": "http://cashfigure.com/bonus-tax-calculator/ohio/",
     "clicks": 0,
-    "impressions": 21,
+    "impressions": 23,
     "ctr": 0,
-    "position": 12.1
+    "position": 11.8
    },
    {
     "page": "http://cashfigure.com/bonus-tax-calculator/rhode-island/",
@@ -295,9 +295,9 @@
    {
     "page": "http://cashfigure.com/ca/ei-calculator/",
     "clicks": 0,
-    "impressions": 32,
+    "impressions": 35,
     "ctr": 0,
-    "position": 6.9
+    "position": 7
    },
    {
     "page": "http://cashfigure.com/ca/income-tax-calculator/",
@@ -309,9 +309,9 @@
    {
     "page": "http://cashfigure.com/currency-converter/usd-to-php/",
     "clicks": 0,
-    "impressions": 7,
+    "impressions": 8,
     "ctr": 0,
-    "position": 8.9
+    "position": 15.5
    },
    {
     "page": "http://cashfigure.com/hourly-paycheck-calculator/",
@@ -330,9 +330,9 @@
    {
     "page": "http://cashfigure.com/hourly-paycheck-calculator/georgia/",
     "clicks": 0,
-    "impressions": 14,
+    "impressions": 15,
     "ctr": 0,
-    "position": 8.2
+    "position": 8.3
    },
    {
     "page": "http://cashfigure.com/hourly-paycheck-calculator/indiana/",
@@ -414,9 +414,9 @@
    {
     "page": "http://cashfigure.com/ie/credit-card-interest-calculator/",
     "clicks": 0,
-    "impressions": 8,
+    "impressions": 10,
     "ctr": 0,
-    "position": 19.5
+    "position": 23.5
    },
    {
     "page": "http://cashfigure.com/mortgage-calculator/alaska/",
@@ -517,11 +517,18 @@
     "position": 51.6
    },
    {
+    "page": "http://cashfigure.com/nl/car-loan-calculator/",
+    "clicks": 0,
+    "impressions": 1,
+    "ctr": 0,
+    "position": 11
+   },
+   {
     "page": "http://cashfigure.com/nl/mortgage-calculator/",
     "clicks": 0,
-    "impressions": 10,
+    "impressions": 11,
     "ctr": 0,
-    "position": 57.7
+    "position": 53.1
    },
    {
     "page": "http://cashfigure.com/nl/salary-calculator/",
@@ -638,9 +645,9 @@
    {
     "page": "http://cashfigure.com/overtime-calculator/oklahoma/",
     "clicks": 0,
-    "impressions": 5,
+    "impressions": 6,
     "ctr": 0,
-    "position": 6.6
+    "position": 6.7
    },
    {
     "page": "http://cashfigure.com/overtime-calculator/rhode-island/",
@@ -946,16 +953,16 @@
    {
     "page": "http://www.cashfigure.com/currency-converter/aud-to-usd/",
     "clicks": 0,
-    "impressions": 36,
+    "impressions": 39,
     "ctr": 0,
-    "position": 16.6
+    "position": 18.2
    },
    {
     "page": "http://www.cashfigure.com/currency-converter/cad-to-usd/",
     "clicks": 0,
-    "impressions": 30,
+    "impressions": 32,
     "ctr": 0,
-    "position": 21.3
+    "position": 20.6
    },
    {
     "page": "http://www.cashfigure.com/currency-converter/eur-to-usd/",
@@ -967,9 +974,9 @@
    {
     "page": "http://www.cashfigure.com/currency-converter/gbp-to-usd/",
     "clicks": 0,
-    "impressions": 12,
+    "impressions": 18,
     "ctr": 0,
-    "position": 51.6
+    "position": 51.5
    },
    {
     "page": "http://www.cashfigure.com/currency-converter/usd-to-cad/",
@@ -988,9 +995,9 @@
    {
     "page": "http://www.cashfigure.com/currency-converter/usd-to-gbp/",
     "clicks": 0,
-    "impressions": 11,
+    "impressions": 12,
     "ctr": 0,
-    "position": 19.9
+    "position": 19.1
    },
    {
     "page": "http://www.cashfigure.com/ie/car-loan-calculator/",
@@ -1044,7 +1051,7 @@
    {
     "page": "http://www.cashfigure.com/nz/salary-after-tax/110000/",
     "clicks": 0,
-    "impressions": 2,
+    "impressions": 3,
     "ctr": 0,
     "position": 11
    },
@@ -1075,6 +1082,13 @@
     "impressions": 1,
     "ctr": 0,
     "position": 6
+   },
+   {
+    "page": "http://www.cashfigure.com/nz/take-home-pay-calculator/",
+    "clicks": 0,
+    "impressions": 1,
+    "ctr": 0,
+    "position": 30
    },
    {
     "page": "http://www.cashfigure.com/property-tax-calculator/",
@@ -1135,9 +1149,9 @@
    {
     "page": "http://www.cashfigure.com/sg/compound-interest-calculator/",
     "clicks": 0,
-    "impressions": 10,
+    "impressions": 11,
     "ctr": 0,
-    "position": 31
+    "position": 36.1
    },
    {
     "page": "http://www.cashfigure.com/sg/salary-after-tax/10000/",
@@ -1177,9 +1191,9 @@
    {
     "page": "http://www.cashfigure.com/sg/salary-after-tax/6000/",
     "clicks": 0,
-    "impressions": 2,
+    "impressions": 4,
     "ctr": 0,
-    "position": 10
+    "position": 8.5
    },
    {
     "page": "http://www.cashfigure.com/sg/salary-after-tax/7000/",
@@ -1191,14 +1205,14 @@
    {
     "page": "http://www.cashfigure.com/uk/credit-card-interest-calculator/",
     "clicks": 0,
-    "impressions": 419,
+    "impressions": 423,
     "ctr": 0,
-    "position": 77.5
+    "position": 77.6
    },
    {
     "page": "http://www.cashfigure.com/uk/inflation-calculator/",
     "clicks": 0,
-    "impressions": 162,
+    "impressions": 165,
     "ctr": 0,
     "position": 11.1
    },
@@ -1212,9 +1226,9 @@
    {
     "page": "http://www.cashfigure.com/uk/pension-calculator/",
     "clicks": 0,
-    "impressions": 6,
+    "impressions": 7,
     "ctr": 0,
-    "position": 49.2
+    "position": 54.4
    },
    {
     "page": "http://www.cashfigure.com/za/bond-repayment-calculator/",
@@ -1247,9 +1261,9 @@
    {
     "page": "http://www.cashfigure.com/za/salary-after-tax/20000/",
     "clicks": 0,
-    "impressions": 4,
+    "impressions": 5,
     "ctr": 0,
-    "position": 8.3
+    "position": 8.8
    },
    {
     "page": "http://www.cashfigure.com/za/salary-after-tax/25000/",
@@ -1303,9 +1317,9 @@
    {
     "page": "/au/compound-interest-calculator/",
     "clicks": 0,
-    "impressions": 32,
+    "impressions": 34,
     "ctr": 0,
-    "position": 65.7
+    "position": 62.7
    },
    {
     "page": "/au/extra-repayment-calculator/",
@@ -1408,9 +1422,9 @@
    {
     "page": "/au/salary-after-tax/100000/",
     "clicks": 0,
-    "impressions": 5,
+    "impressions": 6,
     "ctr": 0,
-    "position": 38
+    "position": 33
    },
    {
     "page": "/au/salary-after-tax/110000/",
@@ -1520,9 +1534,9 @@
    {
     "page": "/au/stamp-duty-calculator/queensland/",
     "clicks": 0,
-    "impressions": 217,
+    "impressions": 221,
     "ctr": 0,
-    "position": 79.7
+    "position": 79.6
    },
    {
     "page": "/au/stamp-duty-calculator/south-australia/",
@@ -1562,9 +1576,9 @@
    {
     "page": "/au/tax-return-calculator/",
     "clicks": 0,
-    "impressions": 2,
+    "impressions": 3,
     "ctr": 0,
-    "position": 63.5
+    "position": 42.7
    },
    {
     "page": "/bonus-tax-calculator/",
@@ -1604,9 +1618,9 @@
    {
     "page": "/bonus-tax-calculator/colorado/",
     "clicks": 0,
-    "impressions": 20,
+    "impressions": 21,
     "ctr": 0,
-    "position": 7.5
+    "position": 7.7
    },
    {
     "page": "/bonus-tax-calculator/connecticut/",
@@ -1667,23 +1681,23 @@
    {
     "page": "/bonus-tax-calculator/maine/",
     "clicks": 0,
-    "impressions": 31,
+    "impressions": 34,
     "ctr": 0,
-    "position": 7.7
+    "position": 7.9
    },
    {
     "page": "/bonus-tax-calculator/maryland/",
     "clicks": 0,
-    "impressions": 14,
+    "impressions": 15,
     "ctr": 0,
-    "position": 8.9
+    "position": 11.9
    },
    {
     "page": "/bonus-tax-calculator/michigan/",
     "clicks": 0,
-    "impressions": 13,
+    "impressions": 14,
     "ctr": 0,
-    "position": 8.6
+    "position": 8.7
    },
    {
     "page": "/bonus-tax-calculator/minnesota/",
@@ -1695,7 +1709,7 @@
    {
     "page": "/bonus-tax-calculator/missouri/",
     "clicks": 0,
-    "impressions": 52,
+    "impressions": 53,
     "ctr": 0,
     "position": 8.5
    },
@@ -1779,9 +1793,9 @@
    {
     "page": "/bonus-tax-calculator/south-carolina/",
     "clicks": 0,
-    "impressions": 33,
+    "impressions": 35,
     "ctr": 0,
-    "position": 8.3
+    "position": 8.5
    },
    {
     "page": "/bonus-tax-calculator/utah/",
@@ -1800,16 +1814,16 @@
    {
     "page": "/bonus-tax-calculator/washington-dc/",
     "clicks": 0,
-    "impressions": 39,
+    "impressions": 41,
     "ctr": 0,
-    "position": 7.5
+    "position": 7.4
    },
    {
     "page": "/bonus-tax-calculator/wisconsin/",
     "clicks": 0,
-    "impressions": 27,
+    "impressions": 31,
     "ctr": 0,
-    "position": 8.9
+    "position": 8.8
    },
    {
     "page": "/ca/capital-gains-tax-calculator/",
@@ -1842,9 +1856,9 @@
    {
     "page": "/ca/hourly-paycheck-calculator/alberta/",
     "clicks": 0,
-    "impressions": 46,
+    "impressions": 48,
     "ctr": 0,
-    "position": 8
+    "position": 8.1
    },
    {
     "page": "/ca/hourly-paycheck-calculator/british-columbia/",
@@ -1898,16 +1912,16 @@
    {
     "page": "/ca/hourly-paycheck-calculator/ontario/",
     "clicks": 0,
-    "impressions": 53,
+    "impressions": 54,
     "ctr": 0,
-    "position": 8.3
+    "position": 8.4
    },
    {
     "page": "/ca/hourly-paycheck-calculator/prince-edward-island/",
     "clicks": 0,
-    "impressions": 7,
+    "impressions": 8,
     "ctr": 0,
-    "position": 6.9
+    "position": 6.8
    },
    {
     "page": "/ca/hourly-paycheck-calculator/quebec/",
@@ -2162,6 +2176,13 @@
     "position": 16.6
    },
    {
+    "page": "/capital-gains-tax-calculator/michigan/",
+    "clicks": 0,
+    "impressions": 1,
+    "ctr": 0,
+    "position": 5
+   },
+   {
     "page": "/capital-gains-tax-calculator/missouri/",
     "clicks": 0,
     "impressions": 7,
@@ -2199,7 +2220,7 @@
    {
     "page": "/capital-gains-tax-calculator/pennsylvania/",
     "clicks": 0,
-    "impressions": 23,
+    "impressions": 24,
     "ctr": 0,
     "position": 10.3
    },
@@ -2262,9 +2283,9 @@
    {
     "page": "/currency-converter/aud-to-inr/",
     "clicks": 0,
-    "impressions": 11,
+    "impressions": 14,
     "ctr": 0,
-    "position": 16.4
+    "position": 17.6
    },
    {
     "page": "/currency-converter/cad-to-inr/",
@@ -2283,16 +2304,16 @@
    {
     "page": "/currency-converter/gbp-to-aud/",
     "clicks": 0,
-    "impressions": 1,
+    "impressions": 2,
     "ctr": 0,
     "position": 10
    },
    {
     "page": "/currency-converter/gbp-to-cad/",
     "clicks": 0,
-    "impressions": 14,
+    "impressions": 15,
     "ctr": 0,
-    "position": 24.9
+    "position": 26.9
    },
    {
     "page": "/currency-converter/gbp-to-eur/",
@@ -2304,16 +2325,16 @@
    {
     "page": "/currency-converter/nzd-to-aud/",
     "clicks": 0,
-    "impressions": 27,
+    "impressions": 29,
     "ctr": 0,
-    "position": 12.9
+    "position": 14.3
    },
    {
     "page": "/currency-converter/usd-to-aud/",
     "clicks": 0,
-    "impressions": 8,
+    "impressions": 9,
     "ctr": 0,
-    "position": 16.4
+    "position": 15.8
    },
    {
     "page": "/currency-converter/usd-to-eur/",
@@ -2332,16 +2353,16 @@
    {
     "page": "/currency-converter/usd-to-jpy/",
     "clicks": 0,
-    "impressions": 14,
+    "impressions": 16,
     "ctr": 0,
-    "position": 8
+    "position": 8.1
    },
    {
     "page": "/currency-converter/usd-to-mxn/",
     "clicks": 0,
-    "impressions": 11,
+    "impressions": 12,
     "ctr": 0,
-    "position": 29.5
+    "position": 29.6
    },
    {
     "page": "/estate-tax-calculator/",
@@ -2381,9 +2402,9 @@
    {
     "page": "/hourly-paycheck-calculator/arizona/",
     "clicks": 0,
-    "impressions": 7,
+    "impressions": 10,
     "ctr": 0,
-    "position": 8.3
+    "position": 7.3
    },
    {
     "page": "/hourly-paycheck-calculator/arkansas/",
@@ -2668,9 +2689,9 @@
    {
     "page": "/hourly-paycheck-calculator/washington-dc/",
     "clicks": 0,
-    "impressions": 12,
+    "impressions": 13,
     "ctr": 0,
-    "position": 12.3
+    "position": 12.1
    },
    {
     "page": "/hourly-paycheck-calculator/washington/",
@@ -2696,9 +2717,9 @@
    {
     "page": "/ie/compound-interest-calculator/",
     "clicks": 0,
-    "impressions": 11,
+    "impressions": 13,
     "ctr": 0,
-    "position": 41.6
+    "position": 46.3
    },
    {
     "page": "/ie/mortgage-affordability-calculator/",
@@ -2759,9 +2780,9 @@
    {
     "page": "/in/salary-calculator/18-lakh/",
     "clicks": 0,
-    "impressions": 2,
+    "impressions": 3,
     "ctr": 0,
-    "position": 6
+    "position": 7.3
    },
    {
     "page": "/in/salary-calculator/20-lakh/",
@@ -2773,9 +2794,9 @@
    {
     "page": "/in/salary-calculator/30-lakh/",
     "clicks": 0,
-    "impressions": 5,
+    "impressions": 7,
     "ctr": 0,
-    "position": 6
+    "position": 6.1
    },
    {
     "page": "/in/salary-calculator/40-lakh/",
@@ -2787,9 +2808,9 @@
    {
     "page": "/in/salary-calculator/5-lakh/",
     "clicks": 0,
-    "impressions": 12,
+    "impressions": 14,
     "ctr": 0,
-    "position": 7.3
+    "position": 7.6
    },
    {
     "page": "/in/salary-calculator/50-lakh/",
@@ -3039,16 +3060,16 @@
    {
     "page": "/mortgage-calculator/oregon/",
     "clicks": 0,
-    "impressions": 9,
+    "impressions": 10,
     "ctr": 0,
-    "position": 62
+    "position": 63.9
    },
    {
     "page": "/mortgage-calculator/pennsylvania/",
     "clicks": 0,
-    "impressions": 18,
+    "impressions": 19,
     "ctr": 0,
-    "position": 28.9
+    "position": 32.1
    },
    {
     "page": "/mortgage-calculator/south-carolina/",
@@ -3137,9 +3158,9 @@
    {
     "page": "/nl/salary-after-tax/120000/",
     "clicks": 0,
-    "impressions": 2,
+    "impressions": 4,
     "ctr": 0,
-    "position": 4.5
+    "position": 6.3
    },
    {
     "page": "/no-tax-on-overtime-calculator/",
@@ -3179,9 +3200,9 @@
    {
     "page": "/nz/hourly-pay-calculator/",
     "clicks": 0,
-    "impressions": 12,
+    "impressions": 14,
     "ctr": 0,
-    "position": 10.3
+    "position": 10.1
    },
    {
     "page": "/nz/mortgage-affordability-calculator/",
@@ -3191,11 +3212,18 @@
     "position": 83
    },
    {
+    "page": "/nz/redundancy-calculator/",
+    "clicks": 0,
+    "impressions": 1,
+    "ctr": 0,
+    "position": 67
+   },
+   {
     "page": "/nz/rental-yield-calculator/",
     "clicks": 0,
-    "impressions": 3,
+    "impressions": 5,
     "ctr": 0,
-    "position": 12
+    "position": 14
    },
    {
     "page": "/nz/salary-after-tax/",
@@ -3235,9 +3263,9 @@
    {
     "page": "/nz/salary-after-tax/45000/",
     "clicks": 0,
-    "impressions": 2,
+    "impressions": 3,
     "ctr": 0,
-    "position": 11
+    "position": 9
    },
    {
     "page": "/nz/salary-after-tax/50000/",
@@ -3249,7 +3277,7 @@
    {
     "page": "/nz/salary-after-tax/65000/",
     "clicks": 0,
-    "impressions": 1,
+    "impressions": 2,
     "ctr": 0,
     "position": 11
    },
@@ -3277,9 +3305,9 @@
    {
     "page": "/nz/tax-refund-calculator/",
     "clicks": 0,
-    "impressions": 8,
+    "impressions": 9,
     "ctr": 0,
-    "position": 10.9
+    "position": 10.7
    },
    {
     "page": "/overtime-calculator/",
@@ -3879,7 +3907,7 @@
    {
     "page": "/property-tax-calculator/california/",
     "clicks": 0,
-    "impressions": 82,
+    "impressions": 84,
     "ctr": 0,
     "position": 9.3
    },
@@ -3914,9 +3942,9 @@
    {
     "page": "/property-tax-calculator/indiana/",
     "clicks": 0,
-    "impressions": 9,
+    "impressions": 11,
     "ctr": 0,
-    "position": 8.2
+    "position": 8.6
    },
    {
     "page": "/property-tax-calculator/iowa/",
@@ -3970,9 +3998,9 @@
    {
     "page": "/property-tax-calculator/new-hampshire/",
     "clicks": 0,
-    "impressions": 1,
+    "impressions": 2,
     "ctr": 0,
-    "position": 7
+    "position": 8
    },
    {
     "page": "/property-tax-calculator/new-jersey/",
@@ -3991,9 +4019,9 @@
    {
     "page": "/property-tax-calculator/north-carolina/",
     "clicks": 0,
-    "impressions": 9,
+    "impressions": 10,
     "ctr": 0,
-    "position": 27.6
+    "position": 25.6
    },
    {
     "page": "/property-tax-calculator/ohio/",
@@ -4019,16 +4047,16 @@
    {
     "page": "/property-tax-calculator/pennsylvania/",
     "clicks": 0,
-    "impressions": 10,
+    "impressions": 11,
     "ctr": 0,
-    "position": 16.5
+    "position": 22.5
    },
    {
     "page": "/property-tax-calculator/rhode-island/",
     "clicks": 0,
-    "impressions": 3,
+    "impressions": 4,
     "ctr": 0,
-    "position": 5.7
+    "position": 7
    },
    {
     "page": "/property-tax-calculator/south-carolina/",
@@ -4068,9 +4096,9 @@
    {
     "page": "/property-tax-calculator/west-virginia/",
     "clicks": 0,
-    "impressions": 4,
+    "impressions": 5,
     "ctr": 0,
-    "position": 27.3
+    "position": 23.4
    },
    {
     "page": "/property-tax-calculator/wyoming/",
@@ -4213,6 +4241,13 @@
     "position": 54.7
    },
    {
+    "page": "/sales-tax-calculator/hawaii/",
+    "clicks": 0,
+    "impressions": 1,
+    "ctr": 0,
+    "position": 68
+   },
+   {
     "page": "/sales-tax-calculator/illinois/",
     "clicks": 0,
     "impressions": 3,
@@ -4222,9 +4257,9 @@
    {
     "page": "/sales-tax-calculator/indiana/",
     "clicks": 0,
-    "impressions": 7,
+    "impressions": 9,
     "ctr": 0,
-    "position": 10.3
+    "position": 23.2
    },
    {
     "page": "/sales-tax-calculator/iowa/",
@@ -4271,9 +4306,9 @@
    {
     "page": "/sales-tax-calculator/michigan/",
     "clicks": 0,
-    "impressions": 24,
+    "impressions": 25,
     "ctr": 0,
-    "position": 31.3
+    "position": 32.3
    },
    {
     "page": "/sales-tax-calculator/minnesota/",
@@ -4334,9 +4369,9 @@
    {
     "page": "/sales-tax-calculator/north-carolina/",
     "clicks": 0,
-    "impressions": 20,
+    "impressions": 21,
     "ctr": 0,
-    "position": 35.7
+    "position": 34.3
    },
    {
     "page": "/sales-tax-calculator/north-dakota/",
@@ -4355,9 +4390,9 @@
    {
     "page": "/sales-tax-calculator/oklahoma/",
     "clicks": 0,
-    "impressions": 10,
+    "impressions": 11,
     "ctr": 0,
-    "position": 24.6
+    "position": 23.4
    },
    {
     "page": "/sales-tax-calculator/oregon/",
@@ -4383,9 +4418,9 @@
    {
     "page": "/sales-tax-calculator/south-carolina/",
     "clicks": 0,
-    "impressions": 9,
+    "impressions": 11,
     "ctr": 0,
-    "position": 29.1
+    "position": 25.6
    },
    {
     "page": "/sales-tax-calculator/south-dakota/",
@@ -4572,9 +4607,9 @@
    {
     "page": "/self-employment-tax-calculator/maryland/",
     "clicks": 0,
-    "impressions": 3,
+    "impressions": 4,
     "ctr": 0,
-    "position": 6.3
+    "position": 17.8
    },
    {
     "page": "/self-employment-tax-calculator/massachusetts/",
@@ -4747,16 +4782,16 @@
    {
     "page": "/sg/compound-interest-calculator/",
     "clicks": 0,
-    "impressions": 17,
+    "impressions": 18,
     "ctr": 0,
-    "position": 31.7
+    "position": 34.7
    },
    {
     "page": "/sg/mortgage-calculator/",
     "clicks": 0,
-    "impressions": 29,
+    "impressions": 30,
     "ctr": 0,
-    "position": 81
+    "position": 81.7
    },
    {
     "page": "/sg/salary-after-tax/10000/",
@@ -4775,9 +4810,9 @@
    {
     "page": "/sg/salary-after-tax/15000/",
     "clicks": 0,
-    "impressions": 2,
+    "impressions": 3,
     "ctr": 0,
-    "position": 8
+    "position": 8.7
    },
    {
     "page": "/sg/salary-after-tax/20000/",
@@ -4789,9 +4824,9 @@
    {
     "page": "/sg/salary-after-tax/3000/",
     "clicks": 0,
-    "impressions": 1,
+    "impressions": 2,
     "ctr": 0,
-    "position": 6
+    "position": 5.5
    },
    {
     "page": "/sg/salary-after-tax/4000/",
@@ -4810,9 +4845,9 @@
    {
     "page": "/sg/salary-after-tax/6000/",
     "clicks": 0,
-    "impressions": 1,
+    "impressions": 2,
     "ctr": 0,
-    "position": 11
+    "position": 9.5
    },
    {
     "page": "/sg/salary-after-tax/7000/",
@@ -4845,14 +4880,14 @@
    {
     "page": "/uk/capital-gains-tax-calculator/",
     "clicks": 0,
-    "impressions": 9,
+    "impressions": 10,
     "ctr": 0,
-    "position": 64.4
+    "position": 67.1
    },
    {
     "page": "/uk/car-finance-calculator/",
     "clicks": 0,
-    "impressions": 461,
+    "impressions": 488,
     "ctr": 0,
     "position": 75.7
    },
@@ -4866,30 +4901,30 @@
    {
     "page": "/uk/credit-card-interest-calculator/",
     "clicks": 0,
-    "impressions": 74,
+    "impressions": 77,
     "ctr": 0,
-    "position": 70.8
+    "position": 70.9
    },
    {
     "page": "/uk/holiday-pay-calculator/",
     "clicks": 0,
-    "impressions": 5,
+    "impressions": 7,
     "ctr": 0,
-    "position": 85.6
+    "position": 71.1
    },
    {
     "page": "/uk/hourly-pay-calculator/",
     "clicks": 0,
-    "impressions": 20,
+    "impressions": 21,
     "ctr": 0,
-    "position": 44.6
+    "position": 45
    },
    {
     "page": "/uk/inflation-calculator/",
     "clicks": 0,
-    "impressions": 49,
+    "impressions": 67,
     "ctr": 0,
-    "position": 16.1
+    "position": 14.3
    },
    {
     "page": "/uk/mortgage-calculator/",
@@ -4922,7 +4957,7 @@
    {
     "page": "/uk/pension-calculator/",
     "clicks": 0,
-    "impressions": 304,
+    "impressions": 317,
     "ctr": 0,
     "position": 69.8
    },
@@ -4943,9 +4978,9 @@
    {
     "page": "/uk/remortgage-calculator/",
     "clicks": 0,
-    "impressions": 58,
+    "impressions": 59,
     "ctr": 0,
-    "position": 90
+    "position": 90.1
    },
    {
     "page": "/uk/salary-after-tax/",
@@ -5244,6 +5279,13 @@
     "position": 70
    },
    {
+    "query": "120k per year is how much per month",
+    "clicks": 0,
+    "impressions": 1,
+    "ctr": 0,
+    "position": 11
+   },
+   {
     "query": "1300 nzd to aud",
     "clicks": 0,
     "impressions": 1,
@@ -5316,9 +5358,9 @@
    {
     "query": "20 dollars tax",
     "clicks": 0,
-    "impressions": 3,
+    "impressions": 4,
     "ctr": 0,
-    "position": 53.3
+    "position": 53.8
    },
    {
     "query": "20 year inflation rate",
@@ -5326,6 +5368,13 @@
     "impressions": 1,
     "ctr": 0,
     "position": 50
+   },
+   {
+    "query": "20000 car payment",
+    "clicks": 0,
+    "impressions": 1,
+    "ctr": 0,
+    "position": 92
    },
    {
     "query": "2027 hourly rate",
@@ -5403,6 +5452,13 @@
     "impressions": 1,
     "ctr": 0,
     "position": 11
+   },
+   {
+    "query": "280000 aud to inr",
+    "clicks": 0,
+    "impressions": 2,
+    "ctr": 0,
+    "position": 12
    },
    {
     "query": "3 mortgage",
@@ -5531,6 +5587,13 @@
     "position": 75
    },
    {
+    "query": "45000 / 52",
+    "clicks": 0,
+    "impressions": 1,
+    "ctr": 0,
+    "position": 5
+   },
+   {
     "query": "4k usd to cad",
     "clicks": 0,
     "impressions": 1,
@@ -5555,6 +5618,13 @@
     "query": "5 lakh per annum",
     "clicks": 0,
     "impressions": 2,
+    "ctr": 0,
+    "position": 10
+   },
+   {
+    "query": "5 lakh per annum in month",
+    "clicks": 0,
+    "impressions": 1,
     "ctr": 0,
     "position": 10
    },
@@ -5802,41 +5872,6 @@
     "impressions": 1,
     "ctr": 0,
     "position": 67
-   },
-   {
-    "query": "alaska property tax rate",
-    "clicks": 0,
-    "impressions": 1,
-    "ctr": 0,
-    "position": 69
-   },
-   {
-    "query": "alberta mortgage calculator",
-    "clicks": 0,
-    "impressions": 9,
-    "ctr": 0,
-    "position": 71.8
-   },
-   {
-    "query": "alberta mortgage rates calculator",
-    "clicks": 0,
-    "impressions": 1,
-    "ctr": 0,
-    "position": 4
-   },
-   {
-    "query": "alberta paycheck calculator",
-    "clicks": 0,
-    "impressions": 1,
-    "ctr": 0,
-    "position": 6
-   },
-   {
-    "query": "alberta tax calculator paycheck",
-    "clicks": 0,
-    "impressions": 1,
-    "ctr": 0,
-    "position": 65
    }
   ],
   "site": "sc-domain:cashfigure.com"
@@ -6456,7 +6491,7 @@
   },
   "/hourly-paycheck-calculator/west-virginia/": {
    "indexed": false,
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "crawled": null,
    "checked": "2026-12-18"
   },
@@ -6504,7 +6539,7 @@
   },
   "/overtime-calculator/arizona/": {
    "indexed": false,
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "crawled": null,
    "checked": "2026-12-18"
   },
@@ -6546,7 +6581,7 @@
   },
   "/overtime-calculator/georgia/": {
    "indexed": false,
-   "state": "URL is unknown to Google",
+   "state": "Discovered - currently not indexed",
    "crawled": null,
    "checked": "2026-12-18"
   },
@@ -6564,7 +6599,7 @@
   },
   "/overtime-calculator/indiana/": {
    "indexed": false,
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "crawled": null,
    "checked": "2026-12-18"
   },
@@ -6876,13 +6911,13 @@
   },
   "/bonus-tax-calculator/indiana/": {
    "indexed": false,
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "crawled": null,
    "checked": "2026-12-18"
   },
   "/bonus-tax-calculator/iowa/": {
    "indexed": false,
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "crawled": null,
    "checked": "2026-12-18"
   },
@@ -6918,7 +6953,7 @@
   },
   "/bonus-tax-calculator/massachusetts/": {
    "indexed": false,
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "crawled": null,
    "checked": "2026-12-18"
   },
@@ -6936,7 +6971,7 @@
   },
   "/bonus-tax-calculator/mississippi/": {
    "indexed": false,
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "crawled": null,
    "checked": "2026-12-18"
   },
@@ -7074,7 +7109,7 @@
   },
   "/self-employment-tax-calculator/arizona/": {
    "indexed": false,
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "crawled": null,
    "checked": "2026-12-18"
   },
@@ -7632,7 +7667,7 @@
   },
   "/mortgage-calculator/wyoming/": {
    "indexed": false,
-   "state": "URL is unknown to Google",
+   "state": "Discovered - currently not indexed",
    "crawled": null,
    "checked": "2026-12-18"
   },
@@ -7806,7 +7841,7 @@
   },
   "/ca/paycheck-calculator/nunavut/": {
    "indexed": false,
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "crawled": null,
    "checked": "2026-12-18"
   },
@@ -7908,7 +7943,7 @@
   },
   "/ca/overtime-calculator/quebec/": {
    "indexed": false,
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "crawled": null,
    "checked": "2026-12-18"
   },
@@ -7926,7 +7961,7 @@
   },
   "/ca/overtime-calculator/manitoba/": {
    "indexed": false,
-   "state": "URL is unknown to Google",
+   "state": "Discovered - currently not indexed",
    "crawled": null,
    "checked": "2026-12-18"
   },
@@ -7944,7 +7979,7 @@
   },
   "/ca/overtime-calculator/new-brunswick/": {
    "indexed": false,
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "crawled": null,
    "checked": "2026-12-18"
   },
@@ -7962,13 +7997,13 @@
   },
   "/ca/overtime-calculator/northwest-territories/": {
    "indexed": false,
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "crawled": null,
    "checked": "2026-12-18"
   },
   "/ca/overtime-calculator/yukon/": {
    "indexed": false,
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "crawled": null,
    "checked": "2026-12-18"
   },
@@ -8028,7 +8063,7 @@
   },
   "/ca/mortgage-calculator/new-brunswick/": {
    "indexed": false,
-   "state": "URL is unknown to Google",
+   "state": "Discovered - currently not indexed",
    "crawled": null,
    "checked": "2026-12-18"
   },
@@ -8040,7 +8075,7 @@
   },
   "/ca/mortgage-calculator/prince-edward-island/": {
    "indexed": false,
-   "state": "URL is unknown to Google",
+   "state": "Discovered - currently not indexed",
    "crawled": null,
    "checked": "2026-12-18"
   },
@@ -8178,7 +8213,7 @@
   },
   "/au/salary-after-tax/140000/": {
    "indexed": false,
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "crawled": null,
    "checked": "2026-12-18"
   },
@@ -8280,7 +8315,7 @@
   },
   "/au/mortgage-calculator/new-south-wales/": {
    "indexed": false,
-   "state": "URL is unknown to Google",
+   "state": "Discovered - currently not indexed",
    "crawled": null,
    "checked": "2026-12-18"
   },
@@ -8586,7 +8621,7 @@
   },
   "/amortization-calculator/": {
    "indexed": false,
-   "state": "URL is unknown to Google",
+   "state": "Discovered - currently not indexed",
    "crawled": null,
    "checked": "2026-12-18"
   },
@@ -8634,7 +8669,7 @@
   },
   "/sales-tax-calculator/colorado/": {
    "indexed": false,
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "crawled": null,
    "checked": "2026-12-18"
   },
@@ -8676,7 +8711,7 @@
   },
   "/sales-tax-calculator/idaho/": {
    "indexed": false,
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "crawled": null,
    "checked": "2026-12-18"
   },
@@ -8910,7 +8945,7 @@
   },
   "/inflation-calculator/": {
    "indexed": false,
-   "state": "URL is unknown to Google",
+   "state": "Discovered - currently not indexed",
    "crawled": null,
    "checked": "2026-12-18"
   },
@@ -8940,7 +8975,7 @@
   },
   "/ebay-fee-calculator/": {
    "indexed": false,
-   "state": "URL is unknown to Google",
+   "state": "Discovered - currently not indexed",
    "crawled": null,
    "checked": "2026-12-18"
   },
@@ -8958,13 +8993,13 @@
   },
   "/youtube-money-calculator/": {
    "indexed": false,
-   "state": "URL is unknown to Google",
+   "state": "Discovered - currently not indexed",
    "crawled": null,
    "checked": "2026-12-18"
   },
   "/raise-calculator/": {
    "indexed": false,
-   "state": "URL is unknown to Google",
+   "state": "Discovered - currently not indexed",
    "crawled": null,
    "checked": "2026-12-18"
   },
@@ -8982,7 +9017,7 @@
   },
   "/npv-calculator/": {
    "indexed": false,
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "crawled": null,
    "checked": "2026-12-18"
   },
@@ -8994,13 +9029,13 @@
   },
   "/budget-calculator/": {
    "indexed": false,
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "crawled": null,
    "checked": "2026-12-18"
   },
   "/52-week-savings-challenge/": {
    "indexed": false,
-   "state": "URL is unknown to Google",
+   "state": "Discovered - currently not indexed",
    "crawled": null,
    "checked": "2026-12-18"
   },
@@ -9012,7 +9047,7 @@
   },
   "/electricity-cost-calculator/": {
    "indexed": false,
-   "state": "URL is unknown to Google",
+   "state": "Discovered - currently not indexed",
    "crawled": null,
    "checked": "2026-12-18"
   },
@@ -9030,7 +9065,7 @@
   },
   "/roth-ira-calculator/": {
    "indexed": false,
-   "state": "URL is unknown to Google",
+   "state": "Discovered - currently not indexed",
    "crawled": null,
    "checked": "2026-12-18"
   },
@@ -9048,13 +9083,13 @@
   },
   "/currency-converter/": {
    "indexed": false,
-   "state": "URL is unknown to Google",
+   "state": "Discovered - currently not indexed",
    "crawled": null,
    "checked": "2026-12-18"
   },
   "/currency-converter/cad-to-usd/": {
    "indexed": false,
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "crawled": null,
    "checked": "2026-12-18"
   },
@@ -9096,7 +9131,7 @@
   },
   "/currency-converter/aud-to-usd/": {
    "indexed": false,
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "crawled": null,
    "checked": "2026-12-18"
   },
@@ -9192,7 +9227,7 @@
   },
   "/capital-gains-tax-calculator/alabama/": {
    "indexed": false,
-   "state": "URL is unknown to Google",
+   "state": "Discovered - currently not indexed",
    "crawled": null,
    "checked": "2026-12-18"
   },
@@ -9210,7 +9245,7 @@
   },
   "/capital-gains-tax-calculator/arkansas/": {
    "indexed": false,
-   "state": "URL is unknown to Google",
+   "state": "Discovered - currently not indexed",
    "crawled": null,
    "checked": "2026-12-18"
   },
@@ -9228,13 +9263,13 @@
   },
   "/capital-gains-tax-calculator/connecticut/": {
    "indexed": false,
-   "state": "URL is unknown to Google",
+   "state": "Discovered - currently not indexed",
    "crawled": null,
    "checked": "2026-12-18"
   },
   "/capital-gains-tax-calculator/delaware/": {
    "indexed": false,
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "crawled": null,
    "checked": "2026-12-18"
   },
@@ -9750,7 +9785,7 @@
   },
   "/property-tax-calculator/tennessee/": {
    "indexed": false,
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "crawled": null,
    "checked": "2026-12-18"
   },
@@ -9852,7 +9887,7 @@
   },
   "/ca/income-tax-calculator/": {
    "indexed": false,
-   "state": "URL is unknown to Google",
+   "state": "Discovered - currently not indexed",
    "crawled": null,
    "checked": "2026-12-18"
   },
@@ -9930,7 +9965,7 @@
   },
   "/au/capital-gains-tax-calculator/": {
    "indexed": false,
-   "state": "URL is unknown to Google",
+   "state": "Discovered - currently not indexed",
    "crawled": null,
    "checked": "2026-12-18"
   },
@@ -9942,7 +9977,7 @@
   },
   "/au/salary-sacrifice-calculator/": {
    "indexed": false,
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "crawled": null,
    "checked": "2026-12-18"
   },
@@ -9966,7 +10001,7 @@
   },
   "/au/credit-card-interest-calculator/": {
    "indexed": false,
-   "state": "URL is unknown to Google",
+   "state": "Discovered - currently not indexed",
    "crawled": null,
    "checked": "2026-12-18"
   },
@@ -9984,7 +10019,7 @@
   },
   "/au/hecs-help-calculator/": {
    "indexed": false,
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "crawled": null,
    "checked": "2026-12-18"
   },
@@ -10026,7 +10061,7 @@
   },
   "/uk/dividend-tax-calculator/": {
    "indexed": false,
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "crawled": null,
    "checked": "2026-12-18"
   },
@@ -10038,7 +10073,7 @@
   },
   "/uk/income-tax-calculator/": {
    "indexed": false,
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "crawled": null,
    "checked": "2026-12-18"
   },
@@ -10068,7 +10103,7 @@
   },
   "/uk/mortgage-affordability-calculator/": {
    "indexed": false,
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "crawled": null,
    "checked": "2026-12-18"
   },
@@ -10140,7 +10175,7 @@
   },
   "/ie/salary-after-tax/40000/": {
    "indexed": false,
-   "state": "URL is unknown to Google",
+   "state": "Discovered - currently not indexed",
    "crawled": null,
    "checked": "2026-12-18"
   },
@@ -10254,13 +10289,13 @@
   },
   "/ie/inflation-calculator/": {
    "indexed": false,
-   "state": "URL is unknown to Google",
+   "state": "Discovered - currently not indexed",
    "crawled": null,
    "checked": "2026-12-18"
   },
   "/ie/credit-card-interest-calculator/": {
    "indexed": false,
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "crawled": null,
    "checked": "2026-12-18"
   },
@@ -10338,7 +10373,7 @@
   },
   "/nz/salary-after-tax/85000/": {
    "indexed": false,
-   "state": "URL is unknown to Google",
+   "state": "Discovered - currently not indexed",
    "crawled": null,
    "checked": "2026-12-18"
   },
@@ -10458,7 +10493,7 @@
   },
   "/in/salary-calculator/7-lakh/": {
    "indexed": false,
-   "state": "URL is unknown to Google",
+   "state": "Discovered - currently not indexed",
    "crawled": null,
    "checked": "2026-12-18"
   },
@@ -10470,7 +10505,7 @@
   },
   "/in/salary-calculator/10-lakh/": {
    "indexed": false,
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "crawled": null,
    "checked": "2026-12-18"
   },
@@ -10482,7 +10517,7 @@
   },
   "/in/salary-calculator/15-lakh/": {
    "indexed": false,
-   "state": "URL is unknown to Google",
+   "state": "Discovered - currently not indexed",
    "crawled": null,
    "checked": "2026-12-18"
   },
@@ -10500,7 +10535,7 @@
   },
   "/in/salary-calculator/25-lakh/": {
    "indexed": false,
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "crawled": null,
    "checked": "2026-12-18"
   },
@@ -10566,7 +10601,7 @@
   },
   "/za/salary-after-tax/10000/": {
    "indexed": false,
-   "state": "URL is unknown to Google",
+   "state": "Discovered - currently not indexed",
    "crawled": null,
    "checked": "2026-12-18"
   },
@@ -10596,13 +10631,13 @@
   },
   "/za/salary-after-tax/35000/": {
    "indexed": false,
-   "state": "URL is unknown to Google",
+   "state": "Discovered - currently not indexed",
    "crawled": null,
    "checked": "2026-12-18"
   },
   "/za/salary-after-tax/45000/": {
    "indexed": false,
-   "state": "URL is unknown to Google",
+   "state": "Discovered - currently not indexed",
    "crawled": null,
    "checked": "2026-12-18"
   },
@@ -10644,7 +10679,7 @@
   },
   "/za/income-tax-calculator/": {
    "indexed": false,
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "crawled": null,
    "checked": "2026-12-18"
   },
@@ -10656,7 +10691,7 @@
   },
   "/za/car-finance-calculator/": {
    "indexed": false,
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "crawled": null,
    "checked": "2026-12-18"
   },
@@ -10800,19 +10835,19 @@
   },
   "/nl/salary-after-tax/45000/": {
    "indexed": false,
-   "state": "URL is unknown to Google",
+   "state": "Discovered - currently not indexed",
    "crawled": null,
    "checked": "2026-12-18"
   },
   "/nl/salary-after-tax/50000/": {
    "indexed": false,
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "crawled": null,
    "checked": "2026-12-18"
   },
   "/nl/salary-after-tax/55000/": {
    "indexed": false,
-   "state": "URL is unknown to Google",
+   "state": "Discovered - currently not indexed",
    "crawled": null,
    "checked": "2026-12-18"
   },
@@ -10824,7 +10859,7 @@
   },
   "/nl/salary-after-tax/65000/": {
    "indexed": false,
-   "state": "URL is unknown to Google",
+   "state": "Discovered - currently not indexed",
    "crawled": null,
    "checked": "2026-12-18"
   },
@@ -10836,7 +10871,7 @@
   },
   "/nl/salary-after-tax/80000/": {
    "indexed": false,
-   "state": "URL is unknown to Google",
+   "state": "Discovered - currently not indexed",
    "crawled": null,
    "checked": "2026-12-18"
   },
@@ -10848,7 +10883,7 @@
   },
   "/nl/salary-after-tax/100000/": {
    "indexed": false,
-   "state": "URL is unknown to Google",
+   "state": "Discovered - currently not indexed",
    "crawled": null,
    "checked": "2026-12-18"
   },
@@ -10866,7 +10901,7 @@
   },
   "/nl/income-tax-calculator/": {
    "indexed": false,
-   "state": "URL is unknown to Google",
+   "state": "Discovered - currently not indexed",
    "crawled": null,
    "checked": "2026-12-18"
   },
@@ -10878,7 +10913,7 @@
   },
   "/nl/box-3-tax-calculator/": {
    "indexed": false,
-   "state": "URL is unknown to Google",
+   "state": "Discovered - currently not indexed",
    "crawled": null,
    "checked": "2026-12-18"
   },
@@ -10890,7 +10925,7 @@
   },
   "/nl/car-loan-calculator/": {
    "indexed": false,
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "crawled": null,
    "checked": "2026-12-18"
   },
@@ -11040,7 +11075,7 @@
   },
   "/qc/calculateur-pret-auto/": {
    "indexed": false,
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "crawled": null,
    "checked": "2026-12-18"
   },
@@ -11052,7 +11087,7 @@
   },
   "/qc/calculateur-tps-tvq/": {
    "indexed": false,
-   "state": "URL is unknown to Google",
+   "state": "Discovered - currently not indexed",
    "crawled": null,
    "checked": "2026-12-18"
   },
@@ -11064,7 +11099,7 @@
   },
   "/calculators/mortgage-and-home/": {
    "indexed": false,
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "crawled": null,
    "checked": "2026-12-18"
   },
@@ -11088,7 +11123,7 @@
   },
   "/calculators/currency/": {
    "indexed": false,
-   "state": "URL is unknown to Google",
+   "state": "Discovered - currently not indexed",
    "crawled": null,
    "checked": "2026-12-18"
   },
@@ -11202,7 +11237,7 @@
   },
   "/in/ppf-calculator/": {
    "indexed": false,
-   "state": "URL is unknown to Google",
+   "state": "Discovered - currently not indexed",
    "crawled": null,
    "checked": "2026-12-18"
   },
@@ -11214,7 +11249,7 @@
   },
   "/in/rd-calculator/": {
    "indexed": false,
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "crawled": null,
    "checked": "2026-12-18"
   },
