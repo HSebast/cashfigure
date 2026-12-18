@@ -56,6 +56,9 @@ src/nz.js                     NZ take-home pay, KiwiSaver projection and mortgag
 src/content/nz.js             Pages under /nz/ (take-home pay, hourly, salary after tax, GST, KiwiSaver, mortgage, car loan, compound interest)
 src/fr.js                     French (Canada) number formats and pay-frequency labels for the Quebec pages
 src/content/quebec.js         Quebec in French under /qc/ (net salary, tax, mortgage, welcome tax, car loan, compound interest, GST/QST, salary pages)
+src/data/norway.js            Norway: tax rates (2026, 2027), G, utlånsforskriften, ferieloven, KPI from SSB  <- update each December
+src/norway.js                 Norwegian tax, holiday pay, loans, effective rate, borrowing capacity, nb-NO formats
+src/content/norway.js         Norway in Norwegian under /no/ (14 calculators)
 src/intl.js                   Canada/Australia/UK tools: GST/HST, GST, VAT, car loans, RRSP, TFSA, super, UK pension, redundancy
 src/content/intl.js           Their pages (/ca/, /au/, /uk/)
 src/oceania.js                Australia + NZ extras: tax return, MLS, sole trader, negative gearing, offset, personal loan, redundancy, rental yield, NZ income/secondary tax, holiday pay, tax refund, PIE tax
