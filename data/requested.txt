@@ -8,3 +8,15 @@
 2026-12-16 /capital-gains-tax-calculator/ohio/
 2026-12-16 /property-tax-calculator/ohio/
 2026-12-16 /capital-gains-tax-calculator/georgia/
+2026-12-18 /capital-gains-tax-calculator/kansas/
+2026-12-18 /capital-gains-tax-calculator/kentucky/
+2026-12-18 /capital-gains-tax-calculator/maine/
+2026-12-18 /capital-gains-tax-calculator/massachusetts/
+2026-12-18 /capital-gains-tax-calculator/minnesota/
+2026-12-18 /capital-gains-tax-calculator/mississippi/
+2026-12-18 /capital-gains-tax-calculator/new-hampshire/
+2026-12-18 /capital-gains-tax-calculator/new-jersey/
+2026-12-18 /capital-gains-tax-calculator/oklahoma/
+2026-12-18 /capital-gains-tax-calculator/south-carolina/
+2026-12-18 /capital-gains-tax-calculator/south-dakota/
+2026-12-18 /capital-gains-tax-calculator/utah/
