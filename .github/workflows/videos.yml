@@ -1,0 +1,35 @@
+name: Vertical videos
+# Records short 1080x1920 videos of real calculators from video/ideas.json.
+# Run it from Actions > Vertical videos > Run workflow; download the zip at the bottom of the run.
+on:
+  workflow_dispatch:
+    inputs:
+      ids:
+        description: 'Idea ids separated by spaces (empty = all)'
+        required: false
+        default: ''
+permissions:
+  contents: read
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+      - run: npm i --no-save playwright && npx playwright install --with-deps chromium
+      - run: npm run build
+      - env:
+          IDS: ${{ inputs.ids }}
+        run: |
+          npx --yes serve -l 5055 dist > /dev/null 2>&1 &
+          npx --yes wait-on -t 60000 http://localhost:5055
+          node video/record.mjs http://localhost:5055 $IDS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: videos
+          path: out/videos/
+          retention-days: 14
