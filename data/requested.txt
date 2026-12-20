@@ -8,3 +8,13 @@
 2026-12-16 /capital-gains-tax-calculator/ohio/
 2026-12-16 /property-tax-calculator/ohio/
 2026-12-16 /capital-gains-tax-calculator/georgia/
+2026-12-20 /etsy-fee-calculator/
+2026-12-20 /freelance-rate-calculator/
+2026-12-20 /how-much-house-can-i-afford/
+2026-12-20 /inflation-calculator/
+2026-12-20 /npv-calculator/
+2026-12-20 /paypal-fee-calculator/
+2026-12-20 /raise-calculator/
+2026-12-20 /retirement-withdrawal-calculator/
+2026-12-20 /rmd-calculator/
+2026-12-20 /roth-ira-calculator/
