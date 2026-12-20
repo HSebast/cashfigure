@@ -89,6 +89,13 @@ async function searchConsole(stats, token) {
   stats.google.topPages = (pages.rows || []).map((r) => ({ page: pathOf(r.keys[0]), ...row(r) }));
   const queries = await query(site, { ...window, dimensions: ['query'], rowLimit: 100 });
   stats.google.topQueries = (queries.rows || []).map((r) => ({ query: r.keys[0], ...row(r) }));
+  // When did Google last read the sitemap, and how many URLs did it see? (read-only, shown on the panel)
+  try {
+    const r = await fetch(`https://searchconsole.googleapis.com/webmasters/v3/sites/${encodeURIComponent(site)}/sitemaps`, { headers: { authorization: `Bearer ${token}` }, signal: AbortSignal.timeout(30000) });
+    const j = await r.json();
+    const sm = (j.sitemap || []).find((x) => x.path.endsWith('/sitemap.xml'));
+    stats.google.sitemap = sm ? { lastDownloaded: (sm.lastDownloaded || '').slice(0, 10) || null, urls: +(sm.contents || []).find((c) => c.type === 'web')?.submitted || 0, errors: +sm.errors || 0 } : null;
+  } catch (e) { console.log(`Search Console sitemaps: ${e.message}`); }
   console.log(`Search Console (${site}): ${Object.keys(stats.google.days).length} days, ${stats.google.topPages.length} pages, ${stats.google.topQueries.length} searches`);
   return site;
 }

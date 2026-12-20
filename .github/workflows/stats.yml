@@ -35,7 +35,7 @@ jobs:
       - run: |
           git config user.name "cashfigure-stats"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/stats.json data/fx.json
+          git add data/stats.json data/fx.json data/sitemap-dates.json
           git diff --cached --quiet && exit 0
           git commit -m "Daily stats $(date -u +%F)"
           git pull --rebase -q && git push

@@ -34,6 +34,15 @@ export function barChart(points, unit) {
 
 const tile = (label, value, sub) => `<div class="ptile"><div class="psmall">${esc(label)}</div><div class="pnum">${value}</div><div class="psmall">${esc(sub)}</div></div>`;
 
+// Warns when Google has not read the latest sitemap (it then does not know the newest pages).
+export function sitemapNote(sm, count, hasGoogle) {
+  if (!hasGoogle || sm === undefined) return '';
+  if (!sm) return '<p class="pwarn"><b>Google no tiene el sitemap.</b> En Search Console abrí «Sitemaps», escribí <code>sitemap.xml</code> y pulsá «Enviar».</p>';
+  const read = sm.lastDownloaded ? ddmm(sm.lastDownloaded) : 'nunca';
+  if (sm.urls < count) return `<p class="pwarn"><b>Google leyó el sitemap el ${read} con ${num(sm.urls)} páginas, y hoy hay ${num(count)}.</b> Las nuevas todavía no las conoce. En Search Console abrí «Sitemaps», escribí <code>sitemap.xml</code> y pulsá «Enviar» otra vez.</p>`;
+  return `<p class="psmall">Sitemap: Google lo leyó el ${read} (${num(sm.urls)} páginas${sm.errors ? `, ${sm.errors} errores` : ''}).</p>`;
+}
+
 export function renderPanel(stats, { calculatorsToday, sitemapPaths, today }) {
   const calc = { ...stats.calculators, [today]: calculatorsToday };
   const g = stats.google || { days: {} };
@@ -78,6 +87,7 @@ export function renderPanel(stats, { calculatorsToday, sitemapPaths, today }) {
   return `<style>
 .ptable{width:100%;border-collapse:collapse;font-size:15px}.ptable th,.ptable td{padding:8px 14px;text-align:left;border-bottom:1px solid var(--line)}.ptable td:not(:first-child),.ptable th:not(:first-child){text-align:right}
 .psmall{font-size:13px;color:var(--muted)}
+.pwarn{background:#fff4d6;border-radius:12px;padding:12px 16px}
 .ptiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:8px 0 8px}
 .ptile{background:var(--card);border-radius:18px;padding:16px 18px;box-shadow:var(--shadow-sm)}
 .pnum{font-size:32px;font-weight:700;letter-spacing:-.02em;line-height:1.2;margin:4px 0}
@@ -94,6 +104,7 @@ export function renderPanel(stats, { calculatorsToday, sitemapPaths, today }) {
 <div class="pcard"><h3>Impresiones: veces que Google te mostró, por día</h3>${barChart(impressions, 'impresiones')}</div>
 ${hasVisits ? `<div class="pcard"><h3>Visitas totales por día</h3>${barChart(visitDays.slice(-30).map((d) => ({ label: ddmm(d), value: stats.visits[d] })), 'visitas')}</div>` : ''}
 </div>
+${sitemapNote(g.sitemap, sitemapPaths.length, hasGoogle)}
 <h2>Pedir indexación hoy${submitDay ? ` (${submitDay})` : ''}</h2>
 <p>Páginas que Google todavía no indexó y que no aparecieron en esta lista en los últimos 14 días. Pegá cada una en la barra de arriba de Search Console y pulsá «Solicitar indexación».</p>
 ${known.length ? (toSubmit.length ? `<ol>${toSubmit.map((p) => `<li><code>https://cashfigure.com${esc(p)}</code> <span class="psmall">${esc(idx[p]?.state || '')}</span></li>`).join('')}</ol>` : indexed.length === sitemapPaths.length ? '<p><b>Todas las páginas están indexadas.</b> Ya no hace falta pedir nada.</p>' : '<p>Nada nuevo para pedir hoy: las páginas que faltan ya las pediste en los últimos 14 días. Google tarda unos días.</p>') : '<p class="psmall">Aparecerá cuando esté conectado Search Console.</p>'}
