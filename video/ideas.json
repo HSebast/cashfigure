@@ -1,0 +1,47 @@
+[
+  {
+    "id": "ca-80k-take-home",
+    "path": "/paycheck-calculator/california/",
+    "hook": "You earn $80,000 in California.",
+    "hook2": "Here's what actually hits your bank account.",
+    "steps": [
+      { "type": "input[name=salary]", "value": "80000" },
+      { "select": "select[name=frequency]", "value": "monthly" }
+    ],
+    "focus": ".results .headline",
+    "reveal": { "label": "Take-home pay per month", "out": "netPer", "sub": "{netAnnual} a year after tax" },
+    "caption": "$80k salary in California: what's left after federal tax, state tax, Social Security and Medicare. Run your own numbers free at cashfigure.com",
+    "tags": "#paycheck #california #salary #personalfinance #money #taxes"
+  },
+  {
+    "id": "cc-5000-min-payment",
+    "path": "/credit-card-payoff-calculator/",
+    "hook": "$5,000 on a credit card.",
+    "hook2": "Paying $120 a month. How long until it's gone?",
+    "steps": [
+      { "type": "input[name=balance]", "value": "5000" },
+      { "type": "input[name=aprPct]", "value": "22" },
+      { "type": "input[name=payment]", "value": "120" }
+    ],
+    "focus": "[data-out=time]",
+    "reveal": { "label": "Time to pay it off", "out": "time", "sub": "{totalInterest} paid in interest" },
+    "caption": "A $5,000 credit card balance at 22% APR, paying $120 a month. The interest is the scary part. Try your own card at cashfigure.com",
+    "tags": "#creditcard #debt #debtfree #personalfinance #money"
+  },
+  {
+    "id": "invest-500-30y",
+    "path": "/compound-interest-calculator/",
+    "hook": "$500 a month for 30 years.",
+    "hook2": "No lottery. Just compound interest at 7%.",
+    "steps": [
+      { "type": "input[name=principal]", "value": "0" },
+      { "type": "input[name=monthly]", "value": "500" },
+      { "type": "input[name=ratePct]", "value": "7" },
+      { "type": "input[name=years]", "value": "30" }
+    ],
+    "focus": "[data-out=balance]",
+    "reveal": { "label": "What you end up with", "out": "balance", "sub": "You only put in {contributed}" },
+    "caption": "Investing $500 a month for 30 years at a 7% average return. Most of the final number is interest, not your money. Try it at cashfigure.com",
+    "tags": "#investing #compoundinterest #personalfinance #money #wealth"
+  }
+]
