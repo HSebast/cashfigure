@@ -215,7 +215,7 @@ export function buildCanadaPages(year) {
   };
   const hourly = {
     path: CA_HOURLY,
-    title: `Hourly Paycheck Calculator Canada ${label} – Take-Home Pay Per Hour`,
+    title: `Hourly Paycheck Calculator Canada ${label} – Free, After Tax`,
     h1: 'Hourly Paycheck Calculator (Canada)',
     description: `Free Canadian hourly pay calculator for ${label}. Enter your hourly wage, hours and overtime to see your weekly take-home pay after tax, CPP and EI in your province.`,
     lead: 'Enter your hourly wage, the hours you work and any overtime to see your take-home pay per paycheque after federal tax, provincial tax, CPP and EI.',

@@ -8,6 +8,7 @@ import { stateHourlyPage, stateOvertimePage, relatedLinks, stateLinkGrid, hasSta
 import { stateBonusPage, stateSelfEmploymentPage } from './state-money.js';
 import { buildMoneyPages } from './money.js';
 import { buildInvestPages } from './invest.js';
+import { fitTitle, fitDesc } from './seo.js';
 
 const usd0 = (n) => '$' + Math.round(n).toLocaleString('en-US');
 const pct1 = (n) => (n * 100).toFixed(1) + '%';
@@ -103,9 +104,9 @@ ${st.localTax ? `<li><b>Local tax.</b> ${esc(st.localTax.help || st.localHelp)}<
 ${relatedLinks(st, 'paycheck')}`;
   return {
     path: `/paycheck-calculator/${st.slug}/`,
-    title: `${st.name} Paycheck Calculator ${YEAR_LABEL} – Take-Home Pay After Taxes`,
+    title: fitTitle(`${st.name} Paycheck Calculator ${year}`, 'Free Take-Home Pay After Taxes', 'Free Take-Home Pay', 'Free'),
     h1: `${st.name} Paycheck Calculator`,
-    description: `Free ${st.name} paycheck calculator for ${YEAR_LABEL}. See your take-home pay after federal${noTax ? '' : `, ${st.name}`} and FICA taxes for salary or hourly jobs. ${noTax ? `${st.name} has no state income tax.` : ''}`.trim(),
+    description: fitDesc(`Free ${st.name} paycheck calculator for ${year}. A $60,000 salary takes home about ${usd0(calculatePaycheck({ year, state: st.slug, status: 'single', frequency: 'biweekly', mode: 'salary', salary: 60000 }).annual.net)} a year after taxes.`, noTax ? `${st.name} has no state income tax.` : 'Try your own salary or hourly pay.'),
     lead,
     calc: paycheckForm({ state: st.slug, mode: 'salary', year }),
     body,
@@ -135,7 +136,7 @@ export function buildPages(year) {
   const pages = [
     {
       path: '/paycheck-calculator/',
-      title: `Paycheck Calculator ${YEAR_LABEL} – Free Take-Home Pay Calculator by State`,
+      title: `Paycheck Calculator ${year} – Free Take-Home Pay by State`,
       h1: 'Paycheck Calculator',
       description: `Free paycheck calculator for ${YEAR_LABEL}. Pick your state and see your take-home pay after federal, state and FICA taxes, for salary or hourly pay.`,
       lead: 'Enter your pay and pick your state to see what lands in your bank account each payday, after federal income tax, Social Security, Medicare and state tax.',
@@ -152,7 +153,7 @@ export function buildPages(year) {
     ...states,
     {
       path: '/hourly-paycheck-calculator/',
-      title: `Hourly Paycheck Calculator ${YEAR_LABEL} – Take-Home Pay Per Hour`,
+      title: `Hourly Paycheck Calculator ${year} – Free Take-Home Pay Per Hour`,
       h1: 'Hourly Paycheck Calculator',
       description: `Free hourly paycheck calculator for ${YEAR_LABEL}. Enter your hourly rate, hours and overtime to see your weekly take-home pay after taxes in your state.`,
       lead: 'Enter your hourly wage, the hours you work and any overtime to see your take-home pay per paycheck after federal, FICA and state taxes.',
@@ -203,7 +204,7 @@ export function buildPages(year) {
     },
     {
       path: '/overtime-calculator/',
-      title: `Overtime Pay Calculator ${YEAR_LABEL} – Time and a Half + No Tax on Overtime`,
+      title: `Overtime Pay Calculator ${year} – Free, With No Tax on Overtime`,
       h1: 'Overtime Pay Calculator',
       description: `Calculate time-and-a-half and double-time pay, and estimate how much the ${YEAR_LABEL} "no tax on overtime" deduction saves you in federal tax.`,
       lead: 'Find out what your overtime hours pay and how much federal income tax the new overtime deduction can save you.',
@@ -237,7 +238,7 @@ export function buildPages(year) {
     },
     {
       path: '/bonus-tax-calculator/',
-      title: `Bonus Tax Calculator ${YEAR_LABEL} – How Much of My Bonus Will I Keep?`,
+      title: `Bonus Tax Calculator ${year} – How Much of My Bonus Do I Keep?`,
       h1: 'Bonus Tax Calculator',
       description: `See how much of your bonus you keep after the 22% federal flat rate, Social Security, Medicare and state withholding (${YEAR_LABEL}).`,
       lead: 'Bonuses are usually withheld at a flat 22% for federal tax, plus FICA and state tax. See what you will actually receive.',
@@ -254,7 +255,7 @@ export function buildPages(year) {
     ...bonusStates,
     {
       path: '/self-employment-tax-calculator/',
-      title: `1099 & Self-Employment Tax Calculator ${YEAR_LABEL} – How Much to Set Aside`,
+      title: `Self-Employment Tax Calculator ${year} – Free 1099 Estimate`,
       h1: '1099 Self-Employment Tax Calculator',
       description: `Free 1099 tax calculator for ${YEAR_LABEL}. Estimate self-employment tax, federal and state income tax, quarterly payments and how much of each payment to set aside.`,
       lead: 'Freelancers, gig workers and contractors pay their own taxes. Enter your net income to see how much to set aside and what to pay each quarter.',

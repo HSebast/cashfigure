@@ -5,6 +5,7 @@ import { CA_LABOR, CA_LABOR_SOURCE, caOvertime } from '../data/canada-labor.js';
 import { calculateCanadaPaycheck } from '../canada.js';
 import { select, num } from '../forms.js';
 import { CA_BASE, CA_HOURLY, canadaPaycheckForm, hourlyExamples, provLinks } from './canada.js';
+import { fitTitle, fitDesc } from './seo.js';
 
 export const CA_OVERTIME = '/ca/overtime-calculator/';
 const cad0 = (n) => '$' + Math.round(n).toLocaleString('en-CA');
@@ -64,9 +65,9 @@ function hourlyPage(p, year) {
   const rMin = calculateCanadaPaycheck({ year, province: p.slug, frequency: 'weekly', mode: 'hourly', rate: l.minWage, hoursPerWeek: 40 });
   return {
     path: `${CA_HOURLY}${p.slug}/`,
-    title: `${p.name} Hourly Paycheck Calculator ${year} – Hourly Wage After Tax`,
+    title: fitTitle(`${p.name} Hourly Paycheck Calculator ${year}`, 'Free, Wage After Tax', 'Free'),
     h1: `${p.name} Hourly Paycheck Calculator`,
-    description: `Free ${p.name} hourly pay calculator for ${year}. See your take-home pay per week after tax, CPP and EI, the ${cad2(l.minWage)} minimum wage and ${p.name} overtime rules.`,
+    description: fitDesc(`Free ${p.name} hourly paycheck calculator for ${year}. At $25 an hour, 40 hours a week, you take home about ${cad0(r25.perCheck.net)} a week after tax, ${p.slug === 'quebec' ? 'QPP' : 'CPP'} and EI.`, `Minimum wage: ${cad2(l.minWage)}.`),
     lead: `Enter your hourly wage and hours to see your take-home pay in ${p.name} after federal tax, provincial tax, CPP and EI. Includes the ${p.name} minimum wage and overtime rules.`,
     calc: canadaPaycheckForm({ province: p.slug, mode: 'hourly', year }),
     body: `${minWageSection(p, year)}

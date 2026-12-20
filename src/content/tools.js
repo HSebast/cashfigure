@@ -9,6 +9,7 @@ import { AU_MORTGAGE } from '../data/australia-housing.js';
 import { UK_MORTGAGE } from '../data/uk.js';
 import { amortization, extraPayment, refinance, affordFor, affordMultiple, dti, cardInterest, inflation, salesTax, cpiYears } from '../tools.js';
 import { amortForm, affordUsForm, affordCaForm, affordAuForm, affordUkForm, salesTaxForm, inflationForm, refinanceForm, extraPaymentForm, dtiForm, cardInterestForm } from '../forms-tools.js';
+import { fitTitle, fitDesc } from './seo.js';
 
 export const P = {
   amort: '/amortization-calculator/',
@@ -228,9 +229,9 @@ function salesStatePage(st, rank) {
     : `The ${st.name} state sales tax rate is <b>${pct(state, 4)}</b>. ${localText}${rankText}`;
   return {
     path: `${P.sales}${st.slug}/`,
-    title: `${st.name} Sales Tax Calculator – ${pct(rate, 3)} Average Rate (2026)`,
+    title: fitTitle(`${st.name} Sales Tax Calculator 2026`, `${pct(rate, 3)} Avg Rate, Free`, `${pct(rate, 3)} Avg Rate`, 'Free'),
     h1: `${st.name} Sales Tax Calculator`,
-    description: none && local <= 0 ? `${st.name} has no sales tax. Use the calculator to add or remove sales tax for any other rate.` : `Calculate ${st.name} sales tax: ${pct(state, 4)} state rate plus local taxes, ${pct(rate, 3)} combined on average. Sales tax on $100 is about ${USD.m2(t100.tax)}.`,
+    description: none && local <= 0 ? `${st.name} has no sales tax. Use the free calculator to add or remove sales tax for any other rate.` : fitDesc(`Free ${st.name} sales tax calculator: ${pct(state, 4)} state rate plus local taxes, ${pct(rate, 3)} combined on average. Tax on $100 is about ${USD.m2(t100.tax)}.`, 'Add or remove tax in one click.'),
     lead: `Add ${st.name} sales tax to a price, or find how much tax is included in a total. The rate is filled in with the state rate plus the average local rate.`,
     calc: salesTaxForm({ state: st.slug }),
     body: `<section><h2>${esc(st.name)} sales tax rate</h2><p>${intro}</p>
@@ -252,9 +253,9 @@ function salesHub(rank) {
   const top = sorted[0];
   return {
     path: P.sales,
-    title: 'Sales Tax Calculator – 2026 Sales Tax Rates by State',
+    title: 'Sales Tax Calculator 2026 – Free, Rates for All 50 States',
     h1: 'Sales Tax Calculator',
-    description: `Add or remove sales tax for any U.S. state. Includes 2026 state and average local rates: from 0% in Delaware, Montana, New Hampshire and Oregon to ${pct(combined(top.slug), 3)} in ${top.name}.`,
+    description: `Free sales tax calculator: add or remove sales tax in one click with 2026 rates for every U.S. state, from 0% in Oregon to ${pct(combined(top.slug), 3)} in ${top.name}.`,
     lead: 'Pick a state to fill in its average combined rate, or type your exact local rate. Works both ways: add tax to a price, or find the tax inside a total.',
     calc: salesTaxForm(),
     body: `<section><h2>Sales tax rates by state (2026)</h2>${table(['State', 'State rate', 'Avg. local rate', 'Combined'], rowsHtml)}

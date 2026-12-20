@@ -6,6 +6,7 @@ import { federalData } from '../engine.js';
 import { US_TAX, usTax, NIIT, HOME_EXCLUSION, LOSS_LIMIT, STATE_GAINS, PROPERTY_FACTS } from '../data/ustax.js';
 import { taxRefund, capitalGains, homePropertyTax, stateGainTax } from '../ustax.js';
 import { refundForm, capGainsForm, propertyTaxForm } from '../forms-ustax.js';
+import { fitTitle, fitDesc } from './seo.js';
 
 export const UT = { refund: '/tax-refund-calculator/', cgt: '/capital-gains-tax-calculator/', prop: '/property-tax-calculator/' };
 export const UT_LINKS = [['Tax refund calculator', UT.refund], ['Capital gains tax calculator', UT.cgt], ['Property tax calculator', UT.prop]];
@@ -99,9 +100,9 @@ function cgtPage(year, YEAR_LABEL) {
   const homeEx = gains({ year, income: 100000, basis: 300000, sale: 700000, homeSale: true });
   return {
     path: UT.cgt, group: 'tools', navLabel: 'Capital gains tax',
-    title: `Capital Gains Tax Calculator ${YEAR_LABEL} – Short & Long Term`,
+    title: `Capital Gains Tax Calculator ${year} – Free, Short & Long Term`,
     h1: 'Capital Gains Tax Calculator',
-    description: `Calculate federal and state capital gains tax on stocks, crypto, real estate and other assets for ${YEAR_LABEL}. Long-term rates are 0%, 15% or 20%; short-term gains are taxed as ordinary income. Includes the 3.8% NIIT and all 50 states.`,
+    description: `Free capital gains tax calculator for ${year}: federal and state tax on stocks, crypto and real estate. Long-term rates are 0%, 15% or 20%. Includes all 50 states.`,
     lead: 'Enter what you paid and what you sold for to see your federal capital gains tax, the 3.8% net investment income tax and your state tax.',
     calc: capGainsForm({ year }),
     body: `<section><h2>Example</h2>
@@ -159,9 +160,9 @@ function stateCgtPage(st, year, YEAR_LABEL) {
   ];
   return {
     path: `${UT.cgt}${st.slug}/`, group: 'state-cgt', navLabel: `${st.name} capital gains tax`,
-    title: `${st.name} Capital Gains Tax Calculator ${YEAR_LABEL} – State + Federal`,
+    title: fitTitle(`${st.name} Capital Gains Tax Calculator ${year}`, 'Free, State + Federal', 'Free'),
     h1: `${st.name} Capital Gains Tax Calculator`,
-    description: `Calculate federal and ${st.name} capital gains tax for ${YEAR_LABEL}. ${noTax ? `${st.name} has no state tax on gains.` : `On a $50,000 long-term gain, state tax is about ${usd0(ex.state)}.`}`,
+    description: `Free ${st.name} capital gains tax calculator for ${year}: federal and state tax. ${noTax ? `${st.name} has no state tax on gains.` : `On a $50,000 long-term gain, state tax is about ${usd0(ex.state)}.`}`,
     lead: `See how much capital gains tax you owe in ${st.name}: federal long-term or short-term tax, the 3.8% net investment income tax and ${st.name} state tax.`,
     calc: capGainsForm({ year, state: st.slug }),
     body: `<section><h2>How ${esc(st.name)} taxes capital gains</h2><p>${esc(how)}</p>
@@ -188,9 +189,9 @@ function propPage() {
   const ex = homePropertyTax({ value: 400000, ratePct: US_PROPERTY_TAX * 100 });
   return {
     path: UT.prop, group: 'money', navLabel: 'Property tax',
-    title: 'Property Tax Calculator – Estimate Property Tax by State',
+    title: 'Property Tax Calculator – Free Estimate for Every State',
     h1: 'Property Tax Calculator',
-    description: `Estimate your yearly and monthly property tax with each state's average rate. A $400,000 home costs about ${usd0(ex.year)} a year at the U.S. average of ${pct2(US_PROPERTY_TAX)}, from ${pct2(PROPERTY_TAX[lo.slug][0])} in ${lo.name} to ${pct2(PROPERTY_TAX[hi.slug][0])} in ${hi.name}.`,
+    description: `Free property tax calculator with each state's average rate. A $400,000 home pays about ${usd0(ex.year)} a year at the U.S. average of ${pct2(US_PROPERTY_TAX)}, from ${pct2(PROPERTY_TAX[lo.slug][0])} in ${lo.name} to ${pct2(PROPERTY_TAX[hi.slug][0])} in ${hi.name}.`.replace(/ with each state's average rate/, ''),
     lead: 'Enter your home value and pick your state to see your estimated property tax per year and per month. Add your own rate or a homestead exemption for a closer number.',
     calc: propertyTaxForm(),
     body: `<section><h2>Property tax by state</h2>
@@ -228,9 +229,9 @@ function statePropPage(st) {
   const fact = PROPERTY_FACTS[st.slug];
   return {
     path: `${UT.prop}${st.slug}/`, group: 'state-property', navLabel: `${st.name} property tax`,
-    title: `${st.name} Property Tax Calculator – ${pct2(rate)} Average Rate`,
+    title: fitTitle(`${st.name} Property Tax Calculator`, `${pct2(rate)} Avg Rate, Free`, `${pct2(rate)} Avg Rate`, 'Free'),
     h1: `${st.name} Property Tax Calculator`,
-    description: `Estimate your ${st.name} property tax. The average effective rate is ${pct2(rate)}, so a $400,000 home pays about ${usd0(ex.year)} a year (${usd0(ex.month)} a month).`,
+    description: fitDesc(`Free ${st.name} property tax calculator. At the ${pct2(rate)} average rate, a $400,000 home pays about ${usd0(ex.year)} a year (${usd0(ex.month)} a month).`, 'Enter your home value.'),
     lead: `Enter your home value to see your estimated ${st.name} property tax per year and per month, using the state's ${pct2(rate)} average rate. Change the rate to match your county.`,
     calc: propertyTaxForm({ state: st.slug }),
     body: `<section><h2>Property taxes in ${esc(st.name)}</h2>
