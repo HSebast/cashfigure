@@ -31,6 +31,7 @@ const OVERLAY_CSS = `
   #cfv-bar .h2{font-size:20px;font-weight:600;line-height:1.25;margin-top:8px;color:#E7EFD9;opacity:0;transform:translateY(6px);transition:all .45s}
   #cfv-bar.two .h2{opacity:1;transform:none}
   #cfv-bar .site{position:absolute;right:16px;bottom:10px;font-size:13px;font-weight:700;opacity:.75}
+  html,body{overflow-x:clip!important}
   html{scroll-padding-top:${BAR + 12}px}
   body{padding-top:${BAR}px!important}
   header,.site-header,.nx,.crumbs,nav[aria-label=Breadcrumb]{visibility:hidden}
@@ -67,6 +68,11 @@ async function record(browser, idea) {
     bar.querySelector('.h1').textContent = hook;
     bar.querySelector('.h2').textContent = hook2 || '';
     document.body.append(bar);
+    // Long hooks: shrink the text until both lines fit in the banner.
+    bar.classList.add('two');
+    const h1 = bar.querySelector('.h1'), h2 = bar.querySelector('.h2');
+    for (let px = 33; px > 22 && h1.offsetHeight + h2.offsetHeight + 8 > 150; px -= 1) h1.style.fontSize = px + 'px';
+    bar.classList.remove('two');
     document.querySelector('.calc-card, form.calc')?.scrollIntoView({ block: 'start' });
   }, idea);
   await sleep(400);

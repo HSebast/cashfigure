@@ -5,11 +5,21 @@
     "hook": "You earn $80,000 in California.",
     "hook2": "Here's what actually hits your bank account.",
     "steps": [
-      { "type": "input[name=salary]", "value": "80000" },
-      { "select": "select[name=frequency]", "value": "monthly" }
+      {
+        "type": "input[name=salary]",
+        "value": "80000"
+      },
+      {
+        "select": "select[name=frequency]",
+        "value": "monthly"
+      }
     ],
     "focus": ".results .headline",
-    "reveal": { "label": "Take-home pay per month", "out": "netPer", "sub": "{netAnnual} a year after tax" },
+    "reveal": {
+      "label": "Take-home pay per month",
+      "out": "netPer",
+      "sub": "{netAnnual} a year after tax"
+    },
     "caption": "$80k salary in California: what's left after federal tax, state tax, Social Security and Medicare. Run your own numbers free at cashfigure.com",
     "tags": "#paycheck #california #salary #personalfinance #money #taxes"
   },
@@ -19,12 +29,25 @@
     "hook": "$5,000 on a credit card.",
     "hook2": "Paying $120 a month. How long until it's gone?",
     "steps": [
-      { "type": "input[name=balance]", "value": "5000" },
-      { "type": "input[name=aprPct]", "value": "22" },
-      { "type": "input[name=payment]", "value": "120" }
+      {
+        "type": "input[name=balance]",
+        "value": "5000"
+      },
+      {
+        "type": "input[name=aprPct]",
+        "value": "22"
+      },
+      {
+        "type": "input[name=payment]",
+        "value": "120"
+      }
     ],
     "focus": "[data-out=time]",
-    "reveal": { "label": "Time to pay it off", "out": "time", "sub": "{totalInterest} paid in interest" },
+    "reveal": {
+      "label": "Time to pay it off",
+      "out": "time",
+      "sub": "{totalInterest} paid in interest"
+    },
     "caption": "A $5,000 credit card balance at 22% APR, paying $120 a month. The interest is the scary part. Try your own card at cashfigure.com",
     "tags": "#creditcard #debt #debtfree #personalfinance #money"
   },
@@ -34,14 +57,218 @@
     "hook": "$500 a month for 30 years.",
     "hook2": "No lottery. Just compound interest at 7%.",
     "steps": [
-      { "type": "input[name=principal]", "value": "0" },
-      { "type": "input[name=monthly]", "value": "500" },
-      { "type": "input[name=ratePct]", "value": "7" },
-      { "type": "input[name=years]", "value": "30" }
+      {
+        "type": "input[name=principal]",
+        "value": "0"
+      },
+      {
+        "type": "input[name=monthly]",
+        "value": "500"
+      },
+      {
+        "type": "input[name=ratePct]",
+        "value": "7"
+      },
+      {
+        "type": "input[name=years]",
+        "value": "30"
+      }
     ],
     "focus": "[data-out=balance]",
-    "reveal": { "label": "What you end up with", "out": "balance", "sub": "You only put in {contributed}" },
+    "reveal": {
+      "label": "What you end up with",
+      "out": "balance",
+      "sub": "You only put in {contributed}"
+    },
     "caption": "Investing $500 a month for 30 years at a 7% average return. Most of the final number is interest, not your money. Try it at cashfigure.com",
     "tags": "#investing #compoundinterest #personalfinance #money #wealth"
+  },
+  {
+    "id": "mortgage-400k-interest",
+    "path": "/mortgage-calculator/",
+    "hook": "A $400,000 home on a 30-year mortgage.",
+    "hook2": "How much goes to the bank in interest?",
+    "steps": [
+      {
+        "type": "input[name=price]",
+        "value": "400000"
+      },
+      {
+        "type": "input[name=downPct]",
+        "value": "20"
+      },
+      {
+        "type": "input[name=ratePct]",
+        "value": "6.5"
+      }
+    ],
+    "focus": "[data-out=totalInterest]",
+    "reveal": {
+      "label": "Total interest over 30 years",
+      "out": "totalInterest",
+      "sub": "Monthly payment: {total}"
+    },
+    "caption": "A $400k house with 20% down at 6.5% over 30 years. The interest alone is a second house. Run your own mortgage at cashfigure.com",
+    "tags": "#mortgage #realestate #homebuying #personalfinance #money"
+  },
+  {
+    "id": "uk-30k-take-home",
+    "path": "/uk/salary-after-tax/",
+    "hook": "£30,000 salary in the UK.",
+    "hook2": "What lands in your account each month?",
+    "steps": [
+      {
+        "type": "input[name=salary]",
+        "value": "30000"
+      },
+      {
+        "select": "select[name=frequency]",
+        "value": "monthly"
+      }
+    ],
+    "focus": ".results .headline",
+    "reveal": {
+      "label": "Take-home pay per month",
+      "out": "netPer",
+      "sub": "{netAnnual} a year after tax and NI"
+    },
+    "caption": "£30k a year after income tax and National Insurance. Check your own salary at cashfigure.com",
+    "tags": "#uk #salary #takehomepay #ukfinance #money"
+  },
+  {
+    "id": "ontario-70k-take-home",
+    "path": "/ca/paycheck-calculator/ontario/",
+    "hook": "$70,000 a year in Ontario.",
+    "hook2": "Here's what you actually take home every month.",
+    "steps": [
+      {
+        "type": "input[name=salary]",
+        "value": "70000"
+      },
+      {
+        "select": "select[name=frequency]",
+        "value": "monthly"
+      }
+    ],
+    "focus": ".results .headline",
+    "reveal": {
+      "label": "Take-home pay per month",
+      "out": "netPer",
+      "sub": "{netAnnual} a year after tax, CPP and EI"
+    },
+    "caption": "$70k in Ontario after federal tax, provincial tax, CPP and EI. Try your province at cashfigure.com",
+    "tags": "#canada #ontario #salary #personalfinancecanada #money"
+  },
+  {
+    "id": "au-super-at-67",
+    "path": "/au/super-calculator/",
+    "hook": "Age 30, $90k salary, $50k in super.",
+    "hook2": "What will you have at 67?",
+    "steps": [
+      {
+        "type": "input[name=age]",
+        "value": "30"
+      },
+      {
+        "type": "input[name=salary]",
+        "value": "90000"
+      },
+      {
+        "type": "input[name=balance]",
+        "value": "50000"
+      }
+    ],
+    "focus": "[data-out=balance]",
+    "reveal": {
+      "label": "Super balance at 67",
+      "out": "balance",
+      "sub": "About {today} in today's dollars"
+    },
+    "caption": "Projected super at 67 for a 30-year-old on $90k with $50k already saved. Check yours at cashfigure.com",
+    "tags": "#superannuation #australia #retirement #ausfinance #money"
+  },
+  {
+    "id": "hourly-25-to-yearly",
+    "path": "/hourly-to-salary-calculator/",
+    "hook": "$25 an hour.",
+    "hook2": "How much is that in a year?",
+    "steps": [
+      {
+        "type": "input[name=rate]",
+        "value": "25"
+      },
+      {
+        "type": "input[name=hoursPerWeek]",
+        "value": "40"
+      },
+      {
+        "type": "input[name=weeksPerYear]",
+        "value": "52"
+      }
+    ],
+    "focus": "[data-out=main]",
+    "reveal": {
+      "label": "$25/hour full time is",
+      "out": "yearly",
+      "sub": "{monthly} a month before tax"
+    },
+    "caption": "$25 an hour, 40 hours a week, 52 weeks. Convert your own rate at cashfigure.com",
+    "tags": "#salary #hourlywage #jobs #personalfinance #money"
+  },
+  {
+    "id": "car-loan-35k",
+    "path": "/auto-loan-calculator/",
+    "hook": "A $35,000 car, 72-month loan at 9%.",
+    "hook2": "What does it really cost?",
+    "steps": [
+      {
+        "type": "input[name=price]",
+        "value": "35000"
+      },
+      {
+        "type": "input[name=downPayment]",
+        "value": "3000"
+      },
+      {
+        "type": "input[name=ratePct]",
+        "value": "9"
+      },
+      {
+        "select": "select[name=months]",
+        "value": "72"
+      }
+    ],
+    "focus": "[data-out=totalCost]",
+    "reveal": {
+      "label": "Total cost of the car",
+      "out": "totalCost",
+      "sub": "{totalInterest} of that is interest"
+    },
+    "caption": "A $35k car with $3k down, 9% APR over 6 years. Check any car loan at cashfigure.com",
+    "tags": "#carloan #cars #carbuying #personalfinance #money"
+  },
+  {
+    "id": "ny-100k-take-home",
+    "path": "/paycheck-calculator/new-york/",
+    "hook": "$100,000 a year in New York.",
+    "hook2": "Where does it all go?",
+    "steps": [
+      {
+        "type": "input[name=salary]",
+        "value": "100000"
+      },
+      {
+        "select": "select[name=frequency]",
+        "value": "monthly"
+      }
+    ],
+    "focus": ".results .headline",
+    "reveal": {
+      "label": "Take-home pay per month",
+      "out": "netPer",
+      "sub": "{netAnnual} a year after tax"
+    },
+    "caption": "$100k in New York State after federal, state, Social Security and Medicare. Try your state at cashfigure.com",
+    "tags": "#newyork #salary #paycheck #personalfinance #money"
   }
 ]
