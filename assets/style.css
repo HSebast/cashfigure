@@ -25,8 +25,9 @@ main{padding-bottom:56px}
 h1{font-size:clamp(32px,5.5vw,52px);line-height:1.08;letter-spacing:-.03em;font-weight:700;margin:14px 0 12px;color:var(--ink)}
 h2{font-size:clamp(22px,3vw,28px);letter-spacing:-.02em;font-weight:650;margin:48px 0 16px;line-height:1.25}
 .lead{font-size:20px;line-height:1.5;color:var(--muted);margin:0 0 32px;max-width:640px}
-.calc-card{background:var(--card);border-radius:28px;padding:28px;box-shadow:var(--shadow);display:grid;gap:28px}
-@media(min-width:860px){.calc-card{grid-template-columns:1fr 1fr;align-items:start;padding:36px}}
+.calc-card{background:var(--card);border-radius:28px;padding:28px;box-shadow:var(--shadow);display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
+.calc-card>*{min-width:0}
+@media(min-width:860px){.calc-card{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;padding:36px}}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 @media(max-width:420px){.grid{grid-template-columns:1fr}}
 .grid>div[hidden]{display:none}
