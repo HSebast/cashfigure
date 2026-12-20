@@ -75,6 +75,8 @@ src/data/cpi.js               CPI by year for the inflation calculators (BLS; Wo
 src/gaps.js                   Income tax (CA/UK/AU), FHSA, RESP, EI, UK inheritance tax, holiday/pro rata/maternity pay, AU salary sacrifice and novated lease, US estate tax
 src/content/gaps.js           Their pages (figures: CRA, Service Canada, HMRC, GOV.UK, ATO, IRS)  <- update each tax year
 src/content/invest.js         Their pages (one per "X calculator" search), plus the shared investing links
+src/ph-ae.js                  Philippines + UAE: BIR/SSS/PhilHealth/Pag-IBIG, 13th month, overtime, separation, retirement; UAE gratuity, mortgage + DLD fees, flat-rate loans, corporate tax, leave, zakat  <- update each January
+src/content/ph-ae.js          Their pages (/ph/, /ae/)
 test/                 node:test checks
 ```
 
