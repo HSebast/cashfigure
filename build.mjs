@@ -425,7 +425,7 @@ const popular = popularPages(loadStats(), byPath);
 write('/', layout({
   path: '/',
   title: `Free Paycheck, Tax & Financial Calculators ${YEAR_LABEL} | CashFigure`,
-  description: `Free online calculators for ${YEAR_LABEL}: paycheck and take-home pay by state, income tax, mortgage, compound interest, investment, retirement and savings. Updated with official IRS figures.`,
+  description: `Free online calculators for ${YEAR_LABEL}: take-home pay, income tax, mortgage, loans, investing and savings for the US, Canada, the UK, Australia and more. Updated with official tax figures.`,
   h1: 'Free paycheck, tax and financial calculators',
   lead: 'Take-home pay, mortgages, loans and savings. Simple, fast calculators updated with the latest official tax figures.',
   schemaType: 'none',
