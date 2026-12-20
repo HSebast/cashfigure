@@ -11,6 +11,7 @@ import { UT } from './ustax.js';
 import { GP } from './gaps.js';
 import { OP } from './oceania.js';
 import { AP } from './asia.js';
+import { XP } from './ph-ae.js';
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -78,9 +79,17 @@ const EM_EXTRA = {
   'investing-and-savings': [EP.inCompound, EP.zaCompound, EP.sgCompound, EP.nlCompound],
 };
 for (const c of CATEGORIES) if (EM_EXTRA[c.slug]) c.intl = [...(c.intl || []), ...EM_EXTRA[c.slug]];
+const PA = (k) => XP[k];
+const PHAE_EXTRA = {
+  'paycheck-and-tax': ['phPay', 'phSalary', 'phTax', 'phEight', 'ph13', 'phSss', 'phHealth', 'phPagibig', 'phOvertime', 'phSeparation', 'phRetirement', 'phVat', 'aeGratuity', 'aeSalary', 'aeVat', 'aeCt', 'aeOvertime', 'aeLeave'].map(PA),
+  'mortgage-and-home': ['phHome', 'phPagibigLoan', 'aeMortgage', 'aeDld'].map(PA),
+  'loans-and-debt': ['phCar', 'aeCar', 'aePersonal'].map(PA),
+  'investing-and-savings': ['phCompound', 'aeCompound', 'aeZakat'].map(PA),
+};
+for (const c of CATEGORIES) if (PHAE_EXTRA[c.slug]) c.intl = [...(c.intl || []), ...PHAE_EXTRA[c.slug]];
 export const catPath = (c) => `/calculators/${c.slug}/`;
 
-const COUNTRY = [['/ca/', 'Canada'], ['/au/', 'Australia'], ['/uk/', 'United Kingdom'], ['/ie/', 'Ireland'], ['/nz/', 'New Zealand'], ['/in/', 'India'], ['/za/', 'South Africa'], ['/sg/', 'Singapore'], ['/nl/', 'Netherlands']];
+const COUNTRY = [['/ca/', 'Canada'], ['/au/', 'Australia'], ['/uk/', 'United Kingdom'], ['/ie/', 'Ireland'], ['/nz/', 'New Zealand'], ['/in/', 'India'], ['/za/', 'South Africa'], ['/sg/', 'Singapore'], ['/nl/', 'Netherlands'], ['/ph/', 'Philippines'], ['/ae/', 'United Arab Emirates']];
 
 export function buildCategoryPages(byPath, card) {
   return CATEGORIES.map((c) => {

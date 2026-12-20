@@ -208,11 +208,11 @@ ${linkSection('More India calculators', IN_LINKS, EP.inTax)}`,
   };
 }
 
-function emiTable(fmt, amounts, rates, years) {
+export function emiTable(fmt, amounts, rates, years) {
   return table(['Loan amount', ...rates.map((r) => `${r}%`)], amounts.map((a) => tr([fmt(a), ...rates.map((r) => fmt(amortization({ principal: a, ratePct: r, years }).payment))])).join(''));
 }
 
-function loanPage({ path, cur, fmt, principal, rate, years, title, h1, description, lead, body, faq, crumbs }) {
+export function loanPage({ path, cur, fmt, principal, rate, years, title, h1, description, lead, body, faq, crumbs }) {
   const a = amortization({ principal, ratePct: rate, years });
   return {
     path, title, h1, lead,
@@ -937,7 +937,7 @@ ${linkSection('More Netherlands calculators', NL_LINKS, EP.nlCar)}`,
 
 // ======================= compound interest (all three) =======================
 
-function compoundLocal({ path, fmt, sym, calc, principal, monthly, rate, country, crumbs, links, extra, faq = [] }) {
+export function compoundLocal({ path, fmt, sym, calc, principal, monthly, rate, country, crumbs, links, extra, faq = [] }) {
   const ex = compound({ principal, monthly, ratePct: rate, years: 20 });
   const lump = [principal, principal * 5, principal * 10];
   const rowsHtml = [rate - 2, rate, rate + 2, rate + 4].map((r) => tr([`${r}%`, ...[5, 10, 20, 30].map((y) => fmt(compound({ principal: lump[0], ratePct: r, years: y }).balance))])).join('');
