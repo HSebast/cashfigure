@@ -4,6 +4,7 @@ import { BONUS_RULES, ESTIMATED_DATES } from '../data/bonus-rules.js';
 import { calculateBonus, calculateSelfEmployment, calculatePaycheck, stateIncomeTax, stateBonusTax } from '../engine.js';
 import { bonusForm, selfEmploymentForm } from '../forms.js';
 import { relatedLinks } from './state-tools.js';
+import { fitTitle, fitDesc } from './seo.js';
 
 const usd0 = (n) => '$' + Math.round(n).toLocaleString('en-US');
 const pct1 = (n) => (n * 100).toFixed(1) + '%';
@@ -73,9 +74,9 @@ ${relatedLinks(st, 'bonus')}`;
 
   return {
     path: `/bonus-tax-calculator/${st.slug}/`,
-    title: `${st.name} Bonus Tax Calculator ${YEAR_LABEL} – Bonus After Taxes`,
+    title: fitTitle(`${st.name} Bonus Tax Calculator ${year}`, `Keep ${usd0(ex.net)} of $5,000`, `Keep ${usd0(ex.net)} of $5k`, 'Free'),
     h1: `${st.name} Bonus Tax Calculator`,
-    description: `See how much of your bonus you keep in ${st.name} after the 22% federal rate, FICA and ${st.name} tax. A $5,000 bonus leaves about ${usd0(ex.net)}.`,
+    description: fitDesc(`Free ${st.name} bonus tax calculator. A $5,000 bonus leaves about ${usd0(ex.net)} after the 22% federal rate, FICA and ${st.name} tax.`, 'Enter yours to see exactly what you keep.'),
     lead: `Find out what your bonus is worth after federal, ${st.name} and FICA taxes. ${rule ? rule.how : bonusMethodText(st, year).split('. ')[0] + '.'}`,
     calc: bonusForm({ year, state: st.slug }),
     body,
@@ -124,9 +125,9 @@ ${relatedLinks(st, '1099')}`;
 
   return {
     path: `/self-employment-tax-calculator/${st.slug}/`,
-    title: `${st.name} 1099 Tax Calculator ${YEAR_LABEL} – Self-Employment Tax`,
+    title: fitTitle(`${st.name} Self-Employment Tax Calculator ${year}`, `Free 1099 Tool`, '1099', 'Free'),
     h1: `${st.name} 1099 Self-Employment Tax Calculator`,
-    description: `Estimate self-employment, federal and ${st.name} income tax on 1099 income for ${YEAR_LABEL}. On $60,000 net, set aside about ${pct0(se60.setAsidePct)}.`,
+    description: fitDesc(`Free ${st.name} 1099 tax calculator for ${year}. On $60,000 net, set aside about ${pct0(se60.setAsidePct)} for self-employment, federal and state tax.`, 'See your quarterly payments.'),
     lead: `Freelancers, contractors and gig workers in ${st.name} pay self-employment tax plus federal and ${st.name} income tax. Enter your net income to see how much to set aside and pay each quarter.`,
     calc: selfEmploymentForm({ year, state: st.slug }),
     body,

@@ -4,6 +4,7 @@ import { STATES } from '../data/states.js';
 import { LABOR, minimumWage, FEDERAL_MIN_WAGE } from '../data/labor.js';
 import { calculatePaycheck } from '../engine.js';
 import { paycheckForm, overtimeForm } from '../forms.js';
+import { fitTitle, fitDesc } from './seo.js';
 
 const usd0 = (n) => '$' + Math.round(n).toLocaleString('en-US');
 const usd2 = (n) => '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -103,9 +104,9 @@ ${relatedLinks(st, 'hourly')}`;
 
   return {
     path: `/hourly-paycheck-calculator/${st.slug}/`,
-    title: `${st.name} Hourly Paycheck Calculator ${YEAR_LABEL} – Hourly Pay After Taxes`,
+    title: fitTitle(`${st.name} Hourly Paycheck Calculator ${year}`, 'Free, After Taxes', 'Free'),
     h1: `${st.name} Hourly Paycheck Calculator`,
-    description: `Turn your hourly wage into take-home pay in ${st.name}. ${mwText} See weekly and yearly pay after taxes for any rate and hours.`,
+    description: fitDesc(`Free ${st.name} hourly paycheck calculator. At $20 an hour, 40 hours a week, you take home about ${usd0(r20.perCheck.net)} a week after taxes.`, 'Try your own rate and hours.', mwText),
     lead: `Enter your hourly rate and hours to see your take-home pay in ${st.name} after federal${noTax ? '' : ', state'} and FICA taxes. ${mwText}`,
     calc: paycheckForm({ state: st.slug, mode: 'hourly', year }),
     body,
@@ -185,9 +186,9 @@ ${relatedLinks(st, 'overtime')}`;
 
   return {
     path: `/overtime-calculator/${st.slug}/`,
-    title: `${st.name} Overtime Calculator ${YEAR_LABEL} – Overtime Pay After Taxes`,
+    title: fitTitle(`${st.name} Overtime Calculator ${year}`, 'Free, Overtime Pay After Taxes', 'Free, Pay After Taxes', 'Free'),
     h1: `${st.name} Overtime Calculator`,
-    description: `Calculate overtime pay in ${st.name} and how much you keep after taxes. ${ruleShort}`,
+    description: fitDesc(`Free ${st.name} overtime calculator. 10 overtime hours at $25 an hour pay ${usd0(k25.otGross)}; you keep about ${usd0(k25.kept)} after taxes.`, ruleShort),
     lead: `${ruleShort} Enter your rate and overtime hours to see your overtime pay and what you keep after federal${noTax ? '' : `, ${st.name}`} and FICA taxes.`,
     calc: overtimeForm({ year, state: st.slug }),
     body,

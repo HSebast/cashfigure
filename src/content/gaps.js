@@ -161,8 +161,8 @@ function caEiPage() {
   const ex = eiBenefit({ weeklyEarnings: 1200, hours: 1820, ratePct: 7 });
   const rows = [6, 8, 10, 12, 14, 16].map((rate) => tr([`${rate}%`, ...[700, 1100, 1500, 1820].map((h) => { const w = eiWeeks(h, rate); return w ? `${w} weeks` : 'Not eligible'; })])).join('');
   return {
-    path: GP.caEi, title: 'EI Calculator Canada 2027 – Employment Insurance Benefits', h1: 'EI calculator',
-    description: `Free EI calculator for Canada. Estimate your Employment Insurance regular benefit: 55% of your earnings up to ${CAD.m2(EI.maxWeekly)} a week, for 14 to 45 weeks. Earning $1,200 a week gives about ${CAD.m0(ex.weekly)} a week.`,
+    path: GP.caEi, title: 'EI Calculator Canada 2027 – Free Weekly Benefit Estimate', h1: 'EI calculator',
+    description: `Free EI calculator for Canada: 55% of your earnings, up to ${CAD.m2(EI.maxWeekly)} a week for 14 to 45 weeks. Earning $1,200 a week gives about ${CAD.m0(ex.weekly)} a week.`,
     lead: 'Estimate your weekly Employment Insurance benefit and how many weeks you can collect, based on your earnings, insured hours and regional unemployment rate.',
     calc: caEiForm(),
     body: `<section><h2>How EI regular benefits are worked out</h2><ol class="steps"><li>The benefit is <b>${EI.rate * 100}%</b> of your average insurable weekly earnings, taken from your best 14 to 22 weeks depending on your region.</li><li>Insurable earnings are capped at <b>${CAD.m0(EI.maxInsurable)}</b> a year in 2027, so the maximum benefit is <b>${CAD.m2(EI.maxWeekly)}</b> a week.</li><li>The number of weeks (14 to 45) depends on your insured hours and the unemployment rate in your region.</li><li>EI benefits are taxable income, and tax is withheld at source.</li></ol></section>
