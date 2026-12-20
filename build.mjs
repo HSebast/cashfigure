@@ -674,9 +674,20 @@ write('/search-index.json', JSON.stringify(searchIndex));
 
 // SEO files
 const urls = ['/', ...pages.map((p) => p.path), ...caPages.map((p) => p.path), ...auPages.map((p) => p.path), ...ukPages.map((p) => p.path), ...iePages.map((p) => p.path), ...nzPages.map((p) => p.path), ...emPages.map((p) => p.path), ...qcPages.map((p) => p.path), ...noPages.map((p) => p.path), ...catPages.map((p) => p.path), ...info.map((p) => p.path)];
+// <lastmod> = the day each page first appeared, kept in data/sitemap-dates.json (the daily stats run commits it).
+// A stable date per page tells Google which URLs are new, so it re-reads the sitemap and finds them sooner.
+const DATES_FILE = join(ROOT, 'data/sitemap-dates.json');
+let sitemapDates = {};
+try { sitemapDates = JSON.parse(readFileSync(DATES_FILE, 'utf8')); } catch {}
+const buildDay = BUILD_DATE.toISOString().slice(0, 10);
+const newPaths = urls.filter((u) => !sitemapDates[u]);
+if (newPaths.length) {
+  for (const u of newPaths) sitemapDates[u] = buildDay;
+  writeFileSync(DATES_FILE, JSON.stringify(Object.fromEntries(Object.entries(sitemapDates).sort()), null, 1) + '\n');
+}
 write('/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.map((u) => `  <url><loc>${SITE.url}${u}</loc></url>`).join('\n')}
+${urls.map((u) => `  <url><loc>${SITE.url}${u}</loc><lastmod>${sitemapDates[u]}</lastmod></url>`).join('\n')}
 </urlset>
 `);
 write('/robots.txt', `User-agent: *\nAllow: /\nDisallow: /panel/\n\nSitemap: ${SITE.url}/sitemap.xml\n`);
