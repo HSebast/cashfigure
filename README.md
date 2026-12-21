@@ -80,6 +80,9 @@ src/content/ph-ae.js          Their pages (/ph/, /ae/)
 src/hk-dk.js                  Hong Kong + Denmark: salaries tax, MPF, stamp duty (Scale 2), severance/LSP, profits and property tax; Danish skat (AM-bidrag, mellemskat, topskat), feriepenge, realkredit, ÅOP  <- update each April (HK) and January (DK)
 src/content/hk.js             Hong Kong pages (/hk/, English)
 src/content/denmark.js        Denmark pages (/dk/, Danish draft: needs a native reviewer before promoting)
+src/es-mx.js                  Spain + Mexico: IRPF, Seguridad Social, RETA tramos, ITP, despido, paro; ISR (Anexo 8), subsidio, IMSS, aguinaldo, vacaciones, finiquito/liquidación, PTU  <- update each January (ES: Orden de cotización; MX: Anexo 8, UMA, salario mínimo)
+src/content/spain.js          Spain pages (/es/, Spanish from Spain, euros)
+src/content/mexico.js         Mexico pages (/mx/, Mexican Spanish, pesos)
 test/                 node:test checks
 ```
 
