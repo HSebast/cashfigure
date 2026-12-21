@@ -12,6 +12,7 @@ import { GP } from './gaps.js';
 import { OP } from './oceania.js';
 import { AP } from './asia.js';
 import { XP } from './ph-ae.js';
+import { HP } from './hk.js';
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -87,9 +88,16 @@ const PHAE_EXTRA = {
   'investing-and-savings': ['phCompound', 'aeCompound', 'aeZakat'].map(PA),
 };
 for (const c of CATEGORIES) if (PHAE_EXTRA[c.slug]) c.intl = [...(c.intl || []), ...PHAE_EXTRA[c.slug]];
+const HK_EXTRA = {
+  'paycheck-and-tax': [HP.hkTax, HP.hkPay, HP.hkMpf, HP.hkSeverance, HP.hkLsp, HP.hkProfits, HP.hkProperty],
+  'mortgage-and-home': [HP.hkMortgage, HP.hkStamp],
+  'loans-and-debt': [HP.hkLoan],
+  'investing-and-savings': [HP.hkCompound],
+};
+for (const c of CATEGORIES) if (HK_EXTRA[c.slug]) c.intl = [...(c.intl || []), ...HK_EXTRA[c.slug]];
 export const catPath = (c) => `/calculators/${c.slug}/`;
 
-const COUNTRY = [['/ca/', 'Canada'], ['/au/', 'Australia'], ['/uk/', 'United Kingdom'], ['/ie/', 'Ireland'], ['/nz/', 'New Zealand'], ['/in/', 'India'], ['/za/', 'South Africa'], ['/sg/', 'Singapore'], ['/nl/', 'Netherlands'], ['/ph/', 'Philippines'], ['/ae/', 'United Arab Emirates']];
+const COUNTRY = [['/ca/', 'Canada'], ['/au/', 'Australia'], ['/uk/', 'United Kingdom'], ['/ie/', 'Ireland'], ['/nz/', 'New Zealand'], ['/in/', 'India'], ['/za/', 'South Africa'], ['/sg/', 'Singapore'], ['/nl/', 'Netherlands'], ['/ph/', 'Philippines'], ['/ae/', 'United Arab Emirates'], ['/hk/', 'Hong Kong']];
 
 export function buildCategoryPages(byPath, card) {
   return CATEGORIES.map((c) => {
