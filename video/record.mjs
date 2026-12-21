@@ -8,6 +8,7 @@ import { execFileSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { makeTrack, pickMood } from './music.mjs';
 
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
@@ -18,35 +19,50 @@ const [base = 'http://localhost:5055', ...only] = process.argv.slice(2);
 const ideas = JSON.parse(readFileSync(join(ROOT, 'ideas.json'), 'utf8'))
   .filter((i) => !only.length || only.includes(i.id));
 
-// 415x738 CSS px at 2.6x = 1080x1920: phone layout, sharp text.
-const VIEW = { width: 415, height: 738 };
-const SCALE = 1080 / 415;
-const BAR = 190; // height of the hook banner in CSS px
+// 540x960 CSS px at 2x = 1080x1920.
+const VIEW = { width: 540, height: 960 };
+const SCALE = 2;
+// Instagram, TikTok and YouTube draw their own buttons and text over the video. Everything that matters stays
+// between SAFE.top and SAFE.bottom and inside the side margins (CSS px; double them for video pixels).
+// Outside of that there is only plain green.
+const SAFE = { top: 145, bottom: 740, side: 65 };
+const WIDTH = VIEW.width - 2 * SAFE.side;
+const PAGE_WIDTH = 360; // the calculator is laid out like a small phone, then zoomed to WIDTH
+const FONT = 'system-ui,-apple-system,Segoe UI,Roboto,sans-serif';
 
-const OVERLAY_CSS = `
-  #cfv-bar{position:fixed;inset:0 0 auto 0;height:${BAR}px;z-index:99999;background:#2F4423;color:#FFFDF8;
-    display:flex;flex-direction:column;justify-content:center;padding:0 22px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
-    box-shadow:0 6px 18px rgba(0,0,0,.25)}
-  #cfv-bar .h1{font-size:33px;font-weight:800;line-height:1.12;letter-spacing:-.01em}
-  #cfv-bar .h2{font-size:20px;font-weight:600;line-height:1.25;margin-top:8px;color:#E7EFD9;opacity:0;transform:translateY(6px);transition:all .45s}
-  #cfv-bar.two .h2{opacity:1;transform:none}
-  #cfv-bar .site{position:absolute;right:16px;bottom:10px;font-size:13px;font-weight:700;opacity:.75}
+const STAGE_HTML = `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;overflow:hidden;background:#2F4423;color:#FFFDF8;font-family:${FONT}}
+  #safe{position:fixed;left:${SAFE.side}px;width:${WIDTH}px;top:${SAFE.top}px;height:${SAFE.bottom - SAFE.top}px;display:flex;flex-direction:column}
+  .h1{font-size:40px;font-weight:800;line-height:1.1;letter-spacing:-.015em}
+  .h2{font-size:22px;font-weight:600;line-height:1.25;margin-top:8px;color:#E7EFD9;opacity:0;transform:translateY(6px);transition:all .45s}
+  .two .h2{opacity:1;transform:none}
+  #win{flex:1;min-height:0;margin-top:16px;border-radius:18px;overflow:hidden;background:#FFFDF8;box-shadow:0 10px 30px rgba(0,0,0,.35);display:flex;flex-direction:column}
+  #url{flex:none;height:32px;display:flex;align-items:center;justify-content:center;background:#E7EFD9;color:#2F4423;font-size:15px;font-weight:700}
+  #view{flex:1;min-height:0;position:relative;overflow:hidden}
+  iframe{position:absolute;inset:0 auto auto 0;border:0;width:${PAGE_WIDTH}px;transform-origin:0 0;transform:scale(${WIDTH / PAGE_WIDTH})}
+  #end{position:fixed;inset:0;background:#2F4423;opacity:0;transition:opacity .35s;padding:${SAFE.top}px ${SAFE.side}px ${VIEW.height - SAFE.bottom}px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+  #end.on{opacity:1}
+  #end .lab{font-size:25px;font-weight:600;color:#E7EFD9}
+  #end .big{font-size:78px;font-weight:900;line-height:1.05;margin:14px 0;letter-spacing:-.02em;white-space:nowrap;transform:scale(.8);transition:transform .55s cubic-bezier(.2,1.6,.4,1)}
+  #end.on .big{transform:none}
+  #end .sub{font-size:24px;font-weight:600}
+  #end .cta{margin-top:56px;font-size:21px;color:#E7EFD9}
+  #end .url{margin-top:10px;font-size:34px;font-weight:800;background:#FFFDF8;color:#2F4423;padding:10px 24px;border-radius:14px}
+</style>
+<div id="safe"><div class="h1"></div><div class="h2"></div>
+  <div id="win"><div id="url">cashfigure.com</div><div id="view"><iframe></iframe></div></div></div>
+<div id="end"><div class="lab"></div><div class="big"></div><div class="sub"></div><div class="cta">Try your own numbers</div><div class="url">cashfigure.com</div></div>`;
+
+const PAGE_CSS = `
   html,body{overflow-x:clip!important}
-  html{scroll-padding-top:${BAR + 12}px}
-  body{padding-top:${BAR}px!important}
+  html{scroll-padding-top:12px;scrollbar-width:none}
   header,.site-header,.nx,.crumbs,nav[aria-label=Breadcrumb]{visibility:hidden}
-  .cfv-hit{outline:4px solid #E3A43A!important;outline-offset:6px;border-radius:10px;transition:outline-color .3s}
+  .results .headline strong{font-size:37px!important;white-space:nowrap}
+  .cfv-hit{outline:4px solid #E3A43A!important;outline-offset:4px;border-radius:10px;transition:outline-color .3s}
   input.cfv-typing{box-shadow:0 0 0 4px rgba(227,164,58,.6)!important}
-  #cfv-end{position:fixed;inset:0;z-index:100000;background:#2F4423;color:#FFFDF8;display:flex;flex-direction:column;
-    align-items:center;justify-content:center;text-align:center;padding:30px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
-    opacity:0;transition:opacity .5s}
-  #cfv-end.on{opacity:1}
-  #cfv-end .lab{font-size:21px;font-weight:600;color:#E7EFD9}
-  #cfv-end .big{font-size:58px;font-weight:900;line-height:1.05;margin:14px 0;letter-spacing:-.02em;transform:scale(.85);transition:transform .6s cubic-bezier(.2,1.6,.4,1)}
-  #cfv-end.on .big{transform:none}
-  #cfv-end .sub{font-size:20px;font-weight:600}
-  #cfv-end .cta{margin-top:56px;font-size:18px;color:#E7EFD9}
-  #cfv-end .url{margin-top:8px;font-size:30px;font-weight:800;background:#FFFDF8;color:#2F4423;padding:10px 22px;border-radius:12px}
 `;
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -59,22 +75,21 @@ async function record(browser, idea) {
     viewport: VIEW, deviceScaleFactor: SCALE, isMobile: true, hasTouch: true,
   });
   const page = await ctx.newPage();
-  await page.goto(base + idea.path, { waitUntil: 'networkidle' });
-  await page.addStyleTag({ content: OVERLAY_CSS });
-  await page.evaluate(({ hook, hook2 }) => {
-    const bar = document.createElement('div');
-    bar.id = 'cfv-bar';
-    bar.innerHTML = '<div class="h1"></div><div class="h2"></div><div class="site">cashfigure.com</div>';
-    bar.querySelector('.h1').textContent = hook;
-    bar.querySelector('.h2').textContent = hook2 || '';
-    document.body.append(bar);
-    // Long hooks: shrink the text until both lines fit in the banner.
-    bar.classList.add('two');
-    const h1 = bar.querySelector('.h1'), h2 = bar.querySelector('.h2');
-    for (let px = 33; px > 22 && h1.offsetHeight + h2.offsetHeight + 8 > 150; px -= 1) h1.style.fontSize = px + 'px';
-    bar.classList.remove('two');
-    document.querySelector('.calc-card, form.calc')?.scrollIntoView({ block: 'start' });
-  }, idea);
+  // The calculator runs in an iframe of a stage page on the same origin.
+  await page.route('**/__stage', (r) => r.fulfill({ contentType: 'text/html', body: STAGE_HTML }));
+  await page.goto(base + '/__stage');
+  await page.evaluate(({ hook, hook2, src, zoom }) => {
+    document.querySelector('.h1').textContent = hook;
+    document.querySelector('.h2').textContent = hook2 || '';
+    const frame = document.querySelector('iframe');
+    frame.style.height = document.getElementById('view').offsetHeight / zoom + 'px';
+    frame.src = src;
+  }, { ...idea, src: base + idea.path, zoom: WIDTH / PAGE_WIDTH });
+  await page.waitForLoadState('networkidle');
+  const calc = await (await page.$('iframe')).contentFrame();
+  await calc.waitForLoadState('load');
+  await calc.addStyleTag({ content: PAGE_CSS });
+  await calc.evaluate(() => document.querySelector('.calc-card, form.calc')?.scrollIntoView({ block: 'start' }));
   await sleep(400);
   // Chrome's screencast gives frames in device pixels (1080x1920); Playwright's recordVideo would not.
   const cdp = await ctx.newCDPSession(page);
@@ -89,12 +104,12 @@ async function record(browser, idea) {
   await cdp.send('Page.startScreencast', { format: 'jpeg', quality: 92, maxWidth: 1080, maxHeight: 1920, everyNthFrame: 1 });
 
   await sleep(1300);
-  await page.evaluate(() => document.getElementById('cfv-bar').classList.add('two'));
+  await page.evaluate(() => document.getElementById('safe').classList.add('two'));
   await sleep(1500);
 
   for (const s of idea.steps) {
     if (s.type) {
-      const el = page.locator(s.type);
+      const el = calc.locator(s.type);
       await el.scrollIntoViewIfNeeded();
       await el.evaluate((e) => e.classList.add('cfv-typing'));
       await el.click();
@@ -103,34 +118,35 @@ async function record(browser, idea) {
       await el.evaluate((e) => { e.classList.remove('cfv-typing'); e.dispatchEvent(new Event('change', { bubbles: true })); });
       await sleep(350);
     } else if (s.select) {
-      const el = page.locator(s.select);
+      const el = calc.locator(s.select);
       await el.scrollIntoViewIfNeeded();
       await el.selectOption(s.value);
       await sleep(500);
     }
   }
 
-  await page.evaluate((sel) => {
+  await calc.evaluate((sel) => {
     const el = document.querySelector(sel);
     const box = el.closest('.results') || el;
-    box.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    // Show the results from the top, unless the highlighted number would be left out of view.
+    const below = el.getBoundingClientRect().bottom - box.getBoundingClientRect().top + 24 > innerHeight;
+    (below ? el : box).scrollIntoView({ block: below ? 'center' : 'start', behavior: 'smooth' });
     el.classList.add('cfv-hit');
   }, idea.focus);
   await sleep(2200);
 
-  const outs = await page.evaluate(() => Object.fromEntries(
+  const outs = await calc.evaluate(() => Object.fromEntries(
     [...document.querySelectorAll('[data-out]')].map((e) => [e.dataset.out, e.textContent.trim()])));
   const r = idea.reveal;
-  await page.evaluate(({ label, big, sub }) => {
-    const end = document.createElement('div');
-    end.id = 'cfv-end';
-    end.innerHTML = '<div class="lab"></div><div class="big"></div><div class="sub"></div><div class="cta">Try your own numbers</div><div class="url">cashfigure.com</div>';
+  const tReveal = Date.now() / 1000;
+  await page.evaluate(({ label, big, sub, pad }) => {
+    const end = document.getElementById('end'), num = end.querySelector('.big');
     end.querySelector('.lab').textContent = label;
-    end.querySelector('.big').textContent = big;
+    num.textContent = big;
     end.querySelector('.sub').textContent = sub;
-    document.body.append(end);
-    requestAnimationFrame(() => requestAnimationFrame(() => end.classList.add('on')));
-  }, { label: r.label, big: outs[r.out], sub: fill(r.sub || '', outs) });
+    for (let px = 78; px > 30 && num.offsetWidth > end.clientWidth - pad; px -= 2) num.style.fontSize = px + 'px';
+    end.classList.add('on');
+  }, { label: r.label, big: outs[r.out], sub: fill(r.sub || '', outs), pad: 2 * SAFE.side });
   await sleep(3800);
 
   await cdp.send('Page.stopScreencast');
@@ -140,11 +156,14 @@ async function record(browser, idea) {
   const list = frames.map((f, i) => `file '${f.file}'\nduration ${((frames[i + 1]?.t ?? tEnd) - f.t).toFixed(3)}`);
   list.push(`file '${frames.at(-1).file}'`);
   writeFileSync(join(tmp, 'list.txt'), list.join('\n') + '\n');
+  const length = tEnd - frames[0].t;
+  const wav = join(tmp, 'music.wav');
+  writeFileSync(wav, makeTrack({ length, reveal: tReveal - frames[0].t, mood: pickMood(idea.id) }));
   const mp4 = join(OUT, idea.id + '.mp4');
   execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', join(tmp, 'list.txt'),
-    '-f', 'lavfi', '-i', 'anullsrc=r=44100:cl=stereo', '-shortest',
+    '-i', wav, '-t', length.toFixed(3),
     '-vf', 'scale=1080:1920:force_original_aspect_ratio=decrease,pad=1080:1920:(ow-iw)/2:(oh-ih)/2:color=0x2F4423,fps=30,format=yuv420p', '-c:v', 'libx264', '-preset', 'medium', '-crf', '20',
-    '-c:a', 'aac', '-b:a', '64k', '-movflags', '+faststart', mp4]);
+    '-af', 'loudnorm=I=-15:TP=-1.5:LRA=11', '-ar', '44100', '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', mp4]);
   rmSync(tmp, { recursive: true, force: true });
 
   const caption = `${idea.hook} ${idea.hook2 || ''}\n\n${idea.caption}\n\n${idea.tags || ''}\n\nhttps://cashfigure.com${idea.path}\n\nResult shown: ${r.label}: ${outs[r.out]} (${fill(r.sub || '', outs)})\n`;
