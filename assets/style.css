@@ -38,7 +38,7 @@ h2{font-size:clamp(22px,3vw,28px);letter-spacing:-.02em;font-weight:650;margin:4
 .input{position:relative;display:flex;align-items:center}
 .input i,.input b{position:absolute;color:var(--muted);font-style:normal;font-weight:500;pointer-events:none}
 .input i{left:14px}.input b{right:14px}
-.has-prefix input{padding-left:28px}.has-suffix input{padding-right:34px}
+.has-prefix input{padding-left:28px}.has-prefix.wide input{padding-left:50px}.has-suffix input{padding-right:34px}
 input:focus,select:focus{outline:none;border-color:var(--brand);background:var(--card);box-shadow:0 0 0 4px var(--ring)}
 .mode{display:inline-flex;background:var(--soft);border-radius:999px;padding:4px;margin-bottom:18px}
 .mode label{padding:8px 22px;border-radius:999px;cursor:pointer;font-weight:550;font-size:15px;color:var(--muted);transition:all .2s}

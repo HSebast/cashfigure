@@ -13,7 +13,7 @@ export function select(name, label, options, selected, extra = '') {
 }
 
 export function num(name, label, value, { step = 'any', min = 0, prefix = '', suffix = '', help = '' } = {}) {
-  return `<label class="field"><span>${esc(label)}</span><div class="input${prefix ? ' has-prefix' : ''}${suffix ? ' has-suffix' : ''}">${prefix ? `<i>${prefix}</i>` : ''}<input type="number" inputmode="decimal" name="${name}" value="${value}" step="${step}" min="${min}">${suffix ? `<b>${suffix}</b>` : ''}</div>${help ? `<small>${esc(help)}</small>` : ''}</label>`;
+  return `<label class="field"><span>${esc(label)}</span><div class="input${prefix ? ` has-prefix${prefix.length > 1 ? ' wide' : ''}` : ''}${suffix ? ' has-suffix' : ''}">${prefix ? `<i>${prefix}</i>` : ''}<input type="number" inputmode="decimal" name="${name}" value="${value}" step="${step}" min="${min}">${suffix ? `<b>${suffix}</b>` : ''}</div>${help ? `<small>${esc(help)}</small>` : ''}</label>`;
 }
 
 const yearOptions = () => Object.fromEntries(YEARS.map((y) => [y, `${y}`]));

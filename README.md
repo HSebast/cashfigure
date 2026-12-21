@@ -77,6 +77,9 @@ src/content/gaps.js           Their pages (figures: CRA, Service Canada, HMRC, G
 src/content/invest.js         Their pages (one per "X calculator" search), plus the shared investing links
 src/ph-ae.js                  Philippines + UAE: BIR/SSS/PhilHealth/Pag-IBIG, 13th month, overtime, separation, retirement; UAE gratuity, mortgage + DLD fees, flat-rate loans, corporate tax, leave, zakat  <- update each January
 src/content/ph-ae.js          Their pages (/ph/, /ae/)
+src/hk-dk.js                  Hong Kong + Denmark: salaries tax, MPF, stamp duty (Scale 2), severance/LSP, profits and property tax; Danish skat (AM-bidrag, mellemskat, topskat), feriepenge, realkredit, ÅOP  <- update each April (HK) and January (DK)
+src/content/hk.js             Hong Kong pages (/hk/, English)
+src/content/denmark.js        Denmark pages (/dk/, Danish draft: needs a native reviewer before promoting)
 test/                 node:test checks
 ```
 

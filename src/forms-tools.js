@@ -5,7 +5,7 @@ import { STATE_LIST } from './data/states.js';
 import { SALES_TAX } from './data/sales-tax.js';
 import { cpiYears } from './tools.js';
 
-export const SYM = { usd: '$', cad: '$', aud: '$', gbp: '£', eur: '€', nzd: '$', inr: '₹', zar: 'R', sgd: '$', php: '₱', aed: 'AED' };
+export const SYM = { usd: '$', cad: '$', aud: '$', gbp: '£', eur: '€', nzd: '$', inr: '₹', zar: 'R', sgd: '$', php: '₱', aed: 'AED', hkd: 'HK$' };
 const rows = (list) => list.map(([label, key, cls = '']) => `<tr${cls ? ` class="${cls}"` : ''}><td>${label}</td><td data-out="${key}"></td></tr>`).join('');
 const hidden = (name, value) => `<input type="hidden" name="${name}" value="${value}">`;
 const warn = '<p class="meta warn" data-out="warn" hidden></p>';
