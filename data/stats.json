@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T16:12:14.091Z",
+ "updated": "2026-12-22T18:06:55.346Z",
  "calculators": {
   "2026-12-12": 17,
   "2026-12-13": 440,
@@ -56,7 +56,7 @@
    },
    "2026-12-22": {
     "clicks": 0,
-    "impressions": 334
+    "impressions": 337
    }
   },
   "topPages": [
@@ -1260,9 +1260,9 @@
    {
     "page": "http://www.cashfigure.com/nz/salary-after-tax/80000/",
     "clicks": 0,
-    "impressions": 8,
+    "impressions": 9,
     "ctr": 0,
-    "position": 12.6
+    "position": 12.4
    },
    {
     "page": "http://www.cashfigure.com/nz/salary-after-tax/85000/",
@@ -3066,9 +3066,9 @@
    {
     "page": "/hourly-paycheck-calculator/nebraska/",
     "clicks": 0,
-    "impressions": 5,
+    "impressions": 6,
     "ctr": 0,
-    "position": 8.8
+    "position": 7.5
    },
    {
     "page": "/hourly-paycheck-calculator/nevada/",
@@ -3234,9 +3234,9 @@
    {
     "page": "/ie/inflation-calculator/",
     "clicks": 0,
-    "impressions": 26,
+    "impressions": 27,
     "ctr": 0,
-    "position": 18
+    "position": 17.7
    },
    {
     "page": "/ie/mortgage-affordability-calculator/",
@@ -7448,8 +7448,8 @@
    "checked": "2026-12-22"
   },
   "/hourly-paycheck-calculator/south-carolina/": {
-   "indexed": false,
-   "state": "Crawled - currently not indexed",
+   "indexed": true,
+   "state": "Submitted and indexed",
    "crawled": "2026-12-13",
    "checked": "2026-12-22"
   },
@@ -7484,8 +7484,8 @@
    "checked": "2026-12-22"
   },
   "/hourly-paycheck-calculator/virginia/": {
-   "indexed": false,
-   "state": "Crawled - currently not indexed",
+   "indexed": true,
+   "state": "Submitted and indexed",
    "crawled": "2026-12-13",
    "checked": "2026-12-22"
   },
@@ -7545,7 +7545,7 @@
   },
   "/overtime-calculator/alaska/": {
    "indexed": false,
-   "state": "URL is unknown to Google",
+   "state": "Discovered - currently not indexed",
    "crawled": null,
    "checked": "2026-12-22"
   },
@@ -7569,7 +7569,7 @@
   },
   "/overtime-calculator/colorado/": {
    "indexed": false,
-   "state": "URL is unknown to Google",
+   "state": "Discovered - currently not indexed",
    "crawled": null,
    "checked": "2026-12-22"
   },
@@ -7611,7 +7611,7 @@
   },
   "/overtime-calculator/indiana/": {
    "indexed": false,
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "crawled": null,
    "checked": "2026-12-22"
   },
@@ -7839,7 +7839,7 @@
   },
   "/overtime-calculator/wyoming/": {
    "indexed": false,
-   "state": "URL is unknown to Google",
+   "state": "Discovered - currently not indexed",
    "crawled": null,
    "checked": "2026-12-22"
   },
@@ -7929,7 +7929,7 @@
   },
   "/bonus-tax-calculator/iowa/": {
    "indexed": false,
-   "state": "URL is unknown to Google",
+   "state": "Discovered - currently not indexed",
    "crawled": null,
    "checked": "2026-12-22"
   },
@@ -7983,7 +7983,7 @@
   },
   "/bonus-tax-calculator/mississippi/": {
    "indexed": false,
-   "state": "URL is unknown to Google",
+   "state": "Discovered - currently not indexed",
    "crawled": null,
    "checked": "2026-12-22"
   },
@@ -8090,8 +8090,8 @@
    "checked": "2026-12-22"
   },
   "/bonus-tax-calculator/washington-dc/": {
-   "indexed": false,
-   "state": "Crawled - currently not indexed",
+   "indexed": true,
+   "state": "Submitted and indexed",
    "crawled": "2026-12-22",
    "checked": "2026-12-22"
   },
@@ -8679,7 +8679,7 @@
   },
   "/mortgage-calculator/wyoming/": {
    "indexed": false,
-   "state": "URL is unknown to Google",
+   "state": "Discovered - currently not indexed",
    "crawled": null,
    "checked": "2026-12-22"
   },
@@ -8811,7 +8811,7 @@
   },
   "/ca/paycheck-calculator/saskatchewan/": {
    "indexed": false,
-   "state": "URL is unknown to Google",
+   "state": "Discovered - currently not indexed",
    "crawled": null,
    "checked": "2026-12-22"
   },
@@ -8967,7 +8967,7 @@
   },
   "/ca/overtime-calculator/alberta/": {
    "indexed": false,
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "crawled": null,
    "checked": "2026-12-22"
   },
@@ -8979,19 +8979,19 @@
   },
   "/ca/overtime-calculator/saskatchewan/": {
    "indexed": false,
-   "state": "URL is unknown to Google",
+   "state": "Discovered - currently not indexed",
    "crawled": null,
    "checked": "2026-12-22"
   },
   "/ca/overtime-calculator/nova-scotia/": {
    "indexed": false,
-   "state": "URL is unknown to Google",
+   "state": "Discovered - currently not indexed",
    "crawled": null,
    "checked": "2026-12-22"
   },
   "/ca/overtime-calculator/new-brunswick/": {
    "indexed": false,
-   "state": "URL is unknown to Google",
+   "state": "Discovered - currently not indexed",
    "crawled": null,
    "checked": "2026-12-22"
   },
@@ -9003,13 +9003,13 @@
   },
   "/ca/overtime-calculator/prince-edward-island/": {
    "indexed": false,
-   "state": "URL is unknown to Google",
+   "state": "Discovered - currently not indexed",
    "crawled": null,
    "checked": "2026-12-22"
   },
   "/ca/overtime-calculator/northwest-territories/": {
    "indexed": false,
-   "state": "URL is unknown to Google",
+   "state": "Discovered - currently not indexed",
    "crawled": null,
    "checked": "2026-12-22"
   },
@@ -9021,7 +9021,7 @@
   },
   "/ca/overtime-calculator/nunavut/": {
    "indexed": false,
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "crawled": null,
    "checked": "2026-12-22"
   },
@@ -9075,7 +9075,7 @@
   },
   "/ca/mortgage-calculator/new-brunswick/": {
    "indexed": false,
-   "state": "URL is unknown to Google",
+   "state": "Discovered - currently not indexed",
    "crawled": null,
    "checked": "2026-12-22"
   },
@@ -9087,7 +9087,7 @@
   },
   "/ca/mortgage-calculator/prince-edward-island/": {
    "indexed": false,
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "crawled": null,
    "checked": "2026-12-22"
   },
@@ -9129,7 +9129,7 @@
   },
   "/au/salary-after-tax/40000/": {
    "indexed": false,
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "crawled": null,
    "checked": "2026-12-22"
   },
@@ -9225,7 +9225,7 @@
   },
   "/au/salary-after-tax/140000/": {
    "indexed": false,
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "crawled": null,
    "checked": "2026-12-22"
   },
@@ -9243,7 +9243,7 @@
   },
   "/au/salary-after-tax/180000/": {
    "indexed": false,
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "crawled": null,
    "checked": "2026-12-22"
   },
@@ -9482,8 +9482,8 @@
    "checked": "2026-12-22"
   },
   "/uk/salary-after-tax/75000/": {
-   "indexed": false,
-   "state": "Crawled - currently not indexed",
+   "indexed": true,
+   "state": "Submitted and indexed",
    "crawled": "2026-12-22",
    "checked": "2026-12-22"
   },
@@ -9555,7 +9555,7 @@
   },
   "/uk/stamp-duty-calculator/wales/": {
    "indexed": false,
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "crawled": null,
    "checked": "2026-12-22"
   },
@@ -9585,7 +9585,7 @@
   },
   "/uk/mortgage-calculator/wales/": {
    "indexed": false,
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "crawled": null,
    "checked": "2026-12-22"
   },
@@ -9957,7 +9957,7 @@
   },
   "/inflation-calculator/": {
    "indexed": false,
-   "state": "URL is unknown to Google",
+   "state": "Discovered - currently not indexed",
    "crawled": null,
    "checked": "2026-12-22"
   },
@@ -10089,7 +10089,7 @@
   },
   "/retirement-withdrawal-calculator/": {
    "indexed": false,
-   "state": "URL is unknown to Google",
+   "state": "Discovered - currently not indexed",
    "crawled": null,
    "checked": "2026-12-22"
   },
@@ -10101,7 +10101,7 @@
   },
   "/currency-converter/cad-to-usd/": {
    "indexed": false,
-   "state": "URL is unknown to Google",
+   "state": "Discovered - currently not indexed",
    "crawled": null,
    "checked": "2026-12-22"
   },
@@ -10137,7 +10137,7 @@
   },
   "/currency-converter/gbp-to-usd/": {
    "indexed": false,
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "crawled": null,
    "checked": "2026-12-22"
   },
@@ -10161,7 +10161,7 @@
   },
   "/currency-converter/usd-to-php/": {
    "indexed": false,
-   "state": "URL is unknown to Google",
+   "state": "Discovered - currently not indexed",
    "crawled": null,
    "checked": "2026-12-22"
   },
@@ -10425,7 +10425,7 @@
   },
   "/capital-gains-tax-calculator/north-carolina/": {
    "indexed": false,
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "crawled": null,
    "checked": "2026-12-22"
   },
@@ -11115,7 +11115,7 @@
   },
   "/uk/mortgage-affordability-calculator/": {
    "indexed": false,
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "crawled": null,
    "checked": "2026-12-22"
   },
@@ -11367,7 +11367,7 @@
   },
   "/nz/salary-after-tax/70000/": {
    "indexed": false,
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "crawled": null,
    "checked": "2026-12-22"
   },
@@ -11487,7 +11487,7 @@
   },
   "/in/salary-calculator/": {
    "indexed": false,
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "crawled": null,
    "checked": "2026-12-22"
   },
@@ -11511,7 +11511,7 @@
   },
   "/in/salary-calculator/8-lakh/": {
    "indexed": false,
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "crawled": null,
    "checked": "2026-12-22"
   },
@@ -11571,7 +11571,7 @@
   },
   "/in/income-tax-calculator/": {
    "indexed": false,
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "crawled": null,
    "checked": "2026-12-22"
   },
@@ -11601,7 +11601,7 @@
   },
   "/za/take-home-pay-calculator/": {
    "indexed": false,
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "crawled": null,
    "checked": "2026-12-22"
   },
@@ -11649,7 +11649,7 @@
   },
   "/za/salary-after-tax/45000/": {
    "indexed": false,
-   "state": "URL is unknown to Google",
+   "state": "Discovered - currently not indexed",
    "crawled": null,
    "checked": "2026-12-22"
   },
@@ -11703,7 +11703,7 @@
   },
   "/za/car-finance-calculator/": {
    "indexed": false,
-   "state": "URL is unknown to Google",
+   "state": "Discovered - currently not indexed",
    "crawled": null,
    "checked": "2026-12-22"
   },
@@ -11715,7 +11715,7 @@
   },
   "/sg/take-home-pay-calculator/": {
    "indexed": false,
-   "state": "URL is unknown to Google",
+   "state": "Discovered - currently not indexed",
    "crawled": null,
    "checked": "2026-12-22"
   },
@@ -11829,7 +11829,7 @@
   },
   "/nl/salary-after-tax/30000/": {
    "indexed": false,
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "crawled": null,
    "checked": "2026-12-22"
   },
@@ -11841,7 +11841,7 @@
   },
   "/nl/salary-after-tax/40000/": {
    "indexed": false,
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "crawled": null,
    "checked": "2026-12-22"
   },
@@ -11883,7 +11883,7 @@
   },
   "/nl/salary-after-tax/80000/": {
    "indexed": false,
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "crawled": null,
    "checked": "2026-12-22"
   },
@@ -11895,7 +11895,7 @@
   },
   "/nl/salary-after-tax/100000/": {
    "indexed": false,
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "crawled": null,
    "checked": "2026-12-22"
   },
@@ -11937,7 +11937,7 @@
   },
   "/nl/car-loan-calculator/": {
    "indexed": false,
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "crawled": null,
    "checked": "2026-12-22"
   },
@@ -12069,7 +12069,7 @@
   },
   "/qc/calculateur-impot-quebec/": {
    "indexed": false,
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "crawled": null,
    "checked": "2026-12-22"
   },
@@ -12135,7 +12135,7 @@
   },
   "/calculators/currency/": {
    "indexed": false,
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "crawled": null,
    "checked": "2026-12-22"
   },
@@ -12423,7 +12423,7 @@
   },
   "/ph/salary-calculator/": {
    "indexed": false,
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "crawled": null,
    "checked": "2026-12-22"
   },
@@ -12453,7 +12453,7 @@
   },
   "/ph/salary-after-tax/30000/": {
    "indexed": false,
-   "state": "URL is unknown to Google",
+   "state": "Discovered - currently not indexed",
    "crawled": null,
    "checked": "2026-12-22"
   },
@@ -12507,7 +12507,7 @@
   },
   "/ph/salary-after-tax/200000/": {
    "indexed": false,
-   "state": "URL is unknown to Google",
+   "state": "Discovered - currently not indexed",
    "crawled": null,
    "checked": "2026-12-22"
   },
@@ -12531,7 +12531,7 @@
   },
   "/ph/sss-contribution-calculator/": {
    "indexed": false,
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "crawled": null,
    "checked": "2026-12-22"
   },
@@ -12543,7 +12543,7 @@
   },
   "/ph/pag-ibig-contribution-calculator/": {
    "indexed": false,
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "crawled": null,
    "checked": "2026-12-22"
   },
@@ -12573,43 +12573,43 @@
   },
   "/ph/home-loan-calculator/": {
    "indexed": false,
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "crawled": null,
    "checked": "2026-12-22"
   },
   "/ph/pag-ibig-housing-loan-calculator/": {
    "indexed": false,
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "crawled": null,
    "checked": "2026-12-22"
   },
   "/ph/car-loan-calculator/": {
    "indexed": false,
-   "state": "URL is unknown to Google",
+   "state": "Discovered - currently not indexed",
    "crawled": null,
    "checked": "2026-12-22"
   },
   "/ph/compound-interest-calculator/": {
    "indexed": false,
-   "state": "URL is unknown to Google",
+   "state": "Discovered - currently not indexed",
    "crawled": null,
    "checked": "2026-12-22"
   },
   "/ae/gratuity-calculator/": {
    "indexed": false,
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "crawled": null,
    "checked": "2026-12-22"
   },
   "/ae/salary-calculator/": {
    "indexed": false,
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "crawled": null,
    "checked": "2026-12-22"
   },
   "/ae/vat-calculator/": {
    "indexed": false,
-   "state": "URL is unknown to Google",
+   "state": "Discovered - currently not indexed",
    "crawled": null,
    "checked": "2026-12-22"
   },
@@ -12645,7 +12645,7 @@
   },
   "/ae/overtime-calculator/": {
    "indexed": false,
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "crawled": null,
    "checked": "2026-12-22"
   },
@@ -12657,7 +12657,7 @@
   },
   "/ae/zakat-calculator/": {
    "indexed": false,
-   "state": "URL is unknown to Google",
+   "state": "Discovered - currently not indexed",
    "crawled": null,
    "checked": "2026-12-22"
   },
@@ -12801,13 +12801,13 @@
   },
   "/es/calculadora-irpf/": {
    "indexed": false,
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "crawled": null,
    "checked": "2026-12-22"
   },
   "/es/calculadora-cuota-autonomos/": {
    "indexed": false,
-   "state": "URL is unknown to Google",
+   "state": "Discovered - currently not indexed",
    "crawled": null,
    "checked": "2026-12-22"
   },
@@ -12825,25 +12825,25 @@
   },
   "/es/calculadora-finiquito/": {
    "indexed": false,
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "crawled": null,
    "checked": "2026-12-22"
   },
   "/es/calculadora-indemnizacion-despido/": {
    "indexed": false,
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "crawled": null,
    "checked": "2026-12-22"
   },
   "/es/calculadora-paro/": {
    "indexed": false,
-   "state": "URL is unknown to Google",
+   "state": "Discovered - currently not indexed",
    "crawled": null,
    "checked": "2026-12-22"
   },
   "/es/calculadora-iva/": {
    "indexed": false,
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "crawled": null,
    "checked": "2026-12-22"
   },
@@ -12861,7 +12861,7 @@
   },
   "/mx/calculadora-sueldo-neto/": {
    "indexed": false,
-   "state": "URL is unknown to Google",
+   "state": "Discovered - currently not indexed",
    "crawled": null,
    "checked": "2026-12-22"
   },
@@ -12885,7 +12885,7 @@
   },
   "/mx/calculadora-finiquito/": {
    "indexed": false,
-   "state": "URL is unknown to Google",
+   "state": "Discovered - currently not indexed",
    "crawled": null,
    "checked": "2026-12-22"
   },
@@ -12897,7 +12897,7 @@
   },
   "/mx/calculadora-ptu/": {
    "indexed": false,
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "crawled": null,
    "checked": "2026-12-22"
   },
@@ -12909,7 +12909,7 @@
   },
   "/mx/calculadora-iva/": {
    "indexed": false,
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "crawled": null,
    "checked": "2026-12-22"
   },
@@ -12927,7 +12927,7 @@
   },
   "/mx/calculadora-interes-compuesto/": {
    "indexed": false,
-   "state": "URL is unknown to Google",
+   "state": "Discovered - currently not indexed",
    "crawled": null,
    "checked": "2026-12-22"
   }
