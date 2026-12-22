@@ -48,12 +48,22 @@ const STAGE_HTML = `<!doctype html><meta charset="utf-8"><meta name="viewport" c
   #end .big{font-size:78px;font-weight:900;line-height:1.05;margin:14px 0;letter-spacing:-.02em;white-space:nowrap;transform:scale(.8);transition:transform .55s cubic-bezier(.2,1.6,.4,1)}
   #end.on .big{transform:none}
   #end .sub{font-size:24px;font-weight:600}
-  #end .cta{margin-top:56px;font-size:21px;color:#E7EFD9}
-  #end .url{margin-top:10px;font-size:34px;font-weight:800;background:#FFFDF8;color:#2F4423;padding:10px 24px;border-radius:14px}
+  #end .ask{margin-top:34px;opacity:0;transform:translateY(10px);transition:all .4s}
+  #end.asking .ask{opacity:1;transform:none}
+  #end .q{font-size:35px;font-weight:800;line-height:1.15;color:#F2BE5C;text-wrap:balance}
+  #end .cta{margin-top:8px;font-size:21px;font-weight:600;color:#E7EFD9}
+  #end .url{margin-top:30px;font-size:30px;font-weight:800;background:#FFFDF8;color:#2F4423;padding:10px 24px;border-radius:14px}
+  #intro{position:fixed;inset:0;z-index:3;background:#2F4423;padding:${SAFE.top}px ${SAFE.side}px ${VIEW.height - SAFE.bottom}px;transition:opacity .3s;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+  #intro .big{font-size:190px;font-weight:900;line-height:1;letter-spacing:-.04em;white-space:nowrap}
+  #intro .rest{margin-top:18px;font-size:42px;font-weight:700;line-height:1.15;color:#F2BE5C;text-wrap:balance}
+  #intro.go .big{transform:scale(1.07);transition:transform 1.4s ease-out}
+  #intro.off{opacity:0}
 </style>
+<div id="intro"><div class="big"></div><div class="rest"></div></div>
 <div id="bar"><div class="h1"></div><div class="h2"></div></div>
 <div id="view"><iframe></iframe></div>
-<div id="end"><div class="lab"></div><div class="big"></div><div class="sub"></div><div class="cta">Try your own numbers</div><div class="url">cashfigure.com</div></div>`;
+<div id="end"><div class="lab"></div><div class="big"></div><div class="sub"></div><div class="ask"><div class="q"></div><div class="cta">Answer in the comments</div></div><div class="url">cashfigure.com</div></div>`;
 
 const PAGE_CSS = `
   html,body{overflow-x:clip!important}
@@ -77,9 +87,14 @@ async function record(browser, idea) {
   // The calculator runs in an iframe of a stage page on the same origin.
   await page.route('**/__stage', (r) => r.fulfill({ contentType: 'text/html', body: STAGE_HTML }));
   await page.goto(base + '/__stage');
-  await page.evaluate(({ hook, hook2, src, zoom }) => {
+  await page.evaluate(({ intro, question, hook, hook2, src, zoom }) => {
     document.querySelector('.h1').textContent = hook;
     document.querySelector('.h2').textContent = hook2 || '';
+    const first = document.getElementById('intro'), num = first.querySelector('.big');
+    num.textContent = intro.big;
+    first.querySelector('.rest').textContent = intro.rest;
+    for (let px = 190; px > 60 && num.offsetWidth > 430; px -= 2) num.style.fontSize = px + 'px';
+    document.querySelector('#end .q').textContent = question;
     const frame = document.querySelector('iframe');
     frame.style.height = document.getElementById('view').offsetHeight / zoom + 'px';
     frame.src = src;
@@ -102,9 +117,13 @@ async function record(browser, idea) {
   });
   await cdp.send('Page.startScreencast', { format: 'jpeg', quality: 92, maxWidth: 1080, maxHeight: 1920, everyNthFrame: 1 });
 
+  // The big number fills the very first frame, then gives way to the calculator.
+  await page.evaluate(() => document.getElementById('intro').classList.add('go'));
   await sleep(1300);
+  await page.evaluate(() => document.getElementById('intro').classList.add('off'));
+  await sleep(700);
   await page.evaluate(() => document.getElementById('bar').classList.add('two'));
-  await sleep(1500);
+  await sleep(1300);
 
   for (const s of idea.steps) {
     if (s.type) {
@@ -147,7 +166,9 @@ async function record(browser, idea) {
     end.style.top = document.getElementById('bar').offsetHeight + 'px'; // the hook stays on screen above the result
     end.classList.add('on');
   }, { label: r.label, big: outs[r.out], sub: fill(r.sub || '', outs), pad: 120 }); // room for TikTok's buttons on the right
-  await sleep(3800);
+  await sleep(1700);
+  await page.evaluate(() => document.getElementById('end').classList.add('asking'));
+  await sleep(3300);
 
   await cdp.send('Page.stopScreencast');
   const tEnd = Date.now() / 1000;
@@ -166,7 +187,7 @@ async function record(browser, idea) {
     '-af', 'loudnorm=I=-15:TP=-1.5:LRA=11', '-ar', '44100', '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', mp4]);
   rmSync(tmp, { recursive: true, force: true });
 
-  const caption = `${idea.hook} ${idea.hook2 || ''}\n\n${idea.caption}\n\n${idea.tags || ''}\n\nhttps://cashfigure.com${idea.path}\n\nResult shown: ${r.label}: ${outs[r.out]} (${fill(r.sub || '', outs)})\n`;
+  const caption = `${idea.hook} ${idea.hook2 || ''}\n\n${idea.caption}\n\n${idea.question} 👇\n\n${idea.tags || ''}\n\nhttps://cashfigure.com${idea.path}\n\nResult shown: ${r.label}: ${outs[r.out]} (${fill(r.sub || '', outs)})\n`;
   writeFileSync(join(OUT, idea.id + '.txt'), caption);
   return { id: idea.id, result: outs[r.out] };
 }

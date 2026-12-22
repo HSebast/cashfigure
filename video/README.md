@@ -8,7 +8,7 @@ The video fills the whole screen. On phones, Instagram, TikTok and YouTube cover
 their own buttons and text, so the hook and the numbers stay inside `SAFE` in `record.mjs`: 250 px free at the top and
 320 px at the bottom.
 
-Add an idea: copy an entry in `ideas.json`, change `path`, `hook`, `hook2`, the `steps`
+Add an idea: copy an entry in `ideas.json`, change `path`, `intro` (the big number of the first second), `hook`, `hook2`, `question` (closes the video), the `steps`
 (`type` fills an input, `select` picks an option), `focus` (what gets highlighted) and
 `reveal.out` (a `data-out` name on the page; `{name}` in `sub` inserts another one).
 
