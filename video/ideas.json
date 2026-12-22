@@ -103,7 +103,7 @@
     "path": "/mortgage-calculator/",
     "intro": {
       "big": "$400,000",
-      "rest": "home on a 30-year mortgage"
+      "rest": "home on a 30‑year mortgage"
     },
     "hook": "A $400,000 home on a 30-year mortgage.",
     "hook2": "How much goes to the bank in interest?",
@@ -260,7 +260,7 @@
     "path": "/auto-loan-calculator/",
     "intro": {
       "big": "$35,000",
-      "rest": "car on a 72-month loan"
+      "rest": "car on a 72‑month loan"
     },
     "hook": "A $35,000 car, 72-month loan at 9%.",
     "hook2": "What does it really cost?",

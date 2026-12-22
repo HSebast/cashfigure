@@ -1,7 +1,7 @@
 # Vertical videos
 
 `record.mjs` opens a real calculator in a phone-sized browser, types the numbers from
-`ideas.json`, and saves a 10–12 second 1080x1920 MP4 plus a caption file for each idea.
+`ideas.json`, and saves a 12–14 second 1080x1920 MP4 plus a caption file for each idea.
 No voice. The music is original, synthesized by `music.mjs` (no licence needed), and its drop lands on the final number.
 
 The video fills the whole screen. On phones, Instagram, TikTok and YouTube cover its top, bottom and right edge with
