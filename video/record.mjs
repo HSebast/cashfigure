@@ -22,27 +22,26 @@ const ideas = JSON.parse(readFileSync(join(ROOT, 'ideas.json'), 'utf8'))
 // 540x960 CSS px at 2x = 1080x1920.
 const VIEW = { width: 540, height: 960 };
 const SCALE = 2;
-// Instagram, TikTok and YouTube draw their own buttons and text over the video. Everything that matters stays
-// between SAFE.top and SAFE.bottom and inside the side margins (CSS px; double them for video pixels).
-// Outside of that there is only plain green.
-const SAFE = { top: 145, bottom: 740, side: 65 };
-const WIDTH = VIEW.width - 2 * SAFE.side;
-const PAGE_WIDTH = 360; // the calculator is laid out like a small phone, then zoomed to WIDTH
+// The video fills the whole screen, but on phones Instagram, TikTok and YouTube draw their buttons and text over the
+// top, the bottom and the right edge. The hook, the field being filled and the result stay between SAFE.top and
+// SAFE.bottom (CSS px; double them for video pixels). SAFE.top also clears Instagram's 3:4 crop on the profile grid.
+const SAFE = { top: 125, bottom: 800, side: 34 };
+const PAGE_WIDTH = 400; // the calculator is laid out like a phone, then zoomed to the full width
+const ZOOM = VIEW.width / PAGE_WIDTH;
 const FONT = 'system-ui,-apple-system,Segoe UI,Roboto,sans-serif';
 
 const STAGE_HTML = `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width">
 <style>
   *{box-sizing:border-box}
   html,body{margin:0;height:100%;overflow:hidden;background:#2F4423;color:#FFFDF8;font-family:${FONT}}
-  #safe{position:fixed;left:${SAFE.side}px;width:${WIDTH}px;top:${SAFE.top}px;height:${SAFE.bottom - SAFE.top}px;display:flex;flex-direction:column}
+  body{display:flex;flex-direction:column}
+  #bar{flex:none;position:relative;z-index:2;padding:${SAFE.top}px ${SAFE.side}px 18px;background:#2F4423;box-shadow:0 6px 18px rgba(0,0,0,.25)}
   .h1{font-size:40px;font-weight:800;line-height:1.1;letter-spacing:-.015em}
   .h2{font-size:22px;font-weight:600;line-height:1.25;margin-top:8px;color:#E7EFD9;opacity:0;transform:translateY(6px);transition:all .45s}
   .two .h2{opacity:1;transform:none}
-  #win{flex:1;min-height:0;margin-top:16px;border-radius:18px;overflow:hidden;background:#FFFDF8;box-shadow:0 10px 30px rgba(0,0,0,.35);display:flex;flex-direction:column}
-  #url{flex:none;height:32px;display:flex;align-items:center;justify-content:center;background:#E7EFD9;color:#2F4423;font-size:15px;font-weight:700}
-  #view{flex:1;min-height:0;position:relative;overflow:hidden}
-  iframe{position:absolute;inset:0 auto auto 0;border:0;width:${PAGE_WIDTH}px;transform-origin:0 0;transform:scale(${WIDTH / PAGE_WIDTH})}
-  #end{position:fixed;inset:0;background:#2F4423;opacity:0;transition:opacity .35s;padding:${SAFE.top}px ${SAFE.side}px ${VIEW.height - SAFE.bottom}px;
+  #view{flex:1;min-height:0;position:relative;overflow:hidden;background:#FFFDF8}
+  iframe{position:absolute;inset:0 auto auto 0;border:0;width:${PAGE_WIDTH}px;transform-origin:0 0;transform:scale(${ZOOM})}
+  #end{position:fixed;inset:0;z-index:1;background:#2F4423;opacity:0;transition:opacity .35s;padding:0 ${SAFE.side}px ${VIEW.height - SAFE.bottom}px;
     display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
   #end.on{opacity:1}
   #end .lab{font-size:25px;font-weight:600;color:#E7EFD9}
@@ -52,15 +51,15 @@ const STAGE_HTML = `<!doctype html><meta charset="utf-8"><meta name="viewport" c
   #end .cta{margin-top:56px;font-size:21px;color:#E7EFD9}
   #end .url{margin-top:10px;font-size:34px;font-weight:800;background:#FFFDF8;color:#2F4423;padding:10px 24px;border-radius:14px}
 </style>
-<div id="safe"><div class="h1"></div><div class="h2"></div>
-  <div id="win"><div id="url">cashfigure.com</div><div id="view"><iframe></iframe></div></div></div>
+<div id="bar"><div class="h1"></div><div class="h2"></div></div>
+<div id="view"><iframe></iframe></div>
 <div id="end"><div class="lab"></div><div class="big"></div><div class="sub"></div><div class="cta">Try your own numbers</div><div class="url">cashfigure.com</div></div>`;
 
 const PAGE_CSS = `
   html,body{overflow-x:clip!important}
-  html{scroll-padding-top:12px;scrollbar-width:none}
+  html{scroll-padding:12px 0 ${Math.round((VIEW.height - SAFE.bottom) / ZOOM)}px;scrollbar-width:none}
   header,.site-header,.nx,.crumbs,nav[aria-label=Breadcrumb]{visibility:hidden}
-  .results .headline strong{font-size:37px!important;white-space:nowrap}
+  .results .headline strong{font-size:42px!important;white-space:nowrap}
   .cfv-hit{outline:4px solid #E3A43A!important;outline-offset:4px;border-radius:10px;transition:outline-color .3s}
   input.cfv-typing{box-shadow:0 0 0 4px rgba(227,164,58,.6)!important}
 `;
@@ -84,7 +83,7 @@ async function record(browser, idea) {
     const frame = document.querySelector('iframe');
     frame.style.height = document.getElementById('view').offsetHeight / zoom + 'px';
     frame.src = src;
-  }, { ...idea, src: base + idea.path, zoom: WIDTH / PAGE_WIDTH });
+  }, { ...idea, src: base + idea.path, zoom: ZOOM });
   await page.waitForLoadState('networkidle');
   const calc = await (await page.$('iframe')).contentFrame();
   await calc.waitForLoadState('load');
@@ -104,13 +103,13 @@ async function record(browser, idea) {
   await cdp.send('Page.startScreencast', { format: 'jpeg', quality: 92, maxWidth: 1080, maxHeight: 1920, everyNthFrame: 1 });
 
   await sleep(1300);
-  await page.evaluate(() => document.getElementById('safe').classList.add('two'));
+  await page.evaluate(() => document.getElementById('bar').classList.add('two'));
   await sleep(1500);
 
   for (const s of idea.steps) {
     if (s.type) {
       const el = calc.locator(s.type);
-      await el.scrollIntoViewIfNeeded();
+      await el.evaluate((e) => e.scrollIntoView({ block: 'nearest', behavior: 'smooth' }));
       await el.evaluate((e) => e.classList.add('cfv-typing'));
       await el.click();
       await el.fill('');
@@ -119,20 +118,20 @@ async function record(browser, idea) {
       await sleep(350);
     } else if (s.select) {
       const el = calc.locator(s.select);
-      await el.scrollIntoViewIfNeeded();
+      await el.evaluate((e) => e.scrollIntoView({ block: 'nearest', behavior: 'smooth' }));
       await el.selectOption(s.value);
       await sleep(500);
     }
   }
 
-  await calc.evaluate((sel) => {
+  await calc.evaluate(({ sel, covered }) => {
     const el = document.querySelector(sel);
     const box = el.closest('.results') || el;
     // Show the results from the top, unless the highlighted number would be left out of view.
-    const below = el.getBoundingClientRect().bottom - box.getBoundingClientRect().top + 24 > innerHeight;
+    const below = el.getBoundingClientRect().bottom - box.getBoundingClientRect().top + 24 > innerHeight - covered;
     (below ? el : box).scrollIntoView({ block: below ? 'center' : 'start', behavior: 'smooth' });
     el.classList.add('cfv-hit');
-  }, idea.focus);
+  }, { sel: idea.focus, covered: (VIEW.height - SAFE.bottom) / ZOOM });
   await sleep(2200);
 
   const outs = await calc.evaluate(() => Object.fromEntries(
@@ -145,8 +144,9 @@ async function record(browser, idea) {
     num.textContent = big;
     end.querySelector('.sub').textContent = sub;
     for (let px = 78; px > 30 && num.offsetWidth > end.clientWidth - pad; px -= 2) num.style.fontSize = px + 'px';
+    end.style.top = document.getElementById('bar').offsetHeight + 'px'; // the hook stays on screen above the result
     end.classList.add('on');
-  }, { label: r.label, big: outs[r.out], sub: fill(r.sub || '', outs), pad: 2 * SAFE.side });
+  }, { label: r.label, big: outs[r.out], sub: fill(r.sub || '', outs), pad: 120 }); // room for TikTok's buttons on the right
   await sleep(3800);
 
   await cdp.send('Page.stopScreencast');

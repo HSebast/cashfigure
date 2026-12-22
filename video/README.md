@@ -4,8 +4,9 @@
 `ideas.json`, and saves a 10–12 second 1080x1920 MP4 plus a caption file for each idea.
 No voice. The music is original, synthesized by `music.mjs` (no licence needed), and its drop lands on the final number.
 
-Instagram, TikTok and YouTube cover the top, the bottom and the sides of the video with their own buttons and text.
-Everything that matters stays inside `SAFE` in `record.mjs`: 290 px free at the top, 440 px at the bottom, 130 px on each side.
+The video fills the whole screen. On phones, Instagram, TikTok and YouTube cover its top, bottom and right edge with
+their own buttons and text, so the hook and the numbers stay inside `SAFE` in `record.mjs`: 250 px free at the top and
+320 px at the bottom.
 
 Add an idea: copy an entry in `ideas.json`, change `path`, `hook`, `hook2`, the `steps`
 (`type` fills an input, `select` picks an option), `focus` (what gets highlighted) and
