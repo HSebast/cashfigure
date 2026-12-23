@@ -2,6 +2,10 @@
   {
     "id": "ca-80k-take-home",
     "path": "/paycheck-calculator/california/",
+    "intro": {
+      "big": "$80,000",
+      "rest": "a year in California"
+    },
     "hook": "You earn $80,000 in California.",
     "hook2": "Here's what actually hits your bank account.",
     "steps": [
@@ -20,12 +24,17 @@
       "out": "netPer",
       "sub": "{netAnnual} a year after tax"
     },
-    "caption": "$80k salary in California: what's left after federal tax, state tax, Social Security and Medicare. Run your own numbers free at cashfigure.com",
-    "tags": "#paycheck #california #salary #personalfinance #money #taxes"
+    "question": "Is $80k a good salary where you live?",
+    "caption": "California take-home pay on an $80k salary after federal tax, state tax, Social Security and Medicare. Run your own paycheck free at cashfigure.com",
+    "tags": "#paycheck #california #salary #taxes #personalfinance"
   },
   {
     "id": "cc-5000-min-payment",
     "path": "/credit-card-payoff-calculator/",
+    "intro": {
+      "big": "$5,000",
+      "rest": "on a credit card"
+    },
     "hook": "$5,000 on a credit card.",
     "hook2": "Paying $120 a month. How long until it's gone?",
     "steps": [
@@ -48,12 +57,17 @@
       "out": "time",
       "sub": "{totalInterest} paid in interest"
     },
-    "caption": "A $5,000 credit card balance at 22% APR, paying $120 a month. The interest is the scary part. Try your own card at cashfigure.com",
+    "question": "Guess first: how many years did you think?",
+    "caption": "Credit card payoff: a $5,000 balance at 22% APR, paying $120 a month. The interest is the scary part. Try your own card free at cashfigure.com",
     "tags": "#creditcard #debt #debtfree #personalfinance #money"
   },
   {
     "id": "invest-500-30y",
     "path": "/compound-interest-calculator/",
+    "intro": {
+      "big": "$500",
+      "rest": "a month for 30 years"
+    },
     "hook": "$500 a month for 30 years.",
     "hook2": "No lottery. Just compound interest at 7%.",
     "steps": [
@@ -80,12 +94,17 @@
       "out": "balance",
       "sub": "You only put in {contributed}"
     },
-    "caption": "Investing $500 a month for 30 years at a 7% average return. Most of the final number is interest, not your money. Try it at cashfigure.com",
-    "tags": "#investing #compoundinterest #personalfinance #money #wealth"
+    "question": "How much do you invest each month?",
+    "caption": "Compound interest: investing $500 a month for 30 years at a 7% average return. Most of the final number is interest, not your money. Try it free at cashfigure.com",
+    "tags": "#investing #compoundinterest #wealth #personalfinance #money"
   },
   {
     "id": "mortgage-400k-interest",
     "path": "/mortgage-calculator/",
+    "intro": {
+      "big": "$400,000",
+      "rest": "home on a 30‑year mortgage"
+    },
     "hook": "A $400,000 home on a 30-year mortgage.",
     "hook2": "How much goes to the bank in interest?",
     "steps": [
@@ -108,12 +127,17 @@
       "out": "totalInterest",
       "sub": "Monthly payment: {total}"
     },
-    "caption": "A $400k house with 20% down at 6.5% over 30 years. The interest alone is a second house. Run your own mortgage at cashfigure.com",
-    "tags": "#mortgage #realestate #homebuying #personalfinance #money"
+    "question": "Would you pick a 15 or 30-year mortgage?",
+    "caption": "Mortgage calculator: a $400k house with 20% down at 6.5% over 30 years. The interest alone is a second house. Run your own mortgage free at cashfigure.com",
+    "tags": "#mortgage #homebuying #realestate #personalfinance #money"
   },
   {
     "id": "uk-30k-take-home",
     "path": "/uk/salary-after-tax/",
+    "intro": {
+      "big": "£30,000",
+      "rest": "salary in the UK"
+    },
     "hook": "£30,000 salary in the UK.",
     "hook2": "What lands in your account each month?",
     "steps": [
@@ -132,12 +156,17 @@
       "out": "netPer",
       "sub": "{netAnnual} a year after tax and NI"
     },
-    "caption": "£30k a year after income tax and National Insurance. Check your own salary at cashfigure.com",
+    "question": "Is £30k enough to live on where you are?",
+    "caption": "UK take-home pay on a £30k salary after income tax and National Insurance. Check your own salary free at cashfigure.com",
     "tags": "#uk #salary #takehomepay #ukfinance #money"
   },
   {
     "id": "ontario-70k-take-home",
     "path": "/ca/paycheck-calculator/ontario/",
+    "intro": {
+      "big": "$70,000",
+      "rest": "a year in Ontario"
+    },
     "hook": "$70,000 a year in Ontario.",
     "hook2": "Here's what you actually take home every month.",
     "steps": [
@@ -156,12 +185,17 @@
       "out": "netPer",
       "sub": "{netAnnual} a year after tax, CPP and EI"
     },
-    "caption": "$70k in Ontario after federal tax, provincial tax, CPP and EI. Try your province at cashfigure.com",
-    "tags": "#canada #ontario #salary #personalfinancecanada #money"
+    "question": "How much did you think you'd keep?",
+    "caption": "Ontario take-home pay on a $70k salary after federal tax, provincial tax, CPP and EI. Try your province free at cashfigure.com",
+    "tags": "#ontario #canada #salary #personalfinancecanada #money"
   },
   {
     "id": "au-super-at-67",
     "path": "/au/super-calculator/",
+    "intro": {
+      "big": "$50,000",
+      "rest": "in super at age 30"
+    },
     "hook": "Age 30, $90k salary, $50k in super.",
     "hook2": "What will you have at 67?",
     "steps": [
@@ -184,12 +218,17 @@
       "out": "balance",
       "sub": "About {today} in today's dollars"
     },
-    "caption": "Projected super at 67 for a 30-year-old on $90k with $50k already saved. Check yours at cashfigure.com",
-    "tags": "#superannuation #australia #retirement #ausfinance #money"
+    "question": "How much super do you think you'll need to retire?",
+    "caption": "Superannuation calculator: projected super balance at 67 for a 30-year-old on $90k with $50k already saved. Check yours free at cashfigure.com",
+    "tags": "#superannuation #retirement #ausfinance #australia #money"
   },
   {
     "id": "hourly-25-to-yearly",
     "path": "/hourly-to-salary-calculator/",
+    "intro": {
+      "big": "$25",
+      "rest": "an hour"
+    },
     "hook": "$25 an hour.",
     "hook2": "How much is that in a year?",
     "steps": [
@@ -212,12 +251,17 @@
       "out": "yearly",
       "sub": "{monthly} a month before tax"
     },
-    "caption": "$25 an hour, 40 hours a week, 52 weeks. Convert your own rate at cashfigure.com",
-    "tags": "#salary #hourlywage #jobs #personalfinance #money"
+    "question": "What's your hourly rate?",
+    "caption": "Hourly to salary: $25 an hour, 40 hours a week, 52 weeks a year. Convert your own hourly wage free at cashfigure.com",
+    "tags": "#hourlywage #salary #jobs #personalfinance #money"
   },
   {
     "id": "car-loan-35k",
     "path": "/auto-loan-calculator/",
+    "intro": {
+      "big": "$35,000",
+      "rest": "car on a 72‑month loan"
+    },
     "hook": "A $35,000 car, 72-month loan at 9%.",
     "hook2": "What does it really cost?",
     "steps": [
@@ -244,12 +288,17 @@
       "out": "totalCost",
       "sub": "{totalInterest} of that is interest"
     },
-    "caption": "A $35k car with $3k down, 9% APR over 6 years. Check any car loan at cashfigure.com",
-    "tags": "#carloan #cars #carbuying #personalfinance #money"
+    "question": "Would you take a 72-month car loan?",
+    "caption": "Car loan calculator: a $35k car with $3k down, 9% APR over 6 years. Check any auto loan free at cashfigure.com",
+    "tags": "#carloan #carbuying #cars #personalfinance #money"
   },
   {
     "id": "ny-100k-take-home",
     "path": "/paycheck-calculator/new-york/",
+    "intro": {
+      "big": "$100,000",
+      "rest": "a year in New York"
+    },
     "hook": "$100,000 a year in New York.",
     "hook2": "Where does it all go?",
     "steps": [
@@ -268,7 +317,8 @@
       "out": "netPer",
       "sub": "{netAnnual} a year after tax"
     },
-    "caption": "$100k in New York State after federal, state, Social Security and Medicare. Try your state at cashfigure.com",
-    "tags": "#newyork #salary #paycheck #personalfinance #money"
+    "question": "Is $100k still a lot in New York?",
+    "caption": "New York take-home pay on a $100k salary after federal tax, state tax, Social Security and Medicare. Try your state free at cashfigure.com",
+    "tags": "#newyork #paycheck #salary #taxes #personalfinance"
   }
 ]
