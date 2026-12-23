@@ -1,11 +1,14 @@
 name: Daily stats for /panel/
 on:
   schedule:
-    # GitHub often starts scheduled runs late or skips them, so there are backups.
-    # The first run of the day picks the list; later runs keep the same list (only refresh numbers).
-    - cron: '7 7 * * *'  # 04:07 in Argentina (UTC-3): panel fresh well before 6:00
-    - cron: '37 8 * * *' # 05:37 backup
-    - cron: '23 11 * * *' # 08:23 backup
+    # Goal: panel ready by 06:00 in Argentina (09:00 UTC). GitHub starts these runs very late (6 to 10 hours
+    # in Dec 2026), so they are spread out: whatever the delay (0 to 11 hours), one starts between 00:00 and
+    # 05:40 in Argentina. A run before midnight there keeps the previous day's list; the first one after
+    # midnight picks the new list, and later runs keep it (only refresh numbers).
+    - cron: '37 21 * * *' # 18:37 in Argentina (UTC-3), the day before: covers delays of 5.5 to 11 hours
+    - cron: '37 23 * * *' # 20:37 the day before: 3.5 to 9 hours
+    - cron: '37 1 * * *'  # 22:37 the day before: 1.5 to 7 hours
+    - cron: '37 4 * * *'  # 01:37: 0 to 4 hours
   workflow_dispatch:
 permissions:
   contents: write
