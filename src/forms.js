@@ -44,7 +44,7 @@ function resultsBlock() {
 }
 
 /** Paycheck form. opts: { state (fixed slug or null), mode: 'salary'|'hourly', year } */
-export function paycheckForm({ state = null, mode = 'salary', year }) {
+export function paycheckForm({ state = null, mode = 'salary', year, salary = 60000 }) {
   const st = state ? STATES[state] : null;
   const stateField = st
     ? `<input type="hidden" name="state" value="${st.slug}">`
@@ -59,7 +59,7 @@ export function paycheckForm({ state = null, mode = 'salary', year }) {
     <label><input type="radio" name="mode" value="hourly"${mode === 'hourly' ? ' checked' : ''}> Hourly</label>
   </div>
   <div class="grid">
-    <div data-mode="salary"${mode === 'salary' ? '' : ' hidden'}>${num('salary', 'Annual salary', 60000, { prefix: '$', step: '100' })}</div>
+    <div data-mode="salary"${mode === 'salary' ? '' : ' hidden'}>${num('salary', 'Annual salary', salary, { prefix: '$', step: '100' })}</div>
     <div data-mode="hourly"${mode === 'hourly' ? '' : ' hidden'}>${num('rate', 'Hourly rate', 20, { prefix: '$', step: '0.01' })}</div>
     <div data-mode="hourly"${mode === 'hourly' ? '' : ' hidden'}>${num('hoursPerWeek', 'Regular hours per week', 40, { step: '0.5' })}</div>
     <div data-mode="hourly"${mode === 'hourly' ? '' : ' hidden'}>${num('overtimeHours', 'Overtime hours per week', 0, { step: '0.5', help: 'Paid at time-and-a-half.' })}</div>

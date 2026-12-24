@@ -9,6 +9,7 @@ import { stateBonusPage, stateSelfEmploymentPage } from './state-money.js';
 import { buildMoneyPages } from './money.js';
 import { buildInvestPages } from './invest.js';
 import { fitTitle, fitDesc } from './seo.js';
+import { usSalaryPath } from './salary-after-tax.js';
 
 const usd0 = (n) => '$' + Math.round(n).toLocaleString('en-US');
 const pct1 = (n) => (n * 100).toFixed(1) + '%';
@@ -20,7 +21,8 @@ function salaryExamples(state, year) {
   const hasState = STATES[state].tax.type !== 'none' || !!STATES[state].payroll;
   const rows = [30000, 40000, 50000, 60000, 75000, 100000, 150000].map((salary) => {
     const r = calculatePaycheck({ year, state, status: 'single', frequency: 'biweekly', mode: 'salary', salary });
-    return `<tr><td>${usd0(salary)}</td><td>${usd0(r.annual.federal)}</td><td>${usd0(r.annual.socialSecurity + r.annual.medicare)}</td>${hasState ? `<td>${usd0(r.annual.state + r.annual.statePayroll)}</td>` : ''}<td><b>${usd0(r.annual.net)}</b></td><td>${usd0(r.perCheck.net)}</td></tr>`;
+    const href = usSalaryPath(salary, state);
+    return `<tr><td>${href ? `<a href="${href}">${usd0(salary)}</a>` : usd0(salary)}</td><td>${usd0(r.annual.federal)}</td><td>${usd0(r.annual.socialSecurity + r.annual.medicare)}</td>${hasState ? `<td>${usd0(r.annual.state + r.annual.statePayroll)}</td>` : ''}<td><b>${usd0(r.annual.net)}</b></td><td>${usd0(r.perCheck.net)}</td></tr>`;
   });
   return `<div class="table-wrap"><table class="data">
 <thead><tr><th>Salary</th><th>Federal tax</th><th>FICA</th>${hasState ? '<th>State taxes</th>' : ''}<th>Take-home / year</th><th>Every 2 weeks</th></tr></thead>

@@ -36,6 +36,7 @@ src/forms.js          Calculator form HTML
 src/content/pages.js  Page factory: titles, copy, FAQs, examples tables
 assets/               CSS, browser script, favicon, Cloudflare _headers/_redirects
 src/data/canada.js    Canada: CRA / Revenu Québec rates for each province and territory  <- add years here
+src/content/salary-after-tax.js  "$70,000 after tax" pages for the US and Canada: by salary, and by salary × state/province  <- add amounts or places here
 src/canada.js         Canadian paycheck math (CPP/QPP, EI, QPIP, federal + provincial tax)
 src/content/canada.js Canada pages under /ca/ (hub, 13 provinces/territories, hourly)
 src/data/canada-housing.js  Canada: land transfer taxes by province, CMHC premiums, reference rate

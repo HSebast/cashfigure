@@ -3,6 +3,7 @@
 import { PROVINCES, PROVINCE_LIST, CA_FEDERAL } from '../data/canada.js';
 import { calculateCanadaPaycheck, CA_FREQUENCIES } from '../canada.js';
 import { select, num } from '../forms.js';
+import { caSalaryPath } from './salary-after-tax.js';
 
 const cad0 = (n) => '$' + Math.round(n).toLocaleString('en-CA');
 const pct2 = (n) => (n * 100).toFixed(2).replace(/\.?0+$/, '') + '%';
@@ -36,7 +37,7 @@ function caResultsBlock() {
 }
 
 /** Canadian paycheck form. province: fixed slug, or null for a dropdown. */
-export function canadaPaycheckForm({ province = null, mode = 'salary', year }) {
+export function canadaPaycheckForm({ province = null, mode = 'salary', year, salary = 60000 }) {
   const p = province ? PROVINCES[province] : null;
   const provField = p
     ? `<input type="hidden" name="province" value="${p.slug}">`
@@ -47,7 +48,7 @@ export function canadaPaycheckForm({ province = null, mode = 'salary', year }) {
     <label><input type="radio" name="mode" value="hourly"${mode === 'hourly' ? ' checked' : ''}> Hourly</label>
   </div>
   <div class="grid">
-    <div data-mode="salary"${mode === 'salary' ? '' : ' hidden'}>${num('salary', 'Annual salary', 60000, { prefix: '$', step: '100' })}</div>
+    <div data-mode="salary"${mode === 'salary' ? '' : ' hidden'}>${num('salary', 'Annual salary', salary, { prefix: '$', step: '100' })}</div>
     <div data-mode="hourly"${mode === 'hourly' ? '' : ' hidden'}>${num('rate', 'Hourly rate', 25, { prefix: '$', step: '0.01' })}</div>
     <div data-mode="hourly"${mode === 'hourly' ? '' : ' hidden'}>${num('hoursPerWeek', 'Regular hours per week', 40, { step: '0.5' })}</div>
     <div data-mode="hourly"${mode === 'hourly' ? '' : ' hidden'}>${num('overtimeHours', 'Overtime hours per week', 0, { step: '0.5', help: 'Paid at time-and-a-half.' })}</div>
@@ -95,7 +96,8 @@ function salaryExamples(province, year) {
   const rows = [30000, 40000, 50000, 60000, 75000, 100000, 150000].map((salary) => {
     const r = calculateCanadaPaycheck({ year, province, frequency: 'biweekly', mode: 'salary', salary });
     const a = r.annual;
-    return `<tr><td>${cad0(salary)}</td><td>${cad0(a.federal)}</td><td>${cad0(a.provincial + a.healthPremium)}</td><td>${cad0(a.cpp + a.ei + a.qpip)}</td><td><b>${cad0(a.net)}</b></td><td>${cad0(r.perCheck.net)}</td></tr>`;
+    const href = caSalaryPath(salary, province);
+    return `<tr><td>${href ? `<a href="${href}">${cad0(salary)}</a>` : cad0(salary)}</td><td>${cad0(a.federal)}</td><td>${cad0(a.provincial + a.healthPremium)}</td><td>${cad0(a.cpp + a.ei + a.qpip)}</td><td><b>${cad0(a.net)}</b></td><td>${cad0(r.perCheck.net)}</td></tr>`;
   });
   const isQc = province === 'quebec';
   return `<div class="table-wrap"><table class="data">
