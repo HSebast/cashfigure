@@ -83,6 +83,11 @@ src/content/ph-ae.js          Their pages (/ph/, /ae/)
 src/hk-dk.js                  Hong Kong + Denmark: salaries tax, MPF, stamp duty (Scale 2), severance/LSP, profits and property tax; Danish skat (AM-bidrag, mellemskat, topskat), feriepenge, realkredit, ÅOP  <- update each April (HK) and January (DK)
 src/content/hk.js             Hong Kong pages (/hk/, English)
 src/content/denmark.js        Denmark pages (/dk/, Danish draft: needs a native reviewer before promoting)
+src/germany.js                Germany: wage tax (BMF program), social insurance, midijob, ALG 1, transfer tax by state, annuity mortgage, Abgeltungsteuer  <- update each January, and when the BMF publishes the 2027 wage tax program
+src/content/germany.js        Germany pages (/de/, English), with salary after tax by amount
+src/switzerland.js            Switzerland: tax at source, AHV/ALV/BVG, pillar 3a, affordability, unemployment  <- update each December
+src/data/ch-tariffs.js        Official tariffs of the 26 cantons, built by scripts/ch-tariffs.mjs (instructions in the script)  <- rebuild each December
+src/content/switzerland.js    Switzerland pages (/ch/, English): 26 cantons and salary after tax by amount
 src/es-mx.js                  Spain + Mexico: IRPF, Seguridad Social, RETA tramos, ITP, despido, paro; ISR (Anexo 8), subsidio, IMSS, aguinaldo, vacaciones, finiquito/liquidación, PTU  <- update each January (ES: Orden de cotización; MX: Anexo 8, UMA, salario mínimo)
 src/content/spain.js          Spain pages (/es/, Spanish from Spain, euros)
 src/content/mexico.js         Mexico pages (/mx/, Mexican Spanish, pesos)
