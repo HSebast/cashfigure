@@ -5,6 +5,7 @@ import { calculateNzPay, kiwisaver, nzMortgage, ietc } from '../nz.js';
 import { addRemoveTax, carLoan } from '../intl.js';
 import { carForm, compoundPage } from './intl.js';
 import { select, num } from '../forms.js';
+import { hourlyRateLinks } from '../data/hourly-rates.js';
 
 export const NZ_PAY = '/nz/take-home-pay-calculator/';
 export const NZ_HOURLY = '/nz/hourly-pay-calculator/';
@@ -29,11 +30,11 @@ const CRUMB = ['New Zealand', NZ_PAY];
 export const NZ_LINKS = [['Take-home pay (PAYE) calculator', NZ_PAY], ['Hourly pay calculator', NZ_HOURLY], ['Salary after tax', NZ_SALARY], ['GST calculator', NZ_GST_PATH], ['KiwiSaver calculator', NZ_KIWISAVER], ['Mortgage calculator', NZ_MORTGAGE_PATH], ['Car loan calculator', NZ_CAR], ['Compound interest calculator', NZ_COMPOUND]];
 const links = (self) => `<section><h2>More New Zealand calculators</h2><ul class="link-grid">${NZ_LINKS.filter(([, h]) => h !== self).map(([l, h]) => `<li><a href="${h}">${l}</a></li>`).join('')}</ul></section>`;
 
-export const NZ_SALARY_AMOUNTS = [40000, 45000, 50000, 55000, 60000, 65000, 70000, 75000, 80000, 85000, 90000, 100000, 110000, 120000, 150000, 200000];
+export const NZ_SALARY_AMOUNTS = [40000, 45000, 50000, 55000, 60000, 65000, 70000, 75000, 80000, 85000, 90000, 95000, 100000, 105000, 110000, 115000, 120000, 130000, 140000, 150000, 160000, 180000, 200000];
 
 // ---------- take-home pay ----------
 
-export function nzPayForm({ mode = 'salary', salary = 70000 } = {}) {
+export function nzPayForm({ mode = 'salary', salary = 70000, rate = 30 } = {}) {
   return `<form class="calc" data-calc="nz-pay" novalidate>
   <div class="mode" role="radiogroup" aria-label="Pay type">
     <label><input type="radio" name="mode" value="salary"${mode === 'salary' ? ' checked' : ''}> Salary</label>
@@ -41,7 +42,7 @@ export function nzPayForm({ mode = 'salary', salary = 70000 } = {}) {
   </div>
   <div class="grid">
     <div data-mode="salary"${mode === 'salary' ? '' : ' hidden'}>${num('salary', 'Annual salary', salary, { prefix: '$', step: '100' })}</div>
-    <div data-mode="hourly"${mode === 'hourly' ? '' : ' hidden'}>${num('rate', 'Hourly rate', 30, { prefix: '$', step: '0.01', help: `Adult minimum wage: ${nzd(T.minWage.adult)} an hour from ${T.minWage.since}.` })}</div>
+    <div data-mode="hourly"${mode === 'hourly' ? '' : ' hidden'}>${num('rate', 'Hourly rate', rate, { prefix: '$', step: '0.01', help: `Adult minimum wage: ${nzd(T.minWage.adult)} an hour from ${T.minWage.since}.` })}</div>
     <div data-mode="hourly"${mode === 'hourly' ? '' : ' hidden'}>${num('hoursPerWeek', 'Hours per week', 40, { step: '0.5' })}</div>
     <div data-mode="hourly"${mode === 'hourly' ? '' : ' hidden'}>${num('overtimeHours', 'Overtime hours per week', 0, { step: '0.5' })}</div>
     <div data-mode="hourly"${mode === 'hourly' ? '' : ' hidden'}>${select('overtimeRate', 'Overtime paid at', { 1: 'Normal rate', 1.5: 'Time and a half', 2: 'Double time' }, 1.5)}</div>
@@ -138,6 +139,7 @@ function hourlyPage() {
 <p class="note">${LABEL}, tax code M, KiwiSaver at ${KS.defaultRate}%, no student loan.</p></section>
 <section><h2>Minimum wage NZ ${LABEL}</h2>${table(['Rate', 'Per hour'], [tr(['Adult minimum wage', nzd(T.minWage.adult)]), tr(['Starting-out and training minimum wage', nzd(T.minWage.starting)])].join(''))}
 <p>From ${T.minWage.since}. Full-time (40 hours) on the adult minimum wage is ${nzd0(T.minWage.adult * 40)} a week before tax and about ${nzd0(mw.perCheck.net)} after PAYE, ACC and KiwiSaver.</p></section>
+${hourlyRateLinks('nz')}
 ${links(NZ_HOURLY)}`,
     faq: [
       { q: 'How much is $30 an hour after tax in NZ?', a: `At 40 hours a week, $30 an hour is ${nzd0(1200)} a week or ${nzd0(62400)} a year before tax. You take home about ${nzd0(r30.perCheck.net)} a week after PAYE, ACC and ${KS.defaultRate}% KiwiSaver.` },

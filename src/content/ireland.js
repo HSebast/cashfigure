@@ -5,6 +5,7 @@ import { calculateIePay, ieMortgage, ieStampDuty, repayment } from '../ireland.j
 import { addRemoveTax, carLoan } from '../intl.js';
 import { carForm, compoundPage } from './intl.js';
 import { select, num } from '../forms.js';
+import { hourlyRateLinks } from '../data/hourly-rates.js';
 
 export const IE_PAY = '/ie/take-home-pay-calculator/';
 export const IE_HOURLY = '/ie/hourly-pay-calculator/';
@@ -28,11 +29,11 @@ const CRUMB = ['Ireland', IE_PAY];
 export const IE_LINKS = [['Take-home pay calculator', IE_PAY], ['Hourly pay calculator', IE_HOURLY], ['Salary after tax', IE_SALARY], ['Mortgage calculator', IE_MORTGAGE_PATH], ['VAT calculator', IE_VAT], ['Car loan calculator', IE_CAR], ['Compound interest calculator', IE_COMPOUND]];
 const links = (self) => `<section><h2>More Irish calculators</h2><ul class="link-grid">${IE_LINKS.filter(([, h]) => h !== self).map(([l, h]) => `<li><a href="${h}">${l}</a></li>`).join('')}</ul></section>`;
 
-export const IE_SALARY_AMOUNTS = [25000, 30000, 35000, 40000, 45000, 50000, 55000, 60000, 65000, 70000, 75000, 80000, 90000, 100000, 120000, 150000];
+export const IE_SALARY_AMOUNTS = [25000, 28000, 30000, 32000, 35000, 38000, 40000, 42000, 45000, 48000, 50000, 55000, 60000, 65000, 70000, 75000, 80000, 85000, 90000, 95000, 100000, 110000, 120000, 130000, 150000, 200000];
 
 // ---------- take-home pay ----------
 
-export function iePayForm({ mode = 'salary', salary = 45000 } = {}) {
+export function iePayForm({ mode = 'salary', salary = 45000, rate = 18 } = {}) {
   return `<form class="calc" data-calc="ie-pay" novalidate>
   <div class="mode" role="radiogroup" aria-label="Pay type">
     <label><input type="radio" name="mode" value="salary"${mode === 'salary' ? ' checked' : ''}> Salary</label>
@@ -40,7 +41,7 @@ export function iePayForm({ mode = 'salary', salary = 45000 } = {}) {
   </div>
   <div class="grid">
     <div data-mode="salary"${mode === 'salary' ? '' : ' hidden'}>${num('salary', 'Gross annual salary', salary, { prefix: '€', step: '100' })}</div>
-    <div data-mode="hourly"${mode === 'hourly' ? '' : ' hidden'}>${num('rate', 'Hourly rate', 18, { prefix: '€', step: '0.01', help: `Minimum wage: ${eur(T.minWage.adult)} an hour from ${T.minWage.since}.` })}</div>
+    <div data-mode="hourly"${mode === 'hourly' ? '' : ' hidden'}>${num('rate', 'Hourly rate', rate, { prefix: '€', step: '0.01', help: `Minimum wage: ${eur(T.minWage.adult)} an hour from ${T.minWage.since}.` })}</div>
     <div data-mode="hourly"${mode === 'hourly' ? '' : ' hidden'}>${num('hoursPerWeek', 'Hours per week', 39, { step: '0.5' })}</div>
     <div data-mode="hourly"${mode === 'hourly' ? '' : ' hidden'}>${num('overtimeHours', 'Overtime hours per week', 0, { step: '0.5' })}</div>
     <div data-mode="hourly"${mode === 'hourly' ? '' : ' hidden'}>${select('overtimeRate', 'Overtime paid at', { 1: 'Normal rate', 1.5: 'Time and a half', 2: 'Double time' }, 1.5)}</div>
@@ -117,7 +118,7 @@ function payHub() {
     lead: `Enter your salary or hourly rate to see your net pay after PAYE income tax, USC and PRSI, with the ${LABEL} Budget rates and tax credits.`,
     calc: iePayForm(),
     body: `<section><h2>Take-home pay by salary (${LABEL})</h2>${salaryTable([30000, 35000, 40000, 45000, 50000, 60000, 70000, 80000, 100000])}
-<p class="note">Single PAYE employee with personal and employee tax credits, no pension. See <a href="${IE_SALARY}">every salary from €25,000 to €150,000</a>.</p></section>
+<p class="note">Single PAYE employee with personal and employee tax credits, no pension. See <a href="${IE_SALARY}">every salary from ${eur0(IE_SALARY_AMOUNTS[0])} to ${eur0(IE_SALARY_AMOUNTS.at(-1))}</a>.</p></section>
 ${ratesSection()}
 <section><h2>How your pay is calculated</h2><ol class="steps">
 <li><b>Gross pay.</b> Your salary, or hourly rate × hours × 52 weeks plus overtime.</li>
@@ -150,6 +151,7 @@ function hourlyPage() {
 <p class="note">${LABEL} rates, single person, no pension.</p></section>
 <section><h2>Minimum wage in Ireland</h2><p>The national minimum wage is <b>${eur(T.minWage.adult)}</b> an hour from ${T.minWage.since} (${eur(PREV.minWage.adult)} in ${IE_YEAR - 1}). Full-time at 39 hours that is ${eur0(T.minWage.adult * 39)} a week before tax and about ${eur0(mw.perCheck.net)} after tax, USC and PRSI.</p></section>
 <section><h2>Overtime and Sunday pay</h2><p>Irish law does not set an overtime rate: your contract or a sectoral employment order decides whether extra hours are paid at time and a half or double time. Sunday work must be paid with a premium, extra time off or a higher rate. Choose your overtime rate in the calculator.</p></section>
+${hourlyRateLinks('ie')}
 ${links(IE_HOURLY)}`,
     faq: [
       { q: 'How much is €20 an hour after tax in Ireland?', a: `For a 39-hour week, €20 an hour is ${eur0(20 * 39)} a week before tax and about ${eur0(r20.perCheck.net)} after income tax, USC and PRSI in ${LABEL}.` },
@@ -164,7 +166,7 @@ function salaryHub() {
     path: IE_SALARY,
     title: `Salary After Tax Ireland ${LABEL} – Take-Home Pay Table`,
     h1: 'Salary after tax in Ireland',
-    description: `Take-home pay for every salary from €25,000 to €150,000 in Ireland in ${LABEL}: income tax, USC, PRSI and monthly net pay.`,
+    description: `Take-home pay for every salary from ${eur0(IE_SALARY_AMOUNTS[0])} to ${eur0(IE_SALARY_AMOUNTS.at(-1))} in Ireland in ${LABEL}: income tax, USC, PRSI and monthly net pay.`,
     lead: `How much you keep from your salary after income tax, USC and PRSI with the ${LABEL} Budget rates. Pick a salary for the full breakdown.`,
     calc: iePayForm(),
     body: `<section><h2>Salary after tax table (${LABEL})</h2>${salaryTable(IE_SALARY_AMOUNTS)}

@@ -4,6 +4,7 @@ import { AU_TAX, AU_YEAR, AU_FREQUENCIES, AU_STATES, AU_STATE_LIST } from '../da
 import { STAMP_DUTY, AU_MORTGAGE, AU_DUTY_SOURCE } from '../data/australia-housing.js';
 import { calculateAustraliaPay, stampDuty, australiaMortgage, AU_PAYMENT_FREQUENCIES } from '../australia.js';
 import { select, num } from '../forms.js';
+import { hourlyRateLinks } from '../data/hourly-rates.js';
 
 export const AU_PAY = '/au/pay-calculator/';
 export const AU_HOURLY = '/au/hourly-pay-calculator/';
@@ -20,11 +21,11 @@ const T = AU_TAX[AU_YEAR];
 const LABEL = T.label;
 const pay = (o) => calculateAustraliaPay({ year: AU_YEAR, ...o });
 
-export const SALARY_AMOUNTS = [40000, 45000, 50000, 55000, 60000, 65000, 70000, 75000, 80000, 85000, 90000, 95000, 100000, 110000, 120000, 130000, 140000, 150000, 160000, 180000, 200000, 250000, 300000];
+export const SALARY_AMOUNTS = [35000, 40000, 45000, 50000, 55000, 60000, 65000, 70000, 75000, 80000, 85000, 90000, 95000, 100000, 105000, 110000, 115000, 120000, 125000, 130000, 135000, 140000, 150000, 160000, 170000, 180000, 190000, 200000, 220000, 250000, 300000];
 
 // ---------- pay calculator ----------
 
-export function australiaPayForm({ mode = 'salary', salary = 80000 } = {}) {
+export function australiaPayForm({ mode = 'salary', salary = 80000, rate = 35 } = {}) {
   return `<form class="calc" data-calc="au-pay" novalidate>
   <div class="mode" role="radiogroup" aria-label="Pay type">
     <label><input type="radio" name="mode" value="salary"${mode === 'salary' ? ' checked' : ''}> Salary</label>
@@ -32,7 +33,7 @@ export function australiaPayForm({ mode = 'salary', salary = 80000 } = {}) {
   </div>
   <div class="grid">
     <div data-mode="salary"${mode === 'salary' ? '' : ' hidden'}>${num('salary', 'Annual salary', salary, { prefix: '$', step: '100' })}</div>
-    <div data-mode="hourly"${mode === 'hourly' ? '' : ' hidden'}>${num('rate', 'Hourly rate', 35, { prefix: '$', step: '0.01', help: `National minimum wage: ${aud(T.minWage.hourly)} an hour from ${T.minWage.since}.` })}</div>
+    <div data-mode="hourly"${mode === 'hourly' ? '' : ' hidden'}>${num('rate', 'Hourly rate', rate, { prefix: '$', step: '0.01', help: `National minimum wage: ${aud(T.minWage.hourly)} an hour from ${T.minWage.since}.` })}</div>
     <div data-mode="hourly"${mode === 'hourly' ? '' : ' hidden'}>${num('hoursPerWeek', 'Ordinary hours per week', 38, { step: '0.5' })}</div>
     <div data-mode="hourly"${mode === 'hourly' ? '' : ' hidden'}>${num('overtimeHours', 'Overtime hours per week', 0, { step: '0.5', help: 'Estimated at time and a half. Your award may pay more.' })}</div>
     ${select('frequency', 'Pay frequency', Object.fromEntries(Object.entries(AU_FREQUENCIES).map(([k, v]) => [k, v.label])), 'fortnightly')}
@@ -140,7 +141,8 @@ function hourlyPage() {
     body: `<section><h2>Hourly rate after tax (38-hour week)</h2>${table(['Hourly rate', 'Gross per week', 'Take-home per week', 'Take-home per year'], hourlyRows())}
 <p class="note">${LABEL} resident tax rates, Medicare levy, no HELP debt. A 38-hour week is the standard full-time week under the National Employment Standards.</p></section>
 <section><h2>Minimum wage in Australia</h2><p>From ${T.minWage.since} the national minimum wage is <b>${aud(T.minWage.hourly)} an hour</b>, or ${aud(T.minWage.weekly)} for a 38-hour week, after a ${T.minWage.increase} rise set by the Fair Work Commission. Full-time on the minimum wage takes home about ${aud0(mw.perCheck.net)} a week. Casual employees get at least a 25% casual loading on top. Most jobs are covered by an award with its own, often higher, minimum rates.</p></section>
-<section><h2>Overtime and penalty rates</h2><p>Overtime and penalty rates in Australia are set by your award or enterprise agreement, not by one national rule. Many awards pay time and a half for the first two or three hours of overtime and double time after that, plus penalty rates on weekends and public holidays. This calculator estimates overtime at time and a half; check your award with the Fair Work Ombudsman’s pay calculator for exact rates.</p></section>`,
+<section><h2>Overtime and penalty rates</h2><p>Overtime and penalty rates in Australia are set by your award or enterprise agreement, not by one national rule. Many awards pay time and a half for the first two or three hours of overtime and double time after that, plus penalty rates on weekends and public holidays. This calculator estimates overtime at time and a half; check your award with the Fair Work Ombudsman’s pay calculator for exact rates.</p></section>
+${hourlyRateLinks('au')}`,
     faq: [
       { q: 'How much is $35 an hour after tax in Australia?', a: `Working 38 hours a week, $35 an hour is ${aud0(35 * 38)} a week or ${aud0(35 * 38 * 52)} a year before tax. After income tax and the Medicare levy you take home about ${aud0(r35.perCheck.net)} a week in ${LABEL}.` },
       { q: 'How much is the minimum wage after tax?', a: `Full-time (38 hours) on ${aud(T.minWage.hourly)} an hour you earn ${aud(T.minWage.weekly)} a week before tax and about ${aud0(mw.perCheck.net)} after tax.` },
@@ -155,7 +157,7 @@ function salaryHub() {
     path: AU_SALARY,
     title: `Salary After Tax Australia ${LABEL} – Take-Home Pay Table`,
     h1: 'Salary after tax in Australia',
-    description: `Take-home pay for every salary from $40,000 to $300,000 in Australia for ${LABEL}: income tax, Medicare levy and what you keep per year, month, fortnight and week.`,
+    description: `Take-home pay for every salary from ${aud0(SALARY_AMOUNTS[0])} to ${aud0(SALARY_AMOUNTS.at(-1))} in Australia for ${LABEL}: income tax, Medicare levy and what you keep per year, month, fortnight and week.`,
     lead: `How much you keep from your salary after income tax and the Medicare levy, with the ${LABEL} tax rates. Pick a salary for the full breakdown.`,
     calc: australiaPayForm(),
     body: `<section><h2>Salary after tax table (${LABEL})</h2>${salaryTable(SALARY_AMOUNTS)}

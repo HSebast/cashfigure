@@ -17,6 +17,7 @@ import { buildCanadaMortgagePages, canadaMortgageMethodology, CA_MORTGAGE_BASE }
 import { buildAustraliaPages, australiaMethodology, AU_PAY, AU_HOURLY, AU_SALARY, AU_DUTY, AU_MORTGAGE_BASE } from './src/content/australia.js';
 import { AU_STATE_LIST, AU_TAX, AU_YEAR } from './src/data/australia.js';
 import { buildUkPages, ukMethodology, UK_PAY, UK_HOURLY, UK_SALARY, UK_STAMP, UK_MORTGAGE_BASE } from './src/content/uk.js';
+import { buildHourlyRatePages, buildScotlandSalaryPages } from './src/content/hourly-after-tax.js';
 import { INVEST_LINKS } from './src/content/invest.js';
 import { buildIntlPages, CA_SALES, CA_CAR, CA_RRSP, CA_TFSA, AU_GST, AU_CAR, AU_SUPER_PATH, UK_VAT, UK_CAR, UK_PENSION_PATH, UK_REDUNDANCY_PATH, CA_COMPOUND, AU_COMPOUND, UK_COMPOUND, CA_CGT, AU_CGT, UK_CGT_PATH, UK_DIV, UK_SE } from './src/content/intl.js';
 import { buildIrelandPages, irelandMethodology, IE_PAY, IE_HOURLY, IE_SALARY, IE_MORTGAGE_PATH, IE_VAT, IE_CAR, IE_COMPOUND, IE_LINKS } from './src/content/ireland.js';
@@ -445,11 +446,11 @@ const caPages = [...buildCanadaPages(CA_YEAR), ...buildCaSalaryPages(CA_YEAR), .
 for (const p of caPages) {
   write(p.path, layout({ ...p, main: `<div class="calc-card">${p.calc}</div>${p.body}` }));
 }
-const auPages = [...buildAustraliaPages(), ...INTL.au, ...GAPS.au, ...OCE.au, ...TOOLS.au, ...LOCAL.au];
+const auPages = [...buildAustraliaPages(), ...buildHourlyRatePages('au'), ...INTL.au, ...GAPS.au, ...OCE.au, ...TOOLS.au, ...LOCAL.au];
 for (const p of auPages) {
   write(p.path, layout({ ...p, main: `<div class="calc-card">${p.calc}</div>${p.body}` }));
 }
-const ukPages = [...buildUkPages(), ...INTL.uk, ...GAPS.uk, ...TOOLS.uk, ...LOCAL.uk];
+const ukPages = [...buildUkPages(), ...buildHourlyRatePages('uk'), ...buildScotlandSalaryPages(), ...INTL.uk, ...GAPS.uk, ...TOOLS.uk, ...LOCAL.uk];
 for (const p of ukPages) {
   write(p.path, layout({ ...p, main: `<div class="calc-card">${p.calc}</div>${p.body}` }));
 }
@@ -464,8 +465,8 @@ const mxPages = buildMexicoPages();
 for (const p of [...noPages, ...dkPages, ...esPages, ...mxPages]) {
   write(p.path, layout({ ...p, main: `<div class="calc-card">${p.calc}</div>${p.body}` }));
 }
-const iePages = [...buildIrelandPages(), ...LOCAL.ie];
-const nzPages = [...buildNzPages(), ...OCE.nz, ...LOCAL.nz];
+const iePages = [...buildIrelandPages(), ...buildHourlyRatePages('ie'), ...LOCAL.ie];
+const nzPages = [...buildNzPages(), ...buildHourlyRatePages('nz'), ...OCE.nz, ...LOCAL.nz];
 const EMP = buildEmergingPages();
 const ASIA = buildAsiaPages();
 EMP.sg.push(...ASIA.sg); EMP.in.push(...ASIA.in);
@@ -782,8 +783,8 @@ const searchIndex = [...pages, ...caPages, ...auPages, ...ukPages, ...iePages, .
   const slug = rest.split('/').filter(Boolean)[1];
   const syn = SYNONYMS.find(([pre]) => rest.startsWith(pre));
   const isHub = !slug;
-  const num = rest.split('/').find((x) => /^\d+$/.test(x)); // salary pages: /salary-after-tax/70000/ or /salary-after-tax/texas/70000/
-  const amount = num ? `${num} ${num / 1000}k` : '';
+  const num = rest.split('/').find((x) => /^\d+$/.test(x)); // salary and hourly pages: /salary-after-tax/70000/, /salary-after-tax/texas/70000/, /au/hourly-pay-calculator/35/
+  const amount = !num ? '' : num < 1000 ? `${num} an hour` : `${num} ${num / 1000}k`;
   return {
     t: p.h1,
     u: p.path,

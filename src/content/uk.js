@@ -3,6 +3,7 @@
 import { UK_TAX, UK_YEAR, UK_FREQUENCIES, UK_NATIONS, UK_NATION_LIST, PROPERTY_TAX, UK_MORTGAGE, UK_SOURCES } from '../data/uk.js';
 import { calculateUkPay, propertyTax, ukMortgage, monthlyRepayment } from '../uk.js';
 import { select, num } from '../forms.js';
+import { hourlyRateLinks, scotlandSalaryLinks, SCOTLAND_AMOUNTS, UK_SCOTLAND_SALARY } from '../data/hourly-rates.js';
 
 export const UK_PAY = '/uk/take-home-pay-calculator/';
 export const UK_HOURLY = '/uk/hourly-pay-calculator/';
@@ -19,11 +20,11 @@ const T = UK_TAX[UK_YEAR];
 const LABEL = T.label;
 const pay = (o) => calculateUkPay({ year: UK_YEAR, ...o });
 
-export const UK_SALARY_AMOUNTS = [20000, 22000, 25000, 28000, 30000, 32000, 35000, 38000, 40000, 45000, 50000, 55000, 60000, 65000, 70000, 75000, 80000, 90000, 100000, 110000, 120000, 125000, 150000];
+export const UK_SALARY_AMOUNTS = [20000, 22000, 24000, 25000, 26000, 27000, 28000, 30000, 32000, 33000, 35000, 36000, 37000, 38000, 40000, 42000, 45000, 48000, 50000, 55000, 60000, 65000, 70000, 75000, 80000, 85000, 90000, 95000, 100000, 110000, 120000, 125000, 130000, 150000, 200000];
 
 // ---------- take-home pay ----------
 
-export function ukPayForm({ mode = 'salary', salary = 35000, scotland = false } = {}) {
+export function ukPayForm({ mode = 'salary', salary = 35000, rate = 15, scotland = false } = {}) {
   const plans = { none: 'None', plan1: 'Plan 1', plan2: 'Plan 2', plan4: 'Plan 4 (Scotland)', plan5: 'Plan 5' };
   return `<form class="calc" data-calc="uk-pay" novalidate>
   <div class="mode" role="radiogroup" aria-label="Pay type">
@@ -32,7 +33,7 @@ export function ukPayForm({ mode = 'salary', salary = 35000, scotland = false } 
   </div>
   <div class="grid">
     <div data-mode="salary"${mode === 'salary' ? '' : ' hidden'}>${num('salary', 'Annual salary', salary, { prefix: '£', step: '100' })}</div>
-    <div data-mode="hourly"${mode === 'hourly' ? '' : ' hidden'}>${num('rate', 'Hourly rate', 15, { prefix: '£', step: '0.01', help: `National Living Wage: ${gbp(T.minWage.nlw)} an hour from ${T.minWage.since} (age 21+).` })}</div>
+    <div data-mode="hourly"${mode === 'hourly' ? '' : ' hidden'}>${num('rate', 'Hourly rate', rate, { prefix: '£', step: '0.01', help: `National Living Wage: ${gbp(T.minWage.nlw)} an hour from ${T.minWage.since} (age 21+).` })}</div>
     <div data-mode="hourly"${mode === 'hourly' ? '' : ' hidden'}>${num('hoursPerWeek', 'Hours per week', 37.5, { step: '0.5' })}</div>
     <div data-mode="hourly"${mode === 'hourly' ? '' : ' hidden'}>${num('overtimeHours', 'Overtime hours per week', 0, { step: '0.5' })}</div>
     <div data-mode="hourly"${mode === 'hourly' ? '' : ' hidden'}>${select('overtimeRate', 'Overtime paid at', { 1: 'Normal rate', 1.5: 'Time and a half', 2: 'Double time' }, 1.5)}</div>
@@ -115,7 +116,7 @@ function payHub() {
     lead: `Enter your salary or hourly rate to see your monthly and weekly take-home pay after income tax, National Insurance, student loan and pension, using the ${LABEL} rates for England, Wales, Northern Ireland and Scotland.`,
     calc: ukPayForm(),
     body: `<section><h2>Take-home pay by salary (${LABEL})</h2>${salaryTable([20000, 25000, 30000, 35000, 40000, 50000, 60000, 80000, 100000])}
-<p class="note">Standard tax code 1257L, no student loan or pension. See <a href="${UK_SALARY}">every salary from £20,000 to £150,000</a>.</p></section>
+<p class="note">Standard tax code 1257L, no student loan or pension. See <a href="${UK_SALARY}">every salary from ${gbp0(UK_SALARY_AMOUNTS[0])} to ${gbp0(UK_SALARY_AMOUNTS.at(-1))}</a>.</p></section>
 <section><h2>Income tax bands ${LABEL}</h2>${bandTable(false)}<p>Living in Scotland? Use the <a href="${UK_PAY}scotland/">Scottish take-home pay calculator</a>.</p></section>
 <section><h2>How your pay is calculated</h2><ol class="steps">
 <li><b>Gross pay.</b> Your salary, or hourly rate × hours × 52 weeks plus overtime.</li>
@@ -167,7 +168,8 @@ function hourlyPage() {
 <p class="note">${LABEL}, England, Wales and Northern Ireland rates, tax code 1257L, no student loan or pension.</p></section>
 <section><h2>Minimum wage ${LABEL}</h2>${table(['Age group', 'Hourly rate'], `<tr><td>21 and over (National Living Wage)</td><td>${gbp(T.minWage.nlw)}</td></tr><tr><td>18 to 20</td><td>${gbp(T.minWage.age18to20)}</td></tr><tr><td>16 and 17</td><td>${gbp(T.minWage.under18)}</td></tr><tr><td>Apprentices</td><td>${gbp(T.minWage.apprentice)}</td></tr>`)}
 <p>Rates from ${T.minWage.since}. Full-time on the National Living Wage (37.5 hours) takes home about ${gbp0(mw.perCheck.net)} a week.</p></section>
-<section><h2>Overtime pay in the UK</h2><p>There is no legal right to extra pay for overtime in the UK: your contract decides whether overtime is paid at your normal rate, time and a half or double time. Your average pay for all hours worked must not fall below the minimum wage. Choose your overtime rate in the calculator above.</p></section>`,
+<section><h2>Overtime pay in the UK</h2><p>There is no legal right to extra pay for overtime in the UK: your contract decides whether overtime is paid at your normal rate, time and a half or double time. Your average pay for all hours worked must not fall below the minimum wage. Choose your overtime rate in the calculator above.</p></section>
+${hourlyRateLinks('uk')}`,
     faq: [
       { q: 'How much is £15 an hour after tax?', a: `Working 37.5 hours a week, £15 an hour is ${gbp0(15 * 37.5)} a week or ${gbp0(15 * 37.5 * 52)} a year before tax. After income tax and National Insurance you take home about ${gbp0(r15.perCheck.net)} a week in ${LABEL}.` },
       { q: 'How much is the National Living Wage after tax?', a: `At ${gbp(T.minWage.nlw)} an hour for 37.5 hours you earn ${gbp0(T.minWage.nlw * 37.5)} a week before tax and about ${gbp0(mw.perCheck.net)} after tax and National Insurance.` },
@@ -181,11 +183,12 @@ function salaryHub() {
     path: UK_SALARY,
     title: `Salary After Tax UK ${LABEL} – Take-Home Pay Table`,
     h1: 'Salary after tax in the UK',
-    description: `Take-home pay for every salary from £20,000 to £150,000 in ${LABEL}: income tax, National Insurance and monthly take-home pay in England and Scotland.`,
+    description: `Take-home pay for every salary from ${gbp0(UK_SALARY_AMOUNTS[0])} to ${gbp0(UK_SALARY_AMOUNTS.at(-1))} in ${LABEL}: income tax, National Insurance and monthly take-home pay in England and Scotland.`,
     lead: `How much you keep from your salary after income tax and National Insurance, with the ${LABEL} rates. Pick a salary for the full breakdown.`,
     calc: ukPayForm(),
     body: `<section><h2>Salary after tax table (${LABEL})</h2>${salaryTable(UK_SALARY_AMOUNTS)}
-<p class="note">Tax code 1257L, no student loan or pension. England, Wales and Northern Ireland share the same rates.</p></section>`,
+<p class="note">Tax code 1257L, no student loan or pension. England, Wales and Northern Ireland share the same rates.</p></section>
+${scotlandSalaryLinks()}`,
     faq: payFaq(false).slice(0, 3),
     crumbs: [['United Kingdom', UK_PAY], ['Salary after tax', null]],
   };
@@ -209,7 +212,7 @@ function salaryPage(amount) {
     body: `<section><h2>${k} salary breakdown</h2>${table(['Period', 'Gross', 'Income tax', 'National Insurance', 'Take-home'], rows)}
 <p class="note">England, Wales and Northern Ireland, tax code 1257L. Average rate ${pct1(r.effectiveRate)}; marginal rate on your next pound ${pct1(r.marginalRate)}.${r.allowance < T.personalAllowance ? ` Your personal allowance is reduced to ${gbp0(r.allowance)}.` : ''}</p></section>
 <section><h2>Scotland, student loan and pension</h2><ul>
-<li><b>In <a href="${UK_PAY}scotland/">Scotland</a>:</b> ${gbp0(sc.annual.net)} a year (${gbp0(sc.annual.net / 12)} a month), ${sc.annual.net >= r.annual.net ? `${gbp0(sc.annual.net - r.annual.net)} more` : `${gbp0(r.annual.net - sc.annual.net)} less`} than in England.</li>
+<li><b>In <a href="${SCOTLAND_AMOUNTS.includes(amount) ? `${UK_SCOTLAND_SALARY}${amount}/` : `${UK_PAY}scotland/`}">Scotland</a>:</b> ${gbp0(sc.annual.net)} a year (${gbp0(sc.annual.net / 12)} a month), ${sc.annual.net >= r.annual.net ? `${gbp0(sc.annual.net - r.annual.net)} more` : `${gbp0(r.annual.net - sc.annual.net)} less`} than in England.</li>
 <li><b>With a Plan 2 student loan:</b> ${p2.annual.studentLoan ? `${gbp0(p2.annual.studentLoan)} a year in repayments, leaving ${gbp0(p2.annual.net / 12)} a month.` : `nothing to repay, because ${k} is below the ${gbp0(T.studentLoans.plan2.threshold)} threshold.`}</li>
 <li><b>With a 5% workplace pension:</b> ${gbp0(pen.annual.pension)} goes into your pension and you take home ${gbp0(pen.annual.net / 12)} a month.</li></ul></section>
 <section><h2>Nearby salaries</h2><ul class="link-grid">${UK_SALARY_AMOUNTS.slice(Math.max(0, i - 3), i + 4).filter((a) => a !== amount).map((a) => `<li><a href="${UK_SALARY}${a}/">${gbp0(a)} after tax</a></li>`).join('')}<li><a href="${UK_SALARY}">All salaries</a></li></ul></section>

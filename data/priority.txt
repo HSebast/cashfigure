@@ -9,6 +9,16 @@
 /salary-after-tax/texas/100000/
 /salary-after-tax/new-york/100000/
 /salary-after-tax/florida/70000/
+/au/hourly-pay-calculator/35/
+/uk/hourly-pay-calculator/15/
+/nz/hourly-pay-calculator/30/
+/ie/hourly-pay-calculator/20/
+/uk/salary-after-tax/scotland/30000/
+/uk/salary-after-tax/scotland/50000/
+/au/hourly-pay-calculator/40/
+/uk/hourly-pay-calculator/20/
+/nz/hourly-pay-calculator/35/
+/ie/hourly-pay-calculator/15/
 /tax-refund-calculator/
 /capital-gains-tax-calculator/
 /property-tax-calculator/
