@@ -29,6 +29,16 @@
 /mx/sueldo-bruto/20000/
 /es/sueldo-neto/40000/
 /mx/sueldo-neto/30000/
+/cl/calculadora-sueldo-liquido/
+/pe/calculadora-sueldo-neto/
+/cl/sueldo-liquido/
+/pe/sueldo-neto/
+/cl/calculadora-finiquito/
+/pe/calculadora-cts/
+/cl/sueldo-liquido/1000000/
+/pe/calculadora-gratificacion/
+/cl/calculadora-horas-extras/
+/pe/calculadora-liquidacion/
 /tax-refund-calculator/
 /capital-gains-tax-calculator/
 /property-tax-calculator/

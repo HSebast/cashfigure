@@ -86,6 +86,9 @@ src/content/denmark.js        Denmark pages (/dk/, Danish draft: needs a native 
 src/es-mx.js                  Spain + Mexico: IRPF, Seguridad Social, RETA tramos, ITP, despido, paro; ISR (Anexo 8), subsidio, IMSS, aguinaldo, vacaciones, finiquito/liquidación, PTU  <- update each January (ES: Orden de cotización; MX: Anexo 8, UMA, salario mínimo)
 src/content/spain.js          Spain pages (/es/, Spanish from Spain, euros)
 src/content/mexico.js         Mexico pages (/mx/, Mexican Spanish, pesos)
+src/cl-pe.js                  Chile + Peru: AFP, impuesto único, gratificación, finiquito; quinta categoría, CTS, liquidación  <- update each January (CL: UTM, UF, minimum wage, AFP fees; PE: UIT, insurance premium 1.12% from 2027, RAM, minimum wage)
+src/content/chile.js          Chile pages (/cl/)
+src/content/peru.js           Peru pages (/pe/)
 test/                 node:test checks
 ```
 

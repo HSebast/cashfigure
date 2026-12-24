@@ -36,13 +36,14 @@ test('no priority list keeps the old behaviour', () => {
   assert.equal(pickToSubmit(s, sitemap, '2026-12-17', []).pages.length, 7);
 });
 
-test('data/priority.txt lists the salary-after-tax pages first, then hourly pay, then Spain and Mexico, then the tax pages', () => {
+test('data/priority.txt lists the salary-after-tax pages first, then hourly pay, then the Spanish-speaking countries, then the tax pages', () => {
   const p = loadPriority();
   assert.deepEqual(p.slice(0, 2), ['/ca/salary-after-tax/', '/salary-after-tax/']);
   assert.ok(p.slice(0, 10).every((x) => x.includes('/salary-after-tax/')));
   assert.equal(p[10], '/au/hourly-pay-calculator/35/');
   assert.equal(p[20], '/es/sueldo-neto/');
-  assert.equal(p[30], '/tax-refund-calculator/');
+  assert.equal(p[30], '/cl/calculadora-sueldo-liquido/');
+  assert.equal(p[40], '/tax-refund-calculator/');
 });
 
 test('pages requested by hand are skipped for 14 days', () => {

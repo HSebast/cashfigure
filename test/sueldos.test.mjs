@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { SUELDOS } from '../src/data/sueldos.js';
 import { buildSpainSalaryPages, buildMonthlySalaryPages } from '../src/content/sueldos.js';
+import { clNetPay, peNetPay } from '../src/cl-pe.js';
 import { esNetPay, mxNetPay, esDefaultYear } from '../src/es-mx.js';
 
 const text = (h) => h.replace(/<[^>]+>/g, ' ');
@@ -36,9 +37,11 @@ test('net to gross pages reach the target pay', () => {
   for (const [region, netOf, step] of [
     ['es', (g) => esNetPay({ gross: g, payments: 12, year: esDefaultYear() }).monthly, 10],
     ['mx', (g) => mxNetPay({ monthly: g }).net, 1],
+    ['cl', (g) => clNetPay({ monthly: g }).net, 1000],
+    ['pe', (g) => peNetPay({ monthly: g }).net, 1],
   ]) for (const n of SUELDOS[region].nets) {
     const page = sets[region].find((p) => p.path === `${SUELDOS[region].gross}${n}/`);
-    const g = Number(page.lead.match(/(?:unos|de unos) \$?([\d.,]+)/)[1].replace(/[.,]/g, ''));
+    const g = Number(page.lead.match(/(?:unos|de unos) (?:\$|S\/\s)?([\d.,]+)/)[1].replace(/[.,]/g, ''));
     assert.ok(netOf(g) >= n - 0.5 && netOf(g - step - 1) < n, `${page.path} ${g}`);
   }
 });

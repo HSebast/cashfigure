@@ -2,9 +2,12 @@
 // en bruto" (/es/sueldo-bruto/2000/). Amounts are in src/data/sueldos.js; every number comes from the browser engines.
 import { SUELDOS } from '../data/sueldos.js';
 import { ES, ES_YEARS, esDefaultYear, esNetPay, eur0, eur2, esPct, MX, mxNetPay, mxAguinaldo, mxVacation, mxn0, mxn2, mxPct, mxNum, esNum } from '../es-mx.js';
+import { CL, clNetPay, clp0, clPct, PE, peNetPay, peBonus, peCts, pen0, pePct } from '../cl-pe.js';
 import { table, tr } from './es-common.js';
 import { ESP, esPayForm } from './spain.js';
 import { MXP, mxPayForm } from './mexico.js';
+import { CLP, clPayForm } from './chile.js';
+import { PEP, pePayForm } from './peru.js';
 import { fitTitle, fitDesc } from './seo.js';
 
 const grid = (items) => `<ul class="link-grid">${items.map(([t, h]) => `<li><a href="${h}">${t}</a></li>`).join('')}</ul>`;
@@ -114,7 +117,7 @@ export const buildSpainSalaryPages = () => [esHub(), ...S.amounts.map(esNetPage)
 const MONTHLY = {
   mx: {
     ...SUELDOS.mx, place: 'México', year: MX.year, m0: mxn0, pct: mxPct, form: mxPayForm, home: MXP.pay, step: 1,
-    word: 'neto', taxes: 'ISR e IMSS', taxesLong: 'el ISR y las cuotas del IMSS', half: 'quincena', example: 15000,
+    word: 'neto', taxes: 'ISR e IMSS', taxesLong: 'el ISR y las cuotas del IMSS', half: 'quincena', halfShare: 1 / 2, jump: () => 1000, example: 15000,
     calc: (m) => { const r = mxNetPay({ monthly: m }); return { net: r.net, lines: [['ISR', r.isr.tax], ['IMSS', r.imss.workerTotal]], raw: r }; },
     note: `Cálculo de ${MX.year} con la tarifa mensual del SAT, el subsidio para el empleo y la cuota obrera del IMSS. No incluye vales, fondo de ahorro, INFONAVIT ni otras prestaciones o descuentos.`,
     extras(m, r) {
@@ -128,6 +131,44 @@ const MONTHLY = {
       ];
     },
     related: [['Calculadora de sueldo neto', MXP.pay], ['Calculadora de ISR', MXP.isr], ['Calculadora de aguinaldo', MXP.aguinaldo], ['Calculadora de finiquito', MXP.finiquito]],
+  },
+  cl: {
+    ...SUELDOS.cl, place: 'Chile', year: CL.year, m0: clp0, pct: clPct, form: clPayForm, home: CLP.pay, step: 1000,
+    word: 'líquido', taxes: 'AFP, salud, cesantía e impuesto', taxesLong: 'la AFP, la salud, el seguro de cesantía y el impuesto único', half: 'semana', halfShare: 12 / 52, jump: (m) => (m >= 2000000 ? 200000 : 100000), example: 1000000,
+    calc: (m) => { const r = clNetPay({ monthly: m }); return { net: r.net, lines: [['AFP', r.pension], ['Salud', r.health], ['Cesantía', r.afc], ['Impuesto único', r.tax.tax]], raw: r }; },
+    note: `Cálculo con las cifras de ${CL.period}, AFP Habitat, Fonasa y contrato indefinido. El bruto es el sueldo imponible: incluye la gratificación, pero no colación ni movilización.`,
+    options(m) {
+      return `<section><h2>Sueldo líquido según tu AFP</h2>${table(['AFP', 'Descuento', 'Líquido'], Object.entries(CL.afp).map(([k, [name, fee]]) => tr([name, clPct(10 + fee, 2, true), `<b>${clp0(clNetPay({ monthly: m, afp: k }).net)}</b>`])).join(''))}</section>`;
+    },
+    extras(m, r) {
+      const t = r.raw.tax;
+      return [
+        ['Impuesto único', t.tax ? `tu base tributable es de ${clp0(t.base)} y estás en el tramo del ${clPct(t.rate, 1, true)}.` : `no pagas, porque tu base tributable (${clp0(t.base)}) no pasa de ${clp0(CL.tax[1][0] * CL.utm)}.`],
+        ['Con contrato a plazo fijo', `no pagas seguro de cesantía y recibes ${clp0(clNetPay({ monthly: m, contract: 'fijo' }).net)}.`],
+        ['Comparado con el sueldo mínimo', `${clp0(m)} es ${esNum(m / CL.minWage, 1)} veces el ingreso mínimo (${clp0(CL.minWage)}).`],
+        ['Lo que le cuestas a la empresa', `además de tu sueldo paga unos ${clp0(r.raw.employer)} al mes en pensiones, cesantía y accidentes del trabajo.`],
+      ];
+    },
+    related: [['Calculadora de sueldo líquido', CLP.pay], ['Impuesto único', CLP.tax], ['Gratificación legal', CLP.bonus], ['Calculadora de finiquito', CLP.settlement]],
+  },
+  pe: {
+    ...SUELDOS.pe, place: 'Perú', year: PE.year, m0: pen0, pct: pePct, form: pePayForm, home: PEP.pay, step: 1,
+    word: 'neto', taxes: 'AFP y renta de quinta', taxesLong: 'la AFP y la renta de quinta categoría', half: 'quincena', halfShare: 1 / 2, jump: (m) => (m >= 5000 ? 500 : 200), example: 3000,
+    calc: (m) => { const r = peNetPay({ monthly: m }); return { net: r.net, lines: [['AFP', r.pension.total], ['Renta de quinta', r.tax.monthly]], raw: r }; },
+    note: `Cálculo de ${PE.year} con AFP de comisión por saldo, sin asignación familiar y con dos gratificaciones al año para la renta de quinta.`,
+    options(m) {
+      return `<section><h2>Sueldo neto con AFP o con ONP</h2>${table(['Sistema', 'Descuento', 'Neto'], Object.entries(PE.pension).map(([k, [name]]) => { const x = peNetPay({ monthly: m, pension: k }); return tr([name, pen0(x.pension.total), `<b>${pen0(x.net)}</b>`]); }).join(''))}</section>`;
+    },
+    extras(m, r) {
+      const t = r.raw.tax;
+      return [
+        ['Gratificación', `en julio y en diciembre recibes ${pen0(peBonus({ monthly: m }).total)}, con la bonificación del 9 %.`],
+        ['CTS', `te depositan ${pen0(peCts({ monthly: m }).total)} en mayo y otro tanto en noviembre, por semestres completos.`],
+        ['Renta de quinta', t.tax ? `pagas ${pen0(t.tax)} al año. Tu tasa más alta es del ${t.marginal} %.` : `no pagas, porque ganas menos de 7 UIT al año (${pen0(t.exempt)}).`],
+        ['Comparado con el sueldo mínimo', `${pen0(m)} es ${mxNum(m / PE.minWage, 1)} veces la remuneración mínima vital (${pen0(PE.minWage)}).`],
+      ];
+    },
+    related: [['Calculadora de sueldo neto', PEP.pay], ['Renta de quinta', PEP.tax], ['Calculadora de gratificación', PEP.bonus], ['Calculadora de CTS', PEP.cts]],
   },
 };
 
@@ -144,12 +185,12 @@ function monthlyHub(c) {
     description: fitDesc(`Tabla de sueldo bruto a ${c.word} ${c.year} en ${c.place}, con ${c.taxes}. Con ${k} brutos al mes recibes ${c.m0(r.net)}.`),
     lead: `Busca tu sueldo bruto mensual y mira cuánto recibes al mes y por ${c.half} después de ${c.taxesLong}.`.replace('de el ', 'del '),
     calc: c.form(c.example),
-    body: `<section><h2>De bruto a ${c.word} en ${c.year}</h2>${table(['Bruto al mes', ...r.lines.map(([l]) => l), `${c.word[0].toUpperCase()}${c.word.slice(1)} al mes`, `Por ${c.half}`], c.amounts.map((m) => { const x = c.calc(m); return tr([`<a href="${c.net}${m}/">${c.m0(m)}</a>`, ...x.lines.map(([, v]) => c.m0(v)), `<b>${c.m0(x.net)}</b>`, c.m0(x.net / 2)]); }).join(''))}<p class="note">${c.note}</p></section>
+    body: `<section><h2>De bruto a ${c.word} en ${c.year}</h2>${table(['Bruto', `${c.word[0].toUpperCase()}${c.word.slice(1)}`, `Por ${c.half}`, ...r.lines.map(([l]) => l)], c.amounts.map((m) => { const x = c.calc(m); return tr([`<a href="${c.net}${m}/">${c.m0(m)}</a>`, `<b>${c.m0(x.net)}</b>`, c.m0(x.net * c.halfShare), ...x.lines.map(([, v]) => c.m0(v))]); }).join(''))}<p class="note">${c.note}</p></section>
 <section><h2>De ${c.word} a bruto</h2><p>Si sabes cuánto quieres recibir, mira qué sueldo bruto tienes que pedir.</p>${grid(c.nets.map((n) => [`${c.m0(n)} ${c.word}s en bruto`, `${c.gross}${n}/`]))}</section>
 <section><h2>Calculadoras relacionadas</h2>${grid(c.related)}</section>`,
     faq: [
-      { q: `¿Cuánto es ${k} brutos en ${c.word}?`, a: `${c.m0(r.net)} al mes en ${c.year}, o ${c.m0(r.net / 2)} por ${c.half}, después de ${c.taxesLong}.`.replace('de el ', 'del ') },
-      { q: '¿Qué diferencia hay entre sueldo bruto y neto?', a: `El bruto es lo que acuerdas con la empresa. El ${c.word} es lo que llega a tu cuenta después de los descuentos obligatorios: ${c.taxesLong}.` },
+      { q: `¿Cuánto es ${k} brutos en ${c.word}?`, a: `${c.m0(r.net)} al mes en ${c.year}, o ${c.m0(r.net * c.halfShare)} por ${c.half}, después de ${c.taxesLong}.`.replace('de el ', 'del ') },
+      { q: `¿Qué diferencia hay entre sueldo bruto y ${c.word}?`, a: `El bruto es lo que acuerdas con la empresa. El ${c.word} es lo que llega a tu cuenta después de los descuentos obligatorios: ${c.taxesLong}.` },
     ],
     crumbs: [crumb(c), [hubName(c), null]],
   };
@@ -159,23 +200,24 @@ function monthlyNetPage(c, m) {
   const k = c.m0(m);
   const r = c.calc(m);
   const off = m - r.net;
-  const jump = m >= 1000000 ? 100000 : m >= 100000 ? 10000 : 1000;
+  const jump = c.jump(m);
   const up = c.calc(m + jump).net - r.net;
   const back = closest(c.nets, r.net);
   return {
     path: `${c.net}${m}/`,
     title: fitTitle(`${k} brutos a ${c.word} ${c.year} en ${c.place}`, 'sueldo al mes'),
     h1: `${k} brutos al mes: cuánto es en ${c.word}`,
-    description: fitDesc(`Con ${k} brutos al mes recibes ${c.m0(r.net)} ${c.word}s en ${c.place} en ${c.year}, o ${c.m0(r.net / 2)} por ${c.half}.`, `Te descuentan ${c.m0(off)} de ${c.taxes}.`),
-    lead: `Un sueldo de ${k} brutos al mes en ${c.place} te deja ${c.m0(r.net)} ${c.word}s en ${c.year}: ${c.m0(r.net / 2)} por ${c.half}. Los descuentos suman ${c.m0(off)} al mes, el ${c.pct(off / m)} del bruto.`,
+    description: fitDesc(`Con ${k} brutos al mes recibes ${c.m0(r.net)} ${c.word}s en ${c.place} en ${c.year}, o ${c.m0(r.net * c.halfShare)} por ${c.half}.`, `Te descuentan ${c.m0(off)} de ${c.taxes}.`),
+    lead: `Un sueldo de ${k} brutos al mes en ${c.place} te deja ${c.m0(r.net)} ${c.word}s en ${c.year}: ${c.m0(r.net * c.halfShare)} por ${c.half}. Los descuentos suman ${c.m0(off)} al mes, el ${c.pct(off / m)} del bruto.`,
     calc: c.form(m),
     body: `<section><h2>Qué te descuentan de ${k}</h2>${table(['', 'Al mes', 'Al año', 'Del bruto'], [['Sueldo bruto', m], ...r.lines, [`<b>Sueldo ${c.word}</b>`, r.net]].map(([l, v]) => tr([l, c.m0(v), c.m0(v * 12), c.pct(v / m)])).join(''))}<p class="note">${c.note}</p></section>
-<section><h2>${k} al mes por ${c.half}, semana y día</h2>${table(['Por', 'Bruto', c.word === 'neto' ? 'Neto' : 'Líquido'], [['Año', 12], ['Mes', 1], [c.half[0].toUpperCase() + c.half.slice(1), 1 / 2], ['Semana', 12 / 52], ['Día', 1 / 30]].map(([l, f]) => tr([l, c.m0(m * f), `<b>${c.m0(r.net * f)}</b>`])).join(''))}</section>
+<section><h2>${k} al mes por ${c.half === 'semana' ? '' : `${c.half}, `}semana y día</h2>${table(['Por', 'Bruto', c.word === 'neto' ? 'Neto' : 'Líquido'], [['Año', 12], ['Mes', 1], ...(c.half === 'semana' ? [] : [[c.half[0].toUpperCase() + c.half.slice(1), c.halfShare]]), ['Semana', 12 / 52], ['Día', 1 / 30]].map(([l, f]) => tr([l, c.m0(m * f), `<b>${c.m0(r.net * f)}</b>`])).join(''))}</section>
+${c.options ? c.options(m) : ''}
 <section><h2>Lo que conviene saber con este sueldo</h2>${list([...c.extras(m, r), [`Si te suben ${c.m0(jump)} brutos`, up > 0 ? `recibes ${c.m0(up)} más al mes.` : `recibes ${c.m0(-up)} menos al mes, porque pierdes un beneficio para sueldos bajos.`]])}</section>
 <section><h2>Otros sueldos</h2>${grid([...nearby(c.amounts, m).map((x) => [`${c.m0(x)} brutos a ${c.word}`, `${c.net}${x}/`]), [`${c.m0(back)} ${c.word}s en bruto`, `${c.gross}${back}/`], ['Tabla de sueldos', c.net], ...c.related.slice(1)])}</section>`,
     faq: [
-      { q: `¿Cuánto me queda de un sueldo de ${k}?`, a: `${c.m0(r.net)} al mes en ${c.year}, o ${c.m0(r.net / 2)} por ${c.half}, después de ${c.taxesLong}.`.replace('de el ', 'del ') },
-      { q: `¿Cuánto me descuentan de ${k} brutos?`, a: `${c.m0(off)} al mes: ${r.lines.map(([l, v]) => `${c.m0(v)} de ${l}`).join(', ').replace(/, (?!.*, )/, ' y ')}.` },
+      { q: `¿Cuánto me queda de un sueldo de ${k}?`, a: `${c.m0(r.net)} al mes en ${c.year}, o ${c.m0(r.net * c.halfShare)} por ${c.half}, después de ${c.taxesLong}.`.replace('de el ', 'del ') },
+      { q: `¿Cuánto me descuentan de ${k} brutos?`, a: `${c.m0(off)} al mes: ${r.lines.filter(([, v]) => v >= 0.5).map(([l, v]) => `${c.m0(v)} de ${l}`).join(', ').replace(/, (?!.*, )/, ' y ')}.` },
     ],
     crumbs: [crumb(c), [hubName(c), c.net], [`${k} brutos`, null]],
   };
@@ -199,7 +241,7 @@ function monthlyGrossPage(c, net) {
 <section><h2>Otras cantidades</h2>${grid([...nearby(c.nets, net).map((n) => [`${c.m0(n)} ${c.word}s en bruto`, `${c.gross}${n}/`]), [`${c.m0(near)} brutos a ${c.word}`, `${c.net}${near}/`], ['Tabla de sueldos', c.net], ...c.related.slice(0, 2)])}</section>`,
     faq: [
       { q: `¿Cuánto es ${k} ${c.word}s en bruto?`, a: `Unos ${c.m0(g)} brutos al mes en ${c.year}, ${c.m0(g * 12)} al año.` },
-      { q: `¿Cuánto me descuentan si recibo ${k}?`, a: `${c.m0(g - r.net)} al mes: ${r.lines.map(([l, v]) => `${c.m0(v)} de ${l}`).join(', ').replace(/, (?!.*, )/, ' y ')}.` },
+      { q: `¿Cuánto me descuentan si recibo ${k}?`, a: `${c.m0(g - r.net)} al mes: ${r.lines.filter(([, v]) => v >= 0.5).map(([l, v]) => `${c.m0(v)} de ${l}`).join(', ').replace(/, (?!.*, )/, ' y ')}.` },
     ],
     crumbs: [crumb(c), [hubName(c), c.net], [`${k} ${c.word}s`, null]],
   };
