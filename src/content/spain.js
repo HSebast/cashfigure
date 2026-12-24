@@ -1,6 +1,7 @@
 // España en español bajo /es/: 11 calculadoras. Vocabulario de España (nómina, pagas extra, hipoteca, préstamo, paro)
 // y euros. Cifras en src/es-mx.js.
 import { select, num } from '../forms.js';
+import { SUELDOS } from '../data/sueldos.js';
 import { ES, ES_YEARS, esDefaultYear, esNetPay, esIrpf, esSelfEmployed, esItp, esItpRate, esMortgage, loan, esSettlement, esSeverance, esUnemployment, compound, vat, eur0, eur2, esNum, esPct } from '../es-mx.js';
 import { table, tr, calcForm, head, brk, warnP, scheduleTable, linkSection } from './es-common.js';
 
@@ -18,7 +19,7 @@ export const ESP = {
   compound: '/es/calculadora-interes-compuesto/',
 };
 export const ES_LINKS = [
-  ['Sueldo neto', ESP.pay], ['IRPF', ESP.irpf], ['Cuota de autónomos', ESP.selfEmployed], ['Hipoteca', ESP.mortgage], ['ITP', ESP.itp],
+  ['Sueldo neto', ESP.pay], ['Tabla de bruto a neto', SUELDOS.es.net], ['IRPF', ESP.irpf], ['Cuota de autónomos', ESP.selfEmployed], ['Hipoteca', ESP.mortgage], ['ITP', ESP.itp],
   ['Finiquito', ESP.settlement], ['Indemnización por despido', ESP.severance], ['Paro', ESP.unemployment], ['IVA', ESP.vat], ['Préstamos', ESP.loan], ['Interés compuesto', ESP.compound],
 ];
 
@@ -35,26 +36,28 @@ const contract = () => select('contract', 'Tipo de contrato', { indefinido: 'Ind
 
 // ---------------- sueldo e IRPF ----------------
 
+export const esPayForm = (gross = 30000, payments = 14) => calcForm('es-pay', [
+    num('gross', 'Salario bruto anual', gross, { ...eur, step: '500' }),
+    select('payments', 'Número de pagas', { 14: '14 pagas', 12: '12 pagas' }, payments),
+    yearSelect(), contract(), ...childFields(),
+  ], [
+    head('Sueldo neto al mes', 'monthly', '<span data-out="extraText"></span>', '0 €'),
+    brk([['Bruto por paga', 'perPayment'], ['Seguridad Social al mes', 'ssMonth', 'tax'], ['Retención de IRPF por paga', 'irpfPerPayment', 'tax'], ['Neto en cada paga extra', 'extra'], ['Neto al año', 'net', 'net']]),
+    '  <p class="meta">Retención de IRPF: <b data-out="withholding"></b> · Seguridad Social al año: <b data-out="ss"></b> · IRPF al año: <b data-out="tax"></b></p>',
+  ]);
+
 function payPage() {
   const ex = esNetPay({ gross: 30000, payments: 14 });
   const list = [15876, 18000, 20000, 22000, 25000, 28000, 30000, 35000, 40000, 45000, 50000, 60000, 80000];
-  const rowsHtml = list.map((g) => { const a = esNetPay({ gross: g, payments: 14 }), b = esNetPay({ gross: g, payments: 12 }); return tr([eur0(g), eur0(a.ss.total), `${eur0(a.tax)} (${esPct(a.withholding)})`, `<b>${eur0(a.monthly)}</b>`, eur0(b.monthly), eur0(a.net)]); }).join('');
+  const rowsHtml = list.map((g) => { const a = esNetPay({ gross: g, payments: 14 }), b = esNetPay({ gross: g, payments: 12 }); return tr([SUELDOS.es.amounts.includes(g) ? `<a href="${SUELDOS.es.net}${g}/">${eur0(g)}</a>` : eur0(g), eur0(a.ss.total), `${eur0(a.tax)} (${esPct(a.withholding)})`, `<b>${eur0(a.monthly)}</b>`, eur0(b.monthly), eur0(a.net)]); }).join('');
   return {
     path: ESP.pay,
     title: `Calculadora de sueldo neto ${YEAR}: de bruto a neto`,
     h1: 'Calculadora de sueldo neto',
     description: `Pasa tu salario bruto anual a sueldo neto mensual en 12 o 14 pagas, con IRPF y Seguridad Social de ${YEAR}. Con 30.000 € brutos cobras unos ${eur0(ex.monthly)} netos al mes en 14 pagas.`,
     lead: 'Escribe tu salario bruto anual y el número de pagas. Verás cuánto cobras al mes, cuánto se va en IRPF y Seguridad Social, y cuánto son las pagas extra.',
-    calc: calcForm('es-pay', [
-      num('gross', 'Salario bruto anual', 30000, { ...eur, step: '500' }),
-      select('payments', 'Número de pagas', { 14: '14 pagas', 12: '12 pagas' }, 14),
-      yearSelect(), contract(), ...childFields(),
-    ], [
-      head('Sueldo neto al mes', 'monthly', '<span data-out="extraText"></span>', '0 €'),
-      brk([['Bruto por paga', 'perPayment'], ['Seguridad Social al mes', 'ssMonth', 'tax'], ['Retención de IRPF por paga', 'irpfPerPayment', 'tax'], ['Neto en cada paga extra', 'extra'], ['Neto al año', 'net', 'net']]),
-      '  <p class="meta">Retención de IRPF: <b data-out="withholding"></b> · Seguridad Social al año: <b data-out="ss"></b> · IRPF al año: <b data-out="tax"></b></p>',
-    ]),
-    body: `<section><h2>Tabla de sueldo bruto a neto ${YEAR}</h2>${table(['Bruto anual', 'Seguridad Social', 'IRPF', 'Neto al mes (14 pagas)', 'Neto al mes (12 pagas)', 'Neto al año'], rowsHtml)}<p class="note">Soltero, sin hijos, menor de 65 años, contrato indefinido, escala general del IRPF.</p></section>
+    calc: esPayForm(),
+    body: `<section><h2>Tabla de sueldo bruto a neto ${YEAR}</h2>${table(['Bruto anual', 'Seguridad Social', 'IRPF', 'Neto al mes (14 pagas)', 'Neto al mes (12 pagas)', 'Neto al año'], rowsHtml)}<p class="note">Soltero, sin hijos, menor de 65 años, contrato indefinido, escala general del IRPF. Mira <a href="${SUELDOS.es.net}">todos los sueldos, de bruto a neto y de neto a bruto</a>.</p></section>
 <section><h2>Cómo se calcula el sueldo neto</h2><ol><li><b>Seguridad Social:</b> el trabajador paga el ${esNum(ES.ss.cc + ES.ss.unemployment + ES.ss.fp + ES.years[YEAR].mei, 2)} % de su base de cotización (contingencias comunes, desempleo, formación profesional y MEI), hasta la base máxima de ${eur2(ES.years[YEAR].baseMax)} al mes.</li><li><b>IRPF:</b> al bruto se le resta la Seguridad Social, 2.000 € de gastos y la reducción por rendimientos del trabajo. Sobre esa base se aplica la escala del IRPF, y se descuenta la parte del mínimo personal y familiar.</li><li><b>Pagas extra:</b> con 14 pagas, el sueldo bruto se divide entre 14. La Seguridad Social de las pagas extra se prorratea en las 12 nóminas ordinarias, por eso las extras salen algo más altas.</li></ol></section>
 <section><h2>Lo que puede cambiar tu nómina</h2><ul><li>Cada comunidad autónoma tiene su propia escala del IRPF. Usamos la escala general; en Madrid se paga algo menos y en Cataluña o la Comunitat Valenciana algo más.</li><li>Tu empresa puede aplicar un tipo de retención distinto según tu situación familiar, otros pagadores o una hipoteca anterior a 2013.</li><li>La retención es un adelanto: lo que pagas de verdad se ajusta en la declaración de la renta.</li></ul></section>
 ${links(ESP.pay)}`,
