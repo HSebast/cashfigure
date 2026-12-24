@@ -39,6 +39,16 @@
 /pe/calculadora-gratificacion/
 /cl/calculadora-horas-extras/
 /pe/calculadora-liquidacion/
+/de/salary-calculator/
+/ch/salary-calculator/
+/de/salary-after-tax/60000/
+/ch/salary-calculator/zurich/
+/ch/salary-after-tax/100000/
+/ch/withholding-tax-calculator/
+/ch/salary-calculator/geneva/
+/de/unemployment-benefit-calculator/
+/ch/pillar-3a-calculator/
+/de/salary-after-tax/50000/
 /tax-refund-calculator/
 /capital-gains-tax-calculator/
 /property-tax-calculator/
