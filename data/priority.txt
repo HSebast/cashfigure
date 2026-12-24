@@ -19,6 +19,16 @@
 /uk/hourly-pay-calculator/20/
 /nz/hourly-pay-calculator/35/
 /ie/hourly-pay-calculator/15/
+/es/sueldo-neto/
+/mx/sueldo-neto/
+/es/sueldo-neto/30000/
+/mx/sueldo-neto/15000/
+/es/sueldo-neto/25000/
+/mx/sueldo-neto/20000/
+/es/sueldo-bruto/2000/
+/mx/sueldo-bruto/20000/
+/es/sueldo-neto/40000/
+/mx/sueldo-neto/30000/
 /tax-refund-calculator/
 /capital-gains-tax-calculator/
 /property-tax-calculator/

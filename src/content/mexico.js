@@ -1,6 +1,7 @@
 // México en español bajo /mx/: 12 calculadoras. Vocabulario de México (sueldo, quincena, aguinaldo, finiquito,
 // liquidación, crédito, enganche, mensualidad) y pesos. Cifras en src/es-mx.js.
 import { select, num } from '../forms.js';
+import { SUELDOS } from '../data/sueldos.js';
 import { MX, MX_INTEGRATION, mxNetPay, mxIsr, mxImss, mxAguinaldo, mxVacation, mxVacationDays, mxSeparation, mxPtu, mxMortgage, loan, compound, vat, mxn0, mxn2, mxNum, mxPct } from '../es-mx.js';
 import { table, tr, calcForm, head, brk, warnP, scheduleTable, linkSection } from './es-common.js';
 
@@ -19,7 +20,7 @@ export const MXP = {
   compound: '/mx/calculadora-interes-compuesto/',
 };
 export const MX_LINKS = [
-  ['Sueldo neto', MXP.pay], ['ISR', MXP.isr], ['Aguinaldo', MXP.aguinaldo], ['Finiquito', MXP.finiquito], ['Liquidación', MXP.liquidacion], ['Cuotas IMSS', MXP.imss],
+  ['Sueldo neto', MXP.pay], ['Tabla de bruto a neto', SUELDOS.mx.net], ['ISR', MXP.isr], ['Aguinaldo', MXP.aguinaldo], ['Finiquito', MXP.finiquito], ['Liquidación', MXP.liquidacion], ['Cuotas IMSS', MXP.imss],
   ['PTU', MXP.ptu], ['Vacaciones', MXP.vacaciones], ['IVA', MXP.vat], ['Préstamos', MXP.loan], ['Crédito hipotecario', MXP.mortgage], ['Interés compuesto', MXP.compound],
 ];
 
@@ -33,22 +34,24 @@ const SM_MONTH = MX.sm * 30.4;
 
 // ---------------- sueldo, ISR e IMSS ----------------
 
+export const mxPayForm = (monthly = 15000) => calcForm('mx-pay', [salary(monthly), zone()], [
+    head('Sueldo neto mensual', 'net', '<span data-out="fortnight"></span> por quincena', '$0'),
+    brk([['Sueldo bruto', 'monthly'], ['ISR antes del subsidio', 'before', 'tax'], ['Subsidio para el empleo', 'subsidy'], ['ISR retenido', 'isr', 'tax'], ['Cuota IMSS del trabajador', 'imss', 'tax'], ['Sueldo neto', 'net2', 'net']]),
+    '  <p class="meta">Descuentos: <b data-out="rate"></b> del sueldo · Neto al año (sin aguinaldo): <b data-out="yearly"></b></p>',
+  ]);
+
 function payPage() {
   const ex = mxNetPay({ monthly: 15000 });
   const list = [SM_MONTH, 12000, 15000, 18000, 20000, 25000, 30000, 40000, 50000, 70000, 100000];
-  const rowsHtml = list.map((m) => { const r = mxNetPay({ monthly: m }); return tr([mxn2(m), mxn2(r.isr.tax), mxn2(r.imss.workerTotal), `<b>${mxn2(r.net)}</b>`, mxn2(r.fortnight)]); }).join('');
+  const rowsHtml = list.map((m) => { const r = mxNetPay({ monthly: m }); return tr([SUELDOS.mx.amounts.includes(m) ? `<a href="${SUELDOS.mx.net}${m}/">${mxn2(m)}</a>` : mxn2(m), mxn2(r.isr.tax), mxn2(r.imss.workerTotal), `<b>${mxn2(r.net)}</b>`, mxn2(r.fortnight)]); }).join('');
   return {
     path: MXP.pay,
     title: `Calculadora de sueldo neto ${Y}: ISR e IMSS`,
     h1: 'Calculadora de sueldo neto',
     description: `Calcula tu sueldo neto mensual y quincenal en México con las tablas de ISR ${Y}, el subsidio para el empleo y las cuotas del IMSS. Con $15,000 brutos recibes unos ${mxn0(ex.net)} al mes.`,
     lead: 'Escribe tu sueldo bruto mensual y verás cuánto te llega libre después del ISR y del IMSS, al mes y por quincena.',
-    calc: calcForm('mx-pay', [salary(), zone()], [
-      head('Sueldo neto mensual', 'net', '<span data-out="fortnight"></span> por quincena', '$0'),
-      brk([['Sueldo bruto', 'monthly'], ['ISR antes del subsidio', 'before', 'tax'], ['Subsidio para el empleo', 'subsidy'], ['ISR retenido', 'isr', 'tax'], ['Cuota IMSS del trabajador', 'imss', 'tax'], ['Sueldo neto', 'net2', 'net']]),
-      '  <p class="meta">Descuentos: <b data-out="rate"></b> del sueldo · Neto al año (sin aguinaldo): <b data-out="yearly"></b></p>',
-    ]),
-    body: `<section><h2>Tabla de sueldo bruto a neto ${Y}</h2>${table(['Sueldo bruto mensual', 'ISR', 'IMSS', 'Neto mensual', 'Neto quincenal'], rowsHtml)}<p class="note">Primera fila: salario mínimo general (${mxn2(MX.sm)} diarios), que no paga ISR y cuyo IMSS cubre el patrón.</p></section>
+    calc: mxPayForm(),
+    body: `<section><h2>Tabla de sueldo bruto a neto ${Y}</h2>${table(['Sueldo bruto mensual', 'ISR', 'IMSS', 'Neto mensual', 'Neto quincenal'], rowsHtml)}<p class="note">Primera fila: salario mínimo general (${mxn2(MX.sm)} diarios), que no paga ISR y cuyo IMSS cubre el patrón. Mira <a href="${SUELDOS.mx.net}">todos los sueldos, de bruto a neto y de neto a bruto</a>.</p></section>
 <section><h2>Cómo se calcula el sueldo neto</h2><ol><li><b>ISR:</b> se busca tu sueldo en la tarifa mensual del artículo 96 de la LISR; se paga una cuota fija más un porcentaje sobre el excedente del límite inferior.</li><li><b>Subsidio para el empleo:</b> si ganas hasta ${mxn2(MX.subsidy.limit)} al mes, el ISR baja ${mxn2(MX.umaMonth * MX.subsidy.pct / 100)} (${mxNum(MX.subsidy.pct, 2)} % de la UMA mensual).</li><li><b>IMSS:</b> el trabajador paga alrededor del 2.4 % de su salario base de cotización (enfermedad y maternidad, invalidez y vida, cesantía y vejez), más 0.40 % de lo que pase de 3 UMA.</li></ol></section>
 ${links(MXP.pay)}`,
     faq: [

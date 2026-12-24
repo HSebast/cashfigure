@@ -38,6 +38,7 @@ assets/               CSS, browser script, favicon, Cloudflare _headers/_redirec
 src/data/canada.js    Canada: CRA / Revenu Québec rates for each province and territory  <- add years here
 src/content/salary-after-tax.js  "$70,000 after tax" pages for the US and Canada: by salary, and by salary × state/province  <- add amounts or places here
 src/content/hourly-after-tax.js  "$35 an hour after tax" pages for the UK, Australia, NZ and Ireland, and salary after tax in Scotland  <- add rates or amounts in src/data/hourly-rates.js
+src/content/sueldos.js  Spanish salary pages by amount, gross to net and net to gross  <- add amounts in src/data/sueldos.js
 src/canada.js         Canadian paycheck math (CPP/QPP, EI, QPIP, federal + provincial tax)
 src/content/canada.js Canada pages under /ca/ (hub, 13 provinces/territories, hourly)
 src/data/canada-housing.js  Canada: land transfer taxes by province, CMHC premiums, reference rate

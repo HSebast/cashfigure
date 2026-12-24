@@ -18,6 +18,7 @@ import { buildAustraliaPages, australiaMethodology, AU_PAY, AU_HOURLY, AU_SALARY
 import { AU_STATE_LIST, AU_TAX, AU_YEAR } from './src/data/australia.js';
 import { buildUkPages, ukMethodology, UK_PAY, UK_HOURLY, UK_SALARY, UK_STAMP, UK_MORTGAGE_BASE } from './src/content/uk.js';
 import { buildHourlyRatePages, buildScotlandSalaryPages } from './src/content/hourly-after-tax.js';
+import { buildSpainSalaryPages, buildMonthlySalaryPages } from './src/content/sueldos.js';
 import { INVEST_LINKS } from './src/content/invest.js';
 import { buildIntlPages, CA_SALES, CA_CAR, CA_RRSP, CA_TFSA, AU_GST, AU_CAR, AU_SUPER_PATH, UK_VAT, UK_CAR, UK_PENSION_PATH, UK_REDUNDANCY_PATH, CA_COMPOUND, AU_COMPOUND, UK_COMPOUND, CA_CGT, AU_CGT, UK_CGT_PATH, UK_DIV, UK_SE } from './src/content/intl.js';
 import { buildIrelandPages, irelandMethodology, IE_PAY, IE_HOURLY, IE_SALARY, IE_MORTGAGE_PATH, IE_VAT, IE_CAR, IE_COMPOUND, IE_LINKS } from './src/content/ireland.js';
@@ -460,8 +461,8 @@ for (const p of qcPages) {
 }
 const noPages = buildNorwayPages();
 const dkPages = buildDenmarkPages();
-const esPages = buildSpainPages();
-const mxPages = buildMexicoPages();
+const esPages = [...buildSpainPages(), ...buildSpainSalaryPages()];
+const mxPages = [...buildMexicoPages(), ...buildMonthlySalaryPages('mx')];
 for (const p of [...noPages, ...dkPages, ...esPages, ...mxPages]) {
   write(p.path, layout({ ...p, main: `<div class="calc-card">${p.calc}</div>${p.body}` }));
 }
@@ -510,8 +511,8 @@ ${COUNTRIES.map((x, i) => `<ul class="clinks" data-c="${x.c}"${i ? ' hidden' : '
 <section><h2>Québec (français)</h2><ul class="cards">${qcPages.filter((p) => !/\d\/$/.test(p.path)).map(card).join('')}</ul></section>
 <section><h2>Norge (norsk)</h2><ul class="cards">${noPages.map(card).join('')}</ul></section>
 <section><h2>Danmark (dansk)</h2><ul class="cards">${dkPages.map(card).join('')}</ul></section>
-<section><h2>España (español)</h2><ul class="cards">${esPages.map(card).join('')}</ul></section>
-<section><h2>México (español)</h2><ul class="cards">${mxPages.map(card).join('')}</ul></section>
+<section><h2>España (español)</h2><ul class="cards">${esPages.filter((p) => !/\d\/$/.test(p.path)).map(card).join('')}</ul></section>
+<section><h2>México (español)</h2><ul class="cards">${mxPages.filter((p) => !/\d\/$/.test(p.path)).map(card).join('')}</ul></section>
 <section><h2>Australia</h2><ul class="cards">${auPages.filter((p) => [AU_PAY, AU_HOURLY, AU_SALARY, AU_DUTY, AU_MORTGAGE_BASE, AU_GST, AU_CAR, AU_SUPER_PATH, AU_COMPOUND, AU_CGT, TP.auBorrow, TP.auInflation, TP.auCard, LP.auExtra, LP.auRefi, LP.auHelp].includes(p.path)).map(card).join('')}</ul></section>
 <section><h2>United Kingdom</h2><ul class="cards">${ukPages.filter((p) => [UK_PAY, UK_HOURLY, UK_SALARY, UK_STAMP, UK_MORTGAGE_BASE, UK_VAT, UK_CAR, UK_PENSION_PATH, UK_REDUNDANCY_PATH, UK_COMPOUND, UK_CGT_PATH, UK_DIV, UK_SE, TP.ukAfford, TP.ukInflation, TP.ukCard, LP.ukOver, LP.ukRemortgage, LP.ukStudent].includes(p.path)).map(card).join('')}</ul></section>
 <section><h2>Ireland</h2><ul class="cards">${iePages.filter((p) => !/\d\/$/.test(p.path)).map(card).join('')}</ul></section>
@@ -737,6 +738,8 @@ const SYNONYMS = [
   ['/boliglaansberegner/', 'boliglån realkredit mortgage'],
   ['/feriepengeberegner/', 'feriepenge ferietillæg holiday pay'],
   ['/momsberegner/', 'moms vat 25%'],
+  ['/sueldo-neto/', 'sueldo neto bruto a neto salario nómina nomina'],
+  ['/sueldo-bruto/', 'sueldo bruto neto a bruto salario nómina nomina'],
   ['/calculadora-sueldo-neto/', 'sueldo neto salario neto nomina nómina bruto a neto take home salary'],
   ['/calculadora-irpf/', 'irpf retencion retención income tax hacienda'],
   ['/calculadora-cuota-autonomos/', 'autonomos autónomos cuota reta self-employed'],
