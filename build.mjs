@@ -31,6 +31,7 @@ import { buildQuebecPages, quebecMethodology, QC, QC_LINKS } from './src/content
 import { buildNorwayPages, norwayMethodology, NO, NO_LINKS } from './src/content/norway.js';
 import { buildEmergingPages, emergingMethodology, EM_REGIONS, EP } from './src/content/emerging.js';
 import { buildPhAePages, phAeMethodology, XP } from './src/content/ph-ae.js';
+import { buildGermanyPages, germanyMethodology, GEP } from './src/content/germany.js';
 import { buildHkPages, hkMethodology, HP, HK_LINKS } from './src/content/hk.js';
 import { buildDenmarkPages, denmarkMethodology, DKP, DK_LINKS } from './src/content/denmark.js';
 import { buildSpainPages, spainMethodology, ESP, ES_LINKS } from './src/content/spain.js';
@@ -219,7 +220,7 @@ const LOCALE = {
     free: 'Gratis y sin registro. Todos los cálculos se hacen en tu navegador: los datos que escribes no salen de tu dispositivo.',
     rights: 'Los resultados son estimaciones y no son asesoría fiscal, legal ni financiera.' },
 };
-const HUBS = ['/', QC.pay, NO.pay, QC.salary, CA_BASE, AU_PAY, UK_PAY, IE_PAY, NZ_PAY, EP.inPay, EP.zaPay, EP.sgPay, EP.nlPay, XP.phPay, XP.aeGratuity, HP.hkTax, DKP.pay, ESP.pay, MXP.pay, CLP.pay, PEP.pay];
+const HUBS = ['/', QC.pay, NO.pay, QC.salary, CA_BASE, AU_PAY, UK_PAY, IE_PAY, NZ_PAY, EP.inPay, EP.zaPay, EP.sgPay, EP.nlPay, XP.phPay, XP.aeGratuity, HP.hkTax, GEP.pay, DKP.pay, ESP.pay, MXP.pay, CLP.pay, PEP.pay];
 
 // ---------- top menu: "Country" and "Calculators" panels on every page ----------
 const C_US = [['Paycheck calculator', '/paycheck-calculator/'], ['Salary after tax', US_SALARY], ['Hourly paycheck', '/hourly-paycheck-calculator/'], ['Overtime calculator', '/overtime-calculator/'], ['Bonus tax calculator', '/bonus-tax-calculator/'], ['1099 self-employment tax', '/self-employment-tax-calculator/'], ['Federal income tax', '/federal-income-tax-calculator/'], ['Tax refund calculator', '/tax-refund-calculator/'], ['Capital gains tax', '/capital-gains-tax-calculator/'], ['Property tax', '/property-tax-calculator/'], ['Estate tax calculator', GP.usEstate], ['Mortgage calculator', '/mortgage-calculator/'], ['Auto loan calculator', '/auto-loan-calculator/'], ['Investment calculator', '/investment-calculator/'], ['Sales tax calculator', '/sales-tax-calculator/']];
@@ -240,7 +241,7 @@ const COUNTRIES = [
   { c: 'au', name: 'Australia', hub: AU_PAY, links: C_AU },
   { c: 'ie', name: 'Ireland', hub: IE_PAY, links: IE_LINKS },
   { c: 'nz', name: 'New Zealand', hub: NZ_PAY, links: [...NZ_LINKS, ...OCEANIA_LINKS.nz] },
-  ...['in', 'za', 'sg', 'nl', 'ph', 'ae', 'hk'].map((c) => ({ c, name: EM_REGIONS[c].name, hub: EM_REGIONS[c].hub, links: EM_REGIONS[c].links })),
+  ...['in', 'za', 'sg', 'nl', 'ph', 'ae', 'hk', 'de'].map((c) => ({ c, name: EM_REGIONS[c].name, hub: EM_REGIONS[c].hub, links: EM_REGIONS[c].links })),
 ];
 const TYPE_INFO = {
   'paycheck-and-tax': ['Take-home pay, hourly, bonus, income tax', 'M4 7h16v10H4zM8 12h8'],
@@ -270,25 +271,25 @@ function topMenu(region, path, nav) {
 
 // Same calculator for another country: linked with hreflang so Google shows each country its own page.
 const ALTERNATE_PAIRS = [
-  { 'en-US': '/paycheck-calculator/', 'en-CA': CA_BASE, 'fr-CA': QC.pay, 'nb-NO': NO.pay, 'en-AU': AU_PAY, 'en-GB': UK_PAY, 'en-IE': IE_PAY, 'en-NZ': NZ_PAY, 'en-IN': EP.inPay, 'en-ZA': EP.zaPay, 'en-SG': EP.sgPay, 'en-NL': EP.nlPay, 'en-PH': XP.phPay, 'en-HK': HP.hkPay, 'da-DK': DKP.pay, 'es-ES': ESP.pay, 'es-MX': MXP.pay, 'es-CL': CLP.pay, 'es-PE': PEP.pay },
+  { 'en-US': '/paycheck-calculator/', 'en-CA': CA_BASE, 'fr-CA': QC.pay, 'nb-NO': NO.pay, 'en-AU': AU_PAY, 'en-GB': UK_PAY, 'en-IE': IE_PAY, 'en-NZ': NZ_PAY, 'en-IN': EP.inPay, 'en-ZA': EP.zaPay, 'en-SG': EP.sgPay, 'en-NL': EP.nlPay, 'en-PH': XP.phPay, 'en-HK': HP.hkPay, 'en-DE': GEP.pay, 'da-DK': DKP.pay, 'es-ES': ESP.pay, 'es-MX': MXP.pay, 'es-CL': CLP.pay, 'es-PE': PEP.pay },
   { 'en-US': '/hourly-paycheck-calculator/', 'en-CA': CA_HOURLY, 'fr-CA': QC.hourly, 'en-AU': AU_HOURLY, 'en-GB': UK_HOURLY, 'en-IE': IE_HOURLY, 'en-NZ': NZ_HOURLY },
-  { 'en-US': '/mortgage-calculator/', 'en-CA': CA_MORTGAGE_BASE, 'fr-CA': QC.mortgage, 'nb-NO': NO.mortgage, 'en-AU': AU_MORTGAGE_BASE, 'en-GB': UK_MORTGAGE_BASE, 'en-IE': IE_MORTGAGE_PATH, 'en-NZ': NZ_MORTGAGE_PATH, 'en-IN': EP.inHome, 'en-ZA': EP.zaBond, 'en-SG': EP.sgHome, 'en-NL': EP.nlHome, 'en-PH': XP.phHome, 'en-AE': XP.aeMortgage, 'en-HK': HP.hkMortgage, 'da-DK': DKP.mortgage, 'es-ES': ESP.mortgage, 'es-MX': MXP.mortgage, 'es-CL': CLP.mortgage, 'es-PE': PEP.mortgage },
+  { 'en-US': '/mortgage-calculator/', 'en-CA': CA_MORTGAGE_BASE, 'fr-CA': QC.mortgage, 'nb-NO': NO.mortgage, 'en-AU': AU_MORTGAGE_BASE, 'en-GB': UK_MORTGAGE_BASE, 'en-IE': IE_MORTGAGE_PATH, 'en-NZ': NZ_MORTGAGE_PATH, 'en-IN': EP.inHome, 'en-ZA': EP.zaBond, 'en-SG': EP.sgHome, 'en-NL': EP.nlHome, 'en-PH': XP.phHome, 'en-AE': XP.aeMortgage, 'en-HK': HP.hkMortgage, 'en-DE': GEP.mortgage, 'da-DK': DKP.mortgage, 'es-ES': ESP.mortgage, 'es-MX': MXP.mortgage, 'es-CL': CLP.mortgage, 'es-PE': PEP.mortgage },
   { 'en-AU': AU_DUTY, 'en-GB': UK_STAMP, 'en-SG': AP.sgStamp, 'en-HK': HP.hkStamp },
-  { 'en-US': US_SALARY, 'en-CA': CA_SALARY, 'en-AU': AU_SALARY, 'en-GB': UK_SALARY, 'en-IE': IE_SALARY, 'en-NZ': NZ_SALARY, 'en-ZA': EP.zaSalary, 'en-SG': EP.sgSalary, 'en-NL': EP.nlSalary, 'en-PH': XP.phSalary },
+  { 'en-US': US_SALARY, 'en-CA': CA_SALARY, 'en-AU': AU_SALARY, 'en-GB': UK_SALARY, 'en-IE': IE_SALARY, 'en-NZ': NZ_SALARY, 'en-ZA': EP.zaSalary, 'en-SG': EP.sgSalary, 'en-NL': EP.nlSalary, 'en-PH': XP.phSalary, 'en-DE': GEP.salary },
   { 'en-US': '/overtime-calculator/', 'en-CA': CA_OVERTIME, 'en-PH': XP.phOvertime, 'en-AE': XP.aeOvertime },
-  { 'en-US': '/auto-loan-calculator/', 'en-CA': CA_CAR, 'fr-CA': QC.car, 'nb-NO': NO.car, 'en-AU': AU_CAR, 'en-GB': UK_CAR, 'en-IE': IE_CAR, 'en-NZ': NZ_CAR, 'en-IN': EP.inCar, 'en-ZA': EP.zaCar, 'en-SG': EP.sgCar, 'en-NL': EP.nlCar, 'en-PH': XP.phCar, 'en-AE': XP.aeCar, 'da-DK': DKP.car },
-  { 'en-CA': CA_SALES, 'fr-CA': QC.sales, 'en-AU': AU_GST, 'en-GB': UK_VAT, 'en-IE': IE_VAT, 'en-NZ': NZ_GST_PATH, 'en-NL': EP.nlVat, 'en-SG': AP.sgGst, 'en-IN': AP.inGst, 'en-PH': XP.phVat, 'en-AE': XP.aeVat, 'da-DK': DKP.vat, 'es-ES': ESP.vat, 'es-MX': MXP.vat, 'es-CL': CLP.vat, 'es-PE': PEP.vat },
-  { 'en-US': '/compound-interest-calculator/', 'en-CA': CA_COMPOUND, 'fr-CA': QC.compound, 'nb-NO': NO.compound, 'en-AU': AU_COMPOUND, 'en-GB': UK_COMPOUND, 'en-IE': IE_COMPOUND, 'en-NZ': NZ_COMPOUND, 'en-IN': EP.inCompound, 'en-ZA': EP.zaCompound, 'en-SG': EP.sgCompound, 'en-NL': EP.nlCompound, 'en-PH': XP.phCompound, 'en-AE': XP.aeCompound, 'en-HK': HP.hkCompound, 'da-DK': DKP.compound, 'es-ES': ESP.compound, 'es-MX': MXP.compound, 'es-CL': CLP.compound, 'es-PE': PEP.compound },
+  { 'en-US': '/auto-loan-calculator/', 'en-CA': CA_CAR, 'fr-CA': QC.car, 'nb-NO': NO.car, 'en-AU': AU_CAR, 'en-GB': UK_CAR, 'en-IE': IE_CAR, 'en-NZ': NZ_CAR, 'en-IN': EP.inCar, 'en-ZA': EP.zaCar, 'en-SG': EP.sgCar, 'en-NL': EP.nlCar, 'en-PH': XP.phCar, 'en-AE': XP.aeCar, 'en-DE': GEP.car, 'da-DK': DKP.car },
+  { 'en-CA': CA_SALES, 'fr-CA': QC.sales, 'en-AU': AU_GST, 'en-GB': UK_VAT, 'en-IE': IE_VAT, 'en-NZ': NZ_GST_PATH, 'en-NL': EP.nlVat, 'en-SG': AP.sgGst, 'en-IN': AP.inGst, 'en-PH': XP.phVat, 'en-AE': XP.aeVat, 'en-DE': GEP.vat, 'da-DK': DKP.vat, 'es-ES': ESP.vat, 'es-MX': MXP.vat, 'es-CL': CLP.vat, 'es-PE': PEP.vat },
+  { 'en-US': '/compound-interest-calculator/', 'en-CA': CA_COMPOUND, 'fr-CA': QC.compound, 'nb-NO': NO.compound, 'en-AU': AU_COMPOUND, 'en-GB': UK_COMPOUND, 'en-IE': IE_COMPOUND, 'en-NZ': NZ_COMPOUND, 'en-IN': EP.inCompound, 'en-ZA': EP.zaCompound, 'en-SG': EP.sgCompound, 'en-NL': EP.nlCompound, 'en-PH': XP.phCompound, 'en-AE': XP.aeCompound, 'en-HK': HP.hkCompound, 'en-DE': GEP.compound, 'da-DK': DKP.compound, 'es-ES': ESP.compound, 'es-MX': MXP.compound, 'es-CL': CLP.compound, 'es-PE': PEP.compound },
   { 'en-CA': `${CA_BASE}quebec/`, 'fr-CA': QC.salary },
   { 'en-IN': AP.inGratuity, 'en-AE': XP.aeGratuity },
   { 'es-ES': ESP.settlement, 'es-MX': MXP.finiquito, 'es-CL': CLP.settlement },
-  { 'en-CA': CA_CGT, 'en-AU': AU_CGT, 'en-GB': UK_CGT_PATH },
+  { 'en-CA': CA_CGT, 'en-AU': AU_CGT, 'en-GB': UK_CGT_PATH, 'en-DE': GEP.gains },
   { 'en-US': '/loan-calculator/', 'nb-NO': NO.loan, 'da-DK': DKP.loan, 'es-ES': ESP.loan, 'es-MX': MXP.loan, 'es-CL': CLP.loan, 'es-PE': PEP.loan },
   { 'en-US': '/savings-calculator/', 'nb-NO': NO.savings, 'da-DK': DKP.savings },
   { 'en-US': '/investment-calculator/', 'nb-NO': NO.fund },
   { 'en-US': '/retirement-calculator/', 'nb-NO': NO.pension },
   { 'en-US': '/self-employment-tax-calculator/', 'en-GB': UK_SE, 'es-ES': ESP.selfEmployed },
-  { 'en-CA': GP.caTax, 'en-AU': GP.auTax, 'en-GB': GP.ukTax, 'nb-NO': NO.tax, 'da-DK': DKP.tax, 'en-HK': HP.hkTax, 'es-ES': ESP.irpf, 'es-MX': MXP.isr, 'es-CL': CLP.tax, 'es-PE': PEP.tax },
+  { 'en-CA': GP.caTax, 'en-AU': GP.auTax, 'en-GB': GP.ukTax, 'nb-NO': NO.tax, 'da-DK': DKP.tax, 'en-HK': HP.hkTax, 'en-DE': GEP.tax, 'es-ES': ESP.irpf, 'es-MX': MXP.isr, 'es-CL': CLP.tax, 'es-PE': PEP.tax },
   { 'en-US': TP.amort, 'en-CA': TP.caAmort },
   { 'en-US': TP.payoff, 'en-CA': LP.caPrepay, 'en-AU': LP.auExtra, 'en-GB': LP.ukOver, 'en-IE': LP.ieOver, 'en-NZ': LP.nzExtra },
   { 'en-US': TP.refi, 'en-AU': LP.auRefi, 'en-GB': LP.ukRemortgage },
@@ -429,7 +430,8 @@ ${[...UT_LINKS, ...GAP_LINKS.us].map(([l, h]) => `<li><a href="${h}">${esc(l)}</
 <b>Netherlands</b><ul><li><a href="${EP.nlPay}">Netherlands salary calculator</a></li><li><a href="${EP.nlRuling}">30% ruling calculator</a></li><li><a href="${EP.nlTax}">Dutch income tax</a></li><li><a href="${EP.nlBox3}">Box 3 tax</a></li></ul>
 <b>Philippines</b><ul><li><a href="${XP.phPay}">Philippines salary calculator</a></li><li><a href="${XP.phTax}">BIR income tax</a></li><li><a href="${XP.ph13}">13th month pay</a></li><li><a href="${XP.phSss}">SSS contribution</a></li></ul>
 <b>UAE</b><ul><li><a href="${XP.aeGratuity}">UAE gratuity calculator</a></li><li><a href="${XP.aeMortgage}">UAE mortgage calculator</a></li><li><a href="${XP.aeVat}">UAE VAT calculator</a></li><li><a href="${XP.aePersonal}">UAE personal loan</a></li></ul>
-<b>Hong Kong</b><ul><li><a href="${HP.hkTax}">Hong Kong salaries tax</a></li><li><a href="${HP.hkMpf}">MPF calculator</a></li><li><a href="${HP.hkStamp}">Hong Kong stamp duty</a></li><li><a href="${HP.hkMortgage}">Hong Kong mortgage</a></li></ul></div>
+<b>Hong Kong</b><ul><li><a href="${HP.hkTax}">Hong Kong salaries tax</a></li><li><a href="${HP.hkMpf}">MPF calculator</a></li><li><a href="${HP.hkStamp}">Hong Kong stamp duty</a></li><li><a href="${HP.hkMortgage}">Hong Kong mortgage</a></li></ul>
+<b>Germany</b><ul><li><a href="${GEP.pay}">Germany salary calculator</a></li><li><a href="${GEP.salary}">Germany salary after tax</a></li><li><a href="${GEP.buying}">Property purchase costs</a></li><li><a href="${GEP.mortgage}">Germany mortgage</a></li></ul></div>
 <div><b>Money tools</b><ul>
 <li><a href="/mortgage-calculator/">Mortgage calculator</a></li>
 <li><a href="/loan-calculator/">Loan calculator</a></li>
@@ -502,8 +504,8 @@ const nzPages = [...buildNzPages(), ...buildHourlyRatePages('nz'), ...OCE.nz, ..
 const EMP = buildEmergingPages();
 const ASIA = buildAsiaPages();
 EMP.sg.push(...ASIA.sg); EMP.in.push(...ASIA.in);
-Object.assign(EMP, buildPhAePages(), { hk: buildHkPages() });
-const emPages = [...EMP.in, ...EMP.za, ...EMP.sg, ...EMP.nl, ...EMP.ph, ...EMP.ae, ...EMP.hk];
+Object.assign(EMP, buildPhAePages(), { hk: buildHkPages(), de: buildGermanyPages() });
+const emPages = [...EMP.in, ...EMP.za, ...EMP.sg, ...EMP.nl, ...EMP.ph, ...EMP.ae, ...EMP.hk, ...EMP.de];
 for (const p of [...iePages, ...nzPages, ...emPages]) {
   write(p.path, layout({ ...p, main: `<div class="calc-card">${p.calc}</div>${p.body}` }));
 }
@@ -550,7 +552,7 @@ ${COUNTRIES.map((x, i) => `<ul class="clinks" data-c="${x.c}"${i ? ' hidden' : '
 <section><h2>United Kingdom</h2><ul class="cards">${ukPages.filter((p) => [UK_PAY, UK_HOURLY, UK_SALARY, UK_STAMP, UK_MORTGAGE_BASE, UK_VAT, UK_CAR, UK_PENSION_PATH, UK_REDUNDANCY_PATH, UK_COMPOUND, UK_CGT_PATH, UK_DIV, UK_SE, TP.ukAfford, TP.ukInflation, TP.ukCard, LP.ukOver, LP.ukRemortgage, LP.ukStudent].includes(p.path)).map(card).join('')}</ul></section>
 <section><h2>Ireland</h2><ul class="cards">${iePages.filter((p) => !/\d\/$/.test(p.path)).map(card).join('')}</ul></section>
 <section><h2>New Zealand</h2><ul class="cards">${nzPages.filter((p) => !/\d\/$/.test(p.path)).map(card).join('')}</ul></section>
-${['in', 'za', 'sg', 'nl', 'ph', 'ae', 'hk'].map((r) => `<section><h2>${EM_REGIONS[r].name}</h2><ul class="cards">${EMP[r].filter((p) => !/\d(-lakh)?\/$/.test(p.path)).map(card).join('')}</ul></section>`).join('\n')}
+${['in', 'za', 'sg', 'nl', 'ph', 'ae', 'hk', 'de'].map((r) => `<section><h2>${EM_REGIONS[r].name}</h2><ul class="cards">${EMP[r].filter((p) => !/\d(-lakh)?\/$/.test(p.path)).map(card).join('')}</ul></section>`).join('\n')}
 </details></section>
 <section><h2>Missing a calculator?</h2><p>Tell us which calculator you would like to see next: <a href="mailto:${CONTACT_EMAIL}?subject=Calculator%20request">request a calculator</a>.</p></section>`,
 }));
@@ -583,6 +585,7 @@ ${nzMethodology()}
 ${emergingMethodology()}
 ${phAeMethodology()}
 ${hkMethodology()}
+${germanyMethodology()}
 ${denmarkMethodology()}
 ${spainMethodology()}
 ${mexicoMethodology()}
@@ -624,6 +627,7 @@ cpSync(join(ROOT, 'src/nz.js'), join(OUT, 'js/nz.js'));
 cpSync(join(ROOT, 'src/emerging.js'), join(OUT, 'js/emerging.js'));
 cpSync(join(ROOT, 'src/ph-ae.js'), join(OUT, 'js/ph-ae.js'));
 cpSync(join(ROOT, 'src/hk-dk.js'), join(OUT, 'js/hk-dk.js'));
+cpSync(join(ROOT, 'src/germany.js'), join(OUT, 'js/germany.js'));
 cpSync(join(ROOT, 'src/es-mx.js'), join(OUT, 'js/es-mx.js'));
 cpSync(join(ROOT, 'src/cl-pe.js'), join(OUT, 'js/cl-pe.js'));
 cpSync(join(ROOT, 'src/fr.js'), join(OUT, 'js/fr.js'));
@@ -793,6 +797,9 @@ const SYNONYMS = [
   ['/calculadora-credito-hipotecario/', 'credito crédito hipotecario hipoteca infonavit mortgage'],
   ['/calculadora-hipoteca/', 'hipoteca mortgage'],
   ['/calculadora-iva/', 'iva vat'],
+  ['/minijob-midijob-calculator/', 'minijob midijob mini job 633 603 part time'],
+  ['/unemployment-benefit-calculator/', 'arbeitslosengeld alg unemployment benefit'],
+  ['/property-purchase-cost-calculator/', 'grunderwerbsteuer nebenkosten property transfer tax notary stamp duty'],
   ['/calculadora-sueldo-liquido/', 'sueldo liquido líquido neto bruto a liquido afp take home salary'],
   ['/calculadora-impuesto-unico/', 'impuesto unico único segunda categoria sii income tax'],
   ['/calculadora-gratificacion', 'gratificacion gratificación legal julio diciembre bonus'],
@@ -818,6 +825,7 @@ const COUNTRY = {
   nl: ['Netherlands', 'netherlands dutch holland nl amsterdam belastingdienst expat'],
   ph: ['Philippines', 'philippines filipino pinoy ph manila bir peso'],
   hk: ['Hong Kong', 'hong kong hk hkd kowloon ird mpf'],
+  de: ['Germany', 'germany german deutschland de berlin munich brutto netto expat'],
   es: ['España (español)', 'spain españa espana spanish español espanol es madrid barcelona euro'],
   mx: ['México (español)', 'mexico méxico mexican spanish español mx cdmx peso sat'],
   cl: ['Chile (español)', 'chile chilean spanish español cl santiago peso afp sii'],
@@ -828,7 +836,7 @@ const COUNTRY = {
   no: ['Norge (norsk)', 'norway norge norwegian norsk no oslo bergen'],
 };
 const searchIndex = [...pages, ...caPages, ...auPages, ...ukPages, ...iePages, ...nzPages, ...emPages, ...qcPages, ...noPages, ...dkPages, ...esPages, ...mxPages, ...clPages, ...pePages].map((p) => {
-  const region = ['ca', 'au', 'uk', 'ie', 'nz', 'in', 'za', 'sg', 'nl', 'ph', 'ae', 'hk', 'qc', 'no', 'dk', 'es', 'mx', 'cl', 'pe'].find((r) => p.path.startsWith(`/${r}/`)) || 'us';
+  const region = ['ca', 'au', 'uk', 'ie', 'nz', 'in', 'za', 'sg', 'nl', 'ph', 'ae', 'hk', 'de', 'qc', 'no', 'dk', 'es', 'mx', 'cl', 'pe'].find((r) => p.path.startsWith(`/${r}/`)) || 'us';
   const rest = region === 'us' ? p.path : p.path.slice(3);
   const slug = rest.split('/').filter(Boolean)[1];
   const syn = SYNONYMS.find(([pre]) => rest.startsWith(pre));
