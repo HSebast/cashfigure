@@ -36,10 +36,11 @@ test('no priority list keeps the old behaviour', () => {
   assert.equal(pickToSubmit(s, sitemap, '2026-12-17', []).pages.length, 7);
 });
 
-test('data/priority.txt lists the new tax pages first', () => {
+test('data/priority.txt lists the new salary-after-tax pages first, then the tax pages', () => {
   const p = loadPriority();
-  assert.deepEqual(p.slice(0, 3), ['/tax-refund-calculator/', '/capital-gains-tax-calculator/', '/property-tax-calculator/']);
-  assert.equal(p[3], '/capital-gains-tax-calculator/california/');
+  assert.deepEqual(p.slice(0, 2), ['/ca/salary-after-tax/', '/salary-after-tax/']);
+  assert.ok(p.slice(0, 10).every((x) => x.includes('/salary-after-tax/')));
+  assert.equal(p[10], '/tax-refund-calculator/');
 });
 
 test('pages requested by hand are skipped for 14 days', () => {

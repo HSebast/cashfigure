@@ -1,4 +1,14 @@
 # Pages to request indexing for first, in order. Pages already indexed are skipped; delete this file to go back to the normal order.
+/ca/salary-after-tax/
+/salary-after-tax/
+/ca/salary-after-tax/ontario/70000/
+/ca/salary-after-tax/ontario/100000/
+/ca/salary-after-tax/british-columbia/70000/
+/ca/salary-after-tax/alberta/100000/
+/salary-after-tax/california/100000/
+/salary-after-tax/texas/100000/
+/salary-after-tax/new-york/100000/
+/salary-after-tax/florida/70000/
 /tax-refund-calculator/
 /capital-gains-tax-calculator/
 /property-tax-calculator/
