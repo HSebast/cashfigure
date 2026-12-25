@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T11:58:48.104Z",
+ "updated": "2026-12-25T01:54:52.516Z",
  "calculators": {
   "2026-12-12": 17,
   "2026-12-13": 440,
@@ -12,7 +12,7 @@
   "2026-12-21": 994,
   "2026-12-22": 994,
   "2026-12-23": 994,
-  "2026-12-24": 1164
+  "2026-12-24": 1530
  },
  "google": {
   "days": {
@@ -62,20 +62,20 @@
    },
    "2026-12-23": {
     "clicks": 0,
-    "impressions": 15
+    "impressions": 17
    },
    "2026-12-24": {
     "clicks": 0,
-    "impressions": 0
+    "impressions": 9
    }
   },
   "topPages": [
    {
     "page": "/",
     "clicks": 2,
-    "impressions": 14,
-    "ctr": 14.3,
-    "position": 5.4
+    "impressions": 20,
+    "ctr": 10,
+    "position": 6
    },
    {
     "page": "/bonus-tax-calculator/west-virginia/",
@@ -2724,6 +2724,13 @@
     "position": 11
    },
    {
+    "page": "/contact/",
+    "clicks": 0,
+    "impressions": 1,
+    "ctr": 0,
+    "position": 10
+   },
+   {
     "page": "/credit-card-interest-calculator/",
     "clicks": 0,
     "impressions": 5,
@@ -2873,9 +2880,9 @@
    {
     "page": "/hk/personal-loan-calculator/",
     "clicks": 0,
-    "impressions": 2,
+    "impressions": 3,
     "ctr": 0,
-    "position": 7
+    "position": 8.3
    },
    {
     "page": "/hk/salaries-tax-calculator/",
@@ -2936,9 +2943,9 @@
    {
     "page": "/hourly-paycheck-calculator/colorado/",
     "clicks": 0,
-    "impressions": 30,
+    "impressions": 32,
     "ctr": 0,
-    "position": 8
+    "position": 7.8
    },
    {
     "page": "/hourly-paycheck-calculator/connecticut/",
@@ -3265,9 +3272,9 @@
    {
     "page": "/ie/mortgage-calculator/",
     "clicks": 0,
-    "impressions": 79,
+    "impressions": 80,
     "ctr": 0,
-    "position": 64.1
+    "position": 63.3
    },
    {
     "page": "/ie/mortgage-overpayment-calculator/",
@@ -3356,9 +3363,9 @@
    {
     "page": "/in/hra-calculator/",
     "clicks": 0,
-    "impressions": 4,
+    "impressions": 6,
     "ctr": 0,
-    "position": 43.5
+    "position": 32.2
    },
    {
     "page": "/in/nps-calculator/",
@@ -3426,9 +3433,9 @@
    {
     "page": "/in/sukanya-samriddhi-calculator/",
     "clicks": 0,
-    "impressions": 7,
+    "impressions": 9,
     "ctr": 0,
-    "position": 37.4
+    "position": 31
    },
    {
     "page": "/investment-calculator/",
@@ -3853,7 +3860,7 @@
    {
     "page": "/nz/extra-repayment-calculator/",
     "clicks": 0,
-    "impressions": 80,
+    "impressions": 81,
     "ctr": 0,
     "position": 92.4
    },
@@ -4782,6 +4789,13 @@
     "position": 8.6
    },
    {
+    "page": "/property-tax-calculator/maryland/",
+    "clicks": 0,
+    "impressions": 2,
+    "ctr": 0,
+    "position": 7.5
+   },
+   {
     "page": "/property-tax-calculator/massachusetts/",
     "clicks": 0,
     "impressions": 22,
@@ -4833,9 +4847,9 @@
    {
     "page": "/property-tax-calculator/new-york/",
     "clicks": 0,
-    "impressions": 22,
+    "impressions": 23,
     "ctr": 0,
-    "position": 31.8
+    "position": 30.4
    },
    {
     "page": "/property-tax-calculator/north-carolina/",
@@ -4882,9 +4896,9 @@
    {
     "page": "/property-tax-calculator/south-carolina/",
     "clicks": 0,
-    "impressions": 95,
+    "impressions": 96,
     "ctr": 0,
-    "position": 19.2
+    "position": 19
    },
    {
     "page": "/property-tax-calculator/tennessee/",
@@ -5085,9 +5099,9 @@
    {
     "page": "/sales-tax-calculator/arkansas/",
     "clicks": 0,
-    "impressions": 40,
+    "impressions": 42,
     "ctr": 0,
-    "position": 39.1
+    "position": 37.6
    },
    {
     "page": "/sales-tax-calculator/california/",
@@ -5687,9 +5701,9 @@
    {
     "page": "/sg/cpf-calculator/",
     "clicks": 0,
-    "impressions": 45,
+    "impressions": 47,
     "ctr": 0,
-    "position": 60
+    "position": 57.6
    },
    {
     "page": "/sg/gst-calculator/",
@@ -5701,16 +5715,16 @@
    {
     "page": "/sg/hdb-loan-calculator/",
     "clicks": 0,
-    "impressions": 38,
+    "impressions": 40,
     "ctr": 0,
-    "position": 56.9
+    "position": 54.1
    },
    {
     "page": "/sg/mortgage-calculator/",
     "clicks": 0,
-    "impressions": 105,
+    "impressions": 107,
     "ctr": 0,
-    "position": 70.7
+    "position": 69.4
    },
    {
     "page": "/sg/salary-after-tax/",
@@ -5806,9 +5820,9 @@
    {
     "page": "/sg/tdsr-calculator/",
     "clicks": 0,
-    "impressions": 9,
+    "impressions": 10,
     "ctr": 0,
-    "position": 58.7
+    "position": 53.1
    },
    {
     "page": "/simple-interest-calculator/",
@@ -6900,8 +6914,8 @@
   ],
   "site": "sc-domain:cashfigure.com",
   "sitemap": {
-   "lastDownloaded": "2026-12-21",
-   "urls": 1007,
+   "lastDownloaded": "2026-12-24",
+   "urls": 1543,
    "errors": 0
   }
  },
@@ -7311,7 +7325,7 @@
   "/hourly-paycheck-calculator/indiana/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
-   "crawled": "2026-12-14",
+   "crawled": "2026-12-24",
    "checked": "2026-12-24"
   },
   "/hourly-paycheck-calculator/iowa/": {
@@ -7761,7 +7775,7 @@
   "/overtime-calculator/ohio/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
-   "crawled": "2026-12-14",
+   "crawled": "2026-12-24",
    "checked": "2026-12-24"
   },
   "/overtime-calculator/oklahoma/": {
@@ -10118,14 +10132,14 @@
   },
   "/currency-converter/cad-to-usd/": {
    "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
+   "state": "Crawled - currently not indexed",
+   "crawled": "2026-12-24",
    "checked": "2026-12-24"
   },
   "/currency-converter/usd-to-cad/": {
    "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
+   "state": "Crawled - currently not indexed",
+   "crawled": "2026-12-24",
    "checked": "2026-12-24"
   },
   "/currency-converter/usd-to-eur/": {
@@ -10154,14 +10168,14 @@
   },
   "/currency-converter/gbp-to-usd/": {
    "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
+   "state": "Crawled - currently not indexed",
+   "crawled": "2026-12-24",
    "checked": "2026-12-24"
   },
   "/currency-converter/aud-to-usd/": {
    "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
+   "state": "Crawled - currently not indexed",
+   "crawled": "2026-12-24",
    "checked": "2026-12-24"
   },
   "/currency-converter/usd-to-mxn/": {
@@ -10851,7 +10865,7 @@
   "/property-tax-calculator/washington-dc/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
-   "crawled": "2026-12-16",
+   "crawled": "2026-12-24",
    "checked": "2026-12-24"
   },
   "/property-tax-calculator/west-virginia/": {
@@ -11055,7 +11069,7 @@
   "/uk/vat-calculator/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
-   "crawled": "2026-12-22",
+   "crawled": "2026-12-24",
    "checked": "2026-12-24"
   },
   "/uk/car-finance-calculator/": {
@@ -11181,7 +11195,7 @@
   "/ie/salary-after-tax/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
-   "crawled": "2026-12-16",
+   "crawled": "2026-12-24",
    "checked": "2026-12-24"
   },
   "/ie/salary-after-tax/25000/": {
@@ -13963,6 +13977,1314 @@
    "checked": "2026-12-24"
   },
   "/ca/salary-after-tax/saskatchewan/150000/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/au/salary-after-tax/35000/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/au/salary-after-tax/115000/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/au/salary-after-tax/105000/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/au/salary-after-tax/125000/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/au/salary-after-tax/135000/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/au/salary-after-tax/170000/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/au/salary-after-tax/190000/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/au/salary-after-tax/220000/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/au/hourly-pay-calculator/27/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/au/hourly-pay-calculator/28/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/au/hourly-pay-calculator/30/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/au/hourly-pay-calculator/32/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/au/hourly-pay-calculator/35/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/au/hourly-pay-calculator/38/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/au/hourly-pay-calculator/40/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/au/hourly-pay-calculator/42/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/au/hourly-pay-calculator/45/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/au/hourly-pay-calculator/50/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/au/hourly-pay-calculator/55/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/au/hourly-pay-calculator/60/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/au/hourly-pay-calculator/65/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/au/hourly-pay-calculator/70/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/au/hourly-pay-calculator/100/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/au/hourly-pay-calculator/80/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/uk/salary-after-tax/24000/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/uk/salary-after-tax/26000/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/uk/salary-after-tax/27000/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/uk/salary-after-tax/33000/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/uk/salary-after-tax/37000/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/uk/salary-after-tax/36000/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/uk/salary-after-tax/42000/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/uk/salary-after-tax/85000/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/uk/salary-after-tax/48000/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/uk/salary-after-tax/95000/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/uk/salary-after-tax/130000/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/uk/salary-after-tax/200000/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/uk/hourly-pay-calculator/13/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/uk/hourly-pay-calculator/14/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/uk/hourly-pay-calculator/16/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/uk/hourly-pay-calculator/15/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/uk/hourly-pay-calculator/17/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/uk/hourly-pay-calculator/18/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/uk/hourly-pay-calculator/19/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/uk/hourly-pay-calculator/22/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/uk/hourly-pay-calculator/20/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/uk/hourly-pay-calculator/28/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/uk/hourly-pay-calculator/25/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/uk/hourly-pay-calculator/30/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/uk/hourly-pay-calculator/40/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/uk/hourly-pay-calculator/35/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/uk/hourly-pay-calculator/50/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/uk/salary-after-tax/scotland/20000/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/uk/salary-after-tax/scotland/25000/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/uk/salary-after-tax/scotland/28000/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/uk/salary-after-tax/scotland/30000/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/uk/salary-after-tax/scotland/35000/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/uk/salary-after-tax/scotland/40000/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/uk/salary-after-tax/scotland/45000/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/uk/salary-after-tax/scotland/50000/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/uk/salary-after-tax/scotland/60000/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/uk/salary-after-tax/scotland/70000/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/uk/salary-after-tax/scotland/80000/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/uk/salary-after-tax/scotland/100000/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/ie/salary-after-tax/28000/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/ie/salary-after-tax/32000/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/ie/salary-after-tax/38000/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/ie/salary-after-tax/42000/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/ie/salary-after-tax/48000/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/ie/salary-after-tax/85000/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/ie/salary-after-tax/95000/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/ie/salary-after-tax/110000/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/ie/salary-after-tax/130000/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/ie/salary-after-tax/200000/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/ie/hourly-pay-calculator/15/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/ie/hourly-pay-calculator/16/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/ie/hourly-pay-calculator/17/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/ie/hourly-pay-calculator/18/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/ie/hourly-pay-calculator/19/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/ie/hourly-pay-calculator/20/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/ie/hourly-pay-calculator/21/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/ie/hourly-pay-calculator/22/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/ie/hourly-pay-calculator/23/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/ie/hourly-pay-calculator/25/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/ie/hourly-pay-calculator/28/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/ie/hourly-pay-calculator/30/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/ie/hourly-pay-calculator/35/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/ie/hourly-pay-calculator/40/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/nz/salary-after-tax/95000/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/nz/salary-after-tax/105000/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/nz/salary-after-tax/115000/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/nz/salary-after-tax/130000/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/nz/salary-after-tax/140000/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/nz/salary-after-tax/160000/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/nz/salary-after-tax/180000/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/nz/hourly-pay-calculator/24/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/nz/hourly-pay-calculator/25/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/nz/hourly-pay-calculator/26/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/nz/hourly-pay-calculator/27/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/nz/hourly-pay-calculator/28/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/nz/hourly-pay-calculator/30/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/nz/hourly-pay-calculator/32/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/nz/hourly-pay-calculator/35/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/nz/hourly-pay-calculator/38/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/nz/hourly-pay-calculator/40/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/nz/hourly-pay-calculator/45/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/nz/hourly-pay-calculator/50/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/nz/hourly-pay-calculator/55/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/nz/hourly-pay-calculator/60/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/nz/hourly-pay-calculator/70/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/nz/hourly-pay-calculator/80/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/de/salary-calculator/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/de/salary-after-tax/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/de/salary-after-tax/30000/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/de/salary-after-tax/35000/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/de/salary-after-tax/38000/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/de/salary-after-tax/42000/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/de/salary-after-tax/40000/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/de/salary-after-tax/45000/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/de/salary-after-tax/48000/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/de/salary-after-tax/52000/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/de/salary-after-tax/50000/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/de/salary-after-tax/55000/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/de/salary-after-tax/58000/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/de/salary-after-tax/60000/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/de/salary-after-tax/75000/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/de/salary-after-tax/65000/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/de/salary-after-tax/70000/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/de/salary-after-tax/80000/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/de/salary-after-tax/85000/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/de/salary-after-tax/95000/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/de/salary-after-tax/100000/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/de/salary-after-tax/90000/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/de/salary-after-tax/110000/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/de/salary-after-tax/120000/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/de/income-tax-calculator/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/de/salary-after-tax/150000/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/de/salary-after-tax/130000/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/de/minijob-midijob-calculator/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/de/unemployment-benefit-calculator/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/de/mortgage-calculator/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/de/capital-gains-tax-calculator/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/de/property-purchase-cost-calculator/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/de/vat-calculator/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/de/car-loan-calculator/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/de/compound-interest-calculator/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/ch/salary-calculator/aargau/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/ch/salary-calculator/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/ch/salary-calculator/appenzell-ausserrhoden/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/ch/salary-calculator/appenzell-innerrhoden/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/ch/salary-calculator/basel-landschaft/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/ch/salary-calculator/basel-stadt/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/ch/salary-calculator/bern/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/ch/salary-calculator/fribourg/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/ch/salary-calculator/geneva/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/ch/salary-calculator/glarus/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/ch/salary-calculator/graubunden/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/ch/salary-calculator/jura/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/ch/salary-calculator/lucerne/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/ch/salary-calculator/neuchatel/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/ch/salary-calculator/nidwalden/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/ch/salary-calculator/obwalden/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/ch/salary-calculator/schaffhausen/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/ch/salary-calculator/schwyz/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/ch/salary-calculator/solothurn/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/ch/salary-calculator/st-gallen/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/ch/salary-calculator/thurgau/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/ch/salary-calculator/ticino/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/ch/salary-calculator/uri/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/ch/salary-calculator/vaud/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/ch/salary-calculator/valais/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/ch/salary-calculator/zug/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/ch/salary-calculator/zurich/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/ch/salary-after-tax/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/ch/salary-after-tax/60000/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/ch/salary-after-tax/50000/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/ch/salary-after-tax/70000/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/ch/salary-after-tax/80000/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/ch/salary-after-tax/85000/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/ch/salary-after-tax/90000/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/ch/salary-after-tax/110000/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/ch/salary-after-tax/100000/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/ch/salary-after-tax/120000/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/ch/salary-after-tax/130000/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/ch/salary-after-tax/140000/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/ch/salary-after-tax/150000/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/ch/salary-after-tax/160000/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/ch/salary-after-tax/180000/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/ch/salary-after-tax/200000/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/ch/salary-after-tax/250000/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/ch/withholding-tax-calculator/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/ch/pension-fund-calculator/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/ch/pillar-3a-calculator/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/ch/unemployment-benefit-calculator/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/ch/mortgage-calculator/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/ch/car-loan-calculator/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/ch/vat-calculator/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/ch/compound-interest-calculator/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/es/sueldo-neto/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/es/sueldo-neto/18000/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/es/sueldo-neto/19000/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/es/sueldo-neto/21000/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/es/sueldo-neto/20000/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/es/sueldo-neto/22000/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/es/sueldo-neto/23000/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/es/sueldo-neto/24000/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/es/sueldo-neto/26000/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/es/sueldo-neto/25000/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/es/sueldo-neto/27000/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/es/sueldo-neto/28000/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/es/sueldo-neto/30000/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/es/sueldo-neto/32000/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/es/sueldo-neto/35000/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/es/sueldo-neto/36000/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/es/sueldo-neto/38000/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/es/sueldo-neto/40000/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/es/sueldo-neto/42000/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/es/sueldo-neto/45000/": {
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-24"
+  },
+  "/es/sueldo-neto/48000/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
