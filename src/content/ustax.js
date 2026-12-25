@@ -4,6 +4,7 @@ import { STATES, STATE_LIST } from '../data/states.js';
 import { PROPERTY_TAX, US_PROPERTY_TAX } from '../data/housing.js';
 import { federalData } from '../engine.js';
 import { US_TAX, usTax, NIIT, HOME_EXCLUSION, LOSS_LIMIT, STATE_GAINS, PROPERTY_FACTS } from '../data/ustax.js';
+import { PROPERTY_COUNTIES, COUNTY_SOURCE } from '../data/property-counties.js';
 import { NEIGHBORS, NO_BORDER } from '../data/state-local.js';
 import { taxRefund, capitalGains, homePropertyTax, stateGainTax } from '../ustax.js';
 import { refundForm, capGainsForm, propertyTaxForm } from '../forms-ustax.js';
@@ -171,6 +172,24 @@ ${table(['State', 'State tax on a $50,000 long-term gain', `Compared with ${esc(
 <p class="note">Single filer, ${year}, $80,000 of other income. ${esc(st.name)}: ${usd0(mine.state)}.</p></section>`;
 }
 
+/** Median bill in the largest counties, plus the counties with the highest and lowest rates. */
+const countyRate = ([, tax, value]) => tax / value;
+const COUNTY_WORDS = { louisiana: ['parish', 'parishes'], alaska: ['borough', 'boroughs'], connecticut: ['planning region', 'planning regions'] };
+const countyWords = (slug) => COUNTY_WORDS[slug] || ['county', 'counties'];
+function propCounties(st) {
+  const [one, many] = countyWords(st.slug);
+  const d = PROPERTY_COUNTIES[st.slug];
+  if (!d) return '';
+  const capped = (c) => c[1] > 10000;
+  const rows = d.big.map((c) => tr([esc(c[0]), capped(c) ? 'Over $10,000' : c[1] < 200 ? 'Under $200' : usd0(c[1]), c[2] > 2000000 ? 'Over $2,000,000' : usd0(c[2]), `<b>${capped(c) ? 'Over ' : c[1] < 200 ? 'Under ' : ''}${pct2(countyRate(c))}</b>`])).join('');
+  const range = d.high && d.low
+    ? `Among ${many} with at least 5,000 homeowners, ${d.high[0]} has the highest rate (${pct2(countyRate(d.high))}) and ${d.low[0]} the lowest (${pct2(countyRate(d.low))}). `
+    : d.low ? `Among ${many} with at least 5,000 homeowners, ${d.low[0]} has the lowest rate, ${pct2(countyRate(d.low))} of home value. ` : '';
+  return `<section><h2>${esc(st.name)} property tax by ${one}</h2><p>${esc(range)}Find your ${one} and type its rate into the calculator for a closer estimate.</p>
+${table([one[0].toUpperCase() + one.slice(1), 'Median tax per year', 'Median home value', 'Tax as a share of value'], rows)}
+<p class="note">${d.big.length === 10 ? `The 10 ${many} with the most homeowners. ` : ''}Share = median tax ÷ median home value, so it can differ from the state average above. Source: ${esc(COUNTY_SOURCE)}.</p></section>`;
+}
+
 /** Average rate next door, and the yearly gap on the same home. */
 function propNeighbors(st) {
   const mine = PROPERTY_TAX[st.slug][0];
@@ -281,6 +300,7 @@ function statePropPage(st) {
 ${fact ? `<p>${esc(fact)}</p>` : ''}
 ${table(['Home value', `${esc(st.name)} property tax per year`, 'Per month', 'Compared with the U.S. average'], rows)}
 <p class="note">${esc(st.name)} average effective rate of ${pct2(rate)} (2024, Tax Foundation from U.S. Census Bureau data). Actual bills vary by county, city and school district, and by exemptions.</p></section>
+${propCounties(st)}
 ${propNeighbors(st)}
 <section><h2>Property tax and your mortgage</h2>
 <p>Property tax is usually paid through your mortgage escrow account, so it is part of the monthly payment. See the full cost with the <a href="/mortgage-calculator/${st.slug}/">${esc(st.name)} mortgage calculator</a>, or find out how much house you can afford on your salary.</p></section>
@@ -293,6 +313,7 @@ ${propNeighbors(st)}
       { q: `What is the property tax rate in ${st.name}?`, a: `The average effective property tax rate in ${st.name} is ${pct2(rate)} of home value per year, ${rankText}. The U.S. average is ${pct2(US_PROPERTY_TAX)}.` },
       { q: `How much is property tax on a $400,000 house in ${st.name}?`, a: `About ${usd0(ex.year)} a year, or ${usd0(ex.month)} a month, at the state average. Your bill may be higher or lower depending on your county and school district.` },
       { q: `Is property tax high in ${st.name}?`, a: `It is ${compare}. ${rank ? `${st.name} ranks ${ordinal(rank)} of 50 states, where 1 is the highest.` : ''}`.trim() },
+      ...(PROPERTY_COUNTIES[st.slug]?.high ? [{ q: `Which ${countyWords(st.slug)[0]} in ${st.name} has the highest property tax rate?`, a: `${PROPERTY_COUNTIES[st.slug].high[0]}, among ${countyWords(st.slug)[1]} with at least 5,000 homeowners: the median bill is ${usd0(PROPERTY_COUNTIES[st.slug].high[1])} a year on a median home value of ${usd0(PROPERTY_COUNTIES[st.slug].high[2])}, or ${pct2(countyRate(PROPERTY_COUNTIES[st.slug].high))}.` }] : []),
       { q: `How can I lower my property tax in ${st.name}?`, a: `Apply for every exemption you qualify for (homestead, senior, veteran or disability), and appeal your assessment with your county if it is higher than comparable homes. ${fact ? fact : ''}`.trim() },
     ],
     crumbs: [['Property tax calculator', UT.prop], [st.name, null]],
