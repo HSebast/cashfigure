@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T08:15:50.125Z",
+ "updated": "2026-12-25T11:55:19.482Z",
  "calculators": {
   "2026-12-12": 17,
   "2026-12-13": 440,
@@ -67,16 +67,20 @@
    },
    "2026-12-24": {
     "clicks": 0,
-    "impressions": 11
+    "impressions": 17
+   },
+   "2026-12-25": {
+    "clicks": 0,
+    "impressions": 0
    }
   },
   "topPages": [
    {
     "page": "/",
     "clicks": 2,
-    "impressions": 21,
-    "ctr": 9.5,
-    "position": 6.1
+    "impressions": 27,
+    "ctr": 7.4,
+    "position": 6.4
    },
    {
     "page": "/bonus-tax-calculator/west-virginia/",
@@ -921,9 +925,9 @@
    {
     "page": "http://cashfigure.com/property-tax-calculator/tennessee/",
     "clicks": 0,
-    "impressions": 50,
+    "impressions": 51,
     "ctr": 0,
-    "position": 15.3
+    "position": 15
    },
    {
     "page": "http://cashfigure.com/property-tax-calculator/utah/",
@@ -2804,9 +2808,9 @@
    {
     "page": "/currency-converter/usd-to-aud/",
     "clicks": 0,
-    "impressions": 97,
+    "impressions": 98,
     "ctr": 0,
-    "position": 16.1
+    "position": 16
    },
    {
     "page": "/currency-converter/usd-to-eur/",
@@ -2818,9 +2822,9 @@
    {
     "page": "/currency-converter/usd-to-inr/",
     "clicks": 0,
-    "impressions": 26,
+    "impressions": 27,
     "ctr": 0,
-    "position": 11.2
+    "position": 11
    },
    {
     "page": "/currency-converter/usd-to-jpy/",
@@ -3854,9 +3858,9 @@
    {
     "page": "/nz/compound-interest-calculator/",
     "clicks": 0,
-    "impressions": 146,
+    "impressions": 147,
     "ctr": 0,
-    "position": 39.2
+    "position": 39
    },
    {
     "page": "/nz/extra-repayment-calculator/",
@@ -5268,16 +5272,16 @@
    {
     "page": "/sales-tax-calculator/new-york/",
     "clicks": 0,
-    "impressions": 92,
+    "impressions": 93,
     "ctr": 0,
-    "position": 16.2
+    "position": 16.1
    },
    {
     "page": "/sales-tax-calculator/north-carolina/",
     "clicks": 0,
-    "impressions": 98,
+    "impressions": 99,
     "ctr": 0,
-    "position": 21.3
+    "position": 21.1
    },
    {
     "page": "/sales-tax-calculator/north-dakota/",
@@ -5723,9 +5727,9 @@
    {
     "page": "/sg/mortgage-calculator/",
     "clicks": 0,
-    "impressions": 107,
+    "impressions": 108,
     "ctr": 0,
-    "position": 69.4
+    "position": 68.7
    },
    {
     "page": "/sg/salary-after-tax/",
@@ -5947,9 +5951,9 @@
    {
     "page": "/uk/pro-rata-salary-calculator/",
     "clicks": 0,
-    "impressions": 28,
+    "impressions": 29,
     "ctr": 0,
-    "position": 83.8
+    "position": 81.2
    },
    {
     "page": "/uk/redundancy-pay-calculator/",
@@ -5961,9 +5965,9 @@
    {
     "page": "/uk/remortgage-calculator/",
     "clicks": 0,
-    "impressions": 221,
+    "impressions": 222,
     "ctr": 0,
-    "position": 85.6
+    "position": 85.3
    },
    {
     "page": "/uk/salary-after-tax/",
@@ -12647,8 +12651,8 @@
   },
   "/ae/mortgage-calculator/": {
    "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
+   "state": "Crawled - currently not indexed",
+   "crawled": "2026-12-25",
    "checked": "2026-12-25"
   },
   "/ae/dld-fee-calculator/": {
