@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T03:31:42.998Z",
+ "updated": "2026-12-25T08:15:50.125Z",
  "calculators": {
   "2026-12-12": 17,
   "2026-12-13": 440,
@@ -67,7 +67,7 @@
    },
    "2026-12-24": {
     "clicks": 0,
-    "impressions": 10
+    "impressions": 11
    }
   },
   "topPages": [
@@ -2461,9 +2461,9 @@
    {
     "page": "/capital-gains-tax-calculator/florida/",
     "clicks": 0,
-    "impressions": 25,
+    "impressions": 26,
     "ctr": 0,
-    "position": 39.8
+    "position": 38.3
    },
    {
     "page": "/capital-gains-tax-calculator/georgia/",
@@ -9744,7 +9744,7 @@
   "/sales-tax-calculator/georgia/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
-   "crawled": "2026-12-16",
+   "crawled": "2026-12-25",
    "checked": "2026-12-25"
   },
   "/sales-tax-calculator/illinois/": {
@@ -11995,73 +11995,73 @@
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "/qc/salaire-net/25000/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-16",
-   "checked": "2026-12-17"
+   "checked": "2026-12-25"
   },
   "/qc/salaire-net/30000/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-16",
-   "checked": "2026-12-17"
+   "checked": "2026-12-25"
   },
   "/qc/salaire-net/40000/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-16",
-   "checked": "2026-12-17"
+   "checked": "2026-12-25"
   },
   "/qc/salaire-net/35000/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-16",
-   "checked": "2026-12-17"
+   "checked": "2026-12-25"
   },
   "/qc/salaire-net/45000/": {
    "indexed": true,
    "state": "Submitted and indexed",
-   "crawled": "2026-12-16",
-   "checked": "2026-12-17"
+   "crawled": "2026-12-22",
+   "checked": "2026-12-25"
   },
   "/qc/salaire-net/50000/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-16",
-   "checked": "2026-12-17"
+   "checked": "2026-12-25"
   },
   "/qc/salaire-net/55000/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-16",
-   "checked": "2026-12-17"
+   "checked": "2026-12-25"
   },
   "/qc/salaire-net/60000/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-16",
-   "checked": "2026-12-17"
+   "checked": "2026-12-25"
   },
   "/qc/salaire-net/65000/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-16",
-   "checked": "2026-12-17"
+   "indexed": false,
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-25"
   },
   "/qc/salaire-net/70000/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-16",
-   "checked": "2026-12-17"
+   "checked": "2026-12-25"
   },
   "/qc/salaire-net/75000/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-16",
-   "checked": "2026-12-17"
+   "checked": "2026-12-25"
   },
   "/qc/salaire-net/80000/": {
    "indexed": true,
@@ -12073,37 +12073,37 @@
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-16",
-   "checked": "2026-12-17"
+   "checked": "2026-12-25"
   },
   "/qc/salaire-net/100000/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-16",
-   "checked": "2026-12-17"
+   "checked": "2026-12-25"
   },
   "/qc/salaire-net/120000/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-16",
-   "checked": "2026-12-17"
+   "checked": "2026-12-25"
   },
   "/qc/salaire-net/150000/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-16",
-   "checked": "2026-12-17"
+   "checked": "2026-12-25"
   },
   "/qc/calculateur-salaire-horaire/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "/qc/calculateur-impot-quebec/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "/qc/calculateur-hypothecaire/": {
    "indexed": true,
@@ -12115,7 +12115,7 @@
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-16",
-   "checked": "2026-12-17"
+   "checked": "2026-12-25"
   },
   "/qc/calculateur-pret-auto/": {
    "indexed": true,
@@ -12127,7 +12127,7 @@
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-17",
-   "checked": "2026-12-17"
+   "checked": "2026-12-25"
   },
   "/qc/calculateur-tps-tvq/": {
    "indexed": true,
@@ -12649,13 +12649,13 @@
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "/ae/dld-fee-calculator/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "/ae/car-loan-calculator/": {
    "indexed": true,
@@ -12667,13 +12667,13 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-23",
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "/ae/corporate-tax-calculator/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "/ae/overtime-calculator/": {
    "indexed": true,
@@ -12685,13 +12685,13 @@
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "/ae/zakat-calculator/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-23",
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "/ae/compound-interest-calculator/": {
    "indexed": true,
@@ -12835,55 +12835,55 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-23",
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "/es/calculadora-cuota-autonomos/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "/es/calculadora-hipoteca/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "/es/calculadora-itp/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "/es/calculadora-finiquito/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "/es/calculadora-indemnizacion-despido/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "/es/calculadora-paro/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "/es/calculadora-iva/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-23",
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "/es/calculadora-interes-compuesto/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-23",
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "/es/calculadora-prestamos/": {
    "indexed": true,
@@ -14647,565 +14647,565 @@
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "/de/salary-after-tax/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "/de/salary-after-tax/30000/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "/de/salary-after-tax/35000/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "/de/salary-after-tax/38000/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "/de/salary-after-tax/42000/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "/de/salary-after-tax/40000/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "/de/salary-after-tax/45000/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "/de/salary-after-tax/48000/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "/de/salary-after-tax/52000/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "/de/salary-after-tax/50000/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "/de/salary-after-tax/55000/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "/de/salary-after-tax/58000/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "/de/salary-after-tax/60000/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "/de/salary-after-tax/75000/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "/de/salary-after-tax/65000/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "/de/salary-after-tax/70000/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "/de/salary-after-tax/80000/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "/de/salary-after-tax/85000/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "/de/salary-after-tax/95000/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "/de/salary-after-tax/100000/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "/de/salary-after-tax/90000/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "/de/salary-after-tax/110000/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "/de/salary-after-tax/120000/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "/de/income-tax-calculator/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "/de/salary-after-tax/150000/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "/de/salary-after-tax/130000/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "/de/minijob-midijob-calculator/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "/de/unemployment-benefit-calculator/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "/de/mortgage-calculator/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "/de/capital-gains-tax-calculator/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "/de/property-purchase-cost-calculator/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "/de/vat-calculator/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "/de/car-loan-calculator/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "/de/compound-interest-calculator/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "/ch/salary-calculator/aargau/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "/ch/salary-calculator/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "/ch/salary-calculator/appenzell-ausserrhoden/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "/ch/salary-calculator/appenzell-innerrhoden/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "/ch/salary-calculator/basel-landschaft/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "/ch/salary-calculator/basel-stadt/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "/ch/salary-calculator/bern/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "/ch/salary-calculator/fribourg/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "/ch/salary-calculator/geneva/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "/ch/salary-calculator/glarus/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "/ch/salary-calculator/graubunden/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "/ch/salary-calculator/jura/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "/ch/salary-calculator/lucerne/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "/ch/salary-calculator/neuchatel/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "/ch/salary-calculator/nidwalden/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "/ch/salary-calculator/obwalden/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "/ch/salary-calculator/schaffhausen/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "/ch/salary-calculator/schwyz/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "/ch/salary-calculator/solothurn/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "/ch/salary-calculator/st-gallen/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "/ch/salary-calculator/thurgau/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "/ch/salary-calculator/ticino/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "/ch/salary-calculator/uri/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "/ch/salary-calculator/vaud/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "/ch/salary-calculator/valais/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "/ch/salary-calculator/zug/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "/ch/salary-calculator/zurich/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "/ch/salary-after-tax/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "/ch/salary-after-tax/60000/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "/ch/salary-after-tax/50000/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "/ch/salary-after-tax/70000/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "/ch/salary-after-tax/80000/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "/ch/salary-after-tax/85000/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "/ch/salary-after-tax/90000/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "/ch/salary-after-tax/110000/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "/ch/salary-after-tax/100000/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "/ch/salary-after-tax/120000/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "/ch/salary-after-tax/130000/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "/ch/salary-after-tax/140000/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "/ch/salary-after-tax/150000/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "/ch/salary-after-tax/160000/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "/ch/salary-after-tax/180000/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "/ch/salary-after-tax/200000/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "/ch/salary-after-tax/250000/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "/ch/withholding-tax-calculator/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "/ch/pension-fund-calculator/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "/ch/pillar-3a-calculator/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "/ch/unemployment-benefit-calculator/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "/ch/mortgage-calculator/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "/ch/car-loan-calculator/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "/ch/vat-calculator/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "/ch/compound-interest-calculator/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "/es/sueldo-neto/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "/es/sueldo-neto/18000/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "/es/sueldo-neto/19000/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "/es/sueldo-neto/21000/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "/es/sueldo-neto/20000/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "/es/sueldo-neto/22000/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "/es/sueldo-neto/23000/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "/es/sueldo-neto/24000/": {
    "indexed": false,
