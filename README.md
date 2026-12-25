@@ -74,6 +74,8 @@ src/tools.js                  Amortization, affordability (US/CA/AU/UK), refinan
 src/forms-tools.js            Forms for those calculators
 src/content/tools.js          Their pages (US, sales tax by state, and /ca/ /au/ /uk/ versions)
 src/data/sales-tax.js         State + average local sales tax rates (Tax Foundation, July 2026)  <- update each January and July
+src/data/state-local.js       Neighboring states, grocery and clothing rules, sales tax holidays (Tax Foundation, Stripe, TaxJar)  <- update holidays each year
+data/sitemap-hold.txt         Published pages left out of sitemap.xml for now; delete a line to put a page back
 src/data/cpi.js               CPI by year for the inflation calculators (BLS; World Bank for CA/AU/UK)  <- add each year
 src/gaps.js                   Income tax (CA/UK/AU), FHSA, RESP, EI, UK inheritance tax, holiday/pro rata/maternity pay, AU salary sacrifice and novated lease, US estate tax
 src/content/gaps.js           Their pages (figures: CRA, Service Canada, HMRC, GOV.UK, ATO, IRS)  <- update each tax year

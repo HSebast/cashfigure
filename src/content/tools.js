@@ -2,6 +2,7 @@
 // debt-to-income and credit card interest. U.S. pages plus Canadian, Australian and UK versions where the rules differ.
 import { STATE_LIST } from '../data/states.js';
 import { SALES_TAX, SALES_TAX_SOURCE } from '../data/sales-tax.js';
+import { NEIGHBORS, NO_BORDER, GROCERY, CLOTHING, HOLIDAYS, HOLIDAYS_YEAR } from '../data/state-local.js';
 import { CPI, CPI_US_LATEST_MONTH } from '../data/cpi.js';
 import { MORTGAGE_RATES } from '../data/housing.js';
 import { CA_MORTGAGE } from '../data/canada-housing.js';
@@ -215,6 +216,30 @@ function salesRank() {
   const list = STATE_LIST.filter((s) => s.slug !== 'washington-dc').sort((a, b) => combined(b.slug) - combined(a.slug));
   return Object.fromEntries(list.map((s, i) => [s.slug, i + 1]));
 }
+/** What the state exempts: groceries, clothing and sales tax holidays. */
+function salesExemptions(st) {
+  if (combined(st.slug) <= 0) return '';
+  if (st.slug === 'alaska') return '<section><h2>Groceries and clothing in Alaska</h2><p>With no state sales tax, there is no statewide exemption either. Each city or borough that charges a sales tax decides what is taxed, so rules differ from town to town.</p></section>';
+  const holidays = HOLIDAYS[st.slug];
+  const grocery = GROCERY[st.slug] || `Most groceries for home are exempt from ${st.name} sales tax. Prepared food, and in many states candy and soft drinks, is taxed.`;
+  const clothing = CLOTHING[st.slug] || `${st.name} taxes clothing at the regular rate${holidays && holidays.some(([, what]) => /[Cc]lothing/.test(what)) ? ', except during its sales tax holiday' : ' all year'}.`;
+  return `<section><h2>What is tax-free in ${esc(st.name)}?</h2><ul><li><b>Groceries.</b> ${esc(grocery)}</li><li><b>Clothing.</b> ${esc(clothing)}</li></ul>
+${holidays ? `<h3>${esc(st.name)} sales tax holidays in ${HOLIDAYS_YEAR}</h3><p>What was tax-free on each date:</p><ul>${holidays.map(([d, w]) => `<li><b>${d}:</b> ${esc(w)}</li>`).join('')}</ul><p class="note">Price limits are per item. Dates change every year, so check the state revenue department before you shop. Source: Tax Foundation, Sales Tax Holidays by State, ${HOLIDAYS_YEAR}.</p>` : `<p>${esc(st.name)} did not hold a sales tax holiday in ${HOLIDAYS_YEAR}.</p>`}</section>`;
+}
+/** Average combined rate next door, and what the gap is worth. */
+function salesNeighbors(st) {
+  const mine = combined(st.slug);
+  const list = NEIGHBORS[st.slug].map((slug) => ({ slug, name: STATE_LIST.find((x) => x.slug === slug).name, rate: combined(slug) })).sort((a, b) => a.rate - b.rate);
+  const low = list[0], high = list[list.length - 1];
+  const gap = (r) => Math.round((r - mine) * 1000) / 100;
+  const line = low.rate < mine
+    ? `${low.name} has the lowest average rate of the group: a $1,000 purchase there costs about ${USD.m2(-gap(low.rate))} less in tax than in ${st.name}.`
+    : `${st.name} has the lowest average rate of the group. The same $1,000 purchase costs about ${USD.m2(gap(high.rate))} more in tax in ${high.name}.`;
+  const border = !NO_BORDER.includes(st.slug);
+  return `<section><h2>${esc(st.name)} sales tax vs. ${border ? 'neighboring' : 'Pacific'} states</h2><p>${esc(line)}</p>
+${table(['State', 'Average combined rate', 'Tax on $1,000', `Compared with ${esc(st.name)}`], list.map((n) => tr([`<a href="${P.sales}${n.slug}/">${esc(n.name)}</a>`, pct(n.rate, 3), USD.m2(n.rate * 10), gap(n.rate) === 0 ? 'Same' : `${USD.m2(Math.abs(gap(n.rate)))} ${gap(n.rate) > 0 ? 'more' : 'less'}`])).join(''))}
+${border && mine > 0 && low.rate < mine ? '<p class="note">Shopping across the border does not always avoid the tax: most states charge use tax on items you bring home, and cars are normally taxed where you register them.</p>' : ''}</section>`;
+}
 function salesStatePage(st, rank) {
   const [state, local, maxLocal] = SALES_TAX[st.slug];
   const rate = combined(st.slug);
@@ -238,7 +263,9 @@ function salesStatePage(st, rank) {
 ${table(['', 'Rate'], [tr(['State rate', pct(state, 4)]), tr(['Average local rate', pct(Math.max(0, local), 3)]), tr(['Average combined rate', `<b>${pct(rate, 3)}</b>`]), tr(['Highest local rate', pct(maxLocal, 4)])].join(''))}
 <p class="note">Source: ${esc(SALES_TAX_SOURCE)}. Local rates are population-weighted averages; the rate at a store depends on its city and county.</p></section>
 ${none && local <= 0 ? '' : `<section><h2>Sales tax on common amounts in ${esc(st.name)}</h2>${table(['Price', 'Sales tax', 'Total'], rowsHtml)}<p class="note">At the average combined rate of ${pct(rate, 3)}.</p></section>`}
-<section><h2>How to calculate sales tax</h2><p>Sales tax = price × rate. At ${pct(rate, 3)}, multiply the price by ${(rate / 100).toFixed(5).replace(/0+$/, '')}. To find the price before tax from a total, divide the total by ${(1 + rate / 100).toFixed(5).replace(/0+$/, '')}.</p></section>
+${salesExemptions(st)}
+${salesNeighbors(st)}
+${none && local <= 0 ? '' : `<section><h2>How to calculate sales tax</h2><p>Sales tax = price × rate. At ${pct(rate, 3)}, multiply the price by ${(rate / 100).toFixed(5).replace(/0+$/, '')}. To find the price before tax from a total, divide the total by ${(1 + rate / 100).toFixed(5).replace(/0+$/, '')}.</p></section>`}
 <section><h2>More ${esc(st.name)} calculators</h2><ul class="link-grid"><li><a href="/paycheck-calculator/${st.slug}/">${esc(st.name)} paycheck calculator</a></li><li><a href="/mortgage-calculator/${st.slug}/">${esc(st.name)} mortgage calculator</a></li><li><a href="/auto-loan-calculator/">Auto loan calculator with sales tax</a></li><li><a href="${P.sales}">Sales tax by state</a></li></ul></section>`,
     faq: [
       { q: `What is the sales tax rate in ${st.name}?`, a: none ? (local > 0 ? `${st.name} has no state sales tax, but local governments charge an average of ${pct(local)}.` : `${st.name} does not have a general sales tax.`) : `The state rate is ${pct(state, 4)}. With local taxes the average combined rate is ${pct(rate, 3)}, and the highest local add-on is ${pct(maxLocal, 4)}.` },

@@ -876,9 +876,12 @@ if (newPaths.length) {
   for (const u of newPaths) sitemapDates[u] = buildDay;
   writeFileSync(DATES_FILE, JSON.stringify(Object.fromEntries(Object.entries(sitemapDates).sort()), null, 1) + '\n');
 }
+// Pages held back from the sitemap for now (still published and linked from their hubs).
+const held = new Set(readFileSync(join(ROOT, 'data/sitemap-hold.txt'), 'utf8').split('\n').map((l) => l.trim()).filter((l) => l.startsWith('/')));
+const sitemapUrls = urls.filter((u) => !held.has(u));
 write('/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.map((u) => `  <url><loc>${SITE.url}${u}</loc><lastmod>${sitemapDates[u]}</lastmod></url>`).join('\n')}
+${sitemapUrls.map((u) => `  <url><loc>${SITE.url}${u}</loc><lastmod>${sitemapDates[u]}</lastmod></url>`).join('\n')}
 </urlset>
 `);
 write('/robots.txt', `User-agent: *\nAllow: /\nDisallow: /panel/\n\nSitemap: ${SITE.url}/sitemap.xml\n`);
@@ -888,7 +891,7 @@ write('/build-info.json', JSON.stringify({ calculators: calculatorCount, pages: 
 const stats = loadStats();
 write('/panel/stats.json', JSON.stringify(stats));
 write('/panel/', layout({ path: '/panel/', title: 'Panel – CashFigure', description: 'Panel de visitas.', h1: 'Panel de visitas', schemaType: 'none', noindex: true,
-  main: renderPanel(stats, { calculatorsToday: calculatorCount, sitemapPaths: urls, today: statsToday() }) }));
+  main: renderPanel(stats, { calculatorsToday: calculatorCount, sitemapPaths: sitemapUrls, today: statsToday() }) }));
 write('/_headers', readFileSync(join(ROOT, 'assets/_headers'), 'utf8'));
 write('/_redirects', readFileSync(join(ROOT, 'assets/_redirects'), 'utf8'));
 
