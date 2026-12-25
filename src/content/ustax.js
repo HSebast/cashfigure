@@ -4,6 +4,8 @@ import { STATES, STATE_LIST } from '../data/states.js';
 import { PROPERTY_TAX, US_PROPERTY_TAX } from '../data/housing.js';
 import { federalData } from '../engine.js';
 import { US_TAX, usTax, NIIT, HOME_EXCLUSION, LOSS_LIMIT, STATE_GAINS, PROPERTY_FACTS } from '../data/ustax.js';
+import { PROPERTY_COUNTIES, COUNTY_SOURCE } from '../data/property-counties.js';
+import { NEIGHBORS, NO_BORDER } from '../data/state-local.js';
 import { taxRefund, capitalGains, homePropertyTax, stateGainTax } from '../ustax.js';
 import { refundForm, capGainsForm, propertyTaxForm } from '../forms-ustax.js';
 import { fitTitle, fitDesc } from './seo.js';
@@ -141,6 +143,64 @@ ${more(UT.cgt)}`,
   };
 }
 
+const stateName = (slug) => STATE_LIST.find((s) => s.slug === slug).name;
+const listWords = (a) => (a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a[a.length - 1]}`);
+
+/** The state's place among all states, its tax at several incomes, and the same sale in the states next door. */
+function cgtStateDetail(st, year) {
+  const taxIn = (slug, over = {}) => gains({ year, income: 80000, basis: 0, sale: 50000, state: slug, ...over });
+  const mine = taxIn(st.slug);
+  const all = STATE_LIST.map((s) => taxIn(s.slug).state);
+  const higher = all.filter((t) => t > mine.state + 0.5).length;
+  const zero = all.filter((t) => t < 0.5).length;
+  const place = mine.state < 0.5
+    ? `${st.name} is one of ${zero} places (states and D.C.) where a $50,000 long-term gain creates no state tax.`
+    : `On a $50,000 long-term gain, ${higher === 0 ? `no state charges more than ${st.name}` : `${higher} ${higher === 1 ? 'state charges' : 'states (counting D.C.) charge'} more than ${st.name}`}. State tax takes ${pct1(mine.state / 50000)} of the gain.`;
+  const incomes = [40000, 80000, 150000, 300000].map((income) => {
+    const l = taxIn(st.slug, { income }), s = taxIn(st.slug, { income, longTerm: false });
+    return tr([usd0(income), usd0(l.state), `<b>${usd0(l.total)}</b>`, `<b>${usd0(s.total)}</b>`, usd0(s.total - l.total)]);
+  }).join('');
+  const near = NEIGHBORS[st.slug].map((slug) => ({ slug, name: stateName(slug), tax: taxIn(slug).state })).sort((a, b) => a.tax - b.tax);
+  const free = near.filter((n) => n.tax < 0.5).map((n) => n.name);
+  const border = !NO_BORDER.includes(st.slug);
+  const nearRows = near.map((n) => { const d = n.tax - mine.state; return tr([`<a href="${UT.cgt}${n.slug}/">${esc(n.name)}</a>`, usd0(n.tax), Math.abs(d) < 0.5 ? 'Same' : `${usd0(Math.abs(d))} ${d > 0 ? 'more' : 'less'}`]); }).join('');
+  return `<section><h2>How your income changes the tax in ${esc(st.name)}</h2><p>${esc(place)} Your other income moves the total, because the gain is added on top of it.</p>
+${table(['Other income', `${esc(st.name)} tax, long-term`, 'Total tax, long-term', 'Total tax, short-term', 'Saved by waiting a year'], incomes)}
+<p class="note">Single filer, ${year}, $50,000 gain, standard deduction. Totals include federal tax and the 3.8% net investment income tax where it applies.</p></section>
+<section><h2>The same gain in ${border ? 'neighboring' : 'Pacific'} states</h2><p>${free.length ? `Of the states listed, ${esc(listWords(free))} would charge no state tax on this gain. ` : ''}Stocks and crypto are normally taxed by the state where you live when you sell. Real estate is taxed by the state where the property is.</p>
+${table(['State', 'State tax on a $50,000 long-term gain', `Compared with ${esc(st.name)}`], nearRows)}
+<p class="note">Single filer, ${year}, $80,000 of other income. ${esc(st.name)}: ${usd0(mine.state)}.</p></section>`;
+}
+
+/** Median bill in the largest counties, plus the counties with the highest and lowest rates. */
+const countyRate = ([, tax, value]) => tax / value;
+const COUNTY_WORDS = { louisiana: ['parish', 'parishes'], alaska: ['borough', 'boroughs'], connecticut: ['planning region', 'planning regions'] };
+const countyWords = (slug) => COUNTY_WORDS[slug] || ['county', 'counties'];
+function propCounties(st) {
+  const [one, many] = countyWords(st.slug);
+  const d = PROPERTY_COUNTIES[st.slug];
+  if (!d) return '';
+  const capped = (c) => c[1] > 10000;
+  const rows = d.big.map((c) => tr([esc(c[0]), capped(c) ? 'Over $10,000' : c[1] < 200 ? 'Under $200' : usd0(c[1]), c[2] > 2000000 ? 'Over $2,000,000' : usd0(c[2]), `<b>${capped(c) ? 'Over ' : c[1] < 200 ? 'Under ' : ''}${pct2(countyRate(c))}</b>`])).join('');
+  const range = d.high && d.low
+    ? `Among ${many} with at least 5,000 homeowners, ${d.high[0]} has the highest rate (${pct2(countyRate(d.high))}) and ${d.low[0]} the lowest (${pct2(countyRate(d.low))}). `
+    : d.low ? `Among ${many} with at least 5,000 homeowners, ${d.low[0]} has the lowest rate, ${pct2(countyRate(d.low))} of home value. ` : '';
+  return `<section><h2>${esc(st.name)} property tax by ${one}</h2><p>${esc(range)}Find your ${one} and type its rate into the calculator for a closer estimate.</p>
+${table([one[0].toUpperCase() + one.slice(1), 'Median tax per year', 'Median home value', 'Tax as a share of value'], rows)}
+<p class="note">${d.big.length === 10 ? `The 10 ${many} with the most homeowners. ` : ''}Share = median tax ÷ median home value, so it can differ from the state average above. Source: ${esc(COUNTY_SOURCE)}.</p></section>`;
+}
+
+/** Average rate next door, and the yearly gap on the same home. */
+function propNeighbors(st) {
+  const mine = PROPERTY_TAX[st.slug][0];
+  const near = NEIGHBORS[st.slug].map((slug) => ({ slug, name: stateName(slug), rate: PROPERTY_TAX[slug][0] })).sort((a, b) => a.rate - b.rate);
+  const border = !NO_BORDER.includes(st.slug);
+  const below = near.filter((n) => n.rate < mine).length;
+  const pos = below === 0 ? `${st.name} has the lowest average rate of the group` : below === near.length ? `${st.name} has the highest average rate of the group` : `${below} of these ${near.length} states ${below === 1 ? 'has' : 'have'} a lower average rate than ${st.name}`;
+  return `<section><h2>${esc(st.name)} property tax vs. ${border ? 'neighboring' : 'Pacific'} states</h2><p>${esc(pos)}. This is the yearly tax on the same $400,000 home:</p>
+${table(['State', 'Average rate', 'Tax on a $400,000 home', `Compared with ${esc(st.name)}`], near.map((n) => { const d = Math.round(400000 * (n.rate - mine)); return tr([`<a href="${UT.prop}${n.slug}/">${esc(n.name)}</a>`, pct2(n.rate), usd0(400000 * n.rate), d === 0 ? 'Same' : `${usd0(Math.abs(d))} ${d > 0 ? 'more' : 'less'}`]); }).join(''))}</section>`;
+}
+
 function stateCgtPage(st, year, YEAR_LABEL) {
   const rule = STATE_GAINS[st.slug];
   const noTax = st.tax.type === 'none' && (!rule || rule.type !== 'wa');
@@ -170,6 +230,7 @@ function stateCgtPage(st, year, YEAR_LABEL) {
 <section><h2>Capital gains tax in ${esc(st.name)} by size of gain</h2>
 ${table(['Gain', 'Federal (long-term)', `${esc(st.name)} (long-term)`, 'Total long-term', 'Federal (short-term)', `${esc(st.name)} (short-term)`, 'Total short-term'], rows)}
 <p class="note">Single filer, ${year}, $80,000 of other income, standard deduction, whole sale price treated as gain (no cost basis).</p></section>
+${cgtStateDetail(st, year)}
 ${noTax ? '' : `<section><h2>${esc(st.name)} income tax</h2><p>${esc(st.facts[0])}</p></section>`}
 <section><h2>More ${esc(st.name)} calculators</h2><ul class="link-grid">
 <li><a href="/paycheck-calculator/${st.slug}/">${esc(st.name)} paycheck calculator</a></li>
@@ -239,6 +300,8 @@ function statePropPage(st) {
 ${fact ? `<p>${esc(fact)}</p>` : ''}
 ${table(['Home value', `${esc(st.name)} property tax per year`, 'Per month', 'Compared with the U.S. average'], rows)}
 <p class="note">${esc(st.name)} average effective rate of ${pct2(rate)} (2024, Tax Foundation from U.S. Census Bureau data). Actual bills vary by county, city and school district, and by exemptions.</p></section>
+${propCounties(st)}
+${propNeighbors(st)}
 <section><h2>Property tax and your mortgage</h2>
 <p>Property tax is usually paid through your mortgage escrow account, so it is part of the monthly payment. See the full cost with the <a href="/mortgage-calculator/${st.slug}/">${esc(st.name)} mortgage calculator</a>, or find out how much house you can afford on your salary.</p></section>
 <section><h2>More ${esc(st.name)} calculators</h2><ul class="link-grid">
@@ -250,6 +313,7 @@ ${table(['Home value', `${esc(st.name)} property tax per year`, 'Per month', 'Co
       { q: `What is the property tax rate in ${st.name}?`, a: `The average effective property tax rate in ${st.name} is ${pct2(rate)} of home value per year, ${rankText}. The U.S. average is ${pct2(US_PROPERTY_TAX)}.` },
       { q: `How much is property tax on a $400,000 house in ${st.name}?`, a: `About ${usd0(ex.year)} a year, or ${usd0(ex.month)} a month, at the state average. Your bill may be higher or lower depending on your county and school district.` },
       { q: `Is property tax high in ${st.name}?`, a: `It is ${compare}. ${rank ? `${st.name} ranks ${ordinal(rank)} of 50 states, where 1 is the highest.` : ''}`.trim() },
+      ...(PROPERTY_COUNTIES[st.slug]?.high ? [{ q: `Which ${countyWords(st.slug)[0]} in ${st.name} has the highest property tax rate?`, a: `${PROPERTY_COUNTIES[st.slug].high[0]}, among ${countyWords(st.slug)[1]} with at least 5,000 homeowners: the median bill is ${usd0(PROPERTY_COUNTIES[st.slug].high[1])} a year on a median home value of ${usd0(PROPERTY_COUNTIES[st.slug].high[2])}, or ${pct2(countyRate(PROPERTY_COUNTIES[st.slug].high))}.` }] : []),
       { q: `How can I lower my property tax in ${st.name}?`, a: `Apply for every exemption you qualify for (homestead, senior, veteran or disability), and appeal your assessment with your county if it is higher than comparable homes. ${fact ? fact : ''}`.trim() },
     ],
     crumbs: [['Property tax calculator', UT.prop], [st.name, null]],

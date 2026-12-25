@@ -36,8 +36,11 @@ test('no priority list keeps the old behaviour', () => {
   assert.equal(pickToSubmit(s, sitemap, '2026-12-17', []).pages.length, 7);
 });
 
-test('data/priority.txt lists the salary-after-tax pages first, then hourly pay, then the Spanish-speaking countries, then the tax pages', () => {
-  const p = loadPriority();
+test('data/priority.txt lists the state pages Google dropped first, then salary after tax, then hourly pay, then the Spanish-speaking countries, then the tax pages', () => {
+  const all = loadPriority();
+  const dropped = all.slice(0, 32);
+  assert.ok(dropped.every((x) => /^\/(sales|property|capital-gains)-tax-calculator\/[a-z-]+\/$/.test(x)));
+  const p = all.slice(32);
   assert.deepEqual(p.slice(0, 2), ['/ca/salary-after-tax/', '/salary-after-tax/']);
   assert.ok(p.slice(0, 10).every((x) => x.includes('/salary-after-tax/')));
   assert.equal(p[10], '/au/hourly-pay-calculator/35/');

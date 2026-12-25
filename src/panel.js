@@ -68,7 +68,7 @@ export function renderPanel(stats, { calculatorsToday, sitemapPaths, today }) {
   const known = sitemapPaths.filter((p) => idx[p]);
   const indexed = known.filter((p) => idx[p].indexed);
   // Chosen once a day by scripts/stats.mjs, which skips pages already listed in the last 14 days.
-  const toSubmit = (stats.submit?.pages || []).filter((p) => !idx[p]?.indexed);
+  const toSubmit = (stats.submit?.pages || []).filter((p) => !idx[p]?.indexed && sitemapPaths.includes(p));
   const submitDay = stats.submit?.date ? ddmm(stats.submit.date) : '';
 
   const tiles = [

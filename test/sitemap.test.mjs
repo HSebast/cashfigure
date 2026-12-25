@@ -4,7 +4,7 @@ import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { sitemapNote } from '../src/panel.js';
 
-test('every indexable built page is in the sitemap, with a lastmod', () => {
+test('every indexable built page is in the sitemap, with a lastmod, except the ones held back', () => {
   const xml = readFileSync('dist/sitemap.xml', 'utf8');
   const locs = new Set([...xml.matchAll(/<loc>https:\/\/cashfigure\.com([^<]+)<\/loc><lastmod>\d{4}-\d\d-\d\d<\/lastmod>/g)].map((m) => m[1]));
   assert.equal(locs.size, (xml.match(/<url>/g) || []).length, 'every <url> has a valid lastmod, no duplicates');
@@ -13,7 +13,8 @@ test('every indexable built page is in the sitemap, with a lastmod', () => {
     .filter((f) => !/<meta name="robots" content="noindex/.test(readFileSync(f, 'utf8')))
     .map((f) => f.slice(4).replace(/index\.html$/, '').replace(/\\/g, '/'))
     .filter((p) => !locs.has(p));
-  assert.deepEqual(missing, []);
+  const held = readFileSync('data/sitemap-hold.txt', 'utf8').split('\n').filter((l) => l.startsWith('/')).sort();
+  assert.deepEqual(missing.sort(), held);
   assert.ok(locs.has('/currency-converter/'));
 });
 
