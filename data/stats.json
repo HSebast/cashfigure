@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T11:55:19.482Z",
+ "updated": "2026-12-26T01:38:58.800Z",
  "calculators": {
   "2026-12-12": 17,
   "2026-12-13": 440,
@@ -67,20 +67,20 @@
    },
    "2026-12-24": {
     "clicks": 0,
-    "impressions": 17
+    "impressions": 18
    },
    "2026-12-25": {
     "clicks": 0,
-    "impressions": 0
+    "impressions": 9
    }
   },
   "topPages": [
    {
     "page": "/",
     "clicks": 2,
-    "impressions": 27,
-    "ctr": 7.4,
-    "position": 6.4
+    "impressions": 34,
+    "ctr": 5.9,
+    "position": 6.3
    },
    {
     "page": "/bonus-tax-calculator/west-virginia/",
@@ -2241,16 +2241,16 @@
    {
     "page": "/ca/mortgage-affordability-calculator/",
     "clicks": 0,
-    "impressions": 346,
+    "impressions": 347,
     "ctr": 0,
-    "position": 48.3
+    "position": 48.1
    },
    {
     "page": "/ca/mortgage-calculator/",
     "clicks": 0,
-    "impressions": 5,
+    "impressions": 6,
     "ctr": 0,
-    "position": 75
+    "position": 63
    },
    {
     "page": "/ca/mortgage-calculator/alberta/",
@@ -2262,9 +2262,9 @@
    {
     "page": "/ca/mortgage-calculator/british-columbia/",
     "clicks": 0,
-    "impressions": 25,
+    "impressions": 26,
     "ctr": 0,
-    "position": 85.6
+    "position": 82.7
    },
    {
     "page": "/ca/mortgage-calculator/manitoba/",
@@ -2426,6 +2426,13 @@
     "impressions": 12,
     "ctr": 0,
     "position": 72.3
+   },
+   {
+    "page": "/calculators/mortgage-and-home/",
+    "clicks": 0,
+    "impressions": 1,
+    "ctr": 0,
+    "position": 2
    },
    {
     "page": "/capital-gains-tax-calculator/",
@@ -2731,9 +2738,9 @@
    {
     "page": "/contact/",
     "clicks": 0,
-    "impressions": 1,
+    "impressions": 2,
     "ctr": 0,
-    "position": 10
+    "position": 6
    },
    {
     "page": "/credit-card-interest-calculator/",
@@ -3247,6 +3254,13 @@
     "position": 8.6
    },
    {
+    "page": "/how-much-house-can-i-afford/",
+    "clicks": 0,
+    "impressions": 1,
+    "ctr": 0,
+    "position": 3
+   },
+   {
     "page": "/ie/compound-interest-calculator/",
     "clicks": 0,
     "impressions": 73,
@@ -3277,9 +3291,9 @@
    {
     "page": "/ie/mortgage-calculator/",
     "clicks": 0,
-    "impressions": 80,
+    "impressions": 81,
     "ctr": 0,
-    "position": 63.3
+    "position": 62.6
    },
    {
     "page": "/ie/mortgage-overpayment-calculator/",
@@ -3368,9 +3382,16 @@
    {
     "page": "/in/hra-calculator/",
     "clicks": 0,
-    "impressions": 6,
+    "impressions": 7,
     "ctr": 0,
-    "position": 32.2
+    "position": 28.7
+   },
+   {
+    "page": "/in/lumpsum-calculator/",
+    "clicks": 0,
+    "impressions": 1,
+    "ctr": 0,
+    "position": 10
    },
    {
     "page": "/in/nps-calculator/",
@@ -3438,16 +3459,16 @@
    {
     "page": "/in/sukanya-samriddhi-calculator/",
     "clicks": 0,
-    "impressions": 9,
+    "impressions": 10,
     "ctr": 0,
-    "position": 31
+    "position": 28.4
    },
    {
     "page": "/investment-calculator/",
     "clicks": 0,
-    "impressions": 31,
+    "impressions": 32,
     "ctr": 0,
-    "position": 21.7
+    "position": 21.3
    },
    {
     "page": "/irr-calculator/",
@@ -4796,9 +4817,9 @@
    {
     "page": "/property-tax-calculator/maryland/",
     "clicks": 0,
-    "impressions": 2,
+    "impressions": 3,
     "ctr": 0,
-    "position": 7.5
+    "position": 7
    },
    {
     "page": "/property-tax-calculator/massachusetts/",
@@ -5104,9 +5125,9 @@
    {
     "page": "/sales-tax-calculator/arkansas/",
     "clicks": 0,
-    "impressions": 42,
+    "impressions": 43,
     "ctr": 0,
-    "position": 37.6
+    "position": 36.9
    },
    {
     "page": "/sales-tax-calculator/california/",
@@ -5699,16 +5720,16 @@
    {
     "page": "/sg/compound-interest-calculator/",
     "clicks": 0,
-    "impressions": 118,
+    "impressions": 120,
     "ctr": 0,
-    "position": 43.1
+    "position": 42.4
    },
    {
     "page": "/sg/cpf-calculator/",
     "clicks": 0,
-    "impressions": 47,
+    "impressions": 48,
     "ctr": 0,
-    "position": 57.6
+    "position": 56.5
    },
    {
     "page": "/sg/gst-calculator/",
@@ -5720,9 +5741,9 @@
    {
     "page": "/sg/hdb-loan-calculator/",
     "clicks": 0,
-    "impressions": 40,
+    "impressions": 41,
     "ctr": 0,
-    "position": 54.1
+    "position": 52.8
    },
    {
     "page": "/sg/mortgage-calculator/",
@@ -5818,16 +5839,16 @@
    {
     "page": "/sg/stamp-duty-calculator/",
     "clicks": 0,
-    "impressions": 6,
+    "impressions": 7,
     "ctr": 0,
-    "position": 18
+    "position": 15.7
    },
    {
     "page": "/sg/tdsr-calculator/",
     "clicks": 0,
-    "impressions": 10,
+    "impressions": 11,
     "ctr": 0,
-    "position": 53.1
+    "position": 48.6
    },
    {
     "page": "/simple-interest-calculator/",
@@ -5853,9 +5874,9 @@
    {
     "page": "/terms/",
     "clicks": 0,
-    "impressions": 1,
+    "impressions": 2,
     "ctr": 0,
-    "position": 6
+    "position": 5.5
    },
    {
     "page": "/uk/capital-gains-tax-calculator/",
@@ -5916,9 +5937,9 @@
    {
     "page": "/uk/mortgage-calculator/",
     "clicks": 0,
-    "impressions": 7,
+    "impressions": 8,
     "ctr": 0,
-    "position": 74.3
+    "position": 65.5
    },
    {
     "page": "/uk/mortgage-calculator/england/",
@@ -5965,9 +5986,9 @@
    {
     "page": "/uk/remortgage-calculator/",
     "clicks": 0,
-    "impressions": 222,
+    "impressions": 223,
     "ctr": 0,
-    "position": 85.3
+    "position": 84.9
    },
    {
     "page": "/uk/salary-after-tax/",
@@ -9163,12 +9184,6 @@
    "crawled": "2026-12-21",
    "checked": "2026-12-22"
   },
-  "/au/salary-after-tax/40000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
   "/au/salary-after-tax/45000/": {
    "indexed": true,
    "state": "Submitted and indexed",
@@ -9259,12 +9274,6 @@
    "crawled": "2026-12-14",
    "checked": "2026-12-22"
   },
-  "/au/salary-after-tax/140000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
   "/au/salary-after-tax/150000/": {
    "indexed": true,
    "state": "Submitted and indexed",
@@ -9276,12 +9285,6 @@
    "state": "Submitted and indexed",
    "crawled": "2026-12-14",
    "checked": "2026-12-22"
-  },
-  "/au/salary-after-tax/180000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
   },
   "/au/salary-after-tax/200000/": {
    "indexed": true,
@@ -11269,29 +11272,11 @@
    "crawled": "2026-12-15",
    "checked": "2026-12-25"
   },
-  "/ie/salary-after-tax/80000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/ie/salary-after-tax/90000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
   "/ie/salary-after-tax/100000/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-15",
    "checked": "2026-12-24"
-  },
-  "/ie/salary-after-tax/120000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
   },
   "/ie/salary-after-tax/150000/": {
    "indexed": true,
@@ -11401,29 +11386,11 @@
    "crawled": "2026-12-15",
    "checked": "2026-12-24"
   },
-  "/nz/salary-after-tax/70000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
   "/nz/salary-after-tax/75000/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-23",
    "checked": "2026-12-24"
-  },
-  "/nz/salary-after-tax/80000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/nz/salary-after-tax/85000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
   },
   "/nz/salary-after-tax/90000/": {
    "indexed": true,
@@ -11545,29 +11512,11 @@
    "crawled": "2026-12-19",
    "checked": "2026-12-19"
   },
-  "/in/salary-calculator/8-lakh/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/in/salary-calculator/10-lakh/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
   "/in/salary-calculator/12-lakh/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-16",
    "checked": "2026-12-24"
-  },
-  "/in/salary-calculator/15-lakh/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
   },
   "/in/salary-calculator/18-lakh/": {
    "indexed": false,
@@ -11580,12 +11529,6 @@
    "state": "Submitted and indexed",
    "crawled": "2026-12-16",
    "checked": "2026-12-24"
-  },
-  "/in/salary-calculator/25-lakh/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
   },
   "/in/salary-calculator/30-lakh/": {
    "indexed": true,
@@ -11665,29 +11608,11 @@
    "crawled": "2026-12-16",
    "checked": "2026-12-24"
   },
-  "/za/salary-after-tax/25000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
   "/za/salary-after-tax/30000/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-16",
    "checked": "2026-12-24"
-  },
-  "/za/salary-after-tax/35000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/za/salary-after-tax/45000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
   },
   "/za/salary-after-tax/40000/": {
    "indexed": true,
@@ -11863,47 +11788,17 @@
    "crawled": "2026-12-21",
    "checked": "2026-12-25"
   },
-  "/nl/salary-after-tax/30000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/nl/salary-after-tax/35000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/nl/salary-after-tax/40000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
   "/nl/salary-after-tax/45000/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-21",
    "checked": "2026-12-21"
   },
-  "/nl/salary-after-tax/50000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
   "/nl/salary-after-tax/55000/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-21",
    "checked": "2026-12-21"
-  },
-  "/nl/salary-after-tax/60000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
   },
   "/nl/salary-after-tax/65000/": {
    "indexed": true,
@@ -11917,35 +11812,11 @@
    "crawled": "2026-12-22",
    "checked": "2026-12-22"
   },
-  "/nl/salary-after-tax/80000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/nl/salary-after-tax/90000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/nl/salary-after-tax/100000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
   "/nl/salary-after-tax/120000/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-16",
    "checked": "2026-12-24"
-  },
-  "/nl/salary-after-tax/150000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
   },
   "/nl/income-tax-calculator/": {
    "indexed": true,
@@ -12481,18 +12352,6 @@
    "crawled": "2026-12-21",
    "checked": "2026-12-21"
   },
-  "/ph/salary-after-tax/25000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/ph/salary-after-tax/30000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
   "/ph/salary-after-tax/35000/": {
    "indexed": true,
    "state": "Submitted and indexed",
@@ -12535,31 +12394,7 @@
    "crawled": "2026-12-20",
    "checked": "2026-12-21"
   },
-  "/ph/salary-after-tax/150000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/ph/salary-after-tax/200000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
   "/ph/income-tax-calculator/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/ph/8-percent-tax-calculator/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/ph/13th-month-pay-calculator/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
@@ -12973,1675 +12808,7 @@
    "crawled": null,
    "checked": "2026-12-25"
   },
-  "/salary-after-tax/30000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/salary-after-tax/35000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/salary-after-tax/50000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/salary-after-tax/40000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/salary-after-tax/55000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/salary-after-tax/45000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/salary-after-tax/60000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/salary-after-tax/65000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/salary-after-tax/75000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/salary-after-tax/70000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/salary-after-tax/80000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/salary-after-tax/85000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/salary-after-tax/90000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/salary-after-tax/95000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/salary-after-tax/100000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/salary-after-tax/110000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/salary-after-tax/120000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/salary-after-tax/130000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/salary-after-tax/150000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/salary-after-tax/california/50000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/salary-after-tax/200000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/salary-after-tax/california/60000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/salary-after-tax/california/70000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/salary-after-tax/california/80000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/salary-after-tax/california/75000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/salary-after-tax/california/100000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/salary-after-tax/california/120000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/salary-after-tax/texas/50000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/salary-after-tax/california/150000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/salary-after-tax/texas/60000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/salary-after-tax/texas/70000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/salary-after-tax/texas/75000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/salary-after-tax/texas/120000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/salary-after-tax/texas/100000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/salary-after-tax/texas/80000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/salary-after-tax/texas/150000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/salary-after-tax/florida/50000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/salary-after-tax/florida/70000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/salary-after-tax/florida/60000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/salary-after-tax/florida/75000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/salary-after-tax/florida/80000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/salary-after-tax/florida/100000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/salary-after-tax/florida/150000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/salary-after-tax/florida/120000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/salary-after-tax/new-york/60000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/salary-after-tax/new-york/50000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/salary-after-tax/new-york/70000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/salary-after-tax/new-york/75000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/salary-after-tax/new-york/80000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/salary-after-tax/new-york/100000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/salary-after-tax/new-york/120000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/salary-after-tax/new-york/150000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/salary-after-tax/georgia/60000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/salary-after-tax/georgia/50000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/salary-after-tax/georgia/75000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/salary-after-tax/georgia/70000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/salary-after-tax/georgia/80000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/salary-after-tax/georgia/100000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/salary-after-tax/georgia/120000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/salary-after-tax/georgia/150000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/salary-after-tax/north-carolina/50000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/salary-after-tax/north-carolina/60000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/salary-after-tax/north-carolina/70000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/salary-after-tax/north-carolina/75000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/salary-after-tax/north-carolina/80000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/salary-after-tax/north-carolina/100000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/salary-after-tax/north-carolina/120000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/salary-after-tax/north-carolina/150000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/salary-after-tax/new-jersey/60000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/salary-after-tax/new-jersey/50000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/salary-after-tax/new-jersey/70000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/salary-after-tax/new-jersey/75000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/salary-after-tax/new-jersey/80000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/salary-after-tax/new-jersey/120000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/salary-after-tax/new-jersey/100000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/salary-after-tax/new-jersey/150000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/salary-after-tax/ohio/50000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/salary-after-tax/ohio/60000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/salary-after-tax/ohio/70000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/salary-after-tax/ohio/75000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/salary-after-tax/ohio/80000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/salary-after-tax/ohio/100000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/salary-after-tax/ohio/120000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/salary-after-tax/ohio/150000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/salary-after-tax/michigan/50000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/salary-after-tax/michigan/60000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/salary-after-tax/michigan/70000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/salary-after-tax/michigan/75000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/salary-after-tax/michigan/80000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/salary-after-tax/michigan/100000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/salary-after-tax/michigan/120000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/salary-after-tax/michigan/150000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/salary-after-tax/virginia/50000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/salary-after-tax/virginia/70000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/salary-after-tax/virginia/60000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/salary-after-tax/virginia/75000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/salary-after-tax/virginia/80000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/salary-after-tax/virginia/100000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/salary-after-tax/virginia/150000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/salary-after-tax/virginia/120000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
   "/ca/salary-after-tax/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/ca/salary-after-tax/30000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/ca/salary-after-tax/35000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/ca/salary-after-tax/40000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/ca/salary-after-tax/45000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/ca/salary-after-tax/50000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/ca/salary-after-tax/55000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/ca/salary-after-tax/60000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/ca/salary-after-tax/70000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/ca/salary-after-tax/75000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/ca/salary-after-tax/65000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/ca/salary-after-tax/80000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/ca/salary-after-tax/85000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/ca/salary-after-tax/90000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/ca/salary-after-tax/95000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/ca/salary-after-tax/100000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/ca/salary-after-tax/110000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/ca/salary-after-tax/120000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/ca/salary-after-tax/150000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/ca/salary-after-tax/130000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/ca/salary-after-tax/200000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/ca/salary-after-tax/ontario/50000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/ca/salary-after-tax/ontario/60000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/ca/salary-after-tax/ontario/75000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/ca/salary-after-tax/ontario/70000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/ca/salary-after-tax/ontario/80000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/ca/salary-after-tax/ontario/100000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/ca/salary-after-tax/ontario/120000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/ca/salary-after-tax/ontario/150000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/ca/salary-after-tax/british-columbia/50000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/ca/salary-after-tax/british-columbia/60000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/ca/salary-after-tax/british-columbia/70000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/ca/salary-after-tax/british-columbia/75000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/ca/salary-after-tax/british-columbia/80000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/ca/salary-after-tax/british-columbia/100000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/ca/salary-after-tax/british-columbia/120000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/ca/salary-after-tax/british-columbia/150000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/ca/salary-after-tax/alberta/50000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/ca/salary-after-tax/alberta/70000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/ca/salary-after-tax/alberta/60000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/ca/salary-after-tax/alberta/75000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/ca/salary-after-tax/alberta/80000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/ca/salary-after-tax/alberta/100000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/ca/salary-after-tax/alberta/120000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/ca/salary-after-tax/quebec/50000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/ca/salary-after-tax/alberta/150000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/ca/salary-after-tax/quebec/60000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/ca/salary-after-tax/quebec/70000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/ca/salary-after-tax/quebec/75000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/ca/salary-after-tax/quebec/100000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/ca/salary-after-tax/quebec/80000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/ca/salary-after-tax/quebec/120000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/ca/salary-after-tax/quebec/150000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/ca/salary-after-tax/manitoba/50000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/ca/salary-after-tax/manitoba/60000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/ca/salary-after-tax/manitoba/70000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/ca/salary-after-tax/manitoba/75000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/ca/salary-after-tax/manitoba/80000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/ca/salary-after-tax/manitoba/100000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/ca/salary-after-tax/manitoba/120000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/ca/salary-after-tax/manitoba/150000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/ca/salary-after-tax/saskatchewan/50000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/ca/salary-after-tax/saskatchewan/60000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/ca/salary-after-tax/saskatchewan/70000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/ca/salary-after-tax/saskatchewan/75000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/ca/salary-after-tax/saskatchewan/80000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/ca/salary-after-tax/saskatchewan/100000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/ca/salary-after-tax/saskatchewan/120000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/ca/salary-after-tax/saskatchewan/150000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/au/salary-after-tax/35000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/au/salary-after-tax/115000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/au/salary-after-tax/105000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/au/salary-after-tax/125000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/au/salary-after-tax/135000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/au/salary-after-tax/170000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/au/salary-after-tax/190000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/au/salary-after-tax/220000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/au/hourly-pay-calculator/27/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/au/hourly-pay-calculator/28/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/au/hourly-pay-calculator/30/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/au/hourly-pay-calculator/32/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/au/hourly-pay-calculator/35/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/au/hourly-pay-calculator/38/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/au/hourly-pay-calculator/40/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/au/hourly-pay-calculator/42/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/au/hourly-pay-calculator/45/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/au/hourly-pay-calculator/50/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/au/hourly-pay-calculator/55/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/au/hourly-pay-calculator/60/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/au/hourly-pay-calculator/65/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/au/hourly-pay-calculator/70/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/au/hourly-pay-calculator/100/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/au/hourly-pay-calculator/80/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/uk/salary-after-tax/24000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/uk/salary-after-tax/26000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/uk/salary-after-tax/27000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/uk/salary-after-tax/33000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/uk/salary-after-tax/37000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/uk/salary-after-tax/36000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/uk/salary-after-tax/42000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/uk/salary-after-tax/85000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/uk/salary-after-tax/48000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/uk/salary-after-tax/95000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/uk/salary-after-tax/130000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/uk/salary-after-tax/200000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/uk/hourly-pay-calculator/13/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/uk/hourly-pay-calculator/14/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/uk/hourly-pay-calculator/16/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/uk/hourly-pay-calculator/15/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/uk/hourly-pay-calculator/17/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/uk/hourly-pay-calculator/18/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/uk/hourly-pay-calculator/19/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/uk/hourly-pay-calculator/22/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/uk/hourly-pay-calculator/20/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/uk/hourly-pay-calculator/28/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/uk/hourly-pay-calculator/25/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/uk/hourly-pay-calculator/30/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/uk/hourly-pay-calculator/40/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/uk/hourly-pay-calculator/35/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/uk/hourly-pay-calculator/50/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/uk/salary-after-tax/scotland/20000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/uk/salary-after-tax/scotland/25000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/uk/salary-after-tax/scotland/28000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/uk/salary-after-tax/scotland/30000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/uk/salary-after-tax/scotland/35000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/uk/salary-after-tax/scotland/40000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/uk/salary-after-tax/scotland/45000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/uk/salary-after-tax/scotland/50000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/uk/salary-after-tax/scotland/60000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/uk/salary-after-tax/scotland/70000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/uk/salary-after-tax/scotland/80000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/uk/salary-after-tax/scotland/100000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/ie/salary-after-tax/28000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/ie/salary-after-tax/32000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/ie/salary-after-tax/38000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/ie/salary-after-tax/42000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/ie/salary-after-tax/48000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/ie/salary-after-tax/85000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/ie/salary-after-tax/95000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/ie/salary-after-tax/110000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/ie/salary-after-tax/130000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/ie/salary-after-tax/200000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/ie/hourly-pay-calculator/15/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/ie/hourly-pay-calculator/16/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/ie/hourly-pay-calculator/17/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/ie/hourly-pay-calculator/18/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/ie/hourly-pay-calculator/19/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/ie/hourly-pay-calculator/20/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/ie/hourly-pay-calculator/21/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/ie/hourly-pay-calculator/22/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/ie/hourly-pay-calculator/23/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/ie/hourly-pay-calculator/25/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/ie/hourly-pay-calculator/28/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/ie/hourly-pay-calculator/30/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/ie/hourly-pay-calculator/35/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/ie/hourly-pay-calculator/40/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/nz/salary-after-tax/95000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/nz/salary-after-tax/105000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/nz/salary-after-tax/115000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/nz/salary-after-tax/130000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/nz/salary-after-tax/140000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/nz/salary-after-tax/160000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/nz/salary-after-tax/180000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/nz/hourly-pay-calculator/24/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/nz/hourly-pay-calculator/25/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/nz/hourly-pay-calculator/26/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/nz/hourly-pay-calculator/27/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/nz/hourly-pay-calculator/28/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/nz/hourly-pay-calculator/30/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/nz/hourly-pay-calculator/32/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/nz/hourly-pay-calculator/35/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/nz/hourly-pay-calculator/38/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/nz/hourly-pay-calculator/40/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/nz/hourly-pay-calculator/45/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/nz/hourly-pay-calculator/50/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/nz/hourly-pay-calculator/55/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/nz/hourly-pay-calculator/60/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/nz/hourly-pay-calculator/70/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/nz/hourly-pay-calculator/80/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
@@ -14659,151 +12826,7 @@
    "crawled": null,
    "checked": "2026-12-25"
   },
-  "/de/salary-after-tax/30000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/de/salary-after-tax/35000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/de/salary-after-tax/38000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/de/salary-after-tax/42000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/de/salary-after-tax/40000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/de/salary-after-tax/45000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/de/salary-after-tax/48000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/de/salary-after-tax/52000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/de/salary-after-tax/50000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/de/salary-after-tax/55000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/de/salary-after-tax/58000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/de/salary-after-tax/60000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/de/salary-after-tax/75000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/de/salary-after-tax/65000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/de/salary-after-tax/70000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/de/salary-after-tax/80000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/de/salary-after-tax/85000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/de/salary-after-tax/95000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/de/salary-after-tax/100000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/de/salary-after-tax/90000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/de/salary-after-tax/110000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/de/salary-after-tax/120000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
   "/de/income-tax-calculator/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/de/salary-after-tax/150000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/de/salary-after-tax/130000/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
@@ -15025,102 +13048,6 @@
    "crawled": null,
    "checked": "2026-12-25"
   },
-  "/ch/salary-after-tax/60000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/ch/salary-after-tax/50000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/ch/salary-after-tax/70000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/ch/salary-after-tax/80000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/ch/salary-after-tax/85000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/ch/salary-after-tax/90000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/ch/salary-after-tax/110000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/ch/salary-after-tax/100000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/ch/salary-after-tax/120000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/ch/salary-after-tax/130000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/ch/salary-after-tax/140000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/ch/salary-after-tax/150000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/ch/salary-after-tax/160000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/ch/salary-after-tax/180000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/ch/salary-after-tax/200000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/ch/salary-after-tax/250000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
   "/ch/withholding-tax-calculator/": {
    "indexed": false,
    "state": "URL is unknown to Google",
@@ -15170,132 +13097,6 @@
    "checked": "2026-12-25"
   },
   "/es/sueldo-neto/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/es/sueldo-neto/18000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/es/sueldo-neto/19000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/es/sueldo-neto/21000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/es/sueldo-neto/20000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/es/sueldo-neto/22000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/es/sueldo-neto/23000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-25"
-  },
-  "/es/sueldo-neto/24000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-24"
-  },
-  "/es/sueldo-neto/26000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-24"
-  },
-  "/es/sueldo-neto/25000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-24"
-  },
-  "/es/sueldo-neto/27000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-24"
-  },
-  "/es/sueldo-neto/28000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-24"
-  },
-  "/es/sueldo-neto/30000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-24"
-  },
-  "/es/sueldo-neto/32000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-24"
-  },
-  "/es/sueldo-neto/35000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-24"
-  },
-  "/es/sueldo-neto/36000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-24"
-  },
-  "/es/sueldo-neto/38000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-24"
-  },
-  "/es/sueldo-neto/40000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-24"
-  },
-  "/es/sueldo-neto/42000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-24"
-  },
-  "/es/sueldo-neto/45000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-24"
-  },
-  "/es/sueldo-neto/48000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-24"
-  },
-  "/ie/hourly-pay-calculator/50/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
