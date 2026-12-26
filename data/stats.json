@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T07:56:17.953Z",
+ "updated": "2026-12-26T11:22:07.322Z",
  "calculators": {
   "2026-12-12": 17,
   "2026-12-13": 440,
@@ -72,16 +72,20 @@
    },
    "2026-12-25": {
     "clicks": 0,
-    "impressions": 9
+    "impressions": 13
+   },
+   "2026-12-26": {
+    "clicks": 0,
+    "impressions": 0
    }
   },
   "topPages": [
    {
     "page": "/",
     "clicks": 2,
-    "impressions": 34,
-    "ctr": 5.9,
-    "position": 6.3
+    "impressions": 35,
+    "ctr": 5.7,
+    "position": 6.1
    },
    {
     "page": "/bonus-tax-calculator/west-virginia/",
@@ -1654,9 +1658,9 @@
    {
     "page": "/au/personal-loan-calculator/",
     "clicks": 0,
-    "impressions": 58,
+    "impressions": 59,
     "ctr": 0,
-    "position": 71.9
+    "position": 72.4
    },
    {
     "page": "/au/redundancy-calculator/",
@@ -5714,16 +5718,16 @@
    {
     "page": "/sg/car-loan-calculator/",
     "clicks": 0,
-    "impressions": 25,
+    "impressions": 27,
     "ctr": 0,
-    "position": 53
+    "position": 49.3
    },
    {
     "page": "/sg/compound-interest-calculator/",
     "clicks": 0,
-    "impressions": 120,
+    "impressions": 122,
     "ctr": 0,
-    "position": 42.4
+    "position": 41.8
    },
    {
     "page": "/sg/cpf-calculator/",
@@ -5742,9 +5746,9 @@
    {
     "page": "/sg/hdb-loan-calculator/",
     "clicks": 0,
-    "impressions": 41,
+    "impressions": 43,
     "ctr": 0,
-    "position": 52.8
+    "position": 50.5
    },
    {
     "page": "/sg/mortgage-calculator/",
@@ -5756,9 +5760,9 @@
    {
     "page": "/sg/salary-after-tax/",
     "clicks": 0,
-    "impressions": 7,
+    "impressions": 9,
     "ctr": 0,
-    "position": 67.1
+    "position": 52.4
    },
    {
     "page": "/sg/salary-after-tax/10000/",
@@ -5770,16 +5774,16 @@
    {
     "page": "/sg/salary-after-tax/12000/",
     "clicks": 0,
-    "impressions": 10,
+    "impressions": 12,
     "ctr": 0,
-    "position": 7.8
+    "position": 8
    },
    {
     "page": "/sg/salary-after-tax/15000/",
     "clicks": 0,
-    "impressions": 4,
+    "impressions": 6,
     "ctr": 0,
-    "position": 8.8
+    "position": 8.2
    },
    {
     "page": "/sg/salary-after-tax/20000/",
@@ -5798,16 +5802,16 @@
    {
     "page": "/sg/salary-after-tax/4000/",
     "clicks": 0,
-    "impressions": 9,
+    "impressions": 11,
     "ctr": 0,
-    "position": 8.3
+    "position": 8.6
    },
    {
     "page": "/sg/salary-after-tax/5000/",
     "clicks": 0,
-    "impressions": 4,
+    "impressions": 6,
     "ctr": 0,
-    "position": 6.8
+    "position": 7.2
    },
    {
     "page": "/sg/salary-after-tax/6000/",
@@ -5819,9 +5823,9 @@
    {
     "page": "/sg/salary-after-tax/7000/",
     "clicks": 0,
-    "impressions": 19,
+    "impressions": 21,
     "ctr": 0,
-    "position": 7.5
+    "position": 7.3
    },
    {
     "page": "/sg/salary-after-tax/8000/",
@@ -5840,9 +5844,9 @@
    {
     "page": "/sg/stamp-duty-calculator/",
     "clicks": 0,
-    "impressions": 7,
+    "impressions": 9,
     "ctr": 0,
-    "position": 15.7
+    "position": 12.7
    },
    {
     "page": "/sg/tdsr-calculator/",
