@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T03:25:53.397Z",
+ "updated": "2026-12-26T07:56:17.953Z",
  "calculators": {
   "2026-12-12": 17,
   "2026-12-13": 440,
@@ -11845,8 +11845,8 @@
   },
   "/nl/car-loan-calculator/": {
    "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
+   "state": "Crawled - currently not indexed",
+   "crawled": "2026-12-26",
    "checked": "2026-12-26"
   },
   "/nl/vat-calculator/": {
