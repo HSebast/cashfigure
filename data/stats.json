@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T07:53:14.023Z",
+ "updated": "2026-12-27T11:31:42.111Z",
  "calculators": {
   "2026-12-12": 17,
   "2026-12-13": 440,
@@ -77,16 +77,20 @@
    },
    "2026-12-26": {
     "clicks": 0,
-    "impressions": 7
+    "impressions": 10
+   },
+   "2026-12-27": {
+    "clicks": 0,
+    "impressions": 0
    }
   },
   "topPages": [
    {
     "page": "/",
     "clicks": 2,
-    "impressions": 42,
-    "ctr": 4.8,
-    "position": 6.4
+    "impressions": 45,
+    "ctr": 4.4,
+    "position": 6.6
    },
    {
     "page": "/bonus-tax-calculator/west-virginia/",
@@ -11160,8 +11164,8 @@
   },
   "/uk/mortgage-affordability-calculator/": {
    "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
+   "state": "Crawled - currently not indexed",
+   "crawled": "2026-12-27",
    "checked": "2026-12-27"
   },
   "/uk/inflation-calculator/": {
