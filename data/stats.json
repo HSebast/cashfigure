@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T11:22:07.322Z",
+ "updated": "2026-12-27T01:08:41.043Z",
  "calculators": {
   "2026-12-12": 17,
   "2026-12-13": 440,
@@ -76,16 +76,16 @@
    },
    "2026-12-26": {
     "clicks": 0,
-    "impressions": 0
+    "impressions": 6
    }
   },
   "topPages": [
    {
     "page": "/",
     "clicks": 2,
-    "impressions": 35,
-    "ctr": 5.7,
-    "position": 6.1
+    "impressions": 41,
+    "ctr": 4.9,
+    "position": 6.3
    },
    {
     "page": "/bonus-tax-calculator/west-virginia/",
@@ -9720,7 +9720,7 @@
   "/sales-tax-calculator/california/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
-   "crawled": "2026-12-16",
+   "crawled": "2026-12-26",
    "checked": "2026-12-26"
   },
   "/sales-tax-calculator/colorado/": {
@@ -9756,13 +9756,13 @@
   "/sales-tax-calculator/georgia/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
-   "crawled": "2026-12-25",
+   "crawled": "2026-12-26",
    "checked": "2026-12-26"
   },
   "/sales-tax-calculator/illinois/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
-   "crawled": "2026-12-16",
+   "crawled": "2026-12-26",
    "checked": "2026-12-26"
   },
   "/sales-tax-calculator/idaho/": {
@@ -9900,7 +9900,7 @@
   "/sales-tax-calculator/ohio/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
-   "crawled": "2026-12-16",
+   "crawled": "2026-12-26",
    "checked": "2026-12-26"
   },
   "/sales-tax-calculator/oklahoma/": {
@@ -10169,8 +10169,8 @@
   },
   "/currency-converter/usd-to-gbp/": {
    "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
+   "state": "Crawled - currently not indexed",
+   "crawled": "2026-12-26",
    "checked": "2026-12-26"
   },
   "/currency-converter/usd-to-aud/": {
@@ -10554,7 +10554,7 @@
   "/capital-gains-tax-calculator/virginia/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
-   "crawled": "2026-12-17",
+   "crawled": "2026-12-26",
    "checked": "2026-12-26"
   },
   "/capital-gains-tax-calculator/washington/": {
@@ -11082,7 +11082,7 @@
   "/uk/vat-calculator/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
-   "crawled": "2026-12-24",
+   "crawled": "2026-12-26",
    "checked": "2026-12-26"
   },
   "/uk/car-finance-calculator/": {
@@ -11867,8 +11867,8 @@
   },
   "/nl/compound-interest-calculator/": {
    "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
+   "state": "Crawled - currently not indexed",
+   "crawled": "2026-12-26",
    "checked": "2026-12-26"
   },
   "/qc/salaire-net/": {
