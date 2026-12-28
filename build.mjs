@@ -71,7 +71,23 @@ const GSC = process.env.GSC_VERIFICATION || '';
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
+// Pages kept out of Google (data/noindex.txt) and pages merged into another one (data/merged.txt).
+const pathLines = (file) => readFileSync(join(ROOT, file), 'utf8').split('\n').map((l) => l.trim()).filter((l) => l.startsWith('/'));
+const NOINDEX = new Set(pathLines('data/noindex.txt'));
+const MERGED = new Map(pathLines('data/merged.txt').map((l) => l.split(/\s+/)));
+
+// Links to a merged page: list items go away (the page that replaces it is already in the same menus),
+// other links point to the new page, or become plain text on that page itself.
+function relink(path, page) {
+  return page
+    .replace(/<li><a href="([^"]+)"[^>]*>(?:(?!<\/li>).)*<\/li>/gs, (m, h) => (MERGED.has(h) ? '' : m))
+    .replace(/<a href="([^"]+)"([^>]*)>(.*?)<\/a>/gs, (m, h, attrs, text) => (!MERGED.has(h) ? m : MERGED.get(h) === path ? text : `<a href="${MERGED.get(h)}"${attrs}>${text}</a>`))
+    .replace(/<section[^>]*><h2>[^<]*<\/h2><ul[^>]*><\/ul><\/section>/g, '');
+}
+
 function write(path, content) {
+  if (MERGED.has(path)) return;
+  if (path.endsWith('/')) content = relink(path, content);
   const file = join(OUT, path.endsWith('/') ? path + 'index.html' : path);
   mkdirSync(dirname(file), { recursive: true });
   writeFileSync(file, content);
@@ -301,8 +317,10 @@ const ALTERNATE_PAIRS = [
   { 'en-US': TP.card, 'en-CA': TP.caCard, 'en-AU': TP.auCard, 'en-GB': TP.ukCard, 'en-IE': LP.ieCard, 'en-NZ': LP.nzCard },
 ];
 function alternates(path) {
-  const set = ALTERNATE_PAIRS.find((p) => Object.values(p).includes(path));
-  if (!set) return '';
+  const pair = ALTERNATE_PAIRS.find((p) => Object.values(p).includes(path));
+  if (!pair) return '';
+  const set = Object.fromEntries(Object.entries(pair).filter(([, href]) => !MERGED.has(href) && !NOINDEX.has(href)));
+  if (Object.keys(set).length < 2) return '';
   return [...Object.entries(set), ['x-default', set['en-US'] || Object.values(set)[0]]]
     .map(([lang, href]) => `<link rel="alternate" hreflang="${lang}" href="${SITE.url}${href}">`).join('\n');
 }
@@ -318,6 +336,8 @@ function searchBox({ big = false, L = null } = {}) {
 }
 
 function layout({ path, title, description, h1, lead = '', main, faq = [], crumbs = [], schemaType = 'WebApplication', noindex = false, region = 'us' }) {
+  noindex ||= NOINDEX.has(path);
+  crumbs = crumbs.filter(([, href]) => !MERGED.has(href));
   const url = SITE.url + path;
   const ca = region === 'ca';
   const au = region === 'au';
@@ -845,7 +865,7 @@ const COUNTRY = {
   qc: ['Québec (français)', 'quebec québec qc montreal montréal francais français canada'],
   no: ['Norge (norsk)', 'norway norge norwegian norsk no oslo bergen'],
 };
-const searchIndex = [...pages, ...caPages, ...auPages, ...ukPages, ...iePages, ...nzPages, ...emPages, ...qcPages, ...noPages, ...dkPages, ...esPages, ...mxPages, ...clPages, ...pePages].map((p) => {
+const searchIndex = [...pages, ...caPages, ...auPages, ...ukPages, ...iePages, ...nzPages, ...emPages, ...qcPages, ...noPages, ...dkPages, ...esPages, ...mxPages, ...clPages, ...pePages].filter((p) => !MERGED.has(p.path)).map((p) => {
   const region = ['ca', 'au', 'uk', 'ie', 'nz', 'in', 'za', 'sg', 'nl', 'ph', 'ae', 'hk', 'de', 'ch', 'qc', 'no', 'dk', 'es', 'mx', 'cl', 'pe'].find((r) => p.path.startsWith(`/${r}/`)) || 'us';
   const rest = region === 'us' ? p.path : p.path.slice(3);
   const slug = rest.split('/').filter(Boolean)[1];
@@ -864,7 +884,7 @@ const searchIndex = [...pages, ...caPages, ...auPages, ...ukPages, ...iePages, .
 write('/search-index.json', JSON.stringify(searchIndex));
 
 // SEO files
-const urls = ['/', ...pages.map((p) => p.path), ...caPages.map((p) => p.path), ...auPages.map((p) => p.path), ...ukPages.map((p) => p.path), ...iePages.map((p) => p.path), ...nzPages.map((p) => p.path), ...emPages.map((p) => p.path), ...qcPages.map((p) => p.path), ...noPages.map((p) => p.path), ...dkPages.map((p) => p.path), ...esPages.map((p) => p.path), ...mxPages.map((p) => p.path), ...clPages.map((p) => p.path), ...pePages.map((p) => p.path), ...catPages.map((p) => p.path), ...info.map((p) => p.path)];
+const urls = ['/', ...pages.map((p) => p.path), ...caPages.map((p) => p.path), ...auPages.map((p) => p.path), ...ukPages.map((p) => p.path), ...iePages.map((p) => p.path), ...nzPages.map((p) => p.path), ...emPages.map((p) => p.path), ...qcPages.map((p) => p.path), ...noPages.map((p) => p.path), ...dkPages.map((p) => p.path), ...esPages.map((p) => p.path), ...mxPages.map((p) => p.path), ...clPages.map((p) => p.path), ...pePages.map((p) => p.path), ...catPages.map((p) => p.path), ...info.map((p) => p.path)].filter((u) => !MERGED.has(u));
 // <lastmod> = the day each page first appeared, kept in data/sitemap-dates.json (the daily stats run commits it).
 // A stable date per page tells Google which URLs are new, so it re-reads the sitemap and finds them sooner.
 const DATES_FILE = join(ROOT, 'data/sitemap-dates.json');
@@ -877,8 +897,8 @@ if (newPaths.length) {
   writeFileSync(DATES_FILE, JSON.stringify(Object.fromEntries(Object.entries(sitemapDates).sort()), null, 1) + '\n');
 }
 // Pages held back from the sitemap for now (still published and linked from their hubs).
-const held = new Set(readFileSync(join(ROOT, 'data/sitemap-hold.txt'), 'utf8').split('\n').map((l) => l.trim()).filter((l) => l.startsWith('/')));
-const sitemapUrls = urls.filter((u) => !held.has(u));
+const held = new Set(pathLines('data/sitemap-hold.txt'));
+const sitemapUrls = urls.filter((u) => !held.has(u) && !NOINDEX.has(u));
 write('/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${sitemapUrls.map((u) => `  <url><loc>${SITE.url}${u}</loc><lastmod>${sitemapDates[u]}</lastmod></url>`).join('\n')}
@@ -886,13 +906,16 @@ ${sitemapUrls.map((u) => `  <url><loc>${SITE.url}${u}</loc><lastmod>${sitemapDat
 `);
 write('/robots.txt', `User-agent: *\nAllow: /\nDisallow: /panel/\n\nSitemap: ${SITE.url}/sitemap.xml\n`);
 // Private dashboard (not in the sitemap, noindex, blocked in robots.txt). Data comes from scripts/stats.mjs.
-const calculatorCount = pages.length + caPages.length + auPages.length + ukPages.length + iePages.length + nzPages.length + emPages.length + qcPages.length + noPages.length + dkPages.length + esPages.length + mxPages.length + clPages.length + pePages.length;
+const calculatorCount = pages.length + caPages.length + auPages.length + ukPages.length + iePages.length + nzPages.length + emPages.length + qcPages.length + noPages.length + dkPages.length + esPages.length + mxPages.length + clPages.length + pePages.length - MERGED.size;
 write('/build-info.json', JSON.stringify({ calculators: calculatorCount, pages: urls.length }));
 const stats = loadStats();
 write('/panel/stats.json', JSON.stringify(stats));
 write('/panel/', layout({ path: '/panel/', title: 'Panel – CashFigure', description: 'Panel de visitas.', h1: 'Panel de visitas', schemaType: 'none', noindex: true,
   main: renderPanel(stats, { calculatorsToday: calculatorCount, sitemapPaths: sitemapUrls, today: statsToday() }) }));
 write('/_headers', readFileSync(join(ROOT, 'assets/_headers'), 'utf8'));
-write('/_redirects', readFileSync(join(ROOT, 'assets/_redirects'), 'utf8'));
+write('/_redirects', `${readFileSync(join(ROOT, 'assets/_redirects'), 'utf8').trimEnd()}
+# Merged pages (data/merged.txt)
+${[...MERGED].flatMap(([from, to]) => [`${from} ${to} 301`, `${from.slice(0, -1)} ${to} 301`]).join('\n')}
+`);
 
 console.log(`Built ${urls.length} pages (+404) into dist/ for tax year ${YEAR}.`);

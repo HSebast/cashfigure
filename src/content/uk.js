@@ -116,7 +116,7 @@ function payHub() {
     lead: `Enter your salary or hourly rate to see your monthly and weekly take-home pay after income tax, National Insurance, student loan and pension, using the ${LABEL} rates for England, Wales, Northern Ireland and Scotland.`,
     calc: ukPayForm(),
     body: `<section><h2>Take-home pay by salary (${LABEL})</h2>${salaryTable([20000, 25000, 30000, 35000, 40000, 50000, 60000, 80000, 100000])}
-<p class="note">Standard tax code 1257L, no student loan or pension. See <a href="${UK_SALARY}">every salary from ${gbp0(UK_SALARY_AMOUNTS[0])} to ${gbp0(UK_SALARY_AMOUNTS.at(-1))}</a>.</p></section>
+<p class="note">Standard tax code 1257L, no student loan or pension.</p></section>
 <section><h2>Income tax bands ${LABEL}</h2>${bandTable(false)}<p>Living in Scotland? Use the <a href="${UK_PAY}scotland/">Scottish take-home pay calculator</a>.</p></section>
 <section><h2>How your pay is calculated</h2><ol class="steps">
 <li><b>Gross pay.</b> Your salary, or hourly rate × hours × 52 weeks plus overtime.</li>

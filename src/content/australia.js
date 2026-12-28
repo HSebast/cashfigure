@@ -113,7 +113,7 @@ function payHub() {
     description: `Free Australian pay calculator for ${LABEL}. See your take-home pay after income tax, Medicare levy and HELP, weekly, fortnightly or monthly, plus the super your employer pays.`,
     lead: `Work out your take-home pay with the new ${LABEL} tax rates. Enter your salary or hourly rate to see income tax, the Medicare levy, HELP repayments and your employer’s super.`,
     calc: australiaPayForm(),
-    body: `<section><h2>Take-home pay by salary (${LABEL})</h2>${salaryTable([50000, 60000, 70000, 80000, 90000, 100000, 120000, 150000, 200000])}
+    body: `<section><h2>Take-home pay by salary (${LABEL})</h2>${salaryTable([50000, 60000, 70000, 80000, 90000, 100000, 120000, 130000, 150000, 200000, 300000])}
 <p class="note">Australian resident with the tax-free threshold, no HELP debt. Fortnightly figures are the yearly amount divided by 26.</p></section>
 <section><h2>Income tax rates ${LABEL}</h2>${bracketTable()}</section>
 <section><h2>How your pay is calculated</h2><ol class="steps">

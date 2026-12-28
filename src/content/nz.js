@@ -111,8 +111,8 @@ function payHub() {
     description: `Free New Zealand PAYE and salary calculator for ${LABEL}. See your take-home pay after tax, ACC levy, KiwiSaver and student loan. $70,000 is about ${nzd0(ex.perCheck.net)} a fortnight.`,
     lead: `Enter your salary or hourly wage to see your weekly, fortnightly or monthly take-home pay after PAYE, ACC, KiwiSaver and student loan, using the ${LABEL} rates.`,
     calc: nzPayForm(),
-    body: `<section><h2>Take-home pay by salary (${LABEL})</h2>${salaryTable([45000, 55000, 65000, 70000, 80000, 90000, 100000, 120000, 150000])}
-<p class="note">Tax code M, KiwiSaver at ${KS.defaultRate}%, no student loan. See <a href="${NZ_SALARY}">every salary from $40,000 to $200,000</a>.</p></section>
+    body: `<section><h2>Take-home pay by salary (${LABEL})</h2>${salaryTable([40000, 55000, 65000, 75000, 80000, 90000, 100000, 110000, 120000, 150000, 200000])}
+<p class="note">Tax code M, KiwiSaver at ${KS.defaultRate}%, no student loan.</p></section>
 ${bracketSection()}
 ${links(NZ_PAY)}`,
     faq: payFaq(),

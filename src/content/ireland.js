@@ -117,8 +117,8 @@ function payHub() {
     description: `Free Irish salary and tax calculator for ${LABEL}. See your take-home pay after income tax, USC and PRSI, weekly or monthly. €45,000 is about ${eur0(ex.perCheck.net)} a month after tax.`,
     lead: `Enter your salary or hourly rate to see your net pay after PAYE income tax, USC and PRSI, with the ${LABEL} Budget rates and tax credits.`,
     calc: iePayForm(),
-    body: `<section><h2>Take-home pay by salary (${LABEL})</h2>${salaryTable([30000, 35000, 40000, 45000, 50000, 60000, 70000, 80000, 100000])}
-<p class="note">Single PAYE employee with personal and employee tax credits, no pension. See <a href="${IE_SALARY}">every salary from ${eur0(IE_SALARY_AMOUNTS[0])} to ${eur0(IE_SALARY_AMOUNTS.at(-1))}</a>.</p></section>
+    body: `<section><h2>Take-home pay by salary (${LABEL})</h2>${salaryTable([30000, 35000, 40000, 45000, 50000, 60000, 65000, 70000, 80000, 100000])}
+<p class="note">Single PAYE employee with personal and employee tax credits, no pension.</p></section>
 ${ratesSection()}
 <section><h2>How your pay is calculated</h2><ol class="steps">
 <li><b>Gross pay.</b> Your salary, or hourly rate × hours × 52 weeks plus overtime.</li>
