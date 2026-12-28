@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T11:31:42.111Z",
+ "updated": "2026-12-28T01:45:00.267Z",
  "calculators": {
   "2026-12-12": 17,
   "2026-12-13": 440,
@@ -77,19 +77,19 @@
    },
    "2026-12-26": {
     "clicks": 0,
-    "impressions": 10
+    "impressions": 11
    },
    "2026-12-27": {
     "clicks": 0,
-    "impressions": 0
+    "impressions": 2
    }
   },
   "topPages": [
    {
     "page": "/",
     "clicks": 2,
-    "impressions": 45,
-    "ctr": 4.4,
+    "impressions": 48,
+    "ctr": 4.2,
     "position": 6.6
    },
    {
@@ -10031,7 +10031,7 @@
   "/credit-card-interest-calculator/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
-   "crawled": "2026-12-26",
+   "crawled": "2026-12-27",
    "checked": "2026-12-27"
   },
   "/ebay-fee-calculator/": {
