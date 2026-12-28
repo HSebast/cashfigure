@@ -1,5 +1,6 @@
 // Per-state bonus tax and 1099 (self-employment) pages, for states with an income tax.
 // Numbers come from the state's tax rules; bonus withholding rules come from src/data/bonus-rules.js.
+import { BONUS_LOCAL } from './local-notes.js';
 import { BONUS_RULES, ESTIMATED_DATES } from '../data/bonus-rules.js';
 import { calculateBonus, calculateSelfEmployment, calculatePaycheck, stateIncomeTax, stateBonusTax } from '../engine.js';
 import { bonusForm, selfEmploymentForm } from '../forms.js';
@@ -24,7 +25,7 @@ function bonusMethodText(st, year) {
   const m150 = marginalState(st.slug, year, 150000);
   const flatTax = Math.abs(m60 - m150) < 0.0005;
   if (rule) return rule.how;
-  if (flatTax) return `${st.name} has a flat income tax, so a bonus is taxed at the same ${pct1(m60)} as the rest of your pay. There is no separate bonus rate.`;
+  if (flatTax) return `${st.name} has a flat income tax, so a bonus is taxed at the same ${+(m60 * 100).toFixed(2)}% as the rest of your pay. There is no separate bonus rate.`;
   return `${st.name} does not publish a separate bonus rate. Employers either add the bonus to a regular paycheck or withhold on it with the state's regular tables. Either way, your real ${st.name} tax on a bonus is the tax on your top dollars of income: about ${pct1(m60)} at a $60,000 salary and ${pct1(m150)} at $150,000.`;
 }
 
@@ -70,6 +71,7 @@ export function stateBonusPage(st, year, YEAR_LABEL) {
 <div class="table-wrap"><table class="data"><thead><tr><th>Bonus</th><th>Federal (22%)</th><th>Social Security &amp; Medicare</th><th>${esc(st.name)}</th><th>You keep</th><th>Share kept</th></tr></thead><tbody>${rows}</tbody></table></div>
 <p class="note">${year}, single filer with a $60,000 salary and $50,000 earned so far this year${st.localTax ? ', no local tax' : ''}.</p></section>
 ${withholdingSection}
+${BONUS_LOCAL[st.slug] ? BONUS_LOCAL[st.slug](year) : ''}
 ${relatedLinks(st, 'bonus')}`;
 
   return {
@@ -77,7 +79,7 @@ ${relatedLinks(st, 'bonus')}`;
     title: fitTitle(`${st.name} Bonus Tax Calculator ${year}`, `Keep ${usd0(ex.net)} of $5,000`, `Keep ${usd0(ex.net)} of $5k`, 'Free'),
     h1: `${st.name} Bonus Tax Calculator`,
     description: fitDesc(`Free ${st.name} bonus tax calculator. A $5,000 bonus leaves about ${usd0(ex.net)} after the 22% federal rate, FICA and ${st.name} tax.`, 'Enter yours to see exactly what you keep.'),
-    lead: `Find out what your bonus is worth after federal, ${st.name} and FICA taxes. ${rule ? rule.how : bonusMethodText(st, year).split('. ')[0] + '.'}`,
+    lead: `Find out what your bonus is worth after federal, ${st.name} and FICA taxes. ${rule ? rule.how : bonusMethodText(st, year).split(/(?<!D\.C)\. /)[0].replace(/\.$/, '') + '.'}`,
     calc: bonusForm({ year, state: st.slug }),
     body,
     faq,

@@ -1,5 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { CPI, CPI_RATES } from '../src/data/cpi.js';
 import { amortization, extraPayment, refinance, affordFor, affordMultiple, caMinDown, dti, cardInterest, inflation, salesTax } from '../src/tools.js';
 import { SALES_TAX } from '../src/data/sales-tax.js';
 import { STATE_LIST } from '../src/data/states.js';
@@ -55,4 +56,9 @@ test('studentLoanPayoff writes off or clears', async () => {
   assert.equal(big.cleared, false); assert.ok(big.writtenOff > 0);
   const small = studentLoanPayoff({ balance: 5000, income: 60000, ratePct: 4, growthPct: 2, writeOffYears: 30, repayFor: repay });
   assert.equal(small.cleared, true); assert.equal(small.writtenOff, 0);
+});
+
+test('UK inflation follows the ONS headline CPI, not CPIH', () => {
+  // Published yearly rates (D7G7) and the index (D7BT) must agree, allowing for the index being rounded to 0.1.
+  for (const [y, rate] of Object.entries(CPI_RATES.uk)) assert.ok(Math.abs((CPI.uk[y] / CPI.uk[y - 1] - 1) * 100 - rate) < 0.15, y);
 });

@@ -55,8 +55,11 @@ function minWageSection(p, year) {
   const gross = l.minWage * 40 * 52;
   const r = calculateCanadaPaycheck({ year, province: p.slug, frequency: 'weekly', mode: 'hourly', rate: l.minWage, hoursPerWeek: 40 });
   return `<section><h2>${esc(p.name)} minimum wage</h2>
-<p>The general minimum wage in ${esc(p.name)} is <b>${cad2(l.minWage)} an hour</b>${l.since ? ` (since ${l.since})` : ''}${l.next ? `, rising to ${cad2(l.next[0])} on ${l.next[1]}` : ''}. Working full time (40 hours a week), that is ${cad0(gross)} a year before tax, and about <b>${cad0(r.perCheck.net)} a week</b> (${cad0(r.annual.net)} a year) after federal and provincial tax, CPP and EI in ${year}.</p></section>`;
+<p>The general minimum wage in ${esc(p.name)} is <b>${cad2(l.minWage)} an hour</b>${l.since ? ` (since ${l.since})` : ''}${l.next ? `, rising to ${cad2(l.next[0])} on ${l.next[1]}` : ''}. Working full time (40 hours a week), that is ${cad0(gross)} a year before tax, and about <b>${cad0(r.perCheck.net)} a week</b> (${cad0(r.annual.net)} a year) after federal and provincial tax, CPP and EI in ${year}.</p>${p.slug === 'ontario' ? '<p>Two groups have their own rate from October 1, 2026: students under 18 with limited hours earn at least <b>$16.90</b> an hour, and homeworkers at least <b>$19.70</b>.</p>' : ''}</section>`;
 }
+
+const HOURS = [20, 30, 35, 37.5, 40];
+const hoursRows = (p, year) => [CA_LABOR[p.slug].minWage, 20, 22.5, 25, 27.5, 30, 35, 40, 50].map((rate) => `<tr><td>${cad2(rate)}</td>${HOURS.map((h) => `<td>${cad0(weeklyNet(p.slug, year, rate * h))}</td>`).join('')}</tr>`).join('');
 
 function hourlyPage(p, year) {
   const l = CA_LABOR[p.slug];
@@ -72,7 +75,8 @@ function hourlyPage(p, year) {
     calc: canadaPaycheckForm({ province: p.slug, mode: 'hourly', year }),
     body: `${minWageSection(p, year)}
 <section><h2>${esc(p.name)} hourly pay after taxes: examples</h2>${hourlyExamples(p.slug, year)}</section>
-<section><h2>Overtime in ${esc(p.name)}</h2><p>${esc(overtimeRule(p))}</p><p>Use the <a href="${CA_OVERTIME}${p.slug}/">${esc(p.name)} overtime calculator</a> to see what a long week pays.</p></section>
+<section><h2>Weekly take-home pay by hours worked</h2><div class="table-wrap"><table class="data"><thead><tr><th>Hourly rate</th>${HOURS.map((h) => `<th>${h} hours</th>`).join('')}</tr></thead><tbody>${hoursRows(p, year)}</tbody></table></div><p class="note">After federal and provincial tax, CPP and EI in ${year}, working the same hours all year.</p></section>
+<section><h2>Overtime in ${esc(p.name)}</h2><p>${esc(overtimeRule(p))}</p><p>Use the <a href="${CA_OVERTIME}">Canadian overtime calculator</a> and pick ${esc(p.name)} to see what a long week pays.</p></section>
 <section><h2>More ${esc(p.name)} calculators</h2><ul class="link-grid"><li><a href="${CA_BASE}${p.slug}/">${esc(p.name)} paycheck calculator</a></li><li><a href="${CA_OVERTIME}${p.slug}/">${esc(p.name)} overtime calculator</a></li><li><a href="/ca/mortgage-calculator/${p.slug}/">${esc(p.name)} mortgage calculator</a></li></ul></section>
 <section><h2>Hourly pay in other provinces</h2>${provLinks(CA_HOURLY, 'hourly pay')}</section>`,
     faq: [

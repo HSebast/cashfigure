@@ -208,9 +208,13 @@ ${more('More tools', [['Forex pip calculator', L.pip], ['Inflation calculator', 
 }
 function pairPage([a, b]) {
   const r = convert({ amount: 1, from: a, to: b, rates: FX.rates });
-  const amounts = [1, 5, 10, 25, 50, 100, 500, 1000, 5000, 10000];
+  const amounts = [1, 2, 5, 10, 15, 20, 25, 50, 75, 100, 150, 200, 250, 500, 1000, 1500, 2000, 5000, 10000];
+  const lakh = [a, b].includes('INR');
+  const back = [1, 5, 10, 20, 50, 100, 500, 1000, 5000, 10000, 50000, ...(lakh ? [100000, 500000, 1000000] : [])];
+  const margins = [0, 1, 2, 3, 4];
+  const feeRows = [100, 500, 1000, 5000].map((n) => tr([fmtC(n, a), ...margins.map((m) => fmtC(n * r.rate * (1 - m / 100), b))])).join('');
   const rowsA = amounts.map((n) => tr([fmtC(n, a), fmtC(n * r.rate, b)])).join('');
-  const rowsB = amounts.map((n) => tr([fmtC(n, b), fmtC(n * r.inverse, a)])).join('');
+  const rowsB = back.map((n) => tr([fmtC(n, b), fmtC(n * r.inverse, a)])).join('');
   const reverse = PAIRS.some(([x, y]) => x === b && y === a) ? `<li><a href="${pairPath(b, a)}">${b} to ${a}</a></li>` : '';
   return page({
     path: pairPath(a, b), group: 'fx-pair',
@@ -220,10 +224,13 @@ function pairPage([a, b]) {
     lead: `Convert ${a} to ${b} at today's reference rate: 1 ${a} = ${r.rate.toPrecision(5)} ${b}.`,
     calc: converterForm({ fx: FX, from: a, to: b, amount: 100 }),
     body: `<section><h2>${a} to ${b}</h2>${table([a, b], rowsA)}</section>
-<section><h2>${b} to ${a}</h2>${table([b, a], rowsB)}<p class="note">Reference rate from ${FX.date}. Banks and card issuers usually add 1% to 4%.</p></section>
+<section><h2>${b} to ${a}</h2>${table([b, a], rowsB)}<p class="note">Reference rate from ${FX.date}. ${lakh ? ' 1 lakh = 100,000 and 10 lakh = 1,000,000.' : ''}</p></section>
+<section><h2>What you really get after fees</h2><p>Banks, cards and transfer services usually build a margin of 1% to 4% into their rate. Compare the amount you are offered with this table to see how much you are paying:</p>${table(['You send', ...margins.map((m) => m ? `${m}% margin` : 'No margin')], feeRows)}<p class="note">Some services also charge a fixed fee per transfer. On ${fmtC(1000, a)}, each 1% of margin costs about ${fmtC(10 * r.rate, b)}.</p></section>
 <section><h2>More conversions</h2><ul class="link-grid">${reverse}<li><a href="${L.fx}">All currencies</a></li>${PAIRS.filter(([x, y]) => (x === a || y === a) && !(x === a && y === b) && !(x === b && y === a)).slice(0, 6).map(([x, y]) => `<li><a href="${pairPath(x, y)}">${x} to ${y}</a></li>`).join('')}</ul></section>`,
     faq: [
       { q: `How much is 100 ${a} in ${b}?`, a: `About ${fmtC(100 * r.rate, b)} at the ${FX.date} reference rate. Expect a little less from a bank or exchange service after their margin.` },
+      { q: `How much is 1,000 ${a} in ${b}?`, a: `About ${fmtC(1000 * r.rate, b)} at the ${FX.date} reference rate. With a 3% margin you would get about ${fmtC(970 * r.rate, b)}.` },
+      ...(lakh ? [{ q: `How much is 1 lakh rupees in ${a === 'INR' ? b : a}?`, a: `1 lakh is 100,000 rupees, about ${a === 'INR' ? fmtC(100000 * r.rate, b) : fmtC(100000 * r.inverse, a)} at the ${FX.date} reference rate.` }] : []),
       { q: `How much is 1 ${b} in ${a}?`, a: `1 ${b} = ${r.inverse.toPrecision(5)} ${a}.` },
     ],
     crumbs: [['Currency converter', L.fx], [`${a} to ${b}`, null]],
