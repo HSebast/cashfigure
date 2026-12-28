@@ -60,6 +60,13 @@ export function renderPanel(stats, { calculatorsToday, sitemapPaths, today }) {
   const totalImpr = gDays.reduce((s, d) => s + g.days[d].impressions, 0);
   const hasGoogle = !!g.site;
 
+  const b = { days: {}, topPages: [], topQueries: [], ...stats.bing };
+  const hasBing = !!b.site;
+  const bDays = Object.keys(b.days).sort();
+  const bingRange = dayRange(day0, [today, ...bDays].sort().at(-1));
+  const bingPoints = (k) => bingRange.map((d) => ({ label: label(d), value: b.days[d]?.[k] || 0 }));
+  const bingSum = (k) => bDays.reduce((s, d) => s + b.days[d][k], 0);
+
   const visitDays = Object.keys(stats.visits || {}).sort();
   const hasVisits = visitDays.length > 0;
   const totalVisits = visitDays.reduce((s, d) => s + stats.visits[d], 0);
@@ -82,6 +89,7 @@ export function renderPanel(stats, { calculatorsToday, sitemapPaths, today }) {
   const table = (rows, head, cols) => rows.length
     ? `<div class="table-wrap"><table class="ptable"><thead><tr>${head.map((h) => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr>${cols.map((c) => `<td>${c(r)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`
     : '<p class="psmall">Sin datos todavía. Google tarda unos días en mostrar las primeras búsquedas.</p>';
+  const bingEmpty = '<p class="psmall">Sin datos todavía. Bing los actualiza una vez por semana.</p>';
   const link = (p) => `<a href="${esc(p)}">${esc(p)}</a>`;
 
   return `<style>
@@ -111,5 +119,19 @@ ${known.length ? (toSubmit.length ? `<ol>${toSubmit.map((p) => `<li><code>https:
 <h2>Páginas que más visitas traen de Google (28 días)</h2>
 ${table((g.topPages || []).slice(0, 25), ['Página', 'Visitas', 'Impresiones', 'CTR %', 'Posición'], [(r) => link(r.page), (r) => num(r.clicks), (r) => num(r.impressions), (r) => r.ctr, (r) => r.position])}
 <h2>Búsquedas con las que te encuentran (28 días)</h2>
-${table((g.topQueries || []).slice(0, 25), ['Búsqueda', 'Visitas', 'Impresiones', 'Posición'], [(r) => esc(r.query), (r) => num(r.clicks), (r) => num(r.impressions), (r) => r.position])}`;
+${table((g.topQueries || []).slice(0, 25), ['Búsqueda', 'Visitas', 'Impresiones', 'Posición'], [(r) => esc(r.query), (r) => num(r.clicks), (r) => num(r.impressions), (r) => r.position])}
+<h2>Bing</h2>
+${hasBing ? `<div class="ptiles">${[
+    tile('Visitas desde Bing', num(bingSum('clicks')), `desde el ${ddmm(day0)}`),
+    tile('Impresiones en Bing', num(bingSum('impressions')), 'veces que te mostró en resultados'),
+    ...(b.inIndex ? [tile('Páginas en Bing', num(b.inIndex.pages), `en su índice, al ${ddmm(b.inIndex.date)}`)] : []),
+  ].join('')}</div>
+<div class="pcards">
+<div class="pcard"><h3>Visitas desde Bing por día (clics)</h3>${barChart(bingPoints('clicks'), 'visitas')}</div>
+<div class="pcard"><h3>Impresiones en Bing por día</h3>${barChart(bingPoints('impressions'), 'impresiones')}</div>
+</div>
+<h3>Páginas que más visitas traen de Bing (4 semanas)</h3>
+${b.topPages.length ? table(b.topPages.slice(0, 25), ['Página', 'Visitas', 'Impresiones', 'CTR %', 'Posición'], [(r) => link(r.page), (r) => num(r.clicks), (r) => num(r.impressions), (r) => r.ctr, (r) => r.position]) : bingEmpty}
+<h3>Búsquedas en Bing con las que te encuentran (4 semanas)</h3>
+${b.topQueries.length ? table(b.topQueries.slice(0, 25), ['Búsqueda', 'Visitas', 'Impresiones', 'Posición'], [(r) => esc(r.query), (r) => num(r.clicks), (r) => num(r.impressions), (r) => r.position]) : bingEmpty}` : '<p class="psmall">Falta conectar Bing (secret BING_API_KEY en GitHub).</p>'}`;
 }

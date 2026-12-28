@@ -3,6 +3,7 @@
 //   calculators  – number of calculator pages live each day (from dist/build-info.json)
 //   google       – clicks and impressions from Google per day, top pages and top searches (Search Console API)
 //   index        – which sitemap pages Google has indexed (URL Inspection API) -> "pages to submit today"
+//   bing         – clicks and impressions from Bing per day, pages in its index, top pages and searches (Bing Webmaster API, optional)
 //   visits       – total visits per day from every source (Cloudflare Web Analytics, optional)
 // Zero dependencies. Every source is optional: a missing secret skips that part, it never fails the run.
 //
@@ -11,6 +12,7 @@
 //   or, instead of the service account, Seba's own Google account (OAuth):
 //   GSC_CLIENT_ID, GSC_CLIENT_SECRET, GSC_REFRESH_TOKEN  (refresh token with the webmasters.readonly scope)
 //   GSC_SITE             optional; defaults to sc-domain:cashfigure.com, then https://cashfigure.com/
+//   BING_API_KEY         optional; Bing Webmaster Tools -> Settings -> API access
 //   CF_API_TOKEN, CF_ACCOUNT_ID, CF_SITE_TAG   optional; Cloudflare Web Analytics (Account Analytics: Read)
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { createSign } from 'node:crypto';
@@ -25,7 +27,7 @@ export const today = (d = new Date()) => new Date(d.getTime() - 3 * 3600e3).toIS
 const daysAgo = (n) => today(new Date(Date.now() - n * 86400e3));
 
 export function emptyStats() {
-  return { updated: null, calculators: {}, google: { days: {}, topPages: [], topQueries: [], site: null }, index: {}, visits: {}, submit: { date: null, pages: [] }, suggested: {} };
+  return { updated: null, calculators: {}, google: { days: {}, topPages: [], topQueries: [], site: null }, bing: { days: {}, topPages: [], topQueries: [], site: null }, index: {}, visits: {}, submit: { date: null, pages: [] }, suggested: {} };
 }
 
 export function loadStats() {
@@ -129,6 +131,59 @@ async function inspect(stats, token, site, sitemapPaths) {
   console.log(`URL Inspection: checked ${n} pages, ${Object.values(stats.index).filter((s) => s.indexed).length} indexed`);
 }
 
+// ---------- Bing Webmaster API ----------
+// Dates come as "/Date(1399100400000-0700)/" (midnight in Bing's time zone; the offset is sometimes missing).
+export function bingDate(s) {
+  const m = /Date\((-?\d+)(?:([+-])(\d\d)(\d\d))?\)/.exec(s || '');
+  if (!m) return null;
+  const offset = m[2] ? (m[2] === '-' ? -1 : 1) * (+m[3] * 60 + +m[4]) * 60e3 : 0;
+  return new Date(+m[1] + offset).toISOString().slice(0, 10);
+}
+
+// Bing gives one row per week and per page or search: adds up the rows since `since`, most clicks first.
+export function bingTop(rows, since, key, name = (q) => q) {
+  const by = {};
+  for (const r of rows || []) {
+    if ((bingDate(r.Date) || '') < since || !r.Query) continue;
+    const k = name(r.Query);
+    const t = (by[k] ||= { clicks: 0, impressions: 0, sum: 0 });
+    t.clicks += r.Clicks; t.impressions += r.Impressions; t.sum += r.AvgImpressionPosition * r.Impressions;
+  }
+  return Object.entries(by).filter(([, t]) => t.impressions)
+    .map(([k, t]) => ({ [key]: k, clicks: t.clicks, impressions: t.impressions, ctr: +(t.clicks / t.impressions * 100).toFixed(1), position: +(t.sum / t.impressions).toFixed(1) }))
+    .sort((a, b) => b.clicks - a.clicks || b.impressions - a.impressions).slice(0, 100);
+}
+
+export async function bing(stats, apikey = process.env.BING_API_KEY?.trim()) {
+  if (!apikey) return console.log('Bing: not configured, skipped');
+  const get = async (method, params = {}) => {
+    const r = await fetch(`https://ssl.bing.com/webmaster/api.svc/json/${method}?${new URLSearchParams({ ...params, apikey })}`, { signal: AbortSignal.timeout(30000) });
+    const text = await r.text();
+    let j;
+    try { j = JSON.parse(text); } catch { throw new Error(`${method}: ${r.status}, not JSON`); }
+    if (!r.ok || j.ErrorCode) throw new Error(`${method}: ${r.status} ${j.Message || ''}`);
+    return j.d || [];
+  };
+  const site = (await get('GetUserSites')).find((s) => s.IsVerified && /^(https?:\/\/)?(www\.)?cashfigure\.com\/?$/.test(s.Url))?.Url;
+  if (!site) throw new Error('cashfigure.com is not a verified site of the account that owns BING_API_KEY');
+  const b = (stats.bing = { ...emptyStats().bing, ...stats.bing, site });
+  // Each part on its own: if one call fails, the others are still saved.
+  const part = async (method, save) => {
+    try { save(await get(method, { siteUrl: site })); } catch (e) { console.log(`::warning::Bing ${e.message}`); }
+  };
+  const since = daysAgo(28);
+  await part('GetRankAndTrafficStats', (rows) => {
+    for (const r of rows) { const d = bingDate(r.Date); if (d >= START) b.days[d] = { clicks: r.Clicks, impressions: r.Impressions }; }
+  });
+  await part('GetPageStats', (rows) => { b.topPages = bingTop(rows, since, 'page', pathOf); });
+  await part('GetQueryStats', (rows) => { b.topQueries = bingTop(rows, since, 'query'); });
+  await part('GetCrawlStats', (rows) => {
+    const last = rows.map((r) => ({ date: bingDate(r.Date), pages: r.InIndex })).filter((r) => r.date).sort((x, y) => x.date.localeCompare(y.date)).at(-1);
+    if (last) b.inIndex = last;
+  });
+  console.log(`Bing (${site}): ${Object.keys(b.days).length} days, ${b.topPages.length} pages, ${b.topQueries.length} searches, ${b.inIndex?.pages ?? '?'} in index`);
+}
+
 async function cloudflare(stats) {
   const { CF_API_TOKEN: tok, CF_ACCOUNT_ID: acc, CF_SITE_TAG: tag } = process.env;
   if (!tok || !acc || !tag) return console.log('Cloudflare Web Analytics: not configured, skipped');
@@ -200,6 +255,7 @@ export async function main() {
       await inspect(stats, token, site, sitemapPaths);
     } catch (e) { console.log(`::warning::Search Console: ${e.message}`); }
   } else console.log('Search Console: no Google credentials set, skipped');
+  try { await bing(stats); } catch (e) { console.log(`::warning::Bing: ${e.message}`); }
   try { await cloudflare(stats); } catch (e) { console.log(`::warning::Cloudflare: ${e.message}`); }
 
   if (Object.keys(stats.index).length) pickToSubmit(stats, sitemapPaths);

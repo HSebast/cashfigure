@@ -125,7 +125,7 @@ test/                 node:test checks
 
 ## Visits dashboard (`/panel/`)
 
-Private page (noindex, blocked in robots.txt, not in the sitemap) with calculators per day, visits and impressions from Google per day, indexed pages, the 10 pages to submit for indexing today, and the top pages and searches from Google. It is built from `data/stats.json`, which `.github/workflows/stats.yml` refreshes every day before 06:00 (UTC-3, with backup runs) with `scripts/stats.mjs`. The raw data is at `/panel/stats.json`, for the future "factory".
+Private page (noindex, blocked in robots.txt, not in the sitemap) with calculators per day, visits and impressions from Google per day, indexed pages, the 10 pages to submit for indexing today, and the top pages and searches from Google, plus the same numbers from Bing. It is built from `data/stats.json`, which `.github/workflows/stats.yml` refreshes every day before 06:00 (UTC-3, with backup runs) with `scripts/stats.mjs`. The raw data is at `/panel/stats.json`, for the future "factory".
 
 Repository secrets (Settings → Secrets and variables → Actions):
 
@@ -134,4 +134,5 @@ Repository secrets (Settings → Secrets and variables → Actions):
 | `GSC_SERVICE_ACCOUNT` | JSON key of a Google Cloud service account with the *Google Search Console API* enabled, added as a user (Restricted is enough) of the Search Console property |
 | `GSC_CLIENT_ID`, `GSC_CLIENT_SECRET`, `GSC_REFRESH_TOKEN` | Alternative to the service account: an OAuth client (Web application, redirect URI `https://developers.google.com/oauthplayground`) and a refresh token for the owner's Google account with scope `https://www.googleapis.com/auth/webmasters.readonly`, obtained in the OAuth Playground. Publish the consent screen to *In production* or the token expires after 7 days |
 | `GSC_SITE` | Optional. `sc-domain:cashfigure.com` (default) or `https://cashfigure.com/` |
+| `BING_API_KEY` | Optional. Bing Webmaster Tools → Settings → API access → API key, from the account where cashfigure.com is verified. Adds the Bing section |
 | `CF_API_TOKEN`, `CF_ACCOUNT_ID`, `CF_SITE_TAG` | Optional. Cloudflare Web Analytics, for total visits from every source |

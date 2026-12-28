@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { pickToSubmit, emptyStats, loadPriority, loadRequested } from '../scripts/stats.mjs';
+import { renderPanel } from '../src/panel.js';
+import { bing, bingDate, bingTop, pickToSubmit, emptyStats, loadPriority, loadRequested } from '../scripts/stats.mjs';
 
 const mk = (paths, indexed = []) => {
   const s = emptyStats();
@@ -59,4 +60,42 @@ test('pages requested by hand are skipped for 14 days', () => {
 
 test('data/requested.txt parses', () => {
   assert.ok(loadRequested().every(([d, p]) => d.length === 10 && p.startsWith('/')));
+});
+
+test('Bing dates use the day in the offset Bing sends', () => {
+  assert.equal(bingDate('/Date(1399014000000-0700)/'), '2014-05-02');
+  assert.equal(bingDate('/Date(1399100400000)/'), '2014-05-03');
+  assert.equal(bingDate(undefined), null);
+});
+
+test('Bing weekly rows are added up, with the position weighted by impressions', () => {
+  const row = (ms, Clicks, Impressions, AvgImpressionPosition) => ({ Date: `/Date(${ms})/`, Query: 'https://cashfigure.com/a/', Clicks, Impressions, AvgImpressionPosition });
+  const rows = [row(1399100400000, 1, 10, 4), row(1399705200000, 1, 30, 8), row(1390000000000, 9, 9, 1)];
+  assert.deepEqual(bingTop(rows, '2014-05-01', 'page'), [{ page: 'https://cashfigure.com/a/', clicks: 2, impressions: 40, ctr: 5, position: 7 }]);
+});
+
+test('Bing data reaches the panel, and one failing call keeps the rest', async (t) => {
+  const now = `/Date(${Date.now()})/`;
+  const q = { Date: now, Clicks: 2, Impressions: 10, AvgImpressionPosition: 3 };
+  const answers = {
+    GetUserSites: [{ Url: 'https://other.com/', IsVerified: true }, { Url: 'https://cashfigure.com/', IsVerified: true }],
+    GetRankAndTrafficStats: [{ Date: now, Clicks: 7, Impressions: 70 }],
+    GetPageStats: [{ ...q, Query: 'https://cashfigure.com/a/' }],
+    GetCrawlStats: [{ Date: now, InIndex: 321 }],
+  };
+  t.mock.method(console, 'log', () => {});
+  t.mock.method(globalThis, 'fetch', async (u) => {
+    const d = answers[new URL(u).pathname.split('/').at(-1)];
+    return d ? Response.json({ d }) : Response.json({ ErrorCode: 1, Message: 'InternalError' }, { status: 400 });
+  });
+  const s = emptyStats();
+  await bing(s, 'k');
+  assert.equal(s.bing.site, 'https://cashfigure.com/');
+  assert.equal(s.bing.topPages[0].page, '/a/');
+  assert.deepEqual(s.bing.topQueries, []);
+  const day = Object.keys(s.bing.days)[0];
+  const html = renderPanel(s, { calculatorsToday: 1, sitemapPaths: [], today: day });
+  assert.match(html, /Visitas desde Bing<\/div><div class="pnum">7</);
+  assert.match(html, /321/);
+  assert.match(renderPanel(emptyStats(), { calculatorsToday: 1, sitemapPaths: [], today: day }), /Falta conectar Bing/);
 });
