@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T08:58:58.302Z",
+ "updated": "2026-12-28T13:45:56.093Z",
  "calculators": {
   "2026-12-12": 17,
   "2026-12-13": 440,
@@ -82,16 +82,20 @@
    },
    "2026-12-27": {
     "clicks": 0,
-    "impressions": 10
+    "impressions": 17
+   },
+   "2026-12-28": {
+    "clicks": 0,
+    "impressions": 2
    }
   },
   "topPages": [
    {
     "page": "/",
     "clicks": 2,
-    "impressions": 56,
-    "ctr": 3.6,
-    "position": 8.3
+    "impressions": 65,
+    "ctr": 3.1,
+    "position": 7.7
    },
    {
     "page": "/bonus-tax-calculator/west-virginia/",
@@ -12695,8 +12699,8 @@
   },
   "/es/calculadora-hipoteca/": {
    "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
+   "state": "Crawled - currently not indexed",
+   "crawled": "2026-12-28",
    "checked": "2026-12-28"
   },
   "/es/calculadora-itp/": {
