@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T13:45:56.093Z",
+ "updated": "2026-12-28T23:32:44.986Z",
  "calculators": {
   "2026-12-12": 17,
   "2026-12-13": 440,
@@ -16,7 +16,7 @@
   "2026-12-25": 1530,
   "2026-12-26": 1530,
   "2026-12-27": 1530,
-  "2026-12-28": 1530
+  "2026-12-28": 1508
  },
  "google": {
   "days": {
@@ -86,16 +86,16 @@
    },
    "2026-12-28": {
     "clicks": 0,
-    "impressions": 2
+    "impressions": 22
    }
   },
   "topPages": [
    {
     "page": "/",
     "clicks": 2,
-    "impressions": 65,
-    "ctr": 3.1,
-    "position": 7.7
+    "impressions": 85,
+    "ctr": 2.4,
+    "position": 7.1
    },
    {
     "page": "/bonus-tax-calculator/west-virginia/",
@@ -250,6 +250,13 @@
     "impressions": 1,
     "ctr": 0,
     "position": 161
+   },
+   {
+    "page": "http://cashfigure.com/ae/leave-salary-calculator/",
+    "clicks": 0,
+    "impressions": 3,
+    "ctr": 0,
+    "position": 2
    },
    {
     "page": "http://cashfigure.com/amortization-calculator/",
@@ -2441,6 +2448,13 @@
     "impressions": 12,
     "ctr": 0,
     "position": 72.3
+   },
+   {
+    "page": "/calculators/investing-and-savings/",
+    "clicks": 0,
+    "impressions": 3,
+    "ctr": 0,
+    "position": 3
    },
    {
     "page": "/calculators/mortgage-and-home/",
@@ -6960,6 +6974,12 @@
    "errors": 0
   }
  },
+ "bing": {
+  "days": {},
+  "topPages": [],
+  "topQueries": [],
+  "site": "https://cashfigure.com/"
+ },
  "index": {
   "/": {
    "indexed": true,
@@ -9013,89 +9033,11 @@
    "crawled": null,
    "checked": "2026-12-28"
   },
-  "/ca/overtime-calculator/ontario/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
   "/ca/overtime-calculator/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-20",
    "checked": "2026-12-22"
-  },
-  "/ca/overtime-calculator/quebec/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/ca/overtime-calculator/british-columbia/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-14",
-   "checked": "2026-12-22"
-  },
-  "/ca/overtime-calculator/alberta/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/ca/overtime-calculator/manitoba/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/ca/overtime-calculator/saskatchewan/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/ca/overtime-calculator/nova-scotia/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/ca/overtime-calculator/new-brunswick/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/ca/overtime-calculator/newfoundland-and-labrador/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-14",
-   "checked": "2026-12-22"
-  },
-  "/ca/overtime-calculator/prince-edward-island/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/ca/overtime-calculator/northwest-territories/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/ca/overtime-calculator/yukon/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/ca/overtime-calculator/nunavut/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
   },
   "/ca/mortgage-calculator/": {
    "indexed": true,
@@ -9193,121 +9135,13 @@
    "crawled": "2026-12-20",
    "checked": "2026-12-22"
   },
-  "/au/salary-after-tax/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-21",
-   "checked": "2026-12-22"
-  },
-  "/au/salary-after-tax/45000/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-14",
-   "checked": "2026-12-22"
-  },
-  "/au/salary-after-tax/50000/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-14",
-   "checked": "2026-12-22"
-  },
-  "/au/salary-after-tax/55000/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-14",
-   "checked": "2026-12-22"
-  },
-  "/au/salary-after-tax/60000/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-14",
-   "checked": "2026-12-22"
-  },
-  "/au/salary-after-tax/65000/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-14",
-   "checked": "2026-12-22"
-  },
-  "/au/salary-after-tax/70000/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-14",
-   "checked": "2026-12-22"
-  },
-  "/au/salary-after-tax/75000/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-14",
-   "checked": "2026-12-22"
-  },
-  "/au/salary-after-tax/80000/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-14",
-   "checked": "2026-12-22"
-  },
-  "/au/salary-after-tax/85000/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-20",
-   "checked": "2026-12-22"
-  },
-  "/au/salary-after-tax/90000/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-14",
-   "checked": "2026-12-22"
-  },
-  "/au/salary-after-tax/95000/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-14",
-   "checked": "2026-12-22"
-  },
   "/au/salary-after-tax/100000/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-16",
    "checked": "2026-12-22"
   },
-  "/au/salary-after-tax/110000/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-14",
-   "checked": "2026-12-22"
-  },
-  "/au/salary-after-tax/120000/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-14",
-   "checked": "2026-12-22"
-  },
   "/au/salary-after-tax/130000/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-14",
-   "checked": "2026-12-22"
-  },
-  "/au/salary-after-tax/150000/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-14",
-   "checked": "2026-12-22"
-  },
-  "/au/salary-after-tax/160000/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-14",
-   "checked": "2026-12-22"
-  },
-  "/au/salary-after-tax/200000/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-22",
-   "checked": "2026-12-22"
-  },
-  "/au/salary-after-tax/250000/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-14",
@@ -9445,34 +9279,10 @@
    "crawled": "2026-12-22",
    "checked": "2026-12-22"
   },
-  "/uk/salary-after-tax/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-19",
-   "checked": "2026-12-22"
-  },
-  "/uk/salary-after-tax/20000/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-14",
-   "checked": "2026-12-22"
-  },
-  "/uk/salary-after-tax/22000/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-14",
-   "checked": "2026-12-22"
-  },
   "/uk/salary-after-tax/25000/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-14",
-   "checked": "2026-12-22"
-  },
-  "/uk/salary-after-tax/28000/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-15",
    "checked": "2026-12-22"
   },
   "/uk/salary-after-tax/30000/": {
@@ -9481,19 +9291,7 @@
    "crawled": "2026-12-14",
    "checked": "2026-12-22"
   },
-  "/uk/salary-after-tax/32000/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-14",
-   "checked": "2026-12-22"
-  },
   "/uk/salary-after-tax/35000/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-14",
-   "checked": "2026-12-22"
-  },
-  "/uk/salary-after-tax/38000/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-14",
@@ -9511,79 +9309,13 @@
    "crawled": "2026-12-14",
    "checked": "2026-12-22"
   },
-  "/uk/salary-after-tax/45000/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-14",
-   "checked": "2026-12-22"
-  },
-  "/uk/salary-after-tax/55000/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-14",
-   "checked": "2026-12-22"
-  },
   "/uk/salary-after-tax/60000/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-14",
    "checked": "2026-12-22"
   },
-  "/uk/salary-after-tax/65000/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-14",
-   "checked": "2026-12-22"
-  },
-  "/uk/salary-after-tax/75000/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-22",
-   "checked": "2026-12-22"
-  },
-  "/uk/salary-after-tax/70000/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-14",
-   "checked": "2026-12-22"
-  },
-  "/uk/salary-after-tax/80000/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-14",
-   "checked": "2026-12-22"
-  },
-  "/uk/salary-after-tax/90000/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-22",
-   "checked": "2026-12-22"
-  },
   "/uk/salary-after-tax/100000/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-14",
-   "checked": "2026-12-22"
-  },
-  "/uk/salary-after-tax/110000/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-15",
-   "checked": "2026-12-22"
-  },
-  "/uk/salary-after-tax/120000/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-14",
-   "checked": "2026-12-22"
-  },
-  "/uk/salary-after-tax/125000/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-14",
-   "checked": "2026-12-22"
-  },
-  "/uk/salary-after-tax/150000/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-14",
@@ -11215,53 +10947,11 @@
    "crawled": "2026-12-22",
    "checked": "2026-12-25"
   },
-  "/ie/salary-after-tax/": {
-   "indexed": false,
-   "state": "Crawled - currently not indexed",
-   "crawled": "2026-12-24",
-   "checked": "2026-12-28"
-  },
-  "/ie/salary-after-tax/25000/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-15",
-   "checked": "2026-12-24"
-  },
-  "/ie/salary-after-tax/30000/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-15",
-   "checked": "2026-12-24"
-  },
-  "/ie/salary-after-tax/35000/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-15",
-   "checked": "2026-12-24"
-  },
-  "/ie/salary-after-tax/40000/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-22",
-   "checked": "2026-12-22"
-  },
-  "/ie/salary-after-tax/45000/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-15",
-   "checked": "2026-12-24"
-  },
   "/ie/salary-after-tax/50000/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-17",
    "checked": "2026-12-28"
-  },
-  "/ie/salary-after-tax/55000/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-15",
-   "checked": "2026-12-24"
   },
   "/ie/salary-after-tax/60000/": {
    "indexed": true,
@@ -11274,30 +10964,6 @@
    "state": "Submitted and indexed",
    "crawled": "2026-12-22",
    "checked": "2026-12-25"
-  },
-  "/ie/salary-after-tax/70000/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-15",
-   "checked": "2026-12-24"
-  },
-  "/ie/salary-after-tax/75000/": {
-   "indexed": false,
-   "state": "Crawled - currently not indexed",
-   "crawled": "2026-12-15",
-   "checked": "2026-12-28"
-  },
-  "/ie/salary-after-tax/100000/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-15",
-   "checked": "2026-12-24"
-  },
-  "/ie/salary-after-tax/150000/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-21",
-   "checked": "2026-12-22"
   },
   "/ie/mortgage-calculator/": {
    "indexed": false,
@@ -11359,43 +11025,7 @@
    "crawled": "2026-12-15",
    "checked": "2026-12-24"
   },
-  "/nz/salary-after-tax/": {
-   "indexed": false,
-   "state": "Crawled - currently not indexed",
-   "crawled": "2026-12-16",
-   "checked": "2026-12-28"
-  },
   "/nz/salary-after-tax/40000/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-15",
-   "checked": "2026-12-24"
-  },
-  "/nz/salary-after-tax/45000/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-21",
-   "checked": "2026-12-24"
-  },
-  "/nz/salary-after-tax/50000/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-15",
-   "checked": "2026-12-24"
-  },
-  "/nz/salary-after-tax/55000/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-15",
-   "checked": "2026-12-24"
-  },
-  "/nz/salary-after-tax/60000/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-15",
-   "checked": "2026-12-24"
-  },
-  "/nz/salary-after-tax/65000/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-15",
@@ -11405,18 +11035,6 @@
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-23",
-   "checked": "2026-12-24"
-  },
-  "/nz/salary-after-tax/90000/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-21",
-   "checked": "2026-12-24"
-  },
-  "/nz/salary-after-tax/100000/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-15",
    "checked": "2026-12-24"
   },
   "/nz/salary-after-tax/110000/": {
@@ -11429,12 +11047,6 @@
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-15",
-   "checked": "2026-12-24"
-  },
-  "/nz/salary-after-tax/150000/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-21",
    "checked": "2026-12-24"
   },
   "/nz/salary-after-tax/200000/": {
@@ -11521,12 +11133,6 @@
    "crawled": "2026-12-16",
    "checked": "2026-12-25"
   },
-  "/in/salary-calculator/7-lakh/": {
-   "indexed": false,
-   "state": "Crawled - currently not indexed",
-   "crawled": "2026-12-22",
-   "checked": "2026-12-28"
-  },
   "/in/salary-calculator/12-lakh/": {
    "indexed": true,
    "state": "Submitted and indexed",
@@ -11598,18 +11204,6 @@
    "state": "URL is unknown to Google",
    "crawled": null,
    "checked": "2026-12-28"
-  },
-  "/za/salary-after-tax/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-16",
-   "checked": "2026-12-24"
-  },
-  "/za/salary-after-tax/10000/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-22",
-   "checked": "2026-12-22"
   },
   "/za/salary-after-tax/15000/": {
    "indexed": true,
@@ -11694,12 +11288,6 @@
    "state": "URL is unknown to Google",
    "crawled": null,
    "checked": "2026-12-28"
-  },
-  "/sg/salary-after-tax/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-22",
-   "checked": "2026-12-24"
   },
   "/sg/salary-after-tax/3000/": {
    "indexed": true,
@@ -11797,36 +11385,6 @@
    "crawled": "2026-12-22",
    "checked": "2026-12-28"
   },
-  "/nl/salary-after-tax/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-21",
-   "checked": "2026-12-25"
-  },
-  "/nl/salary-after-tax/45000/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-21",
-   "checked": "2026-12-21"
-  },
-  "/nl/salary-after-tax/55000/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-21",
-   "checked": "2026-12-21"
-  },
-  "/nl/salary-after-tax/65000/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-22",
-   "checked": "2026-12-22"
-  },
-  "/nl/salary-after-tax/70000/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-22",
-   "checked": "2026-12-22"
-  },
   "/nl/salary-after-tax/120000/": {
    "indexed": true,
    "state": "Submitted and indexed",
@@ -11880,108 +11438,6 @@
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-26",
    "checked": "2026-12-28"
-  },
-  "/qc/salaire-net/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/qc/salaire-net/25000/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-16",
-   "checked": "2026-12-25"
-  },
-  "/qc/salaire-net/30000/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-16",
-   "checked": "2026-12-25"
-  },
-  "/qc/salaire-net/40000/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-16",
-   "checked": "2026-12-25"
-  },
-  "/qc/salaire-net/35000/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-16",
-   "checked": "2026-12-25"
-  },
-  "/qc/salaire-net/45000/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-22",
-   "checked": "2026-12-25"
-  },
-  "/qc/salaire-net/50000/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-16",
-   "checked": "2026-12-25"
-  },
-  "/qc/salaire-net/55000/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-16",
-   "checked": "2026-12-25"
-  },
-  "/qc/salaire-net/60000/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-16",
-   "checked": "2026-12-25"
-  },
-  "/qc/salaire-net/65000/": {
-   "indexed": false,
-   "state": "Crawled - currently not indexed",
-   "crawled": "2026-12-16",
-   "checked": "2026-12-28"
-  },
-  "/qc/salaire-net/70000/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-16",
-   "checked": "2026-12-25"
-  },
-  "/qc/salaire-net/75000/": {
-   "indexed": false,
-   "state": "Crawled - currently not indexed",
-   "crawled": "2026-12-16",
-   "checked": "2026-12-28"
-  },
-  "/qc/salaire-net/80000/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-16",
-   "checked": "2026-12-24"
-  },
-  "/qc/salaire-net/90000/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-16",
-   "checked": "2026-12-25"
-  },
-  "/qc/salaire-net/100000/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-16",
-   "checked": "2026-12-25"
-  },
-  "/qc/salaire-net/120000/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-16",
-   "checked": "2026-12-25"
-  },
-  "/qc/salaire-net/150000/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-16",
-   "checked": "2026-12-25"
   },
   "/qc/calculateur-salaire-horaire/": {
    "indexed": false,
@@ -12348,66 +11804,6 @@
    "state": "URL is unknown to Google",
    "crawled": null,
    "checked": "2026-12-28"
-  },
-  "/ph/salary-after-tax/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/ph/salary-after-tax/15000/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-20",
-   "checked": "2026-12-21"
-  },
-  "/ph/salary-after-tax/20000/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-21",
-   "checked": "2026-12-21"
-  },
-  "/ph/salary-after-tax/35000/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-20",
-   "checked": "2026-12-21"
-  },
-  "/ph/salary-after-tax/40000/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-20",
-   "checked": "2026-12-21"
-  },
-  "/ph/salary-after-tax/50000/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-20",
-   "checked": "2026-12-21"
-  },
-  "/ph/salary-after-tax/60000/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-20",
-   "checked": "2026-12-21"
-  },
-  "/ph/salary-after-tax/70000/": {
-   "indexed": false,
-   "state": "Crawled - currently not indexed",
-   "crawled": "2026-12-21",
-   "checked": "2026-12-28"
-  },
-  "/ph/salary-after-tax/80000/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-21",
-   "checked": "2026-12-21"
-  },
-  "/ph/salary-after-tax/100000/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-20",
-   "checked": "2026-12-21"
   },
   "/ph/income-tax-calculator/": {
    "indexed": false,
@@ -13117,349 +12513,7 @@
    "crawled": null,
    "checked": "2026-12-28"
   },
-  "/es/sueldo-neto/50000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/es/sueldo-neto/55000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/es/sueldo-neto/60000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/es/sueldo-neto/65000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/es/sueldo-neto/70000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/es/sueldo-neto/80000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/es/sueldo-neto/90000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/es/sueldo-neto/100000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/es/sueldo-bruto/1200/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/es/sueldo-bruto/1300/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/es/sueldo-bruto/1400/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/es/sueldo-bruto/1500/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/es/sueldo-bruto/1600/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/es/sueldo-bruto/1800/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/es/sueldo-bruto/1700/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/es/sueldo-bruto/2000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/es/sueldo-bruto/2200/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/es/sueldo-bruto/2500/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/es/sueldo-bruto/3000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/es/sueldo-bruto/3500/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/es/sueldo-bruto/4000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/mx/sueldo-neto/10000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
   "/mx/sueldo-neto/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/mx/sueldo-neto/11000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/mx/sueldo-neto/12000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/mx/sueldo-neto/13000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/mx/sueldo-neto/16000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/mx/sueldo-neto/15000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/mx/sueldo-neto/14000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/mx/sueldo-neto/17000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/mx/sueldo-neto/18000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/mx/sueldo-neto/19000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/mx/sueldo-neto/20000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/mx/sueldo-neto/22000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/mx/sueldo-neto/23000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/mx/sueldo-neto/25000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/mx/sueldo-neto/28000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/mx/sueldo-neto/30000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/mx/sueldo-neto/35000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/mx/sueldo-neto/40000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/mx/sueldo-neto/45000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/mx/sueldo-neto/50000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/mx/sueldo-neto/60000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/mx/sueldo-neto/70000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/mx/sueldo-neto/80000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/mx/sueldo-neto/100000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/mx/sueldo-bruto/10000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/mx/sueldo-bruto/12000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/mx/sueldo-bruto/14000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/mx/sueldo-bruto/15000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/mx/sueldo-bruto/16000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/mx/sueldo-bruto/18000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/mx/sueldo-bruto/25000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/mx/sueldo-bruto/20000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/mx/sueldo-bruto/30000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/mx/sueldo-bruto/35000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/mx/sueldo-bruto/40000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/mx/sueldo-bruto/50000/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
@@ -13525,217 +12579,7 @@
    "crawled": null,
    "checked": "2026-12-28"
   },
-  "/cl/sueldo-liquido/600000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/cl/sueldo-liquido/650000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/cl/sueldo-liquido/700000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/cl/sueldo-liquido/750000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/cl/sueldo-liquido/800000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/cl/sueldo-liquido/850000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/cl/sueldo-liquido/900000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/cl/sueldo-liquido/1000000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/cl/sueldo-liquido/1200000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/cl/sueldo-liquido/1100000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/cl/sueldo-liquido/1300000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/cl/sueldo-liquido/1400000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/cl/sueldo-liquido/1500000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/cl/sueldo-liquido/1800000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/cl/sueldo-liquido/1600000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/cl/sueldo-liquido/2000000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/cl/sueldo-liquido/2200000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/cl/sueldo-liquido/2500000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/cl/sueldo-liquido/3000000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/cl/sueldo-liquido/3500000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/cl/sueldo-liquido/4000000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/cl/sueldo-liquido/5000000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/cl/sueldo-bruto/500000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/cl/sueldo-bruto/600000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/cl/sueldo-bruto/700000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/cl/sueldo-bruto/800000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/cl/sueldo-bruto/900000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/cl/sueldo-bruto/1000000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/cl/sueldo-bruto/1200000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/cl/sueldo-bruto/1800000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/cl/sueldo-bruto/1500000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/cl/sueldo-bruto/2000000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/cl/sueldo-bruto/2500000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/cl/sueldo-bruto/3000000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
   "/pe/calculadora-sueldo-neto/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/cl/sueldo-bruto/4000000/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
@@ -13796,204 +12640,6 @@
    "checked": "2026-12-28"
   },
   "/pe/sueldo-neto/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/pe/sueldo-neto/1500/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/pe/sueldo-neto/1800/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/pe/sueldo-neto/2000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/pe/sueldo-neto/2200/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/pe/sueldo-neto/2500/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/pe/sueldo-neto/2800/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/pe/sueldo-neto/3000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/pe/sueldo-neto/3500/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/pe/sueldo-neto/4000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/pe/sueldo-neto/4500/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/pe/sueldo-neto/5000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/pe/sueldo-neto/5500/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/pe/sueldo-neto/6000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/pe/sueldo-neto/6500/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/pe/sueldo-neto/7000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/pe/sueldo-neto/8000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/pe/sueldo-neto/9000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/pe/sueldo-neto/12000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/pe/sueldo-neto/10000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/pe/sueldo-neto/15000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/pe/sueldo-neto/20000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/pe/sueldo-bruto/1500/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/pe/sueldo-bruto/1800/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/pe/sueldo-bruto/2000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/pe/sueldo-bruto/2500/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/pe/sueldo-bruto/3000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/pe/sueldo-bruto/3500/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/pe/sueldo-bruto/4000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/pe/sueldo-bruto/5000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/pe/sueldo-bruto/6000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/pe/sueldo-bruto/7000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/pe/sueldo-bruto/8000/": {
-   "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
-   "checked": "2026-12-28"
-  },
-  "/pe/sueldo-bruto/10000/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
