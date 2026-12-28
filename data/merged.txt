@@ -1,0 +1,24 @@
+# Pages merged into another one: old path, then the page that replaces it.
+# The build does not write the old page, points its links to the new one and adds a 301 redirect. To bring a page back, delete its line.
+/au/salary-after-tax/ /au/pay-calculator/
+/ca/overtime-calculator/alberta/ /ca/overtime-calculator/
+/ca/overtime-calculator/british-columbia/ /ca/overtime-calculator/
+/ca/overtime-calculator/manitoba/ /ca/overtime-calculator/
+/ca/overtime-calculator/new-brunswick/ /ca/overtime-calculator/
+/ca/overtime-calculator/newfoundland-and-labrador/ /ca/overtime-calculator/
+/ca/overtime-calculator/northwest-territories/ /ca/overtime-calculator/
+/ca/overtime-calculator/nova-scotia/ /ca/overtime-calculator/
+/ca/overtime-calculator/nunavut/ /ca/overtime-calculator/
+/ca/overtime-calculator/ontario/ /ca/overtime-calculator/
+/ca/overtime-calculator/prince-edward-island/ /ca/overtime-calculator/
+/ca/overtime-calculator/quebec/ /ca/overtime-calculator/
+/ca/overtime-calculator/saskatchewan/ /ca/overtime-calculator/
+/ca/overtime-calculator/yukon/ /ca/overtime-calculator/
+/ie/salary-after-tax/ /ie/take-home-pay-calculator/
+/nl/salary-after-tax/ /nl/salary-calculator/
+/nz/salary-after-tax/ /nz/take-home-pay-calculator/
+/ph/salary-after-tax/ /ph/salary-calculator/
+/qc/salaire-net/ /qc/calculateur-salaire-net/
+/sg/salary-after-tax/ /sg/take-home-pay-calculator/
+/uk/salary-after-tax/ /uk/take-home-pay-calculator/
+/za/salary-after-tax/ /za/take-home-pay-calculator/
