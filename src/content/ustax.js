@@ -1,5 +1,6 @@
 // Pages: tax refund calculator, capital gains tax calculator (national + every state) and property tax calculator
 // (national + every state). Figures come from data/ustax.js (IRS Rev. Proc. 2025-32 and 2026-35) and the state tax data.
+import { PROPERTY_LOCAL } from './local-notes.js';
 import { STATES, STATE_LIST } from '../data/states.js';
 import { PROPERTY_TAX, US_PROPERTY_TAX } from '../data/housing.js';
 import { federalData } from '../engine.js';
@@ -301,6 +302,7 @@ ${fact ? `<p>${esc(fact)}</p>` : ''}
 ${table(['Home value', `${esc(st.name)} property tax per year`, 'Per month', 'Compared with the U.S. average'], rows)}
 <p class="note">${esc(st.name)} average effective rate of ${pct2(rate)} (2024, Tax Foundation from U.S. Census Bureau data). Actual bills vary by county, city and school district, and by exemptions.</p></section>
 ${propCounties(st)}
+${PROPERTY_LOCAL[st.slug] ? PROPERTY_LOCAL[st.slug]() : ''}
 ${propNeighbors(st)}
 <section><h2>Property tax and your mortgage</h2>
 <p>Property tax is usually paid through your mortgage escrow account, so it is part of the monthly payment. See the full cost with the <a href="/mortgage-calculator/${st.slug}/">${esc(st.name)} mortgage calculator</a>, or find out how much house you can afford on your salary.</p></section>

@@ -428,6 +428,7 @@ ${nzMore(OP.nzYield)}`,
 
 function nzRefundPage() {
   const ex = nzTaxRefund({ mode: 'partyear' });
+  const partRows = [50000, 70000, 90000, 120000].map((salary) => tr([NZD.m0(salary), ...[13, 26, 39, 47].map((weeksWorked) => NZD.m0(nzTaxRefund({ mode: 'partyear', salary, weeksWorked }).refund))])).join('');
   return {
     path: OP.nzRefund, title: `Tax Refund Calculator NZ ${NZ_LABEL} – IRD Refund Estimate`, h1: 'NZ tax refund calculator',
     description: `Free New Zealand tax refund calculator. Compare the PAYE taken from your pay with the tax you actually owe, including donations. Working 30 weeks on a $90,000 salary gives a refund of about ${NZD.m0(ex.refund)}.`,
@@ -445,11 +446,13 @@ function nzRefundPage() {
       breakdown([['PAYE taken', 'deducted'], ['Tax and ACC levy owed', 'owed'], ['Independent earner tax credit', 'ietc'], ['Donations tax credit', 'donation', 'net']]),
     ].join('\n')),
     body: `<section><h2>When do you get a tax refund in NZ?</h2><ul><li><b>You worked part of the year.</b> PAYE assumes each pay is earned all year, so a high salary for a few months is over-taxed.</li><li><b>Wrong tax code</b>, such as a secondary code too high for your total income (see the <a href="${OP.nzSecondary}">secondary tax calculator</a>).</li><li><b>Donations</b>: claim a third back in myIR.</li><li>The independent earner tax credit was not included in your pay.</li></ul></section>
-<section><h2>How Inland Revenue squares up</h2><p>After the tax year ends on 31 March, Inland Revenue works out most people's tax automatically (an income tax assessment) from late May. Refunds are paid into your bank account. If you owe less than $50 it is written off. This calculator uses the ${NZ_LABEL} tax rates and ACC levy; for earlier years, the result is close but not exact.</p></section>
+<section><h2>Refund if you worked only part of the year</h2>${table(['Yearly salary', '13 weeks', '26 weeks', '39 weeks', '47 weeks'], partRows)}<p class="note">Estimated refund for the ${NZ_LABEL} tax year with one job on the M tax code, no other income, no benefit and no donations.</p></section>
+<section><h2>Key dates</h2>${table(['When', 'What happens'], [['31 March', 'The tax year ends'], ['Late May to the end of July', 'Inland Revenue processes assessments and pays refunds'], ['7 February', 'Last day to pay if you owe tax (7 April with a tax agent)']].map(tr).join(''))}</section>
+<section><h2>How Inland Revenue squares up</h2><p>After the tax year ends on 31 March, Inland Revenue works out most people's tax automatically (an income tax assessment) from late May. Refunds are paid into your bank account. A bill of $50 or less is usually written off. This calculator uses the ${NZ_LABEL} tax rates and ACC levy; for earlier years, the result is close but not exact.</p></section>
 ${nzMore(OP.nzRefund)}`,
     faq: [
       { q: 'How much tax refund will I get NZ?', a: 'The PAYE taken minus the tax and ACC levy on your actual income for the year, plus a third of donations.' },
-      { q: 'When do NZ tax refunds come?', a: 'Inland Revenue issues automatic assessments from late May to July, and pays refunds a few days later.' },
+      { q: 'When do NZ tax refunds come?', a: 'Inland Revenue pays refunds into your bank account from late May to the end of July, as it processes each assessment. Make sure your bank account number is up to date in myIR.' },
       { q: 'Why did I get a tax bill from IRD?', a: 'Usually a secondary tax code that was too low, or income without tax taken, such as from a side business or overseas.' },
     ],
     crumbs: [NZ_CRUMB, ['Tax refund calculator', null]],

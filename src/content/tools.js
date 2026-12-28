@@ -3,7 +3,7 @@
 import { STATE_LIST } from '../data/states.js';
 import { SALES_TAX, SALES_TAX_SOURCE } from '../data/sales-tax.js';
 import { NEIGHBORS, NO_BORDER, GROCERY, CLOTHING, HOLIDAYS, HOLIDAYS_YEAR } from '../data/state-local.js';
-import { CPI, CPI_US_LATEST_MONTH } from '../data/cpi.js';
+import { CPI, CPI_US_LATEST_MONTH, CPI_PARTIAL, CPI_RATES } from '../data/cpi.js';
 import { MORTGAGE_RATES } from '../data/housing.js';
 import { CA_MORTGAGE } from '../data/canada-housing.js';
 import { AU_MORTGAGE } from '../data/australia-housing.js';
@@ -302,7 +302,7 @@ const COUNTRY_CPI = {
   us: { fmt: USD, cur: 'usd', name: 'U.S.', src: `Bureau of Labor Statistics CPI-U (yearly averages; the latest year uses the months published to ${CPI_US_LATEST_MONTH})` },
   ca: { fmt: CAD, cur: 'cad', name: 'Canadian', src: 'Statistics Canada consumer price index via the World Bank (yearly averages)' },
   au: { fmt: AUD, cur: 'aud', name: 'Australian', src: 'Australian Bureau of Statistics CPI via the World Bank (yearly averages)' },
-  uk: { fmt: GBP, cur: 'gbp', name: 'UK', src: 'Office for National Statistics CPI via the World Bank (yearly averages)' },
+  uk: { fmt: GBP, cur: 'gbp', name: 'UK', src: 'Office for National Statistics CPI, series D7BT (yearly averages; 2026 is the average of January to November). Years before 1988 use the World Bank series' },
   ie: { fmt: EUR, cur: 'eur', name: 'Irish', src: 'Central Statistics Office CPI via the World Bank (yearly averages)' },
   nz: { fmt: NZD, cur: 'nzd', name: 'New Zealand', src: 'Stats NZ CPI via the World Bank (yearly averages)' },
 };
@@ -310,23 +310,28 @@ export function inflationPage({ path, country, region, title, h1, crumbs, links,
   const c = COUNTRY_CPI[country];
   const years = cpiYears(country);
   const last = years[years.length - 1];
-  const fullLast = country === 'us' ? last - 1 : last;
+  const fullLast = CPI_PARTIAL[country] ? last - 1 : last;
   const from = [1950, 1960, 1970, 1980, 1990, 2000, 2010, 2015, 2020].filter((y) => CPI[country][y]);
-  const rowsHtml = from.map((y) => { const r = inflation({ amount: 100, from: y, to: fullLast, country }); return tr([y, c.fmt.m2(r.value), `${r.change.toFixed(0)}%`, `${r.yearly.toFixed(1)}%`]); }).join('');
-  const recent = years.filter((y) => y > fullLast - 10 && y <= fullLast).map((y) => tr([y, `${((CPI[country][y] / CPI[country][y - 1] - 1) * 100).toFixed(1)}%`])).join('');
-  const ex = inflation({ amount: 100, from: 2000, to: fullLast, country });
+  const sums = [1, 10, 100, 1000];
+  const sumRows = years.filter((y) => y >= 1950 && y % 5 === 0 && y < fullLast).map((y) => tr([y, ...sums.map((amount) => c.fmt.m2(inflation({ amount, from: y, to: last, country }).value))])).join('');
+  const rowsHtml = from.map((y) => { const r = inflation({ amount: 100, from: y, to: last, country }); return tr([y, c.fmt.m2(r.value), `${r.change.toFixed(0)}%`, `${r.yearly.toFixed(1)}%`]); }).join('');
+  const recent = years.filter((y) => y > fullLast - 10 && y <= fullLast).map((y) => tr([y, `${(CPI_RATES[country]?.[y] ?? (CPI[country][y] / CPI[country][y - 1] - 1) * 100).toFixed(1)}%`])).join('');
+  const ex = inflation({ amount: 100, from: 2000, to: last, country });
+  const ex70 = inflation({ amount: 10, from: 1970, to: last, country });
   return {
     path, region, title, h1,
-    description: `Free ${c.name} inflation calculator: see what money from any year since ${years[0]} is worth today. ${c.fmt.m0(100)} in 2000 has the same buying power as ${c.fmt.m2(ex.value)} in ${fullLast}.`,
+    description: `Free ${c.name} inflation calculator: see what money from any year since ${years[0]} is worth today. ${c.fmt.m0(100)} in 2000 has the same buying power as ${c.fmt.m2(ex.value)} in ${last}.`,
     lead: `Compare the value of money between any two years from ${years[0]} to ${last}, using official consumer price index data.`,
     calc: inflationForm({ country, cur: c.cur, from: 2000 }),
-    body: `<section><h2>What ${c.fmt.m0(100)} from the past is worth in ${fullLast}</h2>${table(['Year', `Value in ${fullLast}`, 'Total inflation', 'Average per year'], rowsHtml)}</section>
+    body: `<section><h2>What ${c.fmt.m0(100)} from the past is worth in ${last}</h2>${table(['Year', `Value in ${last}`, 'Total inflation', 'Average per year'], rowsHtml)}</section>
+<section><h2>Old money in ${last} money: ${sums.map((n) => c.fmt.m0(n)).join(', ')}</h2>${table(['Year', ...sums.map((n) => `${c.fmt.m0(n)} then`)], sumRows)}<p class="note">Multiply for other amounts: for ${c.fmt.m0(5000)}, take five times the ${c.fmt.m0(1000)} column. The calculator covers every year from ${years[0]}.</p></section>
 <section><h2>Inflation rate by year</h2>${table(['Year', 'Inflation (yearly average CPI)'], recent)}<p class="note">Source: ${esc(c.src)}.</p></section>
 ${extra}
 <section><h2>How the inflation calculator works</h2><p>Value today = amount × CPI in the later year ÷ CPI in the earlier year. The consumer price index tracks the price of a typical basket of goods and services, so the result is what you would need to buy the same things. Your own inflation can differ if you spend more on rent, food or energy than the average household.</p></section>
 ${linkList('More calculators', links, path)}`,
     faq: [
-      { q: `How much is ${c.fmt.m0(100)} from 2000 worth today?`, a: `About ${c.fmt.m2(ex.value)} in ${fullLast}, based on the yearly average consumer price index. Prices rose ${ex.change.toFixed(0)}% in total, or ${ex.yearly.toFixed(1)}% a year on average.` },
+      { q: `How much is ${c.fmt.m0(100)} from 2000 worth today?`, a: `About ${c.fmt.m2(ex.value)} in ${last}, based on the yearly average consumer price index. Prices rose ${ex.change.toFixed(0)}% in total, or ${ex.yearly.toFixed(1)}% a year on average.` },
+      { q: `How much is ${c.fmt.m0(10)} from 1970 worth today?`, a: `About ${c.fmt.m2(ex70.value)} in ${last}. Something that cost ${c.fmt.m0(10)} in 1970 would cost about that much now if its price followed average inflation.` },
       ...faq,
     ],
     crumbs, group: region === 'us' ? 'money' : region,
@@ -473,7 +478,7 @@ export function buildToolPages() {
     uk: [
       ukAffordPage(UK_L),
       inflationPage({ path: P.ukInflation, country: 'uk', region: 'uk', title: 'Inflation Calculator UK – Value of the Pound Over Time', h1: 'Inflation calculator (UK)', crumbs: [['United Kingdom', '/uk/take-home-pay-calculator/'], ['Inflation calculator', null]], links: UK_L,
-        extra: '<section><h2>Inflation in the UK</h2><p>The Bank of England has a 2% CPI inflation target. Older contracts and student loans may use RPI instead, which usually runs higher than CPI.</p></section>' }),
+        extra: '<section><h2>Inflation in the UK</h2><p>The Bank of England has a 2% CPI inflation target. Older contracts and student loans may use RPI instead, which usually runs higher than CPI.</p><p>CPI rose 3.6% in the 12 months to November 2026. The biggest recent jump was 2022, when prices rose 9.1% on average. Before February 1971 the pound was divided into 20 shillings and 240 pence: enter 10 shillings as £0.50 and one shilling as £0.05.</p></section>' }),
       cardPage({ path: P.ukCard, region: 'uk', cur: 'gbp', fmt: GBP, apr: 24.9, title: 'Credit Card Interest Calculator UK', h1: 'Credit card interest calculator (UK)', crumbs: [['United Kingdom', '/uk/take-home-pay-calculator/'], ['Credit card interest calculator', null]], links: UK_L, aprNote: 'Many UK credit cards have a representative APR around 25%.' }),
     ],
   };
