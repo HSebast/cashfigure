@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T03:18:34.672Z",
+ "updated": "2026-12-28T08:58:58.302Z",
  "calculators": {
   "2026-12-12": 17,
   "2026-12-13": 440,
@@ -82,16 +82,16 @@
    },
    "2026-12-27": {
     "clicks": 0,
-    "impressions": 2
+    "impressions": 10
    }
   },
   "topPages": [
    {
     "page": "/",
     "clicks": 2,
-    "impressions": 48,
-    "ctr": 4.2,
-    "position": 6.6
+    "impressions": 56,
+    "ctr": 3.6,
+    "position": 8.3
    },
    {
     "page": "/bonus-tax-calculator/west-virginia/",
@@ -7681,7 +7681,7 @@
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-27"
+   "checked": "2026-12-28"
   },
   "/overtime-calculator/illinois/": {
    "indexed": true,
@@ -7699,7 +7699,7 @@
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-27"
+   "checked": "2026-12-28"
   },
   "/overtime-calculator/kentucky/": {
    "indexed": true,
@@ -9726,7 +9726,7 @@
   "/sales-tax-calculator/california/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
-   "crawled": "2026-12-16",
+   "crawled": "2026-12-26",
    "checked": "2026-12-28"
   },
   "/sales-tax-calculator/colorado/": {
@@ -9907,7 +9907,7 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-26",
-   "checked": "2026-12-27"
+   "checked": "2026-12-28"
   },
   "/sales-tax-calculator/oklahoma/": {
    "indexed": true,
@@ -10121,8 +10121,8 @@
   },
   "/electric-vs-gas-car-calculator/": {
    "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
+   "state": "Crawled - currently not indexed",
+   "crawled": "2026-12-20",
    "checked": "2026-12-28"
   },
   "/roth-ira-calculator/": {
@@ -10848,7 +10848,7 @@
   "/property-tax-calculator/tennessee/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
-   "crawled": "2026-12-20",
+   "crawled": "2026-12-28",
    "checked": "2026-12-28"
   },
   "/property-tax-calculator/texas/": {
