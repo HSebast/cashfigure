@@ -1,5 +1,5 @@
 // Static site generator for cashfigure.com. Zero dependencies: `node build.mjs` writes everything to ./dist
-import { mkdirSync, writeFileSync, rmSync, cpSync, readFileSync } from 'node:fs';
+import { mkdirSync, writeFileSync, rmSync, cpSync, readFileSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildPages, YEAR_LABEL } from './src/content/pages.js';
@@ -638,6 +638,7 @@ cpSync(join(ROOT, 'assets/fonts'), join(OUT, 'fonts'), { recursive: true });
 cpSync(join(ROOT, 'assets/app.js'), join(OUT, 'js/app.js'));
 cpSync(join(ROOT, 'assets/menu.js'), join(OUT, 'js/menu.js'));
 cpSync(join(ROOT, 'assets/search.js'), join(OUT, 'js/search.js'));
+cpSync(join(ROOT, 'assets/projects.js'), join(OUT, 'js/projects.js'));
 cpSync(join(ROOT, 'src/engine.js'), join(OUT, 'js/engine.js'));
 cpSync(join(ROOT, 'src/finance.js'), join(OUT, 'js/finance.js'));
 cpSync(join(ROOT, 'src/invest.js'), join(OUT, 'js/invest.js'));
@@ -912,6 +913,9 @@ const stats = loadStats();
 write('/panel/stats.json', JSON.stringify(stats));
 write('/panel/', layout({ path: '/panel/', title: 'Panel – CashFigure', description: 'Panel de visitas.', h1: 'Panel de visitas', schemaType: 'none', noindex: true,
   main: renderPanel(stats, { calculatorsToday: calculatorCount, sitemapPaths: sitemapUrls, today: statsToday() }) }));
+// All projects, behind a password (noindex, not linked or in the sitemap). The data is already encrypted by scripts/projects.mjs.
+write('/proyectos/', readFileSync(join(ROOT, 'assets/projects.html'), 'utf8'));
+write('/proyectos/data.json', existsSync(join(ROOT, 'data/projects.enc.json')) ? readFileSync(join(ROOT, 'data/projects.enc.json'), 'utf8') : 'null');
 write('/_headers', readFileSync(join(ROOT, 'assets/_headers'), 'utf8'));
 write('/_redirects', `${readFileSync(join(ROOT, 'assets/_redirects'), 'utf8').trimEnd()}
 # Merged pages (data/merged.txt)
