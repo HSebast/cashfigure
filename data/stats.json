@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T04:04:22.523Z",
+ "updated": "2026-12-29T04:56:54.559Z",
  "calculators": {
   "2026-12-12": 17,
   "2026-12-13": 440,
@@ -11682,8 +11682,8 @@
   },
   "/sg/cpf-calculator/": {
    "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
+   "state": "Crawled - currently not indexed",
+   "crawled": "2026-12-18",
    "checked": "2026-12-29"
   },
   "/sg/gst-calculator/": {
@@ -11888,7 +11888,7 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-23",
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/ae/vat-calculator/": {
    "indexed": false,
