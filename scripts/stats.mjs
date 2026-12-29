@@ -24,7 +24,7 @@ const START = '2026-12-12'; // day 0: first pages went live
 
 // Dates are counted in Seba's time zone (UTC-3).
 export const today = (d = new Date()) => new Date(d.getTime() - 3 * 3600e3).toISOString().slice(0, 10);
-const daysAgo = (n) => today(new Date(Date.now() - n * 86400e3));
+export const daysAgo = (n) => today(new Date(Date.now() - n * 86400e3));
 
 export function emptyStats() {
   return { updated: null, calculators: {}, google: { days: {}, topPages: [], topQueries: [], site: null }, bing: { days: {}, topPages: [], topQueries: [], site: null }, index: {}, visits: {}, submit: { date: null, pages: [] }, suggested: {} };
@@ -53,7 +53,7 @@ async function googleToken(sa) {
 }
 
 // Same token from Seba's own Google account: exchanges the long-lived refresh token for an access token.
-async function oauthToken({ GSC_CLIENT_ID: client_id, GSC_CLIENT_SECRET: client_secret, GSC_REFRESH_TOKEN: refresh_token }) {
+export async function oauthToken({ GSC_CLIENT_ID: client_id, GSC_CLIENT_SECRET: client_secret, GSC_REFRESH_TOKEN: refresh_token }) {
   const r = await fetch('https://oauth2.googleapis.com/token', {
     method: 'POST',
     headers: { 'content-type': 'application/x-www-form-urlencoded' },
@@ -64,7 +64,7 @@ async function oauthToken({ GSC_CLIENT_ID: client_id, GSC_CLIENT_SECRET: client_
   return j.access_token;
 }
 
-async function gPost(token, url, body) {
+export async function gPost(token, url, body) {
   const r = await fetch(url, { method: 'POST', headers: { authorization: `Bearer ${token}`, 'content-type': 'application/json' }, body: JSON.stringify(body), signal: AbortSignal.timeout(30000) });
   const j = await r.json();
   if (!r.ok) { const e = new Error(`${r.status} ${JSON.stringify(j.error || j).slice(0, 300)}`); e.status = r.status; throw e; }

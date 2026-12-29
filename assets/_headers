@@ -15,3 +15,7 @@
 
 /hero.webp
   Cache-Control: public, max-age=86400
+
+/proyectos/*
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-store
