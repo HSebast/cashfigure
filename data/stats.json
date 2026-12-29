@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T08:55:37.789Z",
+ "updated": "2026-12-29T13:04:58.294Z",
  "calculators": {
   "2026-12-12": 17,
   "2026-12-13": 440,
@@ -87,14 +87,18 @@
    },
    "2026-12-28": {
     "clicks": 0,
-    "impressions": 42
+    "impressions": 44
+   },
+   "2026-12-29": {
+    "clicks": 0,
+    "impressions": 0
    }
   },
   "topPages": [
    {
     "page": "/",
     "clicks": 2,
-    "impressions": 105,
+    "impressions": 107,
     "ctr": 1.9,
     "position": 6.8
    },
