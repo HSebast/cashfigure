@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T23:32:44.986Z",
+ "updated": "2026-12-29T04:04:22.523Z",
  "calculators": {
   "2026-12-12": 17,
   "2026-12-13": 440,
@@ -16,7 +16,8 @@
   "2026-12-25": 1530,
   "2026-12-26": 1530,
   "2026-12-27": 1530,
-  "2026-12-28": 1508
+  "2026-12-28": 1508,
+  "2026-12-29": 1508
  },
  "google": {
   "days": {
@@ -86,16 +87,16 @@
    },
    "2026-12-28": {
     "clicks": 0,
-    "impressions": 22
+    "impressions": 31
    }
   },
   "topPages": [
    {
     "page": "/",
     "clicks": 2,
-    "impressions": 85,
-    "ctr": 2.4,
-    "position": 7.1
+    "impressions": 94,
+    "ctr": 2.1,
+    "position": 7
    },
    {
     "page": "/bonus-tax-calculator/west-virginia/",
@@ -7387,7 +7388,7 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-24",
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/hourly-paycheck-calculator/iowa/": {
    "indexed": true,
@@ -7597,7 +7598,7 @@
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/hourly-paycheck-calculator/wisconsin/": {
    "indexed": true,
@@ -7639,13 +7640,13 @@
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/overtime-calculator/arizona/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-21",
-   "checked": "2026-12-21"
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
+   "crawled": "2026-12-26",
+   "checked": "2026-12-29"
   },
   "/overtime-calculator/arkansas/": {
    "indexed": true,
@@ -7657,13 +7658,13 @@
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/overtime-calculator/colorado/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/overtime-calculator/connecticut/": {
    "indexed": true,
@@ -7678,16 +7679,16 @@
    "checked": "2026-12-22"
   },
   "/overtime-calculator/florida/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-21",
-   "checked": "2026-12-21"
+   "checked": "2026-12-29"
   },
   "/overtime-calculator/georgia/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-21",
-   "checked": "2026-12-21"
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
+   "crawled": "2026-12-26",
+   "checked": "2026-12-29"
   },
   "/overtime-calculator/hawaii/": {
    "indexed": true,
@@ -7705,7 +7706,7 @@
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/overtime-calculator/illinois/": {
    "indexed": true,
@@ -7717,13 +7718,13 @@
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/overtime-calculator/kansas/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/overtime-calculator/kentucky/": {
    "indexed": true,
@@ -7837,7 +7838,7 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-24",
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/overtime-calculator/oklahoma/": {
    "indexed": true,
@@ -7867,7 +7868,7 @@
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/overtime-calculator/south-dakota/": {
    "indexed": true,
@@ -7876,10 +7877,10 @@
    "checked": "2026-12-22"
   },
   "/overtime-calculator/tennessee/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-21",
-   "checked": "2026-12-21"
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
+   "crawled": "2026-12-26",
+   "checked": "2026-12-29"
   },
   "/overtime-calculator/texas/": {
    "indexed": true,
@@ -7933,7 +7934,7 @@
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/no-tax-on-overtime-calculator/": {
    "indexed": true,
@@ -8017,13 +8018,13 @@
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/bonus-tax-calculator/iowa/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-23",
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/bonus-tax-calculator/kansas/": {
    "indexed": true,
@@ -8077,7 +8078,7 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-23",
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/bonus-tax-calculator/missouri/": {
    "indexed": true,
@@ -8212,10 +8213,10 @@
    "checked": "2026-12-22"
   },
   "/self-employment-tax-calculator/arizona/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-21",
-   "checked": "2026-12-21"
+   "checked": "2026-12-29"
   },
   "/self-employment-tax-calculator/arkansas/": {
    "indexed": true,
@@ -8248,10 +8249,10 @@
    "checked": "2026-12-22"
   },
   "/self-employment-tax-calculator/georgia/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-21",
-   "checked": "2026-12-21"
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
+   "crawled": "2026-12-26",
+   "checked": "2026-12-29"
   },
   "/self-employment-tax-calculator/hawaii/": {
    "indexed": true,
@@ -8320,10 +8321,10 @@
    "checked": "2026-12-22"
   },
   "/self-employment-tax-calculator/michigan/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-21",
-   "checked": "2026-12-21"
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
+   "crawled": "2026-12-26",
+   "checked": "2026-12-29"
   },
   "/self-employment-tax-calculator/minnesota/": {
    "indexed": true,
@@ -8551,7 +8552,7 @@
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/mortgage-calculator/iowa/": {
    "indexed": true,
@@ -8563,7 +8564,7 @@
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/mortgage-calculator/kentucky/": {
    "indexed": true,
@@ -8701,7 +8702,7 @@
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/mortgage-calculator/south-carolina/": {
    "indexed": true,
@@ -8773,7 +8774,7 @@
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/loan-calculator/": {
    "indexed": true,
@@ -8905,13 +8906,13 @@
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/ca/paycheck-calculator/nova-scotia/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/ca/paycheck-calculator/new-brunswick/": {
    "indexed": true,
@@ -8935,7 +8936,7 @@
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/ca/paycheck-calculator/yukon/": {
    "indexed": true,
@@ -8947,7 +8948,7 @@
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/ca/hourly-paycheck-calculator/": {
    "indexed": true,
@@ -9031,7 +9032,7 @@
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/ca/overtime-calculator/": {
    "indexed": true,
@@ -9085,13 +9086,13 @@
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/ca/mortgage-calculator/new-brunswick/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/ca/mortgage-calculator/newfoundland-and-labrador/": {
    "indexed": true,
@@ -9103,7 +9104,7 @@
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/ca/mortgage-calculator/northwest-territories/": {
    "indexed": true,
@@ -9115,7 +9116,7 @@
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/ca/mortgage-calculator/nunavut/": {
    "indexed": true,
@@ -9217,7 +9218,7 @@
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/au/mortgage-calculator/victoria/": {
    "indexed": true,
@@ -9253,7 +9254,7 @@
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/au/mortgage-calculator/australian-capital-territory/": {
    "indexed": true,
@@ -9343,7 +9344,7 @@
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/uk/stamp-duty-calculator/northern-ireland/": {
    "indexed": true,
@@ -9367,13 +9368,13 @@
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/uk/mortgage-calculator/wales/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/uk/mortgage-calculator/northern-ireland/": {
    "indexed": true,
@@ -9421,7 +9422,7 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-25",
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/how-much-house-can-i-afford/": {
    "indexed": true,
@@ -9430,10 +9431,10 @@
    "checked": "2026-12-22"
   },
   "/sales-tax-calculator/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-21",
-   "checked": "2026-12-21"
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
+   "crawled": "2026-12-27",
+   "checked": "2026-12-29"
   },
   "/sales-tax-calculator/alabama/": {
    "indexed": true,
@@ -9442,16 +9443,16 @@
    "checked": "2026-12-25"
   },
   "/sales-tax-calculator/arizona/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-21",
-   "checked": "2026-12-21"
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
+   "crawled": "2026-12-26",
+   "checked": "2026-12-29"
   },
   "/sales-tax-calculator/alaska/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-16",
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/sales-tax-calculator/arkansas/": {
    "indexed": true,
@@ -9463,19 +9464,19 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-26",
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/sales-tax-calculator/colorado/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/sales-tax-calculator/connecticut/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-16",
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/sales-tax-calculator/delaware/": {
    "indexed": true,
@@ -9499,19 +9500,19 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-26",
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/sales-tax-calculator/illinois/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-26",
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/sales-tax-calculator/idaho/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/sales-tax-calculator/indiana/": {
    "indexed": true,
@@ -9547,7 +9548,7 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-16",
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/sales-tax-calculator/maryland/": {
    "indexed": true,
@@ -9559,7 +9560,7 @@
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/sales-tax-calculator/minnesota/": {
    "indexed": true,
@@ -9577,7 +9578,7 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-16",
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/sales-tax-calculator/missouri/": {
    "indexed": true,
@@ -9589,13 +9590,13 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-16",
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/sales-tax-calculator/nebraska/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-16",
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/sales-tax-calculator/nevada/": {
    "indexed": true,
@@ -9619,7 +9620,7 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-16",
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/sales-tax-calculator/new-york/": {
    "indexed": true,
@@ -9643,7 +9644,7 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-26",
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/sales-tax-calculator/oklahoma/": {
    "indexed": true,
@@ -9667,7 +9668,7 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-16",
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/sales-tax-calculator/south-carolina/": {
    "indexed": true,
@@ -9745,19 +9746,19 @@
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/refinance-calculator/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-16",
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/mortgage-payoff-calculator/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-18",
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/debt-to-income-ratio-calculator/": {
    "indexed": true,
@@ -9769,13 +9770,13 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-27",
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/ebay-fee-calculator/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-27",
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/paypal-fee-calculator/": {
    "indexed": true,
@@ -9787,13 +9788,13 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-26",
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/youtube-money-calculator/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-21",
-   "checked": "2026-12-21"
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
+   "crawled": "2026-12-25",
+   "checked": "2026-12-29"
   },
   "/raise-calculator/": {
    "indexed": true,
@@ -9802,10 +9803,10 @@
    "checked": "2026-12-22"
   },
   "/freelance-rate-calculator/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-21",
-   "checked": "2026-12-21"
+   "checked": "2026-12-29"
   },
   "/break-even-calculator/": {
    "indexed": true,
@@ -9814,10 +9815,10 @@
    "checked": "2026-12-24"
   },
   "/npv-calculator/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-20",
-   "checked": "2026-12-21"
+   "checked": "2026-12-29"
   },
   "/irr-calculator/": {
    "indexed": true,
@@ -9829,73 +9830,73 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-27",
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/52-week-savings-challenge/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-27",
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/emergency-fund-calculator/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-27",
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/electricity-cost-calculator/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-27",
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/social-security-calculator/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-27",
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/electric-vs-gas-car-calculator/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-20",
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/roth-ira-calculator/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/rmd-calculator/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/retirement-withdrawal-calculator/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/currency-converter/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-20",
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/currency-converter/cad-to-usd/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-24",
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/currency-converter/usd-to-cad/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-24",
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/currency-converter/usd-to-eur/": {
    "indexed": true,
@@ -9907,13 +9908,13 @@
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/currency-converter/usd-to-gbp/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-26",
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/currency-converter/usd-to-aud/": {
    "indexed": true,
@@ -9925,13 +9926,13 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-24",
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/currency-converter/aud-to-usd/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-24",
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/currency-converter/usd-to-mxn/": {
    "indexed": true,
@@ -9949,7 +9950,7 @@
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/currency-converter/gbp-to-eur/": {
    "indexed": true,
@@ -9979,7 +9980,7 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-16",
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/currency-converter/gbp-to-cad/": {
    "indexed": true,
@@ -10003,13 +10004,13 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-16",
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/capital-gains-tax-calculator/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-22",
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/tax-refund-calculator/": {
    "indexed": true,
@@ -10033,13 +10034,13 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-16",
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/capital-gains-tax-calculator/arizona/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-20",
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/capital-gains-tax-calculator/arkansas/": {
    "indexed": true,
@@ -10057,7 +10058,7 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-20",
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/capital-gains-tax-calculator/connecticut/": {
    "indexed": true,
@@ -10099,7 +10100,7 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-24",
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/capital-gains-tax-calculator/indiana/": {
    "indexed": true,
@@ -10108,22 +10109,22 @@
    "checked": "2026-12-25"
   },
   "/capital-gains-tax-calculator/iowa/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-20",
-   "checked": "2026-12-21"
+   "checked": "2026-12-29"
   },
   "/capital-gains-tax-calculator/kansas/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-18",
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/capital-gains-tax-calculator/kentucky/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-18",
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/capital-gains-tax-calculator/louisiana/": {
    "indexed": true,
@@ -10135,7 +10136,7 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-25",
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/capital-gains-tax-calculator/maryland/": {
    "indexed": true,
@@ -10147,7 +10148,7 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-18",
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/capital-gains-tax-calculator/michigan/": {
    "indexed": true,
@@ -10171,7 +10172,7 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-16",
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/capital-gains-tax-calculator/montana/": {
    "indexed": true,
@@ -10195,13 +10196,13 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-18",
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/capital-gains-tax-calculator/new-jersey/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-26",
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/capital-gains-tax-calculator/new-mexico/": {
    "indexed": true,
@@ -10213,7 +10214,7 @@
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/capital-gains-tax-calculator/new-york/": {
    "indexed": true,
@@ -10231,19 +10232,19 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-24",
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/capital-gains-tax-calculator/oklahoma/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-26",
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/capital-gains-tax-calculator/oregon/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-16",
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/capital-gains-tax-calculator/pennsylvania/": {
    "indexed": true,
@@ -10261,7 +10262,7 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-21",
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/capital-gains-tax-calculator/south-dakota/": {
    "indexed": true,
@@ -10297,13 +10298,13 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-26",
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/capital-gains-tax-calculator/washington/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-16",
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/capital-gains-tax-calculator/washington-dc/": {
    "indexed": true,
@@ -10315,7 +10316,7 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-16",
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/capital-gains-tax-calculator/west-virginia/": {
    "indexed": true,
@@ -10381,7 +10382,7 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-16",
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/property-tax-calculator/florida/": {
    "indexed": true,
@@ -10411,7 +10412,7 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-22",
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/property-tax-calculator/indiana/": {
    "indexed": true,
@@ -10435,7 +10436,7 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-16",
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/property-tax-calculator/louisiana/": {
    "indexed": true,
@@ -10450,10 +10451,10 @@
    "checked": "2026-12-25"
   },
   "/property-tax-calculator/maryland/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-20",
-   "checked": "2026-12-21"
+   "checked": "2026-12-29"
   },
   "/property-tax-calculator/massachusetts/": {
    "indexed": true,
@@ -10471,13 +10472,13 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-20",
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/property-tax-calculator/mississippi/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-16",
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/property-tax-calculator/missouri/": {
    "indexed": true,
@@ -10489,13 +10490,13 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-20",
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/property-tax-calculator/nebraska/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-16",
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/property-tax-calculator/nevada/": {
    "indexed": true,
@@ -10507,7 +10508,7 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-16",
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/property-tax-calculator/new-jersey/": {
    "indexed": true,
@@ -10516,10 +10517,10 @@
    "checked": "2026-12-24"
   },
   "/property-tax-calculator/new-mexico/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-20",
-   "checked": "2026-12-21"
+   "checked": "2026-12-29"
   },
   "/property-tax-calculator/new-york/": {
    "indexed": true,
@@ -10534,28 +10535,28 @@
    "checked": "2026-12-25"
   },
   "/property-tax-calculator/north-dakota/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-21",
-   "checked": "2026-12-21"
+   "checked": "2026-12-29"
   },
   "/property-tax-calculator/ohio/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-24",
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/property-tax-calculator/oklahoma/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-16",
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/property-tax-calculator/oregon/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-22",
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/property-tax-calculator/pennsylvania/": {
    "indexed": true,
@@ -10576,16 +10577,16 @@
    "checked": "2026-12-25"
   },
   "/property-tax-calculator/south-dakota/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-21",
-   "checked": "2026-12-21"
+   "checked": "2026-12-29"
   },
   "/property-tax-calculator/tennessee/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-28",
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/property-tax-calculator/texas/": {
    "indexed": true,
@@ -10597,7 +10598,7 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-28",
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/property-tax-calculator/virginia/": {
    "indexed": true,
@@ -10615,13 +10616,13 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-21",
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/property-tax-calculator/washington-dc/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-24",
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/property-tax-calculator/west-virginia/": {
    "indexed": true,
@@ -10645,7 +10646,7 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-16",
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/ca/sales-tax-calculator/": {
    "indexed": true,
@@ -10711,19 +10712,19 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-23",
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/ca/mortgage-affordability-calculator/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-22",
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/ca/inflation-calculator/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-26",
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/ca/credit-card-interest-calculator/": {
    "indexed": true,
@@ -10744,10 +10745,10 @@
    "checked": "2026-12-24"
   },
   "/au/car-loan-calculator/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-21",
-   "checked": "2026-12-21"
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
+   "crawled": "2026-12-22",
+   "checked": "2026-12-29"
   },
   "/au/super-calculator/": {
    "indexed": true,
@@ -10765,7 +10766,7 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-23",
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/au/income-tax-calculator/": {
    "indexed": true,
@@ -10774,10 +10775,10 @@
    "checked": "2026-12-22"
   },
   "/au/salary-sacrifice-calculator/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-21",
-   "checked": "2026-12-21"
+   "checked": "2026-12-29"
   },
   "/au/novated-lease-calculator/": {
    "indexed": true,
@@ -10789,13 +10790,13 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-23",
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/au/inflation-calculator/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-25",
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/au/credit-card-interest-calculator/": {
    "indexed": true,
@@ -10819,13 +10820,13 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-26",
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/uk/vat-calculator/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-26",
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/uk/car-finance-calculator/": {
    "indexed": true,
@@ -10861,13 +10862,13 @@
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/uk/self-employed-tax-calculator/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/uk/income-tax-calculator/": {
    "indexed": true,
@@ -10903,7 +10904,7 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-27",
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/uk/inflation-calculator/": {
    "indexed": true,
@@ -10951,7 +10952,7 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-17",
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/ie/salary-after-tax/60000/": {
    "indexed": true,
@@ -10969,7 +10970,7 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-25",
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/ie/vat-calculator/": {
    "indexed": true,
@@ -10981,7 +10982,7 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-25",
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/ie/compound-interest-calculator/": {
    "indexed": true,
@@ -11005,7 +11006,7 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-27",
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/ie/credit-card-interest-calculator/": {
    "indexed": true,
@@ -11065,13 +11066,13 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-25",
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/nz/mortgage-calculator/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/nz/car-loan-calculator/": {
    "indexed": true,
@@ -11101,25 +11102,25 @@
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/nz/credit-card-interest-calculator/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-21",
-   "checked": "2026-12-21"
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
+   "crawled": "2026-12-27",
+   "checked": "2026-12-29"
   },
   "/nz/student-loan-calculator/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-26",
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/in/salary-calculator/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/in/salary-calculator/5-lakh/": {
    "indexed": true,
@@ -11143,7 +11144,7 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-16",
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/in/salary-calculator/20-lakh/": {
    "indexed": true,
@@ -11173,7 +11174,7 @@
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/in/home-loan-emi-calculator/": {
    "indexed": true,
@@ -11203,7 +11204,7 @@
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/za/salary-after-tax/15000/": {
    "indexed": true,
@@ -11263,7 +11264,7 @@
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/za/bond-repayment-calculator/": {
    "indexed": true,
@@ -11275,7 +11276,7 @@
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/za/compound-interest-calculator/": {
    "indexed": true,
@@ -11287,7 +11288,7 @@
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/sg/salary-after-tax/3000/": {
    "indexed": true,
@@ -11353,7 +11354,7 @@
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/sg/mortgage-calculator/": {
    "indexed": true,
@@ -11377,13 +11378,13 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-25",
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/nl/30-ruling-calculator/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-22",
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/nl/salary-after-tax/120000/": {
    "indexed": true,
@@ -11398,10 +11399,10 @@
    "checked": "2026-12-22"
   },
   "/nl/box-2-tax-calculator/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-20",
-   "checked": "2026-12-21"
+   "checked": "2026-12-29"
   },
   "/nl/box-3-tax-calculator/": {
    "indexed": true,
@@ -11413,13 +11414,13 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-25",
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/nl/car-loan-calculator/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-26",
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/nl/vat-calculator/": {
    "indexed": true,
@@ -11428,28 +11429,28 @@
    "checked": "2026-12-25"
   },
   "/qc/calculateur-salaire-net/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-21",
-   "checked": "2026-12-21"
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
+   "crawled": "2026-12-27",
+   "checked": "2026-12-29"
   },
   "/nl/compound-interest-calculator/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-26",
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/qc/calculateur-salaire-horaire/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/qc/calculateur-impot-quebec/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/qc/calculateur-hypothecaire/": {
    "indexed": true,
@@ -11479,7 +11480,7 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-18",
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/calculators/paycheck-and-tax/": {
    "indexed": true,
@@ -11503,7 +11504,7 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-23",
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/calculators/investing-and-savings/": {
    "indexed": true,
@@ -11515,19 +11516,19 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-24",
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/calculators/business/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-17",
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/au/tax-return-calculator/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-17",
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/au/medicare-levy-surcharge-calculator/": {
    "indexed": true,
@@ -11563,7 +11564,7 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-17",
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/au/rental-yield-calculator/": {
    "indexed": true,
@@ -11575,7 +11576,7 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-17",
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/nz/income-tax-calculator/": {
    "indexed": true,
@@ -11623,13 +11624,13 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-22",
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/in/ppf-calculator/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/in/fd-calculator/": {
    "indexed": true,
@@ -11641,37 +11642,37 @@
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/in/gst-calculator/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-23",
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/in/gratuity-calculator/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-24",
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/in/hra-calculator/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-18",
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/in/epf-calculator/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-19",
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/in/nps-calculator/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-18",
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/in/sukanya-samriddhi-calculator/": {
    "indexed": true,
@@ -11681,15 +11682,15 @@
   },
   "/sg/cpf-calculator/": {
    "indexed": false,
-   "state": "Crawled - currently not indexed",
-   "crawled": "2026-12-18",
-   "checked": "2026-12-28"
+   "state": "URL is unknown to Google",
+   "crawled": null,
+   "checked": "2026-12-29"
   },
   "/sg/gst-calculator/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-18",
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/sg/stamp-duty-calculator/": {
    "indexed": true,
@@ -11701,7 +11702,7 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-18",
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/sg/hdb-loan-calculator/": {
    "indexed": true,
@@ -11713,7 +11714,7 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-18",
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/no/lonnskalkulator/": {
    "indexed": true,
@@ -11734,10 +11735,10 @@
    "checked": "2026-12-22"
   },
   "/no/boliglanskalkulator/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-21",
-   "checked": "2026-12-21"
+   "checked": "2026-12-29"
   },
   "/no/lanekalkulator/": {
    "indexed": true,
@@ -11779,7 +11780,7 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-21",
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/no/pensjonskalkulator/": {
    "indexed": true,
@@ -11791,7 +11792,7 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-20",
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/no/feriepengekalkulator/": {
    "indexed": true,
@@ -11803,85 +11804,85 @@
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/ph/income-tax-calculator/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/ph/sss-contribution-calculator/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/ph/philhealth-contribution-calculator/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/ph/pag-ibig-contribution-calculator/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/ph/overtime-pay-calculator/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/ph/separation-pay-calculator/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/ph/retirement-pay-calculator/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/ph/vat-calculator/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/ph/home-loan-calculator/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/ph/pag-ibig-housing-loan-calculator/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/ph/car-loan-calculator/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/ph/compound-interest-calculator/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/ae/gratuity-calculator/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/ae/salary-calculator/": {
    "indexed": false,
@@ -11893,19 +11894,19 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-23",
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/ae/mortgage-calculator/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-25",
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/ae/dld-fee-calculator/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/ae/car-loan-calculator/": {
    "indexed": true,
@@ -11917,13 +11918,13 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-23",
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/ae/corporate-tax-calculator/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/ae/overtime-calculator/": {
    "indexed": true,
@@ -11935,25 +11936,25 @@
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/ae/zakat-calculator/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-23",
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/ae/compound-interest-calculator/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-21",
-   "checked": "2026-12-21"
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
+   "crawled": "2026-12-25",
+   "checked": "2026-12-29"
   },
   "/hk/salaries-tax-calculator/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-21",
-   "checked": "2026-12-21"
+   "checked": "2026-12-29"
   },
   "/hk/salary-calculator/": {
    "indexed": true,
@@ -11974,16 +11975,16 @@
    "checked": "2026-12-22"
   },
   "/hk/mortgage-calculator/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-21",
-   "checked": "2026-12-21"
+   "checked": "2026-12-29"
   },
   "/hk/severance-payment-calculator/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-21",
-   "checked": "2026-12-21"
+   "checked": "2026-12-29"
   },
   "/hk/long-service-payment-calculator/": {
    "indexed": true,
@@ -11992,10 +11993,10 @@
    "checked": "2026-12-22"
   },
   "/hk/profits-tax-calculator/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-21",
-   "checked": "2026-12-21"
+   "checked": "2026-12-29"
   },
   "/hk/property-tax-calculator/": {
    "indexed": true,
@@ -12004,10 +12005,10 @@
    "checked": "2026-12-22"
   },
   "/hk/personal-loan-calculator/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-21",
-   "checked": "2026-12-21"
+   "checked": "2026-12-29"
   },
   "/hk/compound-interest-calculator/": {
    "indexed": true,
@@ -12022,22 +12023,22 @@
    "checked": "2026-12-22"
   },
   "/dk/skatteberegner/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-21",
-   "checked": "2026-12-21"
+   "checked": "2026-12-29"
   },
   "/dk/boliglaansberegner/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-21",
-   "checked": "2026-12-21"
+   "checked": "2026-12-29"
   },
   "/dk/laaneberegner/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-21",
-   "checked": "2026-12-21"
+   "checked": "2026-12-29"
   },
   "/dk/renters-rente-beregner/": {
    "indexed": true,
@@ -12052,16 +12053,16 @@
    "checked": "2026-12-22"
   },
   "/dk/opsparingsberegner/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-21",
-   "checked": "2026-12-21"
+   "checked": "2026-12-29"
   },
   "/dk/feriepengeberegner/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-21",
-   "checked": "2026-12-21"
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
+   "crawled": "2026-12-26",
+   "checked": "2026-12-29"
   },
   "/dk/momsberegner/": {
    "indexed": true,
@@ -12085,55 +12086,55 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-23",
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/es/calculadora-cuota-autonomos/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/es/calculadora-hipoteca/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-28",
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/es/calculadora-itp/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/es/calculadora-finiquito/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/es/calculadora-indemnizacion-despido/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/es/calculadora-paro/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/es/calculadora-iva/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-23",
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/es/calculadora-interes-compuesto/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-23",
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/es/calculadora-prestamos/": {
    "indexed": true,
@@ -12145,55 +12146,55 @@
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/mx/calculadora-isr/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-25",
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/mx/calculadora-aguinaldo/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/mx/calculadora-liquidacion/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/mx/calculadora-finiquito/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/mx/calculadora-imss/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/mx/calculadora-ptu/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/mx/calculadora-vacaciones/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/mx/calculadora-iva/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/mx/calculadora-prestamos/": {
    "indexed": true,
@@ -12205,474 +12206,464 @@
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/mx/calculadora-interes-compuesto/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/salary-after-tax/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/ca/salary-after-tax/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/de/salary-calculator/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/de/salary-after-tax/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/de/income-tax-calculator/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/de/minijob-midijob-calculator/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/de/unemployment-benefit-calculator/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/de/mortgage-calculator/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/de/capital-gains-tax-calculator/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/de/property-purchase-cost-calculator/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/de/vat-calculator/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/de/car-loan-calculator/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/de/compound-interest-calculator/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/ch/salary-calculator/aargau/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/ch/salary-calculator/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/ch/salary-calculator/appenzell-ausserrhoden/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/ch/salary-calculator/appenzell-innerrhoden/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/ch/salary-calculator/basel-landschaft/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/ch/salary-calculator/basel-stadt/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/ch/salary-calculator/bern/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/ch/salary-calculator/fribourg/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/ch/salary-calculator/geneva/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/ch/salary-calculator/glarus/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/ch/salary-calculator/graubunden/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/ch/salary-calculator/jura/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/ch/salary-calculator/lucerne/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/ch/salary-calculator/neuchatel/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/ch/salary-calculator/nidwalden/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/ch/salary-calculator/obwalden/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/ch/salary-calculator/schaffhausen/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/ch/salary-calculator/schwyz/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/ch/salary-calculator/solothurn/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/ch/salary-calculator/st-gallen/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/ch/salary-calculator/thurgau/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/ch/salary-calculator/ticino/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/ch/salary-calculator/uri/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/ch/salary-calculator/vaud/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/ch/salary-calculator/valais/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/ch/salary-calculator/zug/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/ch/salary-calculator/zurich/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/ch/salary-after-tax/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/ch/withholding-tax-calculator/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/ch/pension-fund-calculator/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/ch/pillar-3a-calculator/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/ch/unemployment-benefit-calculator/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/ch/mortgage-calculator/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/ch/car-loan-calculator/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/ch/vat-calculator/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/ch/compound-interest-calculator/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/es/sueldo-neto/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/mx/sueldo-neto/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/cl/calculadora-sueldo-liquido/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/cl/calculadora-impuesto-unico/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/cl/calculadora-gratificacion-legal/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/cl/calculadora-finiquito/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/cl/calculadora-horas-extras/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/cl/calculadora-iva/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/cl/calculadora-credito-consumo/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/cl/calculadora-credito-hipotecario/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/cl/calculadora-interes-compuesto/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/cl/sueldo-liquido/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/pe/calculadora-sueldo-neto/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/pe/calculadora-renta-quinta-categoria/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/pe/calculadora-gratificacion/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/pe/calculadora-cts/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/pe/calculadora-liquidacion/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/pe/calculadora-horas-extras/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/pe/calculadora-igv/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/pe/calculadora-prestamos/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/pe/calculadora-credito-hipotecario/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/pe/calculadora-interes-compuesto/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   "/pe/sueldo-neto/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   }
  },
  "visits": {},
  "submit": {
-  "date": "2026-12-28",
+  "date": "2026-12-29",
   "pages": [
-   "/sales-tax-calculator/rhode-island/",
-   "/capital-gains-tax-calculator/alaska/",
-   "/property-tax-calculator/delaware/",
-   "/property-tax-calculator/mississippi/",
-   "/property-tax-calculator/nebraska/",
-   "/property-tax-calculator/new-hampshire/",
-   "/property-tax-calculator/wyoming/",
-   "/es/sueldo-neto/",
-   "/mx/sueldo-neto/",
-   "/mx/sueldo-neto/15000/"
+   "/cl/calculadora-sueldo-liquido/",
+   "/pe/calculadora-sueldo-neto/",
+   "/cl/sueldo-liquido/",
+   "/pe/sueldo-neto/",
+   "/cl/calculadora-finiquito/",
+   "/pe/calculadora-cts/",
+   "/pe/calculadora-gratificacion/",
+   "/cl/calculadora-horas-extras/",
+   "/pe/calculadora-liquidacion/",
+   "/de/salary-calculator/"
   ]
  },
  "suggested": {
-  "/apy-calculator/": "2026-12-14",
-  "/cagr-calculator/": "2026-12-14",
-  "/cd-calculator/": "2026-12-14",
-  "/dividend-calculator/": "2026-12-14",
-  "/fire-calculator/": "2026-12-14",
-  "/investment-calculator/": "2026-12-14",
-  "/retirement-calculator/": "2026-12-14",
-  "/roi-calculator/": "2026-12-14",
-  "/savings-calculator/": "2026-12-14",
-  "/simple-interest-calculator/": "2026-12-14",
   "/mortgage-calculator/california/": "2026-12-15",
   "/mortgage-calculator/texas/": "2026-12-15",
   "/mortgage-calculator/florida/": "2026-12-15",
@@ -12830,6 +12821,16 @@
   "/property-tax-calculator/wyoming/": "2026-12-28",
   "/es/sueldo-neto/": "2026-12-28",
   "/mx/sueldo-neto/": "2026-12-28",
-  "/mx/sueldo-neto/15000/": "2026-12-28"
+  "/mx/sueldo-neto/15000/": "2026-12-28",
+  "/cl/calculadora-sueldo-liquido/": "2026-12-29",
+  "/pe/calculadora-sueldo-neto/": "2026-12-29",
+  "/cl/sueldo-liquido/": "2026-12-29",
+  "/pe/sueldo-neto/": "2026-12-29",
+  "/cl/calculadora-finiquito/": "2026-12-29",
+  "/pe/calculadora-cts/": "2026-12-29",
+  "/pe/calculadora-gratificacion/": "2026-12-29",
+  "/cl/calculadora-horas-extras/": "2026-12-29",
+  "/pe/calculadora-liquidacion/": "2026-12-29",
+  "/de/salary-calculator/": "2026-12-29"
  }
 }
