@@ -54,10 +54,14 @@ function chart(p, from, to, k, unit) {
 const table = (head, rows) => rows.length ? `<div class="scroll"><table><thead><tr>${head.map((h) => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : '<p class="small">Sin datos todavía.</p>';
 const tile = (label, value, sub = '') => `<div class="tile"><div class="small">${label}</div><div class="n">${value}</div><div class="small">${sub}</div></div>`;
 
-function views(p, from) {
-  const cs = (p.youtube || []).filter((c) => c.views);
+const NET = { tiktok: 'TikTok', instagram: 'Instagram' };
+const latest = (v) => v[Object.keys(v).sort().at(-1)] || 0;
+
+// Total and recent views of a list of channels.
+function views(list, from) {
+  const cs = (list || []).filter((c) => c.views);
   const g = cs.map((c) => gained(c.views, from));
-  const total = cs.reduce((t, c) => t + (c.views[Object.keys(c.views).sort().at(-1)] || 0), 0);
+  const total = cs.reduce((t, c) => t + latest(c.views), 0);
   const known = g.filter(Boolean);
   const since = known.map((x) => x.since).filter(Boolean).sort().at(0);
   return { has: cs.length > 0, total, gained: known.length ? known.reduce((t, x) => t + x.n, 0) : null, since };
@@ -67,29 +71,34 @@ const gain = (g, since) => g == null ? 'desde mañana se ve cuánto suma' : `+${
 export function render(data, n) {
   const to = data.today, from = addDays(to, 1 - n);
   const web = data.projects.filter((p) => p.site), yt = data.projects.filter((p) => p.youtube);
+  const of = (p, net) => (p.social || []).filter((c) => c.service === net);
   const s = (p, src, k) => sum(p[src]?.days, from, to, k);
   const has = (p, src) => !!p[src]?.days;
   const cell = (p, src, k) => has(p, src) ? num(s(p, src, k)) : '–';
   const both = (p, k) => s(p, 'google', k) + s(p, 'bing', k);
   const all = web.reduce((t, p) => t + both(p, 'clicks'), 0);
-  const v = yt.map((p) => views(p, from));
+  const v = yt.map((p) => views(p.youtube, from));
+  const soc = data.projects.map((p) => views(p.social, from));
   const totalViews = v.reduce((t, x) => t + x.total, 0);
   const row = (p) => {
-    const x = p.youtube ? views(p, from) : null;
-    return [`<b>${esc(p.name)}</b>`, ...(p.site ? [cell(p, 'google', 'clicks'), cell(p, 'bing', 'clicks'), `<b>${num(both(p, 'clicks'))}</b>`, num(both(p, 'impressions'))] : ['–', '–', '–', '–']), x?.has ? num(x.total) : '–'];
+    const x = views(p.youtube, from);
+    const net = (n) => { const y = views(of(p, n), from); return y.has ? num(y.total) : '–'; };
+    return [`<b>${esc(p.name)}</b>`, ...(p.site ? [cell(p, 'google', 'clicks'), cell(p, 'bing', 'clicks'), `<b>${num(both(p, 'clicks'))}</b>`, num(both(p, 'impressions'))] : ['–', '–', '–', '–']), x.has ? num(x.total) : '–', net('tiktok'), net('instagram')];
   };
   const project = (p) => {
-    const x = p.youtube ? views(p, from) : null;
+    const x = p.youtube ? views(p.youtube, from) : null;
+    const nets = Object.keys(NET).filter((n) => of(p, n).length).map((n) => { const y = views(of(p, n), from); return tile(`Vistas en ${NET[n]}`, num(y.total), gain(y.gained, y.since)); }).join('');
     return `<section><h2>${esc(p.name)}</h2>
-<div class="tiles">${p.site ? tile('Visitas desde buscadores', num(both(p, 'clicks')), `Google ${cell(p, 'google', 'clicks')} · Bing ${cell(p, 'bing', 'clicks')}`) + tile('Impresiones', num(both(p, 'impressions')), `Google ${cell(p, 'google', 'impressions')} · Bing ${cell(p, 'bing', 'impressions')}`) : ''}${x ? tile('Vistas en YouTube', x.has ? num(x.total) : '–', x.has ? gain(x.gained, x.since) : '') : ''}</div>
+<div class="tiles">${p.site ? tile('Visitas desde buscadores', num(both(p, 'clicks')), `Google ${cell(p, 'google', 'clicks')} · Bing ${cell(p, 'bing', 'clicks')}`) + tile('Impresiones', num(both(p, 'impressions')), `Google ${cell(p, 'google', 'impressions')} · Bing ${cell(p, 'bing', 'impressions')}`) : ''}${x ? tile('Vistas en YouTube', x.has ? num(x.total) : '–', x.has ? gain(x.gained, x.since) : '') : ''}${nets}</div>
 ${note('Google', p.google)}${note('Bing', p.bing)}${(p.youtube || []).map((c) => note(`YouTube ${c.handle}`, c)).join('')}
 ${p.site ? `<p class="small legend"><i class="g"></i>Google <i class="b"></i>Bing</p><div class="cards"><div class="card"><h3>Visitas por día</h3>${chart(p, from, to, 'clicks', 'Visitas')}</div><div class="card"><h3>Impresiones por día</h3>${chart(p, from, to, 'impressions', 'Impresiones')}</div></div>
 <details><summary>Páginas y búsquedas con más visitas (28 días)</summary>${['google', 'bing'].filter((k) => has(p, k)).map((k) => { const N = k === 'google' ? 'Google' : 'Bing'; const rows = (l) => (l || []).map((r) => [esc(r.name), num(r.clicks), num(r.impressions), r.position.toLocaleString('es-AR')]); return `<h3>Páginas en ${N}</h3>${table(['Página', 'Visitas', 'Impresiones', 'Posición'], rows(p[k].pages))}<h3>Búsquedas en ${N}</h3>${table(['Búsqueda', 'Visitas', 'Impresiones', 'Posición'], rows(p[k].queries))}`; }).join('')}</details>
 <details><summary>Números por día</summary>${table(['Día', 'Google: visitas', 'Bing: visitas', 'Google: impresiones', 'Bing: impresiones'], Array.from({ length: n }, (_, i) => addDays(to, -i)).map((d) => [ddmm(d), ...['clicks', 'impressions'].flatMap((k) => ['google', 'bing'].map((q) => p[q]?.days?.[d] ? num(p[q].days[d][k]) : '–'))]))}</details>` : ''}
-${p.youtube ? `<h3>Canales de YouTube</h3>${table(['Canal', 'Vistas', 'Suma', 'Suscriptores', 'Videos'], p.youtube.map((c) => { const g = c.views && gained(c.views, from); return [`<a href="https://www.youtube.com/${encodeURI(c.handle)}" rel="noreferrer">${esc(c.title || c.handle)}</a>`, c.views ? num(c.views[Object.keys(c.views).sort().at(-1)]) : '–', g ? `+${num(g.n)}` : '–', c.subscribers == null ? '–' : num(c.subscribers), c.videos == null ? '–' : num(c.videos)]; }))}` : ''}</section>`;
+${p.youtube ? `<h3>Canales de YouTube</h3>${table(['Canal', 'Vistas', 'Suma', 'Suscriptores', 'Videos'], p.youtube.map((c) => { const g = c.views && gained(c.views, from); return [`<a href="https://www.youtube.com/${encodeURI(c.handle)}" rel="noreferrer">${esc(c.title || c.handle)}</a>`, c.views ? num(c.views[Object.keys(c.views).sort().at(-1)]) : '–', g ? `+${num(g.n)}` : '–', c.subscribers == null ? '–' : num(c.subscribers), c.videos == null ? '–' : num(c.videos)]; }))}` : ''}${p.social ? `<h3>TikTok e Instagram</h3>${p.social.some((c) => c.status !== 'ok') ? note('TikTok e Instagram', p.social.find((c) => c.status !== 'ok')) : ''}${table(['Red', 'Vistas', 'Suma', 'Videos'], p.social.map((c) => { const g = gained(c.views, from); return [`${NET[c.service]} · ${esc(c.handle)}`, num(latest(c.views)), g ? `+${num(g.n)}` : '–', num(c.videos)]; }))}<p class="small">Cuenta los videos publicados con Buffer. Los números se renuevan una vez por día.</p>` : ''}</section>`;
   };
-  return `<div class="tiles">${tile('Visitas desde buscadores', num(all), 'todos los proyectos')}${tile('Vistas en YouTube', v.some((x) => x.has) ? num(totalViews) : '–', 'todos los canales, desde siempre')}</div>
-<h2>Total por proyecto</h2>${table(['Proyecto', 'Google', 'Bing', 'Visitas', 'Impresiones', 'YouTube (total)'], data.projects.map(row))}
+  return `<div class="tiles">${tile('Visitas desde buscadores', num(all), 'todos los proyectos')}${tile('Vistas en YouTube', v.some((x) => x.has) ? num(totalViews) : '–', 'todos los canales, desde siempre')}${soc.some((x) => x.has) ? tile('Vistas en TikTok e Instagram', num(soc.reduce((t, x) => t + x.total, 0)), 'desde siempre') : ''}</div>
+${note('TikTok e Instagram', data.buffer && data.buffer !== 'ok' ? { status: data.buffer } : null)}
+<h2>Total por proyecto</h2>${table(['Proyecto', 'Google', 'Bing', 'Visitas', 'Impresiones', 'YouTube', 'TikTok', 'Instagram'], data.projects.map(row))}
 ${data.projects.map(project).join('')}`;
 }
 

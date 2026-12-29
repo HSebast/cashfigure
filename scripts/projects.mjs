@@ -10,6 +10,8 @@
 //   GSC_CLIENT_ID, GSC_CLIENT_SECRET, GSC_REFRESH_TOKEN   the same ones scripts/stats.mjs uses
 //   BING_API_KEY, BING_API_KEY_2   one key per Bing account; the second is optional
 //   YOUTUBE_API_KEY        Google Cloud API key with YouTube Data API v3 enabled
+//   BUFFER_API_KEY, BUFFER_API_KEY_2   one key per Buffer account, for TikTok and Instagram. A channel belongs
+//                          to the project whose name its handle starts with (cuantu.ar -> Cuantu).
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { webcrypto as wc } from 'node:crypto';
 import { today, daysAgo, oauthToken, gPost, bingDate, bingTop } from './stats.mjs';
@@ -88,6 +90,36 @@ async function youtube(key, handle, old) {
   return { title: c.snippet.title, views: { ...old?.views, [today()]: +s.viewCount || 0 }, subscribers: s.hiddenSubscriberCount ? null : +s.subscriberCount || 0, videos: +s.videoCount || 0 };
 }
 
+// Every TikTok and Instagram channel of one Buffer account, with the views of each post published through it.
+const SOCIAL = ['tiktok', 'instagram'];
+async function buffer(key) {
+  const ask = async (query) => {
+    const r = await fetch('https://api.buffer.com', { method: 'POST', headers: { authorization: `Bearer ${key}`, 'content-type': 'application/json' }, body: JSON.stringify({ query }), signal: AbortSignal.timeout(30000) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok || j.errors || !j.data) throw fail('error');
+    return j.data;
+  };
+  const out = [];
+  for (const org of (await ask('{ account { organizations { id } } }')).account.organizations) {
+    const organizationId = JSON.stringify(org.id);
+    const channels = (await ask(`{ channels(input: { organizationId: ${organizationId} }) { id name service } }`)).channels.filter((c) => SOCIAL.includes(c.service));
+    for (const c of channels) {
+      const posts = [];
+      let after = null;
+      for (let page = 0; page < 20; page++) {
+        const { edges, pageInfo } = (await ask(`{ posts(first: 100, ${after ? `after: ${JSON.stringify(after)}, ` : ''}input: { organizationId: ${organizationId}, filter: { status: [sent], channelIds: [${JSON.stringify(c.id)}] } }) { edges { node { id metrics { type value } } } pageInfo { endCursor hasNextPage } } }`)).posts;
+        posts.push(...edges.map((e) => ({ id: e.node.id, views: e.node.metrics?.find((m) => m.type === 'views')?.value })));
+        if (!pageInfo.hasNextPage) break;
+        after = pageInfo.endCursor;
+      }
+      out.push({ service: c.service, handle: c.name, posts });
+    }
+  }
+  return out;
+}
+
+const plain = (s) => String(s).toLowerCase().replace(/[^a-z0-9]/g, '');
+
 export async function collect(projects, old, env = process.env) {
   const count = {};
   // A source that fails keeps its last numbers and says why.
@@ -101,6 +133,15 @@ export async function collect(projects, old, env = process.env) {
   if (env.GSC_REFRESH_TOKEN) try { token = await oauthToken(env); } catch { token = 'bad'; }
   const keys = [env.BING_API_KEY, env.BING_API_KEY_2].map((k) => k?.trim()).filter(Boolean);
   const out = { updated: new Date().toISOString(), today: today(), projects: [] };
+  const bufferKeys = [env.BUFFER_API_KEY, env.BUFFER_API_KEY_2].map((k) => k?.trim()).filter(Boolean);
+  const channels = [];
+  let broken = 0;
+  for (const k of bufferKeys) {
+    const c = (count.Buffer ||= { ok: 0, all: 0 });
+    c.all++;
+    try { channels.push(...await buffer(k)); c.ok++; } catch { broken++; }
+  }
+  out.buffer = !bufferKeys.length ? 'not-set' : broken ? 'error' : 'ok';
   for (const p of projects) {
     const was = old?.projects?.find((o) => o.name === p.name) || {};
     const r = { name: p.name };
@@ -117,6 +158,16 @@ export async function collect(projects, old, env = process.env) {
         r.youtube.push({ handle, ...await source('YouTube', env.YOUTUBE_API_KEY, prev, () => youtube(env.YOUTUBE_API_KEY.trim(), handle, prev)), });
       }
     }
+    // Views are added up post by post, so a post that Buffer stops returning keeps its last number.
+    const social = channels.filter((c) => plain(c.handle).startsWith(plain(p.name))).map((c) => {
+      const prev = was.social?.find((o) => o.service === c.service && o.handle === c.handle);
+      const posts = { ...prev?.posts };
+      for (const x of c.posts) posts[x.id] = x.views ?? posts[x.id] ?? 0;
+      return { service: c.service, handle: c.handle, posts, videos: Object.keys(posts).length, views: { ...prev?.views, [today()]: Object.values(posts).reduce((a, b) => a + b, 0) }, status: 'ok' };
+    });
+    // With a key missing or failing, what was already there stays.
+    if (out.buffer !== 'ok') social.push(...(was.social || []).filter((o) => !social.some((c) => c.service === o.service && c.handle === o.handle)).map((o) => ({ ...o, status: out.buffer })));
+    if (social.length) r.social = social;
     out.projects.push(r);
   }
   return { data: out, count };
