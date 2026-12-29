@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T13:04:58.294Z",
+ "updated": "2026-12-29T14:41:33.284Z",
  "calculators": {
   "2026-12-12": 17,
   "2026-12-13": 440,
@@ -91,16 +91,16 @@
    },
    "2026-12-29": {
     "clicks": 0,
-    "impressions": 0
+    "impressions": 2
    }
   },
   "topPages": [
    {
     "page": "/",
     "clicks": 2,
-    "impressions": 107,
-    "ctr": 1.9,
-    "position": 6.8
+    "impressions": 109,
+    "ctr": 1.8,
+    "position": 6.7
    },
    {
     "page": "/bonus-tax-calculator/west-virginia/",
@@ -11872,8 +11872,8 @@
   },
   "/ph/car-loan-calculator/": {
    "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
+   "state": "Crawled - currently not indexed",
+   "crawled": "2026-12-29",
    "checked": "2026-12-29"
   },
   "/ph/compound-interest-calculator/": {
