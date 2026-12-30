@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T15:57:10.864Z",
+ "updated": "2026-12-30T02:15:59.569Z",
  "calculators": {
   "2026-12-12": 17,
   "2026-12-13": 440,
@@ -91,15 +91,15 @@
    },
    "2026-12-29": {
     "clicks": 0,
-    "impressions": 3
+    "impressions": 11
    }
   },
   "topPages": [
    {
     "page": "/",
     "clicks": 2,
-    "impressions": 110,
-    "ctr": 1.8,
+    "impressions": 118,
+    "ctr": 1.7,
     "position": 6.7
    },
    {
@@ -6980,7 +6980,12 @@
   }
  },
  "bing": {
-  "days": {},
+  "days": {
+   "2026-12-28": {
+    "clicks": 0,
+    "impressions": 0
+   }
+  },
   "topPages": [],
   "topQueries": [],
   "site": "https://cashfigure.com/"
@@ -9748,8 +9753,8 @@
   },
   "/inflation-calculator/": {
    "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
+   "state": "Crawled - currently not indexed",
+   "crawled": "2026-12-30",
    "checked": "2026-12-29"
   },
   "/refinance-calculator/": {
