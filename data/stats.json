@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T02:15:59.569Z",
+ "updated": "2026-12-30T03:53:40.241Z",
  "calculators": {
   "2026-12-12": 17,
   "2026-12-13": 440,
@@ -17,7 +17,8 @@
   "2026-12-26": 1530,
   "2026-12-27": 1530,
   "2026-12-28": 1508,
-  "2026-12-29": 1508
+  "2026-12-29": 1508,
+  "2026-12-30": 1508
  },
  "google": {
   "days": {
@@ -91,14 +92,14 @@
    },
    "2026-12-29": {
     "clicks": 0,
-    "impressions": 11
+    "impressions": 12
    }
   },
   "topPages": [
    {
     "page": "/",
     "clicks": 2,
-    "impressions": 118,
+    "impressions": 119,
     "ctr": 1.7,
     "position": 6.7
    },
@@ -6994,332 +6995,332 @@
   "/": {
    "indexed": true,
    "state": "Submitted and indexed",
-   "crawled": "2026-12-21",
-   "checked": "2026-12-22"
+   "crawled": "2026-12-29",
+   "checked": "2026-12-30"
   },
   "/paycheck-calculator/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-22",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/paycheck-calculator/alabama/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-13",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/paycheck-calculator/alaska/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-13",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/paycheck-calculator/arizona/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-22",
-   "checked": "2026-12-22"
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
+   "crawled": "2026-12-25",
+   "checked": "2026-12-30"
   },
   "/paycheck-calculator/california/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-21",
-   "checked": "2026-12-22"
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
+   "crawled": "2026-12-29",
+   "checked": "2026-12-30"
   },
   "/paycheck-calculator/connecticut/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
+   "crawled": "2026-12-23",
+   "checked": "2026-12-30"
   },
   "/paycheck-calculator/arkansas/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-20",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/paycheck-calculator/colorado/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-21",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/paycheck-calculator/delaware/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-22",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/paycheck-calculator/florida/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-21",
-   "checked": "2026-12-22"
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
+   "crawled": "2026-12-25",
+   "checked": "2026-12-30"
   },
   "/paycheck-calculator/georgia/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-13",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/paycheck-calculator/hawaii/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
+   "crawled": "2026-12-23",
+   "checked": "2026-12-30"
   },
   "/paycheck-calculator/idaho/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-18",
-   "checked": "2026-12-22"
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
+   "crawled": "2026-12-22",
+   "checked": "2026-12-30"
   },
   "/paycheck-calculator/illinois/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-13",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/paycheck-calculator/iowa/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-21",
-   "checked": "2026-12-22"
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
+   "crawled": "2026-12-26",
+   "checked": "2026-12-30"
   },
   "/paycheck-calculator/indiana/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-13",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/paycheck-calculator/kansas/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-13",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/paycheck-calculator/kentucky/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
+   "crawled": "2026-12-23",
+   "checked": "2026-12-30"
   },
   "/paycheck-calculator/louisiana/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-13",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/paycheck-calculator/maryland/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-22",
-   "checked": "2026-12-22"
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
+   "crawled": "2026-12-27",
+   "checked": "2026-12-30"
   },
   "/paycheck-calculator/maine/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-21",
-   "checked": "2026-12-22"
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
+   "crawled": "2026-12-26",
+   "checked": "2026-12-30"
   },
   "/paycheck-calculator/massachusetts/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-22",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/paycheck-calculator/michigan/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
+   "crawled": "2026-12-23",
+   "checked": "2026-12-30"
   },
   "/paycheck-calculator/minnesota/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-13",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/paycheck-calculator/missouri/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-13",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/paycheck-calculator/montana/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-22",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/paycheck-calculator/mississippi/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-21",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/paycheck-calculator/nebraska/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-13",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/paycheck-calculator/nevada/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-13",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/paycheck-calculator/new-hampshire/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-15",
-   "checked": "2026-12-22"
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
+   "crawled": "2026-12-22",
+   "checked": "2026-12-30"
   },
   "/paycheck-calculator/new-jersey/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-16",
-   "checked": "2026-12-22"
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
+   "crawled": "2026-12-25",
+   "checked": "2026-12-30"
   },
   "/paycheck-calculator/new-york/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-21",
-   "checked": "2026-12-22"
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
+   "crawled": "2026-12-23",
+   "checked": "2026-12-30"
   },
   "/paycheck-calculator/new-mexico/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-21",
-   "checked": "2026-12-22"
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
+   "crawled": "2026-12-23",
+   "checked": "2026-12-30"
   },
   "/paycheck-calculator/north-carolina/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-22",
-   "checked": "2026-12-22"
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
+   "crawled": "2026-12-28",
+   "checked": "2026-12-30"
   },
   "/paycheck-calculator/north-dakota/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-20",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/paycheck-calculator/oklahoma/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-19",
-   "checked": "2026-12-22"
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
+   "crawled": "2026-12-26",
+   "checked": "2026-12-30"
   },
   "/paycheck-calculator/ohio/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
+   "crawled": "2026-12-23",
+   "checked": "2026-12-30"
   },
   "/paycheck-calculator/oregon/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
+   "crawled": "2026-12-25",
+   "checked": "2026-12-30"
   },
   "/paycheck-calculator/pennsylvania/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-21",
-   "checked": "2026-12-22"
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
+   "crawled": "2026-12-25",
+   "checked": "2026-12-30"
   },
   "/paycheck-calculator/rhode-island/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
+   "crawled": "2026-12-23",
+   "checked": "2026-12-30"
   },
   "/paycheck-calculator/south-carolina/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-22",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/paycheck-calculator/south-dakota/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-21",
-   "checked": "2026-12-22"
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
+   "crawled": "2026-12-27",
+   "checked": "2026-12-30"
   },
   "/paycheck-calculator/tennessee/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-13",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/paycheck-calculator/texas/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
+   "crawled": "2026-12-26",
+   "checked": "2026-12-30"
   },
   "/paycheck-calculator/utah/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-13",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/paycheck-calculator/vermont/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-22",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/paycheck-calculator/virginia/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
+   "crawled": "2026-12-22",
+   "checked": "2026-12-30"
   },
   "/paycheck-calculator/washington/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-13",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/paycheck-calculator/washington-dc/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-21",
-   "checked": "2026-12-22"
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
+   "crawled": "2026-12-27",
+   "checked": "2026-12-30"
   },
   "/paycheck-calculator/west-virginia/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-20",
-   "checked": "2026-12-22"
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
+   "crawled": "2026-12-25",
+   "checked": "2026-12-30"
   },
   "/paycheck-calculator/wyoming/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-13",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/hourly-paycheck-calculator/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-20",
-   "checked": "2026-12-22"
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
+   "crawled": "2026-12-25",
+   "checked": "2026-12-30"
   },
   "/paycheck-calculator/wisconsin/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-22",
-   "checked": "2026-12-22"
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
+   "crawled": "2026-12-26",
+   "checked": "2026-12-30"
   },
   "/hourly-paycheck-calculator/alabama/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/hourly-paycheck-calculator/alaska/": {
    "indexed": true,
@@ -7328,16 +7329,16 @@
    "checked": "2026-12-24"
   },
   "/hourly-paycheck-calculator/arizona/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-13",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/hourly-paycheck-calculator/arkansas/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-13",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/hourly-paycheck-calculator/california/": {
    "indexed": true,
@@ -7346,28 +7347,28 @@
    "checked": "2026-12-24"
   },
   "/hourly-paycheck-calculator/colorado/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-18",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/hourly-paycheck-calculator/connecticut/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-13",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/hourly-paycheck-calculator/delaware/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-13",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/hourly-paycheck-calculator/florida/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-20",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/hourly-paycheck-calculator/georgia/": {
    "indexed": true,
@@ -7379,25 +7380,25 @@
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-13",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/hourly-paycheck-calculator/illinois/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-20",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/hourly-paycheck-calculator/idaho/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/hourly-paycheck-calculator/indiana/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-24",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/hourly-paycheck-calculator/iowa/": {
    "indexed": true,
@@ -7415,355 +7416,355 @@
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/hourly-paycheck-calculator/louisiana/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-22",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/hourly-paycheck-calculator/maine/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-13",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/hourly-paycheck-calculator/maryland/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/hourly-paycheck-calculator/massachusetts/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
+   "crawled": "2026-12-27",
+   "checked": "2026-12-30"
   },
   "/hourly-paycheck-calculator/michigan/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-13",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/hourly-paycheck-calculator/minnesota/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-13",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/hourly-paycheck-calculator/mississippi/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-13",
-   "checked": "2026-12-22"
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
+   "crawled": "2026-12-25",
+   "checked": "2026-12-30"
   },
   "/hourly-paycheck-calculator/missouri/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-16",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/hourly-paycheck-calculator/montana/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-13",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/hourly-paycheck-calculator/nevada/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/hourly-paycheck-calculator/nebraska/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-20",
-   "checked": "2026-12-22"
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
+   "crawled": "2026-12-25",
+   "checked": "2026-12-30"
   },
   "/hourly-paycheck-calculator/new-hampshire/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/hourly-paycheck-calculator/new-jersey/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/hourly-paycheck-calculator/new-mexico/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-15",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/hourly-paycheck-calculator/north-carolina/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-13",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/hourly-paycheck-calculator/new-york/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-13",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/hourly-paycheck-calculator/north-dakota/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-13",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/hourly-paycheck-calculator/ohio/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/hourly-paycheck-calculator/oklahoma/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/hourly-paycheck-calculator/oregon/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-20",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/hourly-paycheck-calculator/pennsylvania/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/hourly-paycheck-calculator/rhode-island/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-13",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/hourly-paycheck-calculator/south-carolina/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-13",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/hourly-paycheck-calculator/south-dakota/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-13",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/hourly-paycheck-calculator/tennessee/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/hourly-paycheck-calculator/texas/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/hourly-paycheck-calculator/utah/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-13",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/hourly-paycheck-calculator/vermont/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
+   "crawled": "2026-12-25",
+   "checked": "2026-12-30"
   },
   "/hourly-paycheck-calculator/virginia/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-13",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/hourly-paycheck-calculator/washington/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-13",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/hourly-paycheck-calculator/washington-dc/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-13",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/hourly-paycheck-calculator/west-virginia/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/hourly-paycheck-calculator/wisconsin/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/hourly-paycheck-calculator/wyoming/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-13",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/salary-to-hourly-calculator/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-20",
-   "checked": "2026-12-22"
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
+   "crawled": "2026-12-23",
+   "checked": "2026-12-30"
   },
   "/hourly-to-salary-calculator/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-22",
-   "checked": "2026-12-22"
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
+   "crawled": "2026-12-26",
+   "checked": "2026-12-30"
   },
   "/overtime-calculator/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-19",
-   "checked": "2026-12-22"
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
+   "crawled": "2026-12-23",
+   "checked": "2026-12-30"
   },
   "/overtime-calculator/alabama/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/overtime-calculator/alaska/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/overtime-calculator/arizona/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-26",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/overtime-calculator/arkansas/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-22",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/overtime-calculator/california/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/overtime-calculator/colorado/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/overtime-calculator/connecticut/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/overtime-calculator/delaware/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-13",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/overtime-calculator/florida/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-21",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/overtime-calculator/georgia/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-26",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/overtime-calculator/hawaii/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-13",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/overtime-calculator/idaho/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-13",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/overtime-calculator/indiana/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/overtime-calculator/illinois/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/overtime-calculator/iowa/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/overtime-calculator/kansas/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/overtime-calculator/kentucky/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/overtime-calculator/louisiana/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/overtime-calculator/maine/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/overtime-calculator/maryland/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/overtime-calculator/massachusetts/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-13",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/overtime-calculator/michigan/": {
    "indexed": true,
@@ -7772,64 +7773,64 @@
    "checked": "2026-12-24"
   },
   "/overtime-calculator/mississippi/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/overtime-calculator/minnesota/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/overtime-calculator/missouri/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-13",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/overtime-calculator/montana/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-13",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/overtime-calculator/nebraska/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-16",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/overtime-calculator/new-hampshire/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
+   "crawled": "2026-12-25",
+   "checked": "2026-12-30"
   },
   "/overtime-calculator/nevada/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/overtime-calculator/new-jersey/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-17",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/overtime-calculator/new-mexico/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/overtime-calculator/new-york/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/overtime-calculator/north-carolina/": {
    "indexed": true,
@@ -7841,55 +7842,55 @@
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/overtime-calculator/ohio/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-24",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/overtime-calculator/oklahoma/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/overtime-calculator/oregon/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-13",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/overtime-calculator/pennsylvania/": {
    "indexed": true,
    "state": "Submitted and indexed",
-   "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "crawled": "2026-12-22",
+   "checked": "2026-12-30"
   },
   "/overtime-calculator/rhode-island/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/overtime-calculator/south-carolina/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/overtime-calculator/south-dakota/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-13",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/overtime-calculator/tennessee/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-26",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/overtime-calculator/texas/": {
    "indexed": true,
@@ -7898,34 +7899,34 @@
    "checked": "2026-12-24"
   },
   "/overtime-calculator/utah/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-21",
-   "checked": "2026-12-22"
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
+   "crawled": "2026-12-25",
+   "checked": "2026-12-30"
   },
   "/overtime-calculator/vermont/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-13",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/overtime-calculator/virginia/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-13",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/overtime-calculator/washington/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-13",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/overtime-calculator/washington-dc/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-13",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/overtime-calculator/west-virginia/": {
    "indexed": true,
@@ -7934,46 +7935,46 @@
    "checked": "2026-12-24"
   },
   "/overtime-calculator/wisconsin/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-13",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/overtime-calculator/wyoming/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/no-tax-on-overtime-calculator/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
+   "crawled": "2026-12-22",
+   "checked": "2026-12-30"
   },
   "/bonus-tax-calculator/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-13",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/bonus-tax-calculator/alabama/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-20",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/bonus-tax-calculator/arkansas/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-13",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/bonus-tax-calculator/arizona/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-13",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/bonus-tax-calculator/california/": {
    "indexed": true,
@@ -7985,19 +7986,19 @@
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/bonus-tax-calculator/colorado/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/bonus-tax-calculator/delaware/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-13",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/bonus-tax-calculator/georgia/": {
    "indexed": true,
@@ -8009,175 +8010,175 @@
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-13",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/bonus-tax-calculator/idaho/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-13",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/bonus-tax-calculator/illinois/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-13",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/bonus-tax-calculator/indiana/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/bonus-tax-calculator/iowa/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-23",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/bonus-tax-calculator/kansas/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-21",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/bonus-tax-calculator/kentucky/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/bonus-tax-calculator/louisiana/": {
    "indexed": true,
    "state": "Submitted and indexed",
-   "crawled": "2026-12-13",
-   "checked": "2026-12-22"
+   "crawled": "2026-12-23",
+   "checked": "2026-12-30"
   },
   "/bonus-tax-calculator/maine/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/bonus-tax-calculator/maryland/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-13",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/bonus-tax-calculator/massachusetts/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-22",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/bonus-tax-calculator/michigan/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/bonus-tax-calculator/minnesota/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-13",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/bonus-tax-calculator/mississippi/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-23",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/bonus-tax-calculator/missouri/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-13",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/bonus-tax-calculator/montana/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-13",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/bonus-tax-calculator/nebraska/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/bonus-tax-calculator/new-jersey/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/bonus-tax-calculator/new-mexico/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-22",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/bonus-tax-calculator/new-york/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-13",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/bonus-tax-calculator/north-carolina/": {
    "indexed": true,
    "state": "Submitted and indexed",
-   "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "crawled": "2026-12-22",
+   "checked": "2026-12-30"
   },
   "/bonus-tax-calculator/north-dakota/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-17",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/bonus-tax-calculator/ohio/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/bonus-tax-calculator/oklahoma/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-13",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/bonus-tax-calculator/oregon/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-21",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/bonus-tax-calculator/pennsylvania/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-22",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/bonus-tax-calculator/rhode-island/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/bonus-tax-calculator/south-carolina/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-21",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/bonus-tax-calculator/utah/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/bonus-tax-calculator/vermont/": {
    "indexed": true,
@@ -8186,256 +8187,256 @@
    "checked": "2026-12-24"
   },
   "/bonus-tax-calculator/virginia/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-13",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/bonus-tax-calculator/washington-dc/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-22",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/bonus-tax-calculator/west-virginia/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-13",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/bonus-tax-calculator/wisconsin/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/self-employment-tax-calculator/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-19",
-   "checked": "2026-12-22"
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
+   "crawled": "2026-12-24",
+   "checked": "2026-12-30"
   },
   "/self-employment-tax-calculator/alabama/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-13",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/self-employment-tax-calculator/arizona/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-21",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/self-employment-tax-calculator/arkansas/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-13",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/self-employment-tax-calculator/california/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-13",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/self-employment-tax-calculator/colorado/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-13",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/self-employment-tax-calculator/connecticut/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-13",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/self-employment-tax-calculator/delaware/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-13",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/self-employment-tax-calculator/georgia/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-26",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/self-employment-tax-calculator/hawaii/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-13",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/self-employment-tax-calculator/idaho/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/self-employment-tax-calculator/illinois/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/self-employment-tax-calculator/indiana/": {
    "indexed": true,
    "state": "Submitted and indexed",
-   "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "crawled": "2026-12-22",
+   "checked": "2026-12-30"
   },
   "/self-employment-tax-calculator/iowa/": {
    "indexed": true,
    "state": "Submitted and indexed",
-   "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "crawled": "2026-12-22",
+   "checked": "2026-12-30"
   },
   "/self-employment-tax-calculator/kansas/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-13",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/self-employment-tax-calculator/kentucky/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-21",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/self-employment-tax-calculator/louisiana/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-13",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/self-employment-tax-calculator/maine/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-22",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/self-employment-tax-calculator/maryland/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/self-employment-tax-calculator/massachusetts/": {
    "indexed": true,
    "state": "Submitted and indexed",
-   "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "crawled": "2026-12-23",
+   "checked": "2026-12-30"
   },
   "/self-employment-tax-calculator/michigan/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-26",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/self-employment-tax-calculator/minnesota/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/self-employment-tax-calculator/mississippi/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-18",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/self-employment-tax-calculator/missouri/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-13",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/self-employment-tax-calculator/montana/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/self-employment-tax-calculator/nebraska/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-13",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/self-employment-tax-calculator/new-jersey/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-13",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/self-employment-tax-calculator/new-mexico/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/self-employment-tax-calculator/new-york/": {
    "indexed": true,
    "state": "Submitted and indexed",
-   "crawled": "2026-12-13",
-   "checked": "2026-12-22"
+   "crawled": "2026-12-22",
+   "checked": "2026-12-30"
   },
   "/self-employment-tax-calculator/north-carolina/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-13",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/self-employment-tax-calculator/north-dakota/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/self-employment-tax-calculator/ohio/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-20",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/self-employment-tax-calculator/oklahoma/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-21",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/self-employment-tax-calculator/pennsylvania/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/self-employment-tax-calculator/oregon/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-21",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/self-employment-tax-calculator/rhode-island/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-13",
-   "checked": "2026-12-22"
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
+   "crawled": "2026-12-25",
+   "checked": "2026-12-30"
   },
   "/self-employment-tax-calculator/south-carolina/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/self-employment-tax-calculator/utah/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/self-employment-tax-calculator/vermont/": {
    "indexed": true,
@@ -8444,52 +8445,52 @@
    "checked": "2026-12-24"
   },
   "/self-employment-tax-calculator/virginia/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-13",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/self-employment-tax-calculator/washington-dc/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-21",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/self-employment-tax-calculator/west-virginia/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
+   "crawled": "2026-12-26",
+   "checked": "2026-12-30"
   },
   "/self-employment-tax-calculator/wisconsin/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-13",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/mortgage-calculator/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-20",
-   "checked": "2026-12-22"
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
+   "crawled": "2026-12-24",
+   "checked": "2026-12-30"
   },
   "/mortgage-calculator/alabama/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/federal-income-tax-calculator/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-22",
-   "checked": "2026-12-22"
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
+   "crawled": "2026-12-25",
+   "checked": "2026-12-30"
   },
   "/mortgage-calculator/alaska/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-22",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/mortgage-calculator/arizona/": {
    "indexed": true,
@@ -8498,10 +8499,10 @@
    "checked": "2026-12-24"
   },
   "/mortgage-calculator/arkansas/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-13",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/mortgage-calculator/california/": {
    "indexed": true,
@@ -8510,22 +8511,22 @@
    "checked": "2026-12-24"
   },
   "/mortgage-calculator/colorado/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/mortgage-calculator/connecticut/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/mortgage-calculator/delaware/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/mortgage-calculator/florida/": {
    "indexed": true,
@@ -8540,28 +8541,28 @@
    "checked": "2026-12-24"
   },
   "/mortgage-calculator/hawaii/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/mortgage-calculator/idaho/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-19",
-   "checked": "2026-12-22"
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
+   "crawled": "2026-12-26",
+   "checked": "2026-12-30"
   },
   "/mortgage-calculator/illinois/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-13",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/mortgage-calculator/indiana/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/mortgage-calculator/iowa/": {
    "indexed": true,
@@ -8573,115 +8574,115 @@
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/mortgage-calculator/kentucky/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/mortgage-calculator/louisiana/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-13",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/mortgage-calculator/maine/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/mortgage-calculator/massachusetts/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/mortgage-calculator/maryland/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/mortgage-calculator/michigan/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/mortgage-calculator/minnesota/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/mortgage-calculator/mississippi/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-13",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/mortgage-calculator/montana/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-13",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/mortgage-calculator/missouri/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-13",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/mortgage-calculator/nebraska/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/mortgage-calculator/nevada/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-13",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/mortgage-calculator/new-hampshire/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-22",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/mortgage-calculator/new-jersey/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-21",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/mortgage-calculator/new-mexico/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-15",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/mortgage-calculator/new-york/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/mortgage-calculator/north-carolina/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-13",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/mortgage-calculator/north-dakota/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-13",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/mortgage-calculator/ohio/": {
    "indexed": true,
@@ -8690,46 +8691,46 @@
    "checked": "2026-12-24"
   },
   "/mortgage-calculator/oklahoma/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-13",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/mortgage-calculator/oregon/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-13",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/mortgage-calculator/pennsylvania/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-20",
-   "checked": "2026-12-22"
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
+   "crawled": "2026-12-25",
+   "checked": "2026-12-30"
   },
   "/mortgage-calculator/rhode-island/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/mortgage-calculator/south-carolina/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/mortgage-calculator/south-dakota/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/mortgage-calculator/tennessee/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-17",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/mortgage-calculator/texas/": {
    "indexed": true,
@@ -8741,31 +8742,31 @@
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/mortgage-calculator/vermont/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/mortgage-calculator/virginia/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-13",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/mortgage-calculator/washington/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
+   "crawled": "2026-12-25",
+   "checked": "2026-12-30"
   },
   "/mortgage-calculator/washington-dc/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/mortgage-calculator/west-virginia/": {
    "indexed": true,
@@ -8777,43 +8778,43 @@
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-13",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/mortgage-calculator/wyoming/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/loan-calculator/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-20",
-   "checked": "2026-12-22"
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
+   "crawled": "2026-12-25",
+   "checked": "2026-12-30"
   },
   "/compound-interest-calculator/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-16",
-   "checked": "2026-12-22"
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
+   "crawled": "2026-12-24",
+   "checked": "2026-12-30"
   },
   "/credit-card-payoff-calculator/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
+   "crawled": "2026-12-25",
+   "checked": "2026-12-30"
   },
   "/401k-calculator/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-13",
-   "checked": "2026-12-22"
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
+   "crawled": "2026-12-24",
+   "checked": "2026-12-30"
   },
   "/rent-vs-buy-calculator/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-13",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/investment-calculator/": {
    "indexed": true,
@@ -8876,520 +8877,520 @@
    "checked": "2026-12-24"
   },
   "/ca/paycheck-calculator/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-20",
-   "checked": "2026-12-22"
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
+   "crawled": "2026-12-25",
+   "checked": "2026-12-30"
   },
   "/ca/paycheck-calculator/ontario/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-21",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/ca/paycheck-calculator/quebec/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/ca/paycheck-calculator/british-columbia/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/ca/paycheck-calculator/alberta/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/ca/paycheck-calculator/manitoba/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/ca/paycheck-calculator/saskatchewan/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/ca/paycheck-calculator/nova-scotia/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/ca/paycheck-calculator/new-brunswick/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/ca/paycheck-calculator/newfoundland-and-labrador/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/ca/paycheck-calculator/prince-edward-island/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/ca/paycheck-calculator/northwest-territories/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/ca/paycheck-calculator/yukon/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/ca/paycheck-calculator/nunavut/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/ca/hourly-paycheck-calculator/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-21",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/ca/hourly-paycheck-calculator/ontario/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/ca/hourly-paycheck-calculator/quebec/": {
    "indexed": true,
    "state": "Submitted and indexed",
-   "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "crawled": "2026-12-22",
+   "checked": "2026-12-30"
   },
   "/ca/hourly-paycheck-calculator/british-columbia/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-15",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/ca/hourly-paycheck-calculator/alberta/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/ca/hourly-paycheck-calculator/manitoba/": {
    "indexed": true,
    "state": "Submitted and indexed",
-   "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "crawled": "2026-12-22",
+   "checked": "2026-12-30"
   },
   "/ca/hourly-paycheck-calculator/saskatchewan/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/ca/hourly-paycheck-calculator/new-brunswick/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/ca/hourly-paycheck-calculator/nova-scotia/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/ca/hourly-paycheck-calculator/newfoundland-and-labrador/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/ca/hourly-paycheck-calculator/prince-edward-island/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-18",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/ca/hourly-paycheck-calculator/northwest-territories/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/ca/hourly-paycheck-calculator/nunavut/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/ca/hourly-paycheck-calculator/yukon/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/ca/overtime-calculator/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-20",
-   "checked": "2026-12-22"
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
+   "crawled": "2026-12-25",
+   "checked": "2026-12-30"
   },
   "/ca/mortgage-calculator/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-20",
-   "checked": "2026-12-22"
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
+   "crawled": "2026-12-25",
+   "checked": "2026-12-30"
   },
   "/ca/mortgage-calculator/ontario/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/ca/mortgage-calculator/quebec/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/ca/mortgage-calculator/british-columbia/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/ca/mortgage-calculator/alberta/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/ca/mortgage-calculator/manitoba/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/ca/mortgage-calculator/saskatchewan/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-21",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/ca/mortgage-calculator/nova-scotia/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/ca/mortgage-calculator/new-brunswick/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/ca/mortgage-calculator/newfoundland-and-labrador/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-22",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/ca/mortgage-calculator/prince-edward-island/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/ca/mortgage-calculator/northwest-territories/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/ca/mortgage-calculator/yukon/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/ca/mortgage-calculator/nunavut/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-15",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/au/pay-calculator/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-18",
-   "checked": "2026-12-22"
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
+   "crawled": "2026-12-26",
+   "checked": "2026-12-30"
   },
   "/au/hourly-pay-calculator/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-20",
-   "checked": "2026-12-22"
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
+   "crawled": "2026-12-25",
+   "checked": "2026-12-30"
   },
   "/au/salary-after-tax/100000/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-16",
-   "checked": "2026-12-22"
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
+   "crawled": "2026-12-24",
+   "checked": "2026-12-30"
   },
   "/au/salary-after-tax/130000/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/au/salary-after-tax/300000/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/au/stamp-duty-calculator/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-21",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/au/stamp-duty-calculator/new-south-wales/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/au/stamp-duty-calculator/victoria/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/au/stamp-duty-calculator/queensland/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/au/stamp-duty-calculator/western-australia/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/au/stamp-duty-calculator/south-australia/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/au/stamp-duty-calculator/tasmania/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
+   "crawled": "2026-12-27",
+   "checked": "2026-12-30"
   },
   "/au/stamp-duty-calculator/australian-capital-territory/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/au/stamp-duty-calculator/northern-territory/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/au/mortgage-calculator/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-21",
-   "checked": "2026-12-22"
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
+   "crawled": "2026-12-23",
+   "checked": "2026-12-30"
   },
   "/au/mortgage-calculator/new-south-wales/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/au/mortgage-calculator/victoria/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/au/mortgage-calculator/queensland/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
+   "crawled": "2026-12-25",
+   "checked": "2026-12-30"
   },
   "/au/mortgage-calculator/western-australia/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/au/mortgage-calculator/south-australia/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/au/mortgage-calculator/tasmania/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/au/mortgage-calculator/northern-territory/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/au/mortgage-calculator/australian-capital-territory/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/uk/take-home-pay-calculator/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-21",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/uk/take-home-pay-calculator/scotland/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-22",
-   "checked": "2026-12-22"
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
+   "crawled": "2026-12-25",
+   "checked": "2026-12-30"
   },
   "/uk/hourly-pay-calculator/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-22",
-   "checked": "2026-12-22"
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
+   "crawled": "2026-12-26",
+   "checked": "2026-12-30"
   },
   "/uk/salary-after-tax/25000/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
+   "crawled": "2026-12-28",
+   "checked": "2026-12-30"
   },
   "/uk/salary-after-tax/30000/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/uk/salary-after-tax/35000/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/uk/salary-after-tax/40000/": {
    "indexed": true,
    "state": "Submitted and indexed",
-   "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "crawled": "2026-12-22",
+   "checked": "2026-12-30"
   },
   "/uk/salary-after-tax/50000/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/uk/salary-after-tax/60000/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/uk/salary-after-tax/100000/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/uk/stamp-duty-calculator/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-22",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/uk/stamp-duty-calculator/england/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/uk/stamp-duty-calculator/scotland/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/uk/stamp-duty-calculator/wales/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/uk/stamp-duty-calculator/northern-ireland/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/uk/mortgage-calculator/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-21",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/uk/mortgage-calculator/england/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/uk/mortgage-calculator/scotland/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/uk/mortgage-calculator/wales/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/uk/mortgage-calculator/northern-ireland/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-14",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/methodology/": {
    "indexed": true,
@@ -9431,19 +9432,19 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-25",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/how-much-house-can-i-afford/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-22",
-   "checked": "2026-12-22"
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
+   "crawled": "2026-12-26",
+   "checked": "2026-12-30"
   },
   "/sales-tax-calculator/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-27",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/sales-tax-calculator/alabama/": {
    "indexed": true,
@@ -9455,13 +9456,13 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-26",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/sales-tax-calculator/alaska/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-16",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/sales-tax-calculator/arkansas/": {
    "indexed": true,
@@ -9473,19 +9474,19 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-26",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/sales-tax-calculator/colorado/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/sales-tax-calculator/connecticut/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-16",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/sales-tax-calculator/delaware/": {
    "indexed": true,
@@ -9509,19 +9510,19 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-26",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/sales-tax-calculator/illinois/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-26",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/sales-tax-calculator/idaho/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/sales-tax-calculator/indiana/": {
    "indexed": true,
@@ -9557,7 +9558,7 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-16",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/sales-tax-calculator/maryland/": {
    "indexed": true,
@@ -9569,7 +9570,7 @@
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/sales-tax-calculator/minnesota/": {
    "indexed": true,
@@ -9587,7 +9588,7 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-16",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/sales-tax-calculator/missouri/": {
    "indexed": true,
@@ -9599,13 +9600,13 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-16",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/sales-tax-calculator/nebraska/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-16",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/sales-tax-calculator/nevada/": {
    "indexed": true,
@@ -9629,7 +9630,7 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-16",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/sales-tax-calculator/new-york/": {
    "indexed": true,
@@ -9653,7 +9654,7 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-26",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/sales-tax-calculator/oklahoma/": {
    "indexed": true,
@@ -9677,7 +9678,7 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-16",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/sales-tax-calculator/south-carolina/": {
    "indexed": true,
@@ -9755,19 +9756,19 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-30",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/refinance-calculator/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-16",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/mortgage-payoff-calculator/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-18",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/debt-to-income-ratio-calculator/": {
    "indexed": true,
@@ -9779,43 +9780,43 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-27",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/ebay-fee-calculator/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-27",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/paypal-fee-calculator/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-22",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/etsy-fee-calculator/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-26",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/youtube-money-calculator/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-25",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/raise-calculator/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-22",
-   "checked": "2026-12-22"
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
+   "crawled": "2026-12-24",
+   "checked": "2026-12-30"
   },
   "/freelance-rate-calculator/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-21",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/break-even-calculator/": {
    "indexed": true,
@@ -9827,7 +9828,7 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-20",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/irr-calculator/": {
    "indexed": true,
@@ -9839,73 +9840,73 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-27",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/52-week-savings-challenge/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-27",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/emergency-fund-calculator/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-27",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/electricity-cost-calculator/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-27",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/social-security-calculator/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-27",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/electric-vs-gas-car-calculator/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-20",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/roth-ira-calculator/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/rmd-calculator/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/retirement-withdrawal-calculator/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/currency-converter/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-20",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/currency-converter/cad-to-usd/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-24",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/currency-converter/usd-to-cad/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-24",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/currency-converter/usd-to-eur/": {
    "indexed": true,
@@ -9917,13 +9918,13 @@
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/currency-converter/usd-to-gbp/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-26",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/currency-converter/usd-to-aud/": {
    "indexed": true,
@@ -9935,13 +9936,13 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-24",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/currency-converter/aud-to-usd/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-24",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/currency-converter/usd-to-mxn/": {
    "indexed": true,
@@ -9959,7 +9960,7 @@
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/currency-converter/gbp-to-eur/": {
    "indexed": true,
@@ -9989,7 +9990,7 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-16",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/currency-converter/gbp-to-cad/": {
    "indexed": true,
@@ -10013,13 +10014,13 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-16",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/capital-gains-tax-calculator/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-22",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/tax-refund-calculator/": {
    "indexed": true,
@@ -10034,28 +10035,28 @@
    "checked": "2026-12-25"
   },
   "/capital-gains-tax-calculator/alabama/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-22",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/capital-gains-tax-calculator/alaska/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-16",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/capital-gains-tax-calculator/arizona/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-20",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/capital-gains-tax-calculator/arkansas/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-22",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/capital-gains-tax-calculator/california/": {
    "indexed": true,
@@ -10067,19 +10068,19 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-20",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/capital-gains-tax-calculator/connecticut/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-22",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/capital-gains-tax-calculator/delaware/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-22",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/capital-gains-tax-calculator/florida/": {
    "indexed": true,
@@ -10100,16 +10101,16 @@
    "checked": "2026-12-25"
   },
   "/capital-gains-tax-calculator/idaho/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-22",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/capital-gains-tax-calculator/illinois/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-24",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/capital-gains-tax-calculator/indiana/": {
    "indexed": true,
@@ -10121,19 +10122,19 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-20",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/capital-gains-tax-calculator/kansas/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-18",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/capital-gains-tax-calculator/kentucky/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-18",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/capital-gains-tax-calculator/louisiana/": {
    "indexed": true,
@@ -10145,7 +10146,7 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-25",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/capital-gains-tax-calculator/maryland/": {
    "indexed": true,
@@ -10157,7 +10158,7 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-18",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/capital-gains-tax-calculator/michigan/": {
    "indexed": true,
@@ -10181,7 +10182,7 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-16",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/capital-gains-tax-calculator/montana/": {
    "indexed": true,
@@ -10205,13 +10206,13 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-18",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/capital-gains-tax-calculator/new-jersey/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-26",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/capital-gains-tax-calculator/new-mexico/": {
    "indexed": true,
@@ -10223,7 +10224,7 @@
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/capital-gains-tax-calculator/new-york/": {
    "indexed": true,
@@ -10241,19 +10242,19 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-24",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/capital-gains-tax-calculator/oklahoma/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-26",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/capital-gains-tax-calculator/oregon/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-16",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/capital-gains-tax-calculator/pennsylvania/": {
    "indexed": true,
@@ -10271,7 +10272,7 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-21",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/capital-gains-tax-calculator/south-dakota/": {
    "indexed": true,
@@ -10307,13 +10308,13 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-26",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/capital-gains-tax-calculator/washington/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-16",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/capital-gains-tax-calculator/washington-dc/": {
    "indexed": true,
@@ -10325,7 +10326,7 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-16",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/capital-gains-tax-calculator/west-virginia/": {
    "indexed": true,
@@ -10334,10 +10335,10 @@
    "checked": "2026-12-25"
   },
   "/capital-gains-tax-calculator/wyoming/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-22",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/property-tax-calculator/": {
    "indexed": true,
@@ -10391,7 +10392,7 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-16",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/property-tax-calculator/florida/": {
    "indexed": true,
@@ -10400,10 +10401,10 @@
    "checked": "2026-12-25"
   },
   "/property-tax-calculator/georgia/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-22",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/property-tax-calculator/hawaii/": {
    "indexed": true,
@@ -10421,7 +10422,7 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-22",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/property-tax-calculator/indiana/": {
    "indexed": true,
@@ -10445,7 +10446,7 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-16",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/property-tax-calculator/louisiana/": {
    "indexed": true,
@@ -10463,7 +10464,7 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-20",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/property-tax-calculator/massachusetts/": {
    "indexed": true,
@@ -10481,43 +10482,43 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-20",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/property-tax-calculator/mississippi/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-16",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/property-tax-calculator/missouri/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-22",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/property-tax-calculator/montana/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-20",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/property-tax-calculator/nebraska/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-16",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/property-tax-calculator/nevada/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-22",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/property-tax-calculator/new-hampshire/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-16",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/property-tax-calculator/new-jersey/": {
    "indexed": true,
@@ -10529,7 +10530,7 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-20",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/property-tax-calculator/new-york/": {
    "indexed": true,
@@ -10547,25 +10548,25 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-21",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/property-tax-calculator/ohio/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-24",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/property-tax-calculator/oklahoma/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-16",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/property-tax-calculator/oregon/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-22",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/property-tax-calculator/pennsylvania/": {
    "indexed": true,
@@ -10589,13 +10590,13 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-21",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/property-tax-calculator/tennessee/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-28",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/property-tax-calculator/texas/": {
    "indexed": true,
@@ -10607,7 +10608,7 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-28",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/property-tax-calculator/virginia/": {
    "indexed": true,
@@ -10625,13 +10626,13 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-21",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/property-tax-calculator/washington-dc/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-24",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/property-tax-calculator/west-virginia/": {
    "indexed": true,
@@ -10655,7 +10656,7 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-16",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/ca/sales-tax-calculator/": {
    "indexed": true,
@@ -10694,16 +10695,16 @@
    "checked": "2026-12-24"
   },
   "/ca/income-tax-calculator/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-22",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/ca/fhsa-calculator/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-22",
-   "checked": "2026-12-22"
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
+   "crawled": "2026-12-26",
+   "checked": "2026-12-30"
   },
   "/ca/resp-calculator/": {
    "indexed": true,
@@ -10712,34 +10713,34 @@
    "checked": "2026-12-24"
   },
   "/ca/ei-calculator/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-22",
-   "checked": "2026-12-22"
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
+   "crawled": "2026-12-26",
+   "checked": "2026-12-30"
   },
   "/ca/amortization-calculator/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-23",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/ca/mortgage-affordability-calculator/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-22",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/ca/inflation-calculator/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-26",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/ca/credit-card-interest-calculator/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-22",
-   "checked": "2026-12-22"
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
+   "crawled": "2026-12-25",
+   "checked": "2026-12-30"
   },
   "/ca/mortgage-prepayment-calculator/": {
    "indexed": true,
@@ -10757,7 +10758,7 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-22",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/au/super-calculator/": {
    "indexed": true,
@@ -10775,43 +10776,43 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-23",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/au/income-tax-calculator/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-22",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/au/salary-sacrifice-calculator/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-21",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/au/novated-lease-calculator/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-22",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/au/borrowing-power-calculator/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-23",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/au/inflation-calculator/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-25",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/au/credit-card-interest-calculator/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-21",
-   "checked": "2026-12-22"
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
+   "crawled": "2026-12-27",
+   "checked": "2026-12-30"
   },
   "/au/extra-repayment-calculator/": {
    "indexed": true,
@@ -10829,13 +10830,13 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-26",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/uk/vat-calculator/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-26",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/uk/car-finance-calculator/": {
    "indexed": true,
@@ -10871,19 +10872,19 @@
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/uk/self-employed-tax-calculator/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/uk/income-tax-calculator/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-22",
-   "checked": "2026-12-22"
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
+   "crawled": "2026-12-25",
+   "checked": "2026-12-30"
   },
   "/uk/inheritance-tax-calculator/": {
    "indexed": true,
@@ -10904,16 +10905,16 @@
    "checked": "2026-12-24"
   },
   "/uk/maternity-pay-calculator/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-22",
-   "checked": "2026-12-22"
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
+   "crawled": "2026-12-27",
+   "checked": "2026-12-30"
   },
   "/uk/mortgage-affordability-calculator/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-27",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/uk/inflation-calculator/": {
    "indexed": true,
@@ -10940,10 +10941,10 @@
    "checked": "2026-12-24"
   },
   "/uk/student-loan-repayment-calculator/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-22",
-   "checked": "2026-12-22"
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
+   "crawled": "2026-12-27",
+   "checked": "2026-12-30"
   },
   "/ie/take-home-pay-calculator/": {
    "indexed": true,
@@ -10961,13 +10962,13 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-17",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/ie/salary-after-tax/60000/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-21",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/ie/salary-after-tax/65000/": {
    "indexed": true,
@@ -10979,7 +10980,7 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-25",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/ie/vat-calculator/": {
    "indexed": true,
@@ -10991,7 +10992,7 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-25",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/ie/compound-interest-calculator/": {
    "indexed": true,
@@ -11015,13 +11016,13 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-27",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/ie/credit-card-interest-calculator/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-22",
-   "checked": "2026-12-22"
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
+   "crawled": "2026-12-26",
+   "checked": "2026-12-30"
   },
   "/nz/take-home-pay-calculator/": {
    "indexed": true,
@@ -11075,13 +11076,13 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-25",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/nz/mortgage-calculator/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/nz/car-loan-calculator/": {
    "indexed": true,
@@ -11111,25 +11112,25 @@
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/nz/credit-card-interest-calculator/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-27",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/nz/student-loan-calculator/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-26",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/in/salary-calculator/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/in/salary-calculator/5-lakh/": {
    "indexed": true,
@@ -11153,7 +11154,7 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-16",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/in/salary-calculator/20-lakh/": {
    "indexed": true,
@@ -11183,7 +11184,7 @@
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/in/home-loan-emi-calculator/": {
    "indexed": true,
@@ -11213,7 +11214,7 @@
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/za/salary-after-tax/15000/": {
    "indexed": true,
@@ -11273,7 +11274,7 @@
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/za/bond-repayment-calculator/": {
    "indexed": true,
@@ -11285,19 +11286,19 @@
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/za/compound-interest-calculator/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-22",
-   "checked": "2026-12-22"
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
+   "crawled": "2026-12-25",
+   "checked": "2026-12-30"
   },
   "/sg/take-home-pay-calculator/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/sg/salary-after-tax/3000/": {
    "indexed": true,
@@ -11363,7 +11364,7 @@
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/sg/mortgage-calculator/": {
    "indexed": true,
@@ -11387,13 +11388,13 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-25",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/nl/30-ruling-calculator/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-22",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/nl/salary-after-tax/120000/": {
    "indexed": true,
@@ -11402,34 +11403,34 @@
    "checked": "2026-12-24"
   },
   "/nl/income-tax-calculator/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-22",
-   "checked": "2026-12-22"
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
+   "crawled": "2026-12-27",
+   "checked": "2026-12-30"
   },
   "/nl/box-2-tax-calculator/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-20",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/nl/box-3-tax-calculator/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-22",
-   "checked": "2026-12-22"
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
+   "crawled": "2026-12-25",
+   "checked": "2026-12-30"
   },
   "/nl/mortgage-calculator/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-25",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/nl/car-loan-calculator/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-26",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/nl/vat-calculator/": {
    "indexed": true,
@@ -11447,7 +11448,7 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-26",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/qc/calculateur-salaire-horaire/": {
    "indexed": false,
@@ -11537,7 +11538,7 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-17",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/au/medicare-levy-surcharge-calculator/": {
    "indexed": true,
@@ -11573,7 +11574,7 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-17",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/au/rental-yield-calculator/": {
    "indexed": true,
@@ -11585,7 +11586,7 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-17",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/nz/income-tax-calculator/": {
    "indexed": true,
@@ -11633,13 +11634,13 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-22",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/in/ppf-calculator/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/in/fd-calculator/": {
    "indexed": true,
@@ -11651,37 +11652,37 @@
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/in/gst-calculator/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-23",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/in/gratuity-calculator/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-24",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/in/hra-calculator/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-18",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/in/epf-calculator/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-19",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/in/nps-calculator/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-18",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/in/sukanya-samriddhi-calculator/": {
    "indexed": true,
@@ -11693,13 +11694,13 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-18",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/sg/gst-calculator/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-18",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/sg/stamp-duty-calculator/": {
    "indexed": true,
@@ -11711,7 +11712,7 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-18",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/sg/hdb-loan-calculator/": {
    "indexed": true,
@@ -11723,7 +11724,7 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-18",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/no/lonnskalkulator/": {
    "indexed": true,
@@ -11813,127 +11814,127 @@
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/ph/income-tax-calculator/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/ph/sss-contribution-calculator/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/ph/philhealth-contribution-calculator/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/ph/pag-ibig-contribution-calculator/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/ph/overtime-pay-calculator/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/ph/separation-pay-calculator/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/ph/retirement-pay-calculator/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/ph/vat-calculator/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/ph/home-loan-calculator/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/ph/pag-ibig-housing-loan-calculator/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/ph/car-loan-calculator/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-29",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/ph/compound-interest-calculator/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/ae/gratuity-calculator/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/ae/salary-calculator/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-23",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/ae/vat-calculator/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-23",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/ae/mortgage-calculator/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-25",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/ae/dld-fee-calculator/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/ae/car-loan-calculator/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-22",
-   "checked": "2026-12-22"
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
+   "crawled": "2026-12-30",
+   "checked": "2026-12-30"
   },
   "/ae/personal-loan-calculator/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-23",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/ae/corporate-tax-calculator/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/ae/overtime-calculator/": {
    "indexed": true,
@@ -11945,79 +11946,79 @@
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/ae/zakat-calculator/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-23",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/ae/compound-interest-calculator/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-25",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/hk/salaries-tax-calculator/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-21",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/hk/salary-calculator/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-21",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/hk/mpf-calculator/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-21",
-   "checked": "2026-12-22"
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
+   "crawled": "2026-12-26",
+   "checked": "2026-12-30"
   },
   "/hk/stamp-duty-calculator/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-22",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/hk/mortgage-calculator/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-21",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/hk/severance-payment-calculator/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-21",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/hk/long-service-payment-calculator/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-22",
-   "checked": "2026-12-22"
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
+   "crawled": "2026-12-27",
+   "checked": "2026-12-30"
   },
   "/hk/profits-tax-calculator/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-21",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/hk/property-tax-calculator/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-21",
-   "checked": "2026-12-22"
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
+   "crawled": "2026-12-25",
+   "checked": "2026-12-30"
   },
   "/hk/personal-loan-calculator/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-21",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/hk/compound-interest-calculator/": {
    "indexed": true,
@@ -12227,13 +12228,13 @@
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/ca/salary-after-tax/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/de/salary-calculator/": {
    "indexed": false,
@@ -12658,31 +12659,21 @@
  },
  "visits": {},
  "submit": {
-  "date": "2026-12-29",
+  "date": "2026-12-30",
   "pages": [
-   "/cl/calculadora-sueldo-liquido/",
-   "/pe/calculadora-sueldo-neto/",
-   "/cl/sueldo-liquido/",
-   "/pe/sueldo-neto/",
-   "/cl/calculadora-finiquito/",
-   "/pe/calculadora-cts/",
-   "/pe/calculadora-gratificacion/",
-   "/cl/calculadora-horas-extras/",
-   "/pe/calculadora-liquidacion/",
-   "/de/salary-calculator/"
+   "/ch/salary-calculator/",
+   "/ch/salary-calculator/zurich/",
+   "/ch/withholding-tax-calculator/",
+   "/ch/salary-calculator/geneva/",
+   "/de/unemployment-benefit-calculator/",
+   "/ch/pillar-3a-calculator/",
+   "/capital-gains-tax-calculator/kansas/",
+   "/capital-gains-tax-calculator/kentucky/",
+   "/capital-gains-tax-calculator/maine/",
+   "/capital-gains-tax-calculator/massachusetts/"
   ]
  },
  "suggested": {
-  "/mortgage-calculator/california/": "2026-12-15",
-  "/mortgage-calculator/texas/": "2026-12-15",
-  "/mortgage-calculator/florida/": "2026-12-15",
-  "/hourly-paycheck-calculator/california/": "2026-12-15",
-  "/overtime-calculator/california/": "2026-12-15",
-  "/bonus-tax-calculator/california/": "2026-12-15",
-  "/mortgage-calculator/georgia/": "2026-12-15",
-  "/hourly-paycheck-calculator/georgia/": "2026-12-15",
-  "/mortgage-calculator/ohio/": "2026-12-15",
-  "/mortgage-calculator/arizona/": "2026-12-15",
   "/tax-refund-calculator/": "2026-12-16",
   "/capital-gains-tax-calculator/": "2026-12-16",
   "/property-tax-calculator/": "2026-12-16",
@@ -12840,6 +12831,16 @@
   "/pe/calculadora-gratificacion/": "2026-12-29",
   "/cl/calculadora-horas-extras/": "2026-12-29",
   "/pe/calculadora-liquidacion/": "2026-12-29",
-  "/de/salary-calculator/": "2026-12-29"
+  "/de/salary-calculator/": "2026-12-29",
+  "/ch/salary-calculator/": "2026-12-30",
+  "/ch/salary-calculator/zurich/": "2026-12-30",
+  "/ch/withholding-tax-calculator/": "2026-12-30",
+  "/ch/salary-calculator/geneva/": "2026-12-30",
+  "/de/unemployment-benefit-calculator/": "2026-12-30",
+  "/ch/pillar-3a-calculator/": "2026-12-30",
+  "/capital-gains-tax-calculator/kansas/": "2026-12-30",
+  "/capital-gains-tax-calculator/kentucky/": "2026-12-30",
+  "/capital-gains-tax-calculator/maine/": "2026-12-30",
+  "/capital-gains-tax-calculator/massachusetts/": "2026-12-30"
  }
 }
