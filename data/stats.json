@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T08:47:39.868Z",
+ "updated": "2026-12-30T12:22:34.403Z",
  "calculators": {
   "2026-12-12": 17,
   "2026-12-13": 440,
@@ -92,14 +92,18 @@
    },
    "2026-12-29": {
     "clicks": 0,
-    "impressions": 15
+    "impressions": 16
+   },
+   "2026-12-30": {
+    "clicks": 0,
+    "impressions": 0
    }
   },
   "topPages": [
    {
     "page": "/",
     "clicks": 2,
-    "impressions": 122,
+    "impressions": 123,
     "ctr": 1.6,
     "position": 6.7
    },
@@ -9393,34 +9397,34 @@
    "checked": "2026-12-30"
   },
   "/methodology/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-13",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/about/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-21",
-   "checked": "2026-12-22"
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
+   "crawled": "2026-12-24",
+   "checked": "2026-12-30"
   },
   "/contact/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-18",
-   "checked": "2026-12-22"
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
+   "crawled": "2026-12-23",
+   "checked": "2026-12-30"
   },
   "/privacy/": {
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-13",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/terms/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-22",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/auto-loan-calculator/": {
    "indexed": true,
@@ -11499,40 +11503,40 @@
    "checked": "2026-12-30"
   },
   "/calculators/mortgage-and-home/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-22",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/calculators/loans-and-debt/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
    "crawled": "2026-12-22",
-   "checked": "2026-12-22"
+   "checked": "2026-12-30"
   },
   "/calculators/budget-and-everyday/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-23",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/calculators/investing-and-savings/": {
-   "indexed": true,
-   "state": "Submitted and indexed",
-   "crawled": "2026-12-22",
-   "checked": "2026-12-22"
+   "indexed": false,
+   "state": "Crawled - currently not indexed",
+   "crawled": "2026-12-27",
+   "checked": "2026-12-30"
   },
   "/calculators/currency/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-24",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/calculators/business/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-17",
-   "checked": "2026-12-29"
+   "checked": "2026-12-30"
   },
   "/au/tax-return-calculator/": {
    "indexed": false,
@@ -11884,8 +11888,8 @@
   },
   "/ph/compound-interest-calculator/": {
    "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
+   "state": "Crawled - currently not indexed",
+   "crawled": "2026-12-30",
    "checked": "2026-12-30"
   },
   "/ae/gratuity-calculator/": {
