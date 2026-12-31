@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T04:01:25.505Z",
+ "updated": "2026-12-31T08:45:33.566Z",
  "calculators": {
   "2026-12-12": 17,
   "2026-12-13": 440,
@@ -97,15 +97,15 @@
    },
    "2026-12-30": {
     "clicks": 0,
-    "impressions": 11
+    "impressions": 15
    }
   },
   "topPages": [
    {
     "page": "/",
     "clicks": 2,
-    "impressions": 134,
-    "ctr": 1.5,
+    "impressions": 138,
+    "ctr": 1.4,
     "position": 6.7
    },
    {
@@ -8130,7 +8130,7 @@
   "/bonus-tax-calculator/new-mexico/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
-   "crawled": "2026-12-22",
+   "crawled": "2026-12-31",
    "checked": "2026-12-31"
   },
   "/bonus-tax-calculator/new-york/": {
@@ -11533,7 +11533,7 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-27",
-   "checked": "2026-12-30"
+   "checked": "2026-12-31"
   },
   "/calculators/currency/": {
    "indexed": false,
