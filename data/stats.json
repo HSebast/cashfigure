@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T08:45:33.566Z",
+ "updated": "2026-12-31T12:46:28.741Z",
  "calculators": {
   "2026-12-12": 17,
   "2026-12-13": 440,
@@ -98,6 +98,10 @@
    "2026-12-30": {
     "clicks": 0,
     "impressions": 15
+   },
+   "2026-12-31": {
+    "clicks": 0,
+    "impressions": 0
    }
   },
   "topPages": [
@@ -9491,8 +9495,8 @@
   },
   "/sales-tax-calculator/colorado/": {
    "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
+   "state": "Crawled - currently not indexed",
+   "crawled": "2026-12-31",
    "checked": "2026-12-31"
   },
   "/sales-tax-calculator/connecticut/": {
