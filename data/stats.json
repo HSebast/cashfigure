@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T04:09:27.770Z",
+ "updated": "2027-01-01T09:05:24.356Z",
  "calculators": {
   "2026-12-12": 17,
   "2026-12-13": 440,
@@ -102,14 +102,14 @@
    },
    "2026-12-31": {
     "clicks": 0,
-    "impressions": 8
+    "impressions": 10
    }
   },
   "topPages": [
    {
     "page": "/",
     "clicks": 2,
-    "impressions": 146,
+    "impressions": 148,
     "ctr": 1.4,
     "position": 6.7
    },
@@ -7225,8 +7225,8 @@
    "checked": "2027-01-01"
   },
   "/paycheck-calculator/north-dakota/": {
-   "indexed": false,
-   "state": "Crawled - currently not indexed",
+   "indexed": true,
+   "state": "Submitted and indexed",
    "crawled": "2026-12-20",
    "checked": "2027-01-01"
   },
@@ -8794,7 +8794,7 @@
    "indexed": true,
    "state": "Submitted and indexed",
    "crawled": "2026-12-21",
-   "checked": "2026-12-24"
+   "checked": "2027-01-01"
   },
   "/mortgage-calculator/wisconsin/": {
    "indexed": true,
@@ -8822,8 +8822,8 @@
   },
   "/credit-card-payoff-calculator/": {
    "indexed": false,
-   "state": "URL is unknown to Google",
-   "crawled": null,
+   "state": "Crawled - currently not indexed",
+   "crawled": "2026-12-25",
    "checked": "2027-01-01"
   },
   "/401k-calculator/": {
@@ -11464,7 +11464,7 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-27",
-   "checked": "2026-12-31"
+   "checked": "2027-01-01"
   },
   "/nl/compound-interest-calculator/": {
    "indexed": false,
@@ -11476,19 +11476,19 @@
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-31"
+   "checked": "2027-01-01"
   },
   "/qc/calculateur-impot-quebec/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-31"
+   "checked": "2027-01-01"
   },
   "/qc/calculateur-hypothecaire/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-22",
-   "checked": "2026-12-31"
+   "checked": "2027-01-01"
   },
   "/qc/calculateur-taxe-de-bienvenue/": {
    "indexed": true,
@@ -11500,7 +11500,7 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-26",
-   "checked": "2026-12-31"
+   "checked": "2027-01-01"
   },
   "/qc/calculateur-interets-composes/": {
    "indexed": true,
@@ -11512,7 +11512,7 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-18",
-   "checked": "2026-12-31"
+   "checked": "2027-01-01"
   },
   "/calculators/paycheck-and-tax/": {
    "indexed": false,
@@ -11752,61 +11752,61 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-25",
-   "checked": "2026-12-31"
+   "checked": "2027-01-01"
   },
   "/no/skattekalkulator/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-22",
-   "checked": "2026-12-31"
+   "checked": "2027-01-01"
   },
   "/no/laneevnekalkulator/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-22",
-   "checked": "2026-12-31"
+   "checked": "2027-01-01"
   },
   "/no/boliglanskalkulator/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-21",
-   "checked": "2026-12-31"
+   "checked": "2027-01-01"
   },
   "/no/lanekalkulator/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-26",
-   "checked": "2026-12-31"
+   "checked": "2027-01-01"
   },
   "/no/billanskalkulator/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-22",
-   "checked": "2026-12-31"
+   "checked": "2027-01-01"
   },
   "/no/forbrukslanskalkulator/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-22",
-   "checked": "2026-12-31"
+   "checked": "2027-01-01"
   },
   "/no/renters-rente-kalkulator/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-29",
-   "checked": "2026-12-31"
+   "checked": "2027-01-01"
   },
   "/no/sparekalkulator/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-22",
-   "checked": "2026-12-31"
+   "checked": "2027-01-01"
   },
   "/no/fondskalkulator/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-27",
-   "checked": "2026-12-31"
+   "checked": "2027-01-01"
   },
   "/no/inflasjonskalkulator/": {
    "indexed": false,
@@ -12514,7 +12514,7 @@
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-31"
+   "checked": "2027-01-01"
   },
   "/ch/mortgage-calculator/": {
    "indexed": false,
@@ -12526,19 +12526,19 @@
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-31"
+   "checked": "2027-01-01"
   },
   "/ch/vat-calculator/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-31"
+   "checked": "2027-01-01"
   },
   "/ch/compound-interest-calculator/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2026-12-31"
+   "checked": "2027-01-01"
   },
   "/es/sueldo-neto/": {
    "indexed": false,
