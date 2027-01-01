@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T12:46:28.741Z",
+ "updated": "2027-01-01T02:15:42.652Z",
  "calculators": {
   "2026-12-12": 17,
   "2026-12-13": 440,
@@ -101,14 +101,14 @@
    },
    "2026-12-31": {
     "clicks": 0,
-    "impressions": 0
+    "impressions": 8
    }
   },
   "topPages": [
    {
     "page": "/",
     "clicks": 2,
-    "impressions": 138,
+    "impressions": 146,
     "ctr": 1.4,
     "position": 6.7
    },
@@ -6998,14 +6998,18 @@
    "2026-12-29": {
     "clicks": 0,
     "impressions": 23
+   },
+   "2026-12-30": {
+    "clicks": 0,
+    "impressions": 9
    }
   },
   "topPages": [],
   "topQueries": [],
   "site": "https://cashfigure.com/",
   "inIndex": {
-   "date": "2026-12-30",
-   "pages": 357
+   "date": "2026-12-31",
+   "pages": 368
   }
  },
  "index": {
@@ -9908,8 +9912,8 @@
    "checked": "2026-12-31"
   },
   "/currency-converter/": {
-   "indexed": false,
-   "state": "Crawled - currently not indexed",
+   "indexed": true,
+   "state": "Submitted and indexed",
    "crawled": "2026-12-20",
    "checked": "2026-12-31"
   },
