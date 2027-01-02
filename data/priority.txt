@@ -72,6 +72,12 @@
 /pe/calculadora-gratificacion/
 /cl/calculadora-horas-extras/
 /pe/calculadora-liquidacion/
+/co/calculadora-salario-neto/
+/co/calculadora-retencion-en-la-fuente/
+/co/calculadora-liquidacion-laboral/
+/co/calculadora-horas-extras/
+/co/calculadora-cesantias/
+/co/calculadora-prima-de-servicios/
 /de/salary-calculator/
 /ch/salary-calculator/
 /de/salary-after-tax/60000/
