@@ -37,7 +37,7 @@ function payPage() {
     h1: 'Calculadora de salario neto',
     description: `Calcula tu salario neto en Colombia con las tarifas de salud y retención de ${Y}. Con el salario mínimo y auxilio de transporte recibes ${cop0(min.net)} al mes.`,
     lead: 'Escribe tu salario y verás cuánto recibes después de salud, pensión y retención en la fuente.',
-    calc: calcForm('co-pay', [salary(), select('transport', 'Auxilio de transporte', { yes: 'Sí', no: 'No' }, 'yes', { help: 'Solo si ganas hasta 2 salarios mínimos.' })], [
+    calc: calcForm('co-pay', [num('monthly', 'Salario mensual', 2500000, { ...peso, step: '10000', help: 'El auxilio de transporte se suma si ganas hasta 2 salarios mínimos.' }), select('transport', 'Auxilio de transporte', { yes: 'Sí', no: 'No' }, 'yes')], [
       head('Salario neto mensual', 'net', '<span data-out="fortnight"></span> por quincena', '$0'),
       brk([['Salario', 'monthly'], ['Auxilio de transporte', 'aid'], ['Salud (<span data-out="healthRate"></span>)', 'health', 'tax'], ['Pensión (4 %)', 'pension', 'tax'], ['Fondo de solidaridad', 'solidarity', 'tax'], ['Retención en la fuente', 'tax', 'tax'], ['Salario neto', 'net2', 'net']]),
       '  <p class="meta">Descuentos: <b data-out="rate"></b> del salario</p>',
