@@ -47,7 +47,7 @@ test('data/priority.txt lists the state pages Google dropped first, then salary 
   assert.equal(p[10], '/au/hourly-pay-calculator/35/');
   assert.equal(p[20], '/es/sueldo-neto/');
   assert.equal(p[30], '/cl/calculadora-sueldo-liquido/');
-  assert.equal(p[40], '/de/salary-calculator/'); assert.equal(p[50], '/tax-refund-calculator/');
+  assert.equal(p[40], '/co/calculadora-salario-neto/'); assert.equal(p[46], '/de/salary-calculator/'); assert.equal(p[56], '/tax-refund-calculator/');
 });
 
 test('pages requested by hand are skipped for 14 days', () => {

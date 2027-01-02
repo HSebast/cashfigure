@@ -100,6 +100,8 @@ src/content/mexico.js         Mexico pages (/mx/, Mexican Spanish, pesos)
 src/cl-pe.js                  Chile + Peru: AFP, impuesto único, gratificación, finiquito; quinta categoría, CTS, liquidación  <- update each January (CL: UTM, UF, minimum wage, AFP fees; PE: UIT, insurance premium 1.12% from 2027, RAM, minimum wage; PENDING Jan 2027: CL minimum wage decree and February caps, PE RAM for January-March)
 src/content/chile.js          Chile pages (/cl/)
 src/content/peru.js           Peru pages (/pe/)
+src/colombia.js               Colombia: health, pension, retención en la fuente, prima, cesantías, liquidación, overtime  <- update each January, and on 1 April 2027 (pension reform: solidarity fund rates)
+src/content/colombia.js       Colombia pages (/co/)
 test/                 node:test checks
 ```
 
