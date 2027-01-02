@@ -7,6 +7,7 @@ import {
   caIncomeTaxSummary, fhsa, FHSA, resp, RESP, eiBenefit, eiWeeks, EI, ukIncomeTaxSummary, ukInheritanceTax, UK_IHT, ukHolidayPay, UK_HOLIDAY,
   proRataSalary, maternityPay, UK_SMP, auIncomeTaxSummary, salarySacrifice, AU_SACRIFICE, novatedLease, NOVATED, usEstateTax, US_ESTATE,
 } from '../gaps.js';
+import { defaultYear } from '../engine.js';
 import { PROVINCE_LIST, CA_FEDERAL } from '../data/canada.js';
 import { UK_TAX } from '../data/uk.js';
 import { AU_TAX } from '../data/australia.js';
@@ -451,9 +452,12 @@ ${links('More Australian calculators', AU_RELATED, GP.auNovated)}`,
 
 // ======================= U.S. =======================
 
+// Form default, example table and description follow the calendar year.
+const ESTATE_YEAR = defaultYear();
+
 const usEstateForm = () => form('us-estate', [
   num('estate', 'Total estate value', 20000000, { prefix: '$', step: '100000', help: 'Everything you own at death, minus debts.' }),
-  select('year', 'Year of death', { 2026: '2026', 2027: '2027' }, 2026),
+  select('year', 'Year of death', { 2026: '2026', 2027: '2027' }, ESTATE_YEAR),
   num('deductions', 'Left to spouse or charity', 0, { prefix: '$', step: '100000', help: 'Unlimited deduction for a U.S. citizen spouse and for charities.' }),
   num('giftsUsed', 'Taxable gifts already made', 0, { prefix: '$', step: '10000', help: 'Lifetime gifts above the annual exclusion use up your exemption.' }),
   num('spouseUnused', 'Late spouse’s unused exemption (portability)', 0, { prefix: '$', step: '100000' }),
@@ -463,19 +467,19 @@ const usEstateForm = () => form('us-estate', [
 ].join('\n'));
 
 function usEstatePage() {
-  const ex = usEstateTax({ estate: 20000000 });
-  const rows = [10000000, 15000000, 20000000, 30000000, 50000000].map((e) => { const a = usEstateTax({ estate: e }), b = usEstateTax({ estate: e, spouseUnused: 15000000 }); return tr([USD.m0(e), USD.m0(a.tax), USD.m0(b.tax)]); }).join('');
+  const ex = usEstateTax({ estate: 20000000, year: ESTATE_YEAR });
+  const rows = [10000000, 15000000, 20000000, 30000000, 50000000].map((e) => { const a = usEstateTax({ estate: e, year: ESTATE_YEAR }), b = usEstateTax({ estate: e, year: ESTATE_YEAR, spouseUnused: 15000000 }); return tr([USD.m0(e), USD.m0(a.tax), USD.m0(b.tax)]); }).join('');
   return {
     path: GP.usEstate, title: 'Estate Tax Calculator 2026–2027 – Federal Estate Tax', h1: 'Estate tax calculator',
-    description: `Free federal estate tax calculator. The 2026 exemption is ${USD.m0(US_ESTATE[2026])} per person and ${USD.m0(US_ESTATE[2027])} in 2027, with a 40% rate above it. A $20 million estate owes about ${USD.m0(ex.tax)}.`,
+    description: `Free federal estate tax calculator. The 2026 exemption is ${USD.m0(US_ESTATE[2026])} per person and ${USD.m0(US_ESTATE[2027])} in 2027, with a 40% rate above it. A $20 million estate owes about ${USD.m0(ex.tax)} in ${ESTATE_YEAR}.`,
     lead: 'Estimate the federal estate tax on an estate, with the spouse and charity deductions, lifetime gifts and a late spouse’s unused exemption.',
     calc: usEstateForm(),
     body: `<section><h2>Federal estate tax in 2026 and 2027</h2><ul><li>Estates up to <b>${USD.m0(US_ESTATE[2026])}</b> per person pay no federal estate tax in 2026. The exemption is <b>${USD.m0(US_ESTATE[2027])}</b> in 2027, so a couple can shelter about ${USD.m0(2 * US_ESTATE[2027])}.</li><li>The tax is <b>40%</b> of the value above the exemption.</li><li>Everything left to a <b>U.S. citizen spouse</b> or to <b>charity</b> is deductible. A surviving spouse can add the late spouse's unused exemption (portability) by filing an estate tax return.</li><li>The exemption is shared with lifetime gifts: gifts over the annual exclusion ($19,000 in 2026, $20,000 in 2027) use it up.</li><li>The exemption is permanent in law and indexed to inflation. Source: IRS Rev. Proc. 2025-32 (2026) and Rev. Proc. 2026-35 (2027).</li></ul></section>
-<section><h2>Estate tax by estate size (2026)</h2>${table(['Estate', 'Single person', 'Widow(er) using $15M of portability'], rows)}</section>
+<section><h2>Estate tax by estate size (${ESTATE_YEAR})</h2>${table(['Estate', 'Single person', 'Widow(er) using $15M of portability'], rows)}</section>
 <section><h2>State estate and inheritance taxes</h2><p>Some states add their own tax at much lower levels. About a dozen states and D.C. have an <b>estate tax</b>, including Oregon (from about $1 million), Massachusetts (from $2 million), Washington (from $3 million), Minnesota (from $3 million), Illinois (from $4 million) and New York. Six states (Iowa phased it out) have an <b>inheritance tax</b> paid by the heirs, including Pennsylvania, New Jersey, Kentucky, Nebraska and Maryland. State thresholds change often and are not included in this calculator; check your state revenue department.</p><p class="note">Estimate only, not legal advice. State thresholds above are approximate and unconfirmed.</p></section>
 <section><h2>More tax calculators</h2><ul class="link-grid"><li><a href="/tax-refund-calculator/">Tax refund calculator</a></li><li><a href="/capital-gains-tax-calculator/">Capital gains tax calculator</a></li><li><a href="/property-tax-calculator/">Property tax calculator</a></li><li><a href="/federal-income-tax-calculator/">Federal income tax calculator</a></li><li><a href="${GP.ukIht}">UK inheritance tax calculator</a></li></ul></section>`,
     faq: [
-      { q: 'What is the federal estate tax exemption for 2026?', a: `${USD.m0(US_ESTATE[2026])} per person, rising to ${USD.m0(US_ESTATE[2027])} in 2027.` },
+      { q: `What is the federal estate tax exemption for ${ESTATE_YEAR}?`, a: `${USD.m0(US_ESTATE[2026])} per person for deaths in 2026 and ${USD.m0(US_ESTATE[2027])} for deaths in 2027.` },
       { q: 'What is the estate tax rate?', a: '40% on the part of the estate above the exemption.' },
       { q: 'Do heirs pay income tax on an inheritance?', a: 'Generally not. The federal estate tax is paid by the estate, and most inherited assets get a stepped-up basis for capital gains.' },
     ],
