@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T08:39:54.562Z",
+ "updated": "2027-01-02T11:49:05.806Z",
  "calculators": {
   "2026-12-12": 17,
   "2026-12-13": 440,
@@ -108,6 +108,10 @@
    "2027-01-01": {
     "clicks": 0,
     "impressions": 6
+   },
+   "2027-01-02": {
+    "clicks": 0,
+    "impressions": 0
    }
   },
   "topPages": [
@@ -7031,11 +7035,11 @@
     "position": 6
    },
    {
-    "query": "income tax calculator singapore ya 2027: iras resident rates",
+    "query": "mortgage extra payment calculator netherlands",
     "clicks": 0,
     "impressions": 2,
     "ctr": 0,
-    "position": 5
+    "position": 7
    },
    {
     "query": "singapore income tax calculator 2027",
@@ -7045,18 +7049,11 @@
     "position": 10
    },
    {
-    "query": "mortgage extra payment calculator netherlands",
+    "query": "income tax calculator singapore ya 2027: iras resident rates",
     "clicks": 0,
     "impressions": 2,
     "ctr": 0,
-    "position": 7
-   },
-   {
-    "query": "70.69+ mi tax",
-    "clicks": 0,
-    "impressions": 1,
-    "ctr": 0,
-    "position": 10
+    "position": 5
    },
    {
     "query": "cpf calculator 2027 singapore",
@@ -7066,11 +7063,18 @@
     "position": 5
    },
    {
-    "query": "$770 nzd into aud",
+    "query": "100878 nzd to  aud",
     "clicks": 0,
     "impressions": 1,
     "ctr": 0,
-    "position": 10
+    "position": 8
+   },
+   {
+    "query": "repayments in ireland on a car loan of 10,000 over 5 years",
+    "clicks": 0,
+    "impressions": 1,
+    "ctr": 0,
+    "position": 8
    },
    {
     "query": "srs top up calculator",
@@ -7087,25 +7091,25 @@
     "position": 9
    },
    {
+    "query": "$770 nzd into aud",
+    "clicks": 0,
+    "impressions": 1,
+    "ctr": 0,
+    "position": 10
+   },
+   {
+    "query": "70.69+ mi tax",
+    "clicks": 0,
+    "impressions": 1,
+    "ctr": 0,
+    "position": 10
+   },
+   {
     "query": "2027 ei benefit calculator for self employed 2027",
     "clicks": 0,
     "impressions": 1,
     "ctr": 0,
     "position": 9
-   },
-   {
-    "query": "repayments in ireland on a car loan of 10,000 over 5 years",
-    "clicks": 0,
-    "impressions": 1,
-    "ctr": 0,
-    "position": 8
-   },
-   {
-    "query": "100878 nzd to  aud",
-    "clicks": 0,
-    "impressions": 1,
-    "ctr": 0,
-    "position": 8
    }
   ],
   "site": "https://cashfigure.com/",
