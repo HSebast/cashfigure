@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T03:51:19.415Z",
+ "updated": "2027-01-02T08:39:54.562Z",
  "calculators": {
   "2026-12-12": 17,
   "2026-12-13": 440,
@@ -7038,13 +7038,6 @@
     "position": 5
    },
    {
-    "query": "mortgage extra payment calculator netherlands",
-    "clicks": 0,
-    "impressions": 2,
-    "ctr": 0,
-    "position": 7
-   },
-   {
     "query": "singapore income tax calculator 2027",
     "clicks": 0,
     "impressions": 2,
@@ -7052,11 +7045,11 @@
     "position": 10
    },
    {
-    "query": "$770 nzd into aud",
+    "query": "mortgage extra payment calculator netherlands",
     "clicks": 0,
-    "impressions": 1,
+    "impressions": 2,
     "ctr": 0,
-    "position": 10
+    "position": 7
    },
    {
     "query": "70.69+ mi tax",
@@ -7066,18 +7059,18 @@
     "position": 10
    },
    {
-    "query": "2027 ei benefit calculator for self employed 2027",
+    "query": "cpf calculator 2027 singapore",
     "clicks": 0,
     "impressions": 1,
     "ctr": 0,
-    "position": 9
+    "position": 5
    },
    {
-    "query": "repayments in ireland on a car loan of 10,000 over 5 years",
+    "query": "$770 nzd into aud",
     "clicks": 0,
     "impressions": 1,
     "ctr": 0,
-    "position": 8
+    "position": 10
    },
    {
     "query": "srs top up calculator",
@@ -7094,11 +7087,18 @@
     "position": 9
    },
    {
-    "query": "cpf calculator 2027 singapore",
+    "query": "2027 ei benefit calculator for self employed 2027",
     "clicks": 0,
     "impressions": 1,
     "ctr": 0,
-    "position": 5
+    "position": 9
+   },
+   {
+    "query": "repayments in ireland on a car loan of 10,000 over 5 years",
+    "clicks": 0,
+    "impressions": 1,
+    "ctr": 0,
+    "position": 8
    },
    {
     "query": "100878 nzd to  aud",
@@ -9333,7 +9333,7 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-14",
-   "checked": "2027-01-01"
+   "checked": "2027-01-02"
   },
   "/au/stamp-duty-calculator/northern-territory/": {
    "indexed": true,
@@ -10753,8 +10753,8 @@
   },
   "/property-tax-calculator/washington-dc/": {
    "indexed": false,
-   "state": "Crawled - currently not indexed",
-   "crawled": "2026-12-24",
+   "state": "URL is unknown to Google",
+   "crawled": null,
    "checked": "2027-01-02"
   },
   "/property-tax-calculator/west-virginia/": {
@@ -10934,7 +10934,7 @@
   "/au/credit-card-interest-calculator/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
-   "crawled": "2026-12-27",
+   "crawled": "2026-12-25",
    "checked": "2027-01-02"
   },
   "/au/extra-repayment-calculator/": {
@@ -11445,79 +11445,79 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-16",
-   "checked": "2027-01-01"
+   "checked": "2027-01-02"
   },
   "/sg/salary-after-tax/7000/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-26",
-   "checked": "2027-01-01"
+   "checked": "2027-01-02"
   },
   "/sg/salary-after-tax/10000/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-27",
-   "checked": "2027-01-01"
+   "checked": "2027-01-02"
   },
   "/sg/salary-after-tax/8000/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-25",
-   "checked": "2027-01-01"
+   "checked": "2027-01-02"
   },
   "/sg/salary-after-tax/12000/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-26",
-   "checked": "2027-01-01"
+   "checked": "2027-01-02"
   },
   "/sg/salary-after-tax/15000/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-15",
-   "checked": "2027-01-01"
+   "checked": "2027-01-02"
   },
   "/sg/salary-after-tax/20000/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-15",
-   "checked": "2027-01-01"
+   "checked": "2027-01-02"
   },
   "/sg/income-tax-calculator/": {
    "indexed": false,
    "state": "URL is unknown to Google",
    "crawled": null,
-   "checked": "2027-01-01"
+   "checked": "2027-01-02"
   },
   "/sg/mortgage-calculator/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-15",
-   "checked": "2027-01-01"
+   "checked": "2027-01-02"
   },
   "/sg/car-loan-calculator/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-27",
-   "checked": "2027-01-01"
+   "checked": "2027-01-02"
   },
   "/sg/compound-interest-calculator/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-16",
-   "checked": "2027-01-01"
+   "checked": "2027-01-02"
   },
   "/nl/salary-calculator/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-25",
-   "checked": "2027-01-01"
+   "checked": "2027-01-02"
   },
   "/nl/30-ruling-calculator/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-22",
-   "checked": "2027-01-01"
+   "checked": "2027-01-02"
   },
   "/nl/salary-after-tax/120000/": {
    "indexed": false,
@@ -11817,13 +11817,13 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-18",
-   "checked": "2027-01-01"
+   "checked": "2027-01-02"
   },
   "/sg/gst-calculator/": {
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-18",
-   "checked": "2027-01-01"
+   "checked": "2027-01-02"
   },
   "/sg/stamp-duty-calculator/": {
    "indexed": true,
@@ -11835,7 +11835,7 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-18",
-   "checked": "2027-01-01"
+   "checked": "2027-01-02"
   },
   "/sg/hdb-loan-calculator/": {
    "indexed": true,
@@ -11847,7 +11847,7 @@
    "indexed": false,
    "state": "Crawled - currently not indexed",
    "crawled": "2026-12-18",
-   "checked": "2027-01-01"
+   "checked": "2027-01-02"
   },
   "/no/lonnskalkulator/": {
    "indexed": false,
