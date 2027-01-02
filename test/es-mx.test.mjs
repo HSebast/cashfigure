@@ -53,16 +53,16 @@ test('España: autónomos, ITP, hipoteca, finiquito, despido, paro, préstamo, I
   assert.equal(eur0(1234), '1.234\u00a0€'); assert.equal(eur2(-1234567.891), '-1.234.567,89\u00a0€'); assert.equal(esPct(0.164), '16,4\u00a0%');
 });
 
-test('México: ISR 2026, subsidio, IMSS y sueldo neto', () => {
+test('México: ISR 2027, subsidio, IMSS y sueldo neto', () => {
   const r = mxIsr({ income: 20000 });
   assert.equal(r.lower, 17533.65); near(r.tax, 1856.84 + (20000 - 17533.65) * 0.2136); assert.equal(r.subsidy, 0);
   const low = mxIsr({ income: 11000 });
-  near(low.subsidy, 535.64); near(low.tax, 420.95 + (11000 - 7168.52) * 0.1088 - 535.64);
+  near(low.subsidy, 635.5); near(low.tax, 420.95 + (11000 - 7168.52) * 0.1088 - 635.5);
   assert.equal(mxIsr({ income: 9500 }).tax, 0); // salario mínimo: sin retención
   const sm = mxNetPay({ monthly: 9500 });
   assert.equal(sm.imss.workerTotal, 0); assert.equal(sm.net, 9500);
   const i = mxImss({ monthly: 15000 });
-  near(i.sbc, 500 * 1.049315, 0.01); near(i.workerTotal, i.sbc * 30.4 * 0.02375 + (i.sbc - 3 * MX.uma) * 30.4 * 0.004, 0.05); assert.equal(i.ceavRate, 7.513); assert.equal(mxImss({ monthly: 12000 }).ceavRate, 6.613);
+  near(i.sbc, 500 * 1.049315, 0.01); near(i.workerTotal, i.sbc * 30.4 * 0.02375 + (i.sbc - 3 * MX.uma) * 30.4 * 0.004, 0.05); assert.equal(i.ceavRate, 8.603); assert.equal(mxImss({ monthly: 12000 }).ceavRate, 7.479);
   assert.ok(i.employerTotal > 3000 && i.employerTotal < 5000);
   assert.equal(mxImss({ monthly: 1000000 }).sbc, r2(25 * MX.uma));
   const n = mxNetPay({ monthly: 15000 });

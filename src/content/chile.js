@@ -202,7 +202,7 @@ function mortgagePage() {
     calc: calcForm('cl-mortgage', [
       num('price', 'Valor de la propiedad', 3000, { suffix: 'UF', step: '100' }), num('downPct', 'Pie', 20, { suffix: '%', step: '5' }),
       num('ratePct', 'Tasa de interés anual', CL.mortgageRate, { suffix: '%', step: '0.1' }), select('years', 'Plazo', { 15: '15 años', 20: '20 años', 25: '25 años', 30: '30 años' }, 25),
-      num('uf', 'Valor de la UF', CL.uf, { ...peso, step: '0.01', help: 'Fin de diciembre de 2026. Cambia cada día.' }),
+      num('uf', 'Valor de la UF', CL.uf, { ...peso, step: '0.01', help: `Valor del ${CL.ufDate}. Cambia cada día.` }),
     ], [head('Dividendo mensual', 'pesos', '<span data-out="payment"></span> al mes', '$0'), brk([['Pie', 'down'], ['Pie en pesos', 'downPesos'], ['Monto del crédito', 'loan'], ['Intereses totales', 'interest'], ['Renta recomendada', 'income', 'net']])]),
     body: `<section><h2>Dividendo según el valor de la propiedad</h2>${table(['Valor', 'Pie 20 %', '20 años', '25 años', '30 años'], [2000, 2500, 3000, 4000, 5000, 7000].map((p) => tr([`${esNum(p)} UF`, clp0(clMortgage({ price: p }).downPesos), ...[20, 25, 30].map((y) => clp0(clMortgage({ price: p, years: y }).pesos))])).join(''))}<p class="note">Ejemplo con una tasa del ${esNum(CL.mortgageRate, 1)} % anual, sin seguros de incendio y desgravamen. Pide la tasa del día a tu banco.</p></section>
 <section><h2>Lo que piden los bancos</h2><ul><li>Un pie del 20 %, aunque algunos financian más.</li><li>Un dividendo que no pase de un cuarto de tu renta líquida.</li><li>Dinero para tasación, estudio de títulos, notaría y Conservador de Bienes Raíces.</li></ul><p>El dividendo está en UF, así que en pesos sube con la inflación.</p></section>
@@ -234,7 +234,7 @@ ${links(CLP.compound)}`,
 export const buildChilePages = () => [payPage(), taxPage(), bonusPage(), settlementPage(), overtimePage(), vatPage(), loanPage(), mortgagePage(), compoundPage()].map((p) => ({ ...p, region: 'cl', group: 'cl' }));
 
 export const chileMethodology = () => `<section id="chile"><h2>Chile (in Spanish)</h2><ul>
-<li><b>Sources:</b> SII monthly impuesto único table (UTM $${esNum(CL.utm)}, December ${Y}), Superintendencia de Pensiones AFP fees and caps (90 UF, 135.2 UF for unemployment insurance), Dirección del Trabajo and Código del Trabajo (minimum wage ${clp0(CL.minWage)}, 42-hour week).</li>
+<li><b>Sources:</b> SII monthly impuesto único table (UTM $${esNum(CL.utm)}, January ${Y}), Superintendencia de Pensiones AFP fees and caps (90 UF, 135.2 UF for unemployment insurance), Dirección del Trabajo and Código del Trabajo (minimum wage ${clp0(CL.minWage)}, 42-hour week).</li>
 <li><b>Take-home pay:</b> taxable gross less AFP (10% plus fee), 7% health, 0.6% unemployment insurance on open-ended contracts, and impuesto único on the rest. Isapre plans above 7% are not modelled.</li>
 <li><b>Finiquito:</b> 30 days per year up to 11 years, pay capped at 90 UF, one month in place of notice, and holidays of 1.25 working days a month turned into calendar days at 7/5.</li>
 <li><b>Overtime:</b> pay / 30 × 28 / (4 × weekly hours), plus 50%.</li>

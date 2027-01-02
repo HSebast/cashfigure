@@ -51,7 +51,7 @@ export function annuity(principal, ratePct, months) {
 // ======================= Philippines =======================
 
 export const PH = {
-  label: '2026', year: 2026,
+  label: '2027', year: 2027,
   brackets: [[250000, 0], [400000, 0.15], [800000, 0.2], [2000000, 0.25], [8000000, 0.3], [Infinity, 0.35]],
   sss: { ee: 0.05, er: 0.10, min: 5000, max: 35000, step: 500, mpfFrom: 20000, ecLow: 10, ecHigh: 30, ecBreak: 15000 },
   philhealth: { rate: 0.05, floor: 10000, ceiling: 100000 },
