@@ -221,17 +221,19 @@ export const sgCarMaxLtv = (omv) => (omv <= 20000 ? 70 : 60);
 
 // ---------------- Netherlands ----------------
 // Box 1 rates include the national insurance premiums (premies volksverzekeringen), below the AOW age.
-// 2026 figures are final (Belastingdienst, Belastingplan 2026). The 27% ruling from 2027 is law; other 2027 amounts were still provisional in December 2026.
+// 2027 figures (Belastingplan 2027, adopted 15 December 2026; Belastingdienst arbeidskorting table 2027; Nieuwsbrief Loonheffingen 2027).
+// Box 3 returns on savings and debts are provisional until early 2028. UPDATE each December.
 
 export const NL_TAX = {
-  label: '2026', year: 2026,
-  brackets: [[38883, 0.3575], [78426, 0.3756], [Infinity, 0.495]],
-  ahk: { max: 3115, start: 29736, rate: 0.06398 },
-  ak: { b1: 11965, r1: 0.08324, b2: 25845, r2: 0.31009, b3: 45592, r3: 0.0195, max: 5685, phaseOut: 0.0651 },
-  mortgageDeductionRate: 0.3756,
-  box2: { limit: 68843, low: 0.245, high: 0.31 },
-  box3: { exempt: 59357, savings: 0.0128, other: 0.06, debts: 0.027, debtThreshold: 3800, rate: 0.36 },
-  ruling: { norm: 48013, normYoung: 36497, cap: 262000, pct: 30, pct2027: 27 },
+  label: '2027', year: 2027,
+  brackets: [[39337, 0.3584], [80819, 0.3802], [Infinity, 0.495]],
+  ahk: { max: 3164, start: 30910, rate: 0.0634 },
+  ak: { b1: 12438, r1: 0.08273, b2: 26865, r2: 0.30297, b3: 47784, r3: 0.01869, max: 5791, phaseOut: 0.0651 },
+  mortgageDeductionRate: 0.3802,
+  box2: { limit: 68843, low: 0.235, high: 0.29 },
+  box3: { exempt: 60280, savings: 0.0127, other: 0.0638, debts: 0.0285, debtThreshold: 3900, rate: 0.36 },
+  // New rulings: 27% and the higher norm. Started in 2024: 27% with the old (indexed) norm. Started before 2024: 30% with the old norm.
+  ruling: { pct: 27, norm: 53887, normYoung: 40961, cap: 273000, oldPct: 30, oldNorm: 49262, oldNormYoung: 37446 },
   vat: { high: 21, low: 9 },
   mortgageRate: 3.8, carRate: 7,
 };
@@ -255,7 +257,7 @@ export const nlAk = (income) => {
 
 /**
  * Box 1 income tax for someone below the AOW age. income: taxable income from work (after the 30% allowance and pension).
- * mortgageInterest: deductible mortgage interest (hypotheekrenteaftrek); relief is limited to 37.56%, so the part above bracket 2 gets less than the top rate.
+ * mortgageInterest: deductible mortgage interest (hypotheekrenteaftrek); relief is limited to the second bracket rate, so the part above bracket 2 gets less than the top rate.
  */
 export function nlIncomeTax({ income = 0, mortgageInterest = 0 }) {
   const T = NL_TAX;
@@ -269,17 +271,17 @@ export function nlIncomeTax({ income = 0, mortgageInterest = 0 }) {
   return { income, deduction: ded, taxable, bracketTax: r2(bracketTax), ahk: r2(ahk), ak: r2(ak), total: Math.round(total), effectiveRate: income ? total / income : 0, marginalRate: marginalOf(taxable, T.brackets) };
 }
 
-/** 30% ruling (27% for new rulings from 2027): the tax-free allowance, limited so the taxable salary stays above the salary norm. */
-export function nlRuling({ gross = 0, pct = 30, young = false }) {
+/** Expat ("30%") ruling: the tax-free allowance, limited so the taxable salary stays above the salary norm. oldNorm: ruling started before 2025. */
+export function nlRuling({ gross = 0, pct = NL_TAX.ruling.pct, young = false, oldNorm = Number(pct) === NL_TAX.ruling.oldPct }) {
   const R = NL_TAX.ruling;
-  const norm = young ? R.normYoung : R.norm;
+  const norm = oldNorm ? (young ? R.oldNormYoung : R.oldNorm) : (young ? R.normYoung : R.norm);
   const allowance = Math.max(0, Math.min(gross * pct / 100, gross - norm, R.cap * pct / 100));
   return { allowance: r2(allowance), norm, taxableSalary: r2(gross - allowance) };
 }
 
-/** Gross-to-net salary. ruling: 'none' | '30' | '27'. pensionPct: employee pension contribution (deducted before tax). */
+/** Gross-to-net salary. ruling: 'none' | 'new' (27%) | 'from2024' (27%, old norm) | 'before2024' (30%, old norm). pensionPct: employee pension contribution (deducted before tax). */
 export function nlPay({ gross = 60000, ruling = 'none', young = false, pensionPct = 0 }) {
-  const rl = ruling === 'none' ? { allowance: 0, norm: 0, taxableSalary: gross } : nlRuling({ gross, pct: Number(ruling), young });
+  const rl = ruling === 'none' ? { allowance: 0, norm: 0, taxableSalary: gross } : nlRuling({ gross, young, pct: ruling === 'before2024' ? NL_TAX.ruling.oldPct : NL_TAX.ruling.pct, oldNorm: ruling !== 'new' });
   const pension = gross * pensionPct / 100;
   const income = Math.max(0, rl.taxableSalary - pension);
   const t = nlIncomeTax({ income });

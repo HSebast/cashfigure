@@ -8,10 +8,10 @@ const round2 = (n) => Math.round(n * 100) / 100;
 // ======================= Chile =======================
 
 export const CL = {
-  year: 2026, period: 'diciembre de 2026',
-  utm: 72802, uf: 41678.5, // UF of the last day of the month
-  minWage: 553553,
-  capUf: 90, afcCapUf: 135.2, // caps for AFP and health, and for unemployment insurance
+  year: 2027, period: 'enero de 2027',
+  utm: 73239, uf: 41750.95, ufDate: '9 de enero de 2027', // last UF published
+  minWage: 553553, // UPDATE: the January 2027 adjustment is due by decree before 15 January 2027 (Ley 21.830)
+  capUf: 90, afcCapUf: 135.2, // new caps apply from February 2027; caps for AFP and health, and for unemployment insurance
   // Commission on top of the 10% that goes to the worker's own account.
   afp: { uno: ['Uno', 0.46], modelo: ['Modelo', 0.58], planvital: ['PlanVital', 1.16], habitat: ['Habitat', 1.27], capital: ['Capital', 1.44], cuprum: ['Cuprum', 1.44], provida: ['ProVida', 1.45] },
   health: 7, afc: 0.6,
@@ -89,8 +89,8 @@ export function clMortgage({ price = 3000, downPct = 20, ratePct = CL.mortgageRa
 // ======================= Perú =======================
 
 export const PE = {
-  year: 2026, uit: 5500, minWage: 1230,
-  onp: 13, insurance: 1.37, insuranceCap: 12732.7, // prima de seguro y remuneración máxima asegurable
+  year: 2027, uit: 5700, minWage: 1230,
+  onp: 13, insurance: 1.12, insuranceCap: 12732.7, // UPDATE: cap of October-December 2026, the SBS sets a new one each quarter; prima de seguro y remuneración máxima asegurable
   // Pension options: [label, % of pay that the AFP charges on top of the 10%]
   pension: { saldo: ['AFP por saldo', 0], onp: ['ONP', 0], habitat: ['Habitat (flujo)', 1.47], integra: ['Integra (flujo)', 1.55], prima: ['Prima (flujo)', 1.6], profuturo: ['Profuturo (flujo)', 1.69] },
   // Renta de quinta: [up to UIT, rate %] after subtracting 7 UIT

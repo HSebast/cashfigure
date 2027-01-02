@@ -125,7 +125,7 @@ const MONTHLY = {
       return [
         ['Aguinaldo', `con 15 días te tocan ${mxn0(ag.gross)} brutos, ${mxn0(ag.net)} después de ISR, antes del 20 de diciembre.`],
         ['Prima vacacional', `el primer año son 12 días de vacaciones y una prima de ${mxn0(vac.premium)}.`],
-        ['Comparado con el salario mínimo', `${mxn0(m)} al mes es ${mxNum(m / (MX.sm * 30.4), 1)} veces el salario mínimo general de ${MX.year} (${mxn2(MX.sm)} diarios).`],
+        ['Comparado con el salario mínimo', `${mxn0(m)} al mes es ${mxNum(m / (MX.sm * 30.4), 1)} veces el salario mínimo general de ${MX.year} (${mxn2(MX.sm)} diarios).${m < MX.sm * 30.4 ? ' Por una jornada completa no te pueden pagar menos del mínimo; este monto solo es legal con una jornada reducida.' : ''}`],
         ['Lo que le cuestas a la empresa', `además de tu sueldo paga unos ${mxn0(r.raw.imss.employerTotal)} al mes de IMSS, retiro e INFONAVIT.`],
         ...(m <= MX.subsidy.limit ? [['Subsidio para el empleo', `tu ISR baja ${mxn0(r.raw.isr.subsidy)} al mes porque ganas menos de ${mxn2(MX.subsidy.limit)}.`]] : []),
       ];
@@ -217,7 +217,7 @@ ${c.options ? c.options(m) : ''}
 <section><h2>Otros sueldos</h2>${grid([...nearby(c.amounts, m).map((x) => [`${c.m0(x)} brutos a ${c.word}`, `${c.net}${x}/`]), [`${c.m0(back)} ${c.word}s en bruto`, `${c.gross}${back}/`], ['Tabla de sueldos', c.net], ...c.related.slice(1)])}</section>`,
     faq: [
       { q: `¿Cuánto me queda de un sueldo de ${k}?`, a: `${c.m0(r.net)} al mes en ${c.year}, o ${c.m0(r.net * c.halfShare)} por ${c.half}, después de ${c.taxesLong}.`.replace('de el ', 'del ') },
-      { q: `¿Cuánto me descuentan de ${k} brutos?`, a: `${c.m0(off)} al mes: ${r.lines.filter(([, v]) => v >= 0.5).map(([l, v]) => `${c.m0(v)} de ${l}`).join(', ').replace(/, (?!.*, )/, ' y ')}.` },
+      { q: `¿Cuánto me descuentan de ${k} brutos?`, a: off < 0.5 ? 'Nada: con un sueldo que no pasa del mínimo no se retienen impuestos ni cuotas.' : `${c.m0(off)} al mes: ${r.lines.filter(([, v]) => v >= 0.5).map(([l, v]) => `${c.m0(v)} de ${l}`).join(', ').replace(/, (?!.*, )/, ' y ')}.` },
     ],
     crumbs: [crumb(c), [hubName(c), c.net], [`${k} brutos`, null]],
   };
@@ -241,7 +241,7 @@ function monthlyGrossPage(c, net) {
 <section><h2>Otras cantidades</h2>${grid([...nearby(c.nets, net).map((n) => [`${c.m0(n)} ${c.word}s en bruto`, `${c.gross}${n}/`]), [`${c.m0(near)} brutos a ${c.word}`, `${c.net}${near}/`], ['Tabla de sueldos', c.net], ...c.related.slice(0, 2)])}</section>`,
     faq: [
       { q: `¿Cuánto es ${k} ${c.word}s en bruto?`, a: `Unos ${c.m0(g)} brutos al mes en ${c.year}, ${c.m0(g * 12)} al año.` },
-      { q: `¿Cuánto me descuentan si recibo ${k}?`, a: `${c.m0(g - r.net)} al mes: ${r.lines.filter(([, v]) => v >= 0.5).map(([l, v]) => `${c.m0(v)} de ${l}`).join(', ').replace(/, (?!.*, )/, ' y ')}.` },
+      { q: `¿Cuánto me descuentan si recibo ${k}?`, a: g - r.net < 0.5 ? 'Nada: con un sueldo que no pasa del mínimo no se retienen impuestos ni cuotas.' : `${c.m0(g - r.net)} al mes: ${r.lines.filter(([, v]) => v >= 0.5).map(([l, v]) => `${c.m0(v)} de ${l}`).join(', ').replace(/, (?!.*, )/, ' y ')}.` },
     ],
     crumbs: [crumb(c), [hubName(c), c.net], [`${k} ${c.word}s`, null]],
   };

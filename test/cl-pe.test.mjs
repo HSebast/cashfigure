@@ -6,11 +6,11 @@ import { buildPeruPages } from '../src/content/peru.js';
 
 const near = (a, b, d = 0.01) => assert.ok(Math.abs(a - b) <= d, `${a} vs ${b}`);
 
-test('Chile: impuesto único matches the SII table for December 2026', () => {
-  const sii = [[982827, 4, 39313.08], [2184060, 8, 126675.48], [3640100, 13.5, 326880.98], [5096140, 23, 811014.28], [6552180, 30.4, 1295875.6], [8736240, 35, 1697742.64], [22568620, 40, 2826173.64]];
+test('Chile: impuesto único matches the SII table for January 2027 (UTM $73.239)', () => {
+  const sii = [[988726.5, 4, 39549.06], [2197170, 8, 127435.86], [3661950, 13.5, 328843.11], [5126730, 23, 815882.46], [6591510, 30.4, 1303654.2], [8788680, 35, 1707933.48], [22704090, 40, 2843137.98]];
   sii.forEach(([from, rate, minus], i) => { const [u, r, m] = CL.tax[i + 1]; near(u * CL.utm, from); assert.equal(r, rate); near(m * CL.utm, minus); });
-  assert.equal(clTax(982827).tax, 0);
-  near(clTax(3000000).tax, 3000000 * 0.08 - 126675.48);
+  assert.equal(clTax(988726).tax, 0);
+  near(clTax(3000000).tax, 3000000 * 0.08 - 127435.86);
   // No jump at the edge of a bracket.
   for (const [u] of CL.tax.slice(1)) near(clTax(u * CL.utm - 1).tax, clTax(u * CL.utm + 1).tax, 1);
 });
@@ -30,11 +30,11 @@ test('Chile: take-home pay, gratificación, overtime and finiquito', () => {
 });
 
 test('Perú: quinta categoría, pension and benefits', () => {
-  near(peTax({ monthly: 3500 }).tax, 840); // 49,000 - 38,500 = 10,500 at 8%
-  near(peTax({ monthly: 5000 }).tax, 27500 * 0.08 + 4000 * 0.14);
-  near(peNetPay({ monthly: 3500, pension: 'profuturo' }).net, 2972.9);
+  near(peTax({ monthly: 3500 }).tax, 728); // 49,000 - 39,900 (7 UIT of 5,700) = 9,100 at 8%
+  near(peTax({ monthly: 5000 }).tax, 28500 * 0.08 + 1600 * 0.14);
+  near(peNetPay({ monthly: 3500, pension: 'profuturo' }).net, 3500 * (1 - 0.1 - 0.0169 - 0.0112) - 728 / 12);
   near(peNetPay({ monthly: 1230, pension: 'onp' }).net, 1230 * 0.87);
-  near(pePension(20000).insurance, 12732.7 * 0.0137);
+  near(pePension(20000).insurance, 12732.7 * 0.0112);
   near(peBonus({ monthly: 3000 }).total, 3270); near(peBonus({ monthly: 3000, months: 3, eps: 'yes' }).total, 1500 * 1.0675);
   near(peCts({ monthly: 3000 }).total, 1750);
   near(peSettlement({ monthly: 3000, reason: 'despido', years: 2, months: 6 }).severance, 11250);

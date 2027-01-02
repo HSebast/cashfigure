@@ -625,7 +625,7 @@ ${linkSection('More Singapore calculators', SG_LINKS, EP.sgCar)}`,
 // ======================= Netherlands =======================
 
 const NL_CRUMB = ['Netherlands', EP.nlPay];
-const NL_RULING = { none: 'No ruling', 30: '30% ruling', 27: '27% ruling (from 2027)' };
+const NL_RULING = { none: 'No ruling', new: '27%: ruling started in 2025 or later', from2024: '27%: ruling started in 2024', before2024: '30%: ruling started before 2024' };
 const NL_SAL = [30000, 35000, 40000, 45000, 50000, 55000, 60000, 65000, 70000, 80000, 90000, 100000, 120000, 150000];
 const nlK = (n) => `€${n / 1000}k`;
 
@@ -706,10 +706,10 @@ export function nlVatForm() {
 }
 
 const nlSalaryRows = (list) => list.map((g) => {
-  const a = nlPay({ gross: g }), b = nlPay({ gross: g, ruling: '30' });
+  const a = nlPay({ gross: g }), b = nlPay({ gross: g, ruling: 'new' });
   return tr([`<a href="${EP.nlSalary}${g}/">${EUR.m0(g)}</a>`, EUR.m0(a.annual.tax), `<b>${EUR.m0(a.perCheck.net)}</b>`, EUR.m0(a.annual.net), `<b>${EUR.m0(b.perCheck.net)}</b>`]);
 }).join('');
-const nlSalaryTable = (list) => table(['Gross per year', 'Tax and premiums', 'Net per month', 'Net per year', 'Net per month with 30% ruling'], nlSalaryRows(list));
+const nlSalaryTable = (list) => table(['Gross per year', 'Tax and premiums', 'Net per month', 'Net per year', 'Net per month with expat ruling (27%)'], nlSalaryRows(list));
 
 function nlBracketSection() {
   const T = NL_TAX;
@@ -725,18 +725,19 @@ ${table(['Taxable income', 'Rate (tax and national insurance together)'], [tr([`
 function nlRulingSection() {
   const R = NL_TAX.ruling;
   return `<section><h2>The 30% ruling for expats</h2>
-<p>The 30% ruling (the “expat facility”) lets your employer pay up to ${R.pct}% of your gross salary as a tax-free allowance for the extra costs of working abroad. You are taxed on only the remaining 70%. It lasts up to 5 years and the Belastingdienst must approve it, together with your employer, within 4 months of your start date.</p>
+<p>The 30% ruling (the “expat facility”) lets your employer pay part of your gross salary as a tax-free allowance for the extra costs of working abroad. Since 1 January 2027 that part is ${R.pct}% for most people, so you are taxed on the remaining ${100 - R.pct}%. It lasts up to 5 years and the Belastingdienst must approve it, together with your employer, within 4 months of your start date.</p>
 <ul>
-<li><b>Salary norm ${NL_TAX.label}:</b> your taxable salary, after the allowance, must be at least ${EUR.m0(R.norm)} (${EUR.m0(R.normYoung)} if you are under 30 with a Dutch master’s degree). A gross salary of roughly ${EUR.m0(Math.round(R.norm / 0.7))} or more gets the full 30%.</li>
+<li><b>Salary norm ${NL_TAX.label}:</b> your taxable salary, after the allowance, must be at least ${EUR.m0(R.norm)} (${EUR.m0(R.normYoung)} if you are under 30 with a Dutch master’s degree). A gross salary of roughly ${EUR.m0(Math.round(R.norm / (1 - R.pct / 100)))} or more gets the full ${R.pct}%.</li>
 <li><b>Salary cap:</b> the allowance is calculated on a salary of at most ${EUR.m0(R.cap)}, so the maximum tax-free allowance is ${EUR.m0(R.cap * R.pct / 100)} a year.</li>
-<li><b>From 1 January 2027:</b> the tax-free part falls to ${R.pct2027}% for new rulings (and for those who started in 2024), and the salary norm rises. Ruling holders who started before 2024 keep 30% for the rest of their ruling. Choose the ${R.pct2027}% option in the calculator to compare; the 2027 salary norm is not final yet, so the calculator uses the ${NL_TAX.label} norm.</li>
-<li><b>Tax residence:</b> the option to be taxed as a partial non-resident has been abolished (transitional rules end after the 2026 tax year), so you are taxed as a normal resident.</li></ul></section>`;
+<li><b>Started before 2024:</b> you keep ${R.oldPct}% and the lower salary norm of ${EUR.m0(R.oldNorm)} (${EUR.m0(R.oldNormYoung)} under 30 with a master’s degree) for the rest of your ruling.</li>
+<li><b>Started in 2024:</b> you now get ${R.pct}%, with that same lower salary norm.</li>
+<li><b>Tax residence:</b> the option to be taxed as a partial non-resident has been abolished (transitional rules ended after the 2026 tax year), so you are taxed as a normal resident.</li></ul></section>`;
 }
 
 const nlFaq = () => {
   const a = nlPay({ gross: 60000 }), b = nlPay({ gross: 60000, ruling: '30' });
   return [
-    { q: `What is the net salary for €60,000 gross in the Netherlands?`, a: `About ${EUR.m0(a.perCheck.net)} a month (${EUR.m0(a.annual.net)} a year) in ${NL_TAX.label}, after ${EUR.m0(a.annual.tax)} of tax and social premiums and including the general and labour tax credits. With the 30% ruling it is about ${EUR.m0(b.perCheck.net)} a month.` },
+    { q: `What is the net salary for €60,000 gross in the Netherlands?`, a: `About ${EUR.m0(a.perCheck.net)} a month (${EUR.m0(a.annual.net)} a year) in ${NL_TAX.label}, after ${EUR.m0(a.annual.tax)} of tax and social premiums and including the general and labour tax credits. With the expat ruling (27% for new arrivals) it is about ${EUR.m0(b.perCheck.net)} a month.` },
     { q: 'Is the 8% holiday allowance included?', a: 'Enter your gross yearly salary including holiday allowance. The holiday allowance is normally paid in May or June, so your monthly payslips are lower than the average shown, which is spread evenly over 12 months.' },
     { q: 'Do I pay social security separately?', a: 'No. The first Box 1 rate already includes the national insurance premiums, and your employer pays unemployment and disability premiums on top of your gross salary. Pension contributions depend on your employer’s plan.' },
   ];
@@ -752,7 +753,7 @@ function nlPayHub() {
     lead: 'Enter your gross yearly salary to see your net monthly pay in the Netherlands. Switch on the 30% ruling if you moved to the Netherlands to work.',
     calc: nlPayForm(),
     body: `<section><h2>Net salary by gross salary (${NL_TAX.label})</h2>${nlSalaryTable(NL_SAL)}
-<p class="note">Below the state pension age, no pension contribution, spread over 12 months. The 30% ruling column assumes you qualify for the full 30%. Pick a salary for the full breakdown.</p></section>
+<p class="note">Below the state pension age, no pension contribution, spread over 12 months. The ruling column uses the 27% allowance for new expats and assumes you qualify. Pick a salary for the full breakdown.</p></section>
 ${nlBracketSection()}
 ${nlRulingSection()}
 ${linkSection('More Netherlands calculators', NL_LINKS, EP.nlPay)}`,
@@ -762,22 +763,22 @@ ${linkSection('More Netherlands calculators', NL_LINKS, EP.nlPay)}`,
 
 function nlRulingPage() {
   const R = NL_TAX.ruling;
-  const a = nlPay({ gross: 70000 }), b = nlPay({ gross: 70000, ruling: '30' });
-  const rows = [50000, 60000, 70000, 80000, 100000, 150000].map((g) => { const x = nlPay({ gross: g }), y = nlPay({ gross: g, ruling: '30' }); return tr([EUR.m0(g), EUR.m0(y.annual.allowance), `${EUR.m0(x.perCheck.net)}`, `<b>${EUR.m0(y.perCheck.net)}</b>`, `+${EUR.m0(y.perCheck.net - x.perCheck.net)}`]); }).join('');
+  const a = nlPay({ gross: 70000 }), b = nlPay({ gross: 70000, ruling: 'new' });
+  const rows = [50000, 60000, 70000, 80000, 100000, 150000].map((g) => { const x = nlPay({ gross: g }), y = nlPay({ gross: g, ruling: 'new' }); return tr([EUR.m0(g), EUR.m0(y.annual.allowance), `${EUR.m0(x.perCheck.net)}`, `<b>${EUR.m0(y.perCheck.net)}</b>`, `+${EUR.m0(y.perCheck.net - x.perCheck.net)}`]); }).join('');
   return {
     path: EP.nlRuling,
     title: `30% Ruling Calculator Netherlands ${NL_TAX.label} – Net Salary for Expats`,
     h1: '30% ruling calculator (Netherlands)',
     description: `Free 30% ruling calculator for expats in the Netherlands, ${NL_TAX.label}. See your net salary with the tax-free allowance. €70,000 gross is ${EUR.m0(b.perCheck.net)} a month with the ruling, against ${EUR.m0(a.perCheck.net)} without.`,
-    lead: 'Compare your net salary with and without the 30% ruling. Includes the salary norm, the salary cap and the 27% rate that starts in 2027.',
-    calc: nlPayForm({ gross: 70000, ruling: '30' }),
-    body: `<section><h2>How much does the 30% ruling add?</h2>${table(['Gross per year', 'Tax-free allowance', 'Net per month without', 'Net per month with 30% ruling', 'Extra per month'], rows)}</section>
+    lead: 'Compare your net salary with and without the 30% ruling. Includes the salary norm, the salary cap and the 27% rate that applies since January 2027.',
+    calc: nlPayForm({ gross: 70000, ruling: 'new' }),
+    body: `<section><h2>How much does the ruling add?</h2>${table(['Gross per year', 'Tax-free allowance', 'Net per month without', 'Net per month with the ruling (27%)', 'Extra per month'], rows)}</section>
 ${nlRulingSection()}
 <section><h2>Who qualifies?</h2><ul><li>You were recruited from abroad (or sent by your employer) and live more than 150 km from the Dutch border for most of the 24 months before you started.</li><li>You have specific expertise that is scarce on the Dutch labour market, which is met by earning above the salary norm.</li><li>You and your employer apply together to the Belastingdienst, ideally within 4 months of your start date.</li></ul></section>
 ${linkSection('More Netherlands calculators', NL_LINKS, EP.nlRuling)}`,
     faq: [
       { q: 'How much is the 30% ruling worth?', a: `At ${EUR.m0(70000)} gross, the ruling adds about ${EUR.m0(b.perCheck.net - a.perCheck.net)} a month to your net pay in ${NL_TAX.label}.` },
-      { q: 'Is the 30% ruling going down to 27%?', a: 'Yes. From 1 January 2027 the tax-free allowance is 27% of gross salary for new rulings and for those who started in 2024. People who started before 2024 keep 30% for the rest of their 5 years.' },
+      { q: 'Is the 30% ruling now 27%?', a: 'Yes. Since 1 January 2027 the tax-free allowance is 27% of gross salary for new rulings and for those who started in 2024. People who started before 2024 keep 30% for the rest of their 5 years.' },
       { q: 'What happens if my salary is below the norm?', a: `The taxable salary after the allowance may not fall below ${EUR.m0(R.norm)} (${NL_TAX.label}), so the allowance is reduced. Below that salary level, you do not qualify.` },
     ],
     crumbs: [NL_CRUMB, ['30% ruling calculator', null]],
@@ -799,18 +800,18 @@ ${linkSection('More Netherlands calculators', NL_LINKS, EP.nlSalary)}`,
 }
 
 function nlSalaryPage(g) {
-  const r = nlPay({ gross: g }), x = nlPay({ gross: g, ruling: '30' });
+  const r = nlPay({ gross: g }), x = nlPay({ gross: g, ruling: 'new' });
   const i = NL_SAL.indexOf(g), k = EUR.m0(g);
   return {
     path: `${EP.nlSalary}${g}/`,
     title: `${k} Salary After Tax Netherlands (${NL_TAX.label}) – Net Monthly Pay`,
     h1: `${k} salary after tax in the Netherlands`,
-    description: `On a gross salary of ${k} you take home ${EUR.m0(r.perCheck.net)} a month in the Netherlands (${NL_TAX.label}), or ${EUR.m0(x.perCheck.net)} with the 30% ruling.`,
-    lead: `A gross salary of ${k} leaves ${EUR.m0(r.annual.net)} a year after tax, which is ${EUR.m0(r.perCheck.net)} a month. With the 30% ruling you keep ${EUR.m0(x.perCheck.net)} a month.`,
+    description: `On a gross salary of ${k} you take home ${EUR.m0(r.perCheck.net)} a month in the Netherlands (${NL_TAX.label}), or ${EUR.m0(x.perCheck.net)} with the 30% ruling (now 27%).`,
+    lead: `A gross salary of ${k} leaves ${EUR.m0(r.annual.net)} a year after tax, which is ${EUR.m0(r.perCheck.net)} a month. With the 30% ruling (now 27%) you keep ${EUR.m0(x.perCheck.net)} a month.`,
     calc: nlPayForm({ gross: g }),
     body: `<section><h2>${k} salary breakdown</h2>${table(['', 'Per month', 'Per year'], [tr(['Gross salary', EUR.m0(g / 12), k]), tr(['Income tax and social premiums', EUR.m0(r.perCheck.tax), EUR.m0(r.annual.tax)]), tr(['<b>Net salary</b>', `<b>${EUR.m0(r.perCheck.net)}</b>`, `<b>${EUR.m0(r.annual.net)}</b>`])].join(''))}
 <p class="note">Average tax rate ${pct1(r.effectiveRate)}, marginal rate ${pct1(r.marginalRate)}. Includes the general tax credit (${EUR.m0(r.tax.ahk)}) and the labour tax credit (${EUR.m0(r.tax.ak)}).</p></section>
-<section><h2>With the 30% ruling</h2>${x.annual.allowance > 0 ? `<p>The ruling makes ${EUR.m0(x.annual.allowance)} of your salary tax-free, so you pay ${EUR.m0(x.annual.tax)} tax and take home ${EUR.m0(x.perCheck.net)} a month (${EUR.m0(x.annual.net)} a year). From 2027 the allowance falls to 27% for new rulings.` : `At ${k} you are below the salary norm of ${EUR.m0(NL_TAX.ruling.norm)} after the allowance, so the ruling gives little or nothing.`}</p></section>
+<section><h2>With the expat (30%) ruling</h2>${x.annual.allowance > 0 ? `<p>The ruling makes ${EUR.m0(x.annual.allowance)} of your salary tax-free, so you pay ${EUR.m0(x.annual.tax)} tax and take home ${EUR.m0(x.perCheck.net)} a month (${EUR.m0(x.annual.net)} a year). This uses the 27% allowance that applies to new rulings since January 2027; rulings that started before 2024 keep 30%.</p>` : `<p>At ${k} you are below the salary norm of ${EUR.m0(NL_TAX.ruling.norm)} after the allowance, so the ruling gives little or nothing.</p>`}</section>
 <section><h2>Nearby salaries</h2><ul class="link-grid">${NL_SAL.slice(Math.max(0, i - 3), i + 4).filter((a) => a !== g).map((a) => `<li><a href="${EP.nlSalary}${a}/">${EUR.m0(a)} after tax</a></li>`).join('')}<li><a href="${EP.nlSalary}">All salaries</a></li></ul></section>
 ${linkSection('More Netherlands calculators', NL_LINKS, null)}`,
     faq: [{ q: `What is the net salary for ${k} gross in the Netherlands?`, a: `${EUR.m0(r.perCheck.net)} a month (${EUR.m0(r.annual.net)} a year) in ${NL_TAX.label}, with ${EUR.m0(r.annual.tax)} of income tax and social premiums.` }],
@@ -831,7 +832,7 @@ function nlTaxPage() {
     body: `<section><h2>Box 1 tax by income</h2>${table(['Taxable income', 'Tax per year', 'Per month', 'Average rate'], sample)}</section>
 ${nlBracketSection()}
 <section><h2>Box 2 and Box 3</h2><p>The Dutch system has three boxes. Box 1 taxes work and home. <a href="${EP.nlBox2}">Box 2</a> taxes income from a substantial interest in a company (24.5% and 31%). <a href="${EP.nlBox3}">Box 3</a> taxes savings and investments through a deemed return (36%).</p></section>
-<section><h2>Mortgage interest deduction</h2><p>Interest on a mortgage for your own home is deductible in Box 1 for up to 30 years. The relief is limited to 37.56% in ${NL_TAX.label}, so the part of your income taxed at 49.5% gets less relief than the rate you pay.</p></section>
+<section><h2>Mortgage interest deduction</h2><p>Interest on a mortgage for your own home is deductible in Box 1 for up to 30 years. The relief is limited to ${(NL_TAX.mortgageDeductionRate * 100).toFixed(2)}% in ${NL_TAX.label}, so the part of your income taxed at 49.5% gets less relief than the rate you pay.</p></section>
 ${linkSection('More Netherlands calculators', NL_LINKS, EP.nlTax)}`,
     faq: [
       { q: 'How much income tax do I pay in the Netherlands?', a: `${pct1(NL_TAX.brackets[0][1])} on income up to ${EUR.m0(NL_TAX.brackets[0][0])}, ${pct1(NL_TAX.brackets[1][1])} up to ${EUR.m0(NL_TAX.brackets[1][0])} and ${pct1(NL_TAX.brackets[2][1])} above that, less the general and labour tax credits.` },
@@ -877,7 +878,7 @@ function nlBox3Page() {
 <li><b>Tax rate:</b> ${(B.rate * 100)}% on the deemed return above the allowance.</li>
 <li><b>Actual return:</b> if your real return was lower than the deemed return, you can ask the Belastingdienst to tax the real return instead. This calculator uses the deemed return only.</li></ul></section>
 ${linkSection('More Netherlands calculators', NL_LINKS, EP.nlBox3)}`,
-    faq: [{ q: 'How is Box 3 tax calculated?', a: `The Belastingdienst assumes a return on your assets (${(B.savings * 100).toFixed(2)}% on savings, ${(B.other * 100).toFixed(0)}% on investments), subtracts the part below the ${EUR.m0(B.exempt)} allowance and taxes the result at ${B.rate * 100}%.` }, { q: 'Does my home count in Box 3?', a: 'No. Your own home is taxed in Box 1 and its mortgage does not count as a debt for Box 3. A second home does count.' }],
+    faq: [{ q: 'How is Box 3 tax calculated?', a: `The Belastingdienst assumes a return on your assets (${(B.savings * 100).toFixed(2)}% on savings, ${(B.other * 100).toFixed(2)}% on investments), subtracts the part below the ${EUR.m0(B.exempt)} allowance and taxes the result at ${B.rate * 100}%.` }, { q: 'Does my home count in Box 3?', a: 'No. Your own home is taxed in Box 1 and its mortgage does not count as a debt for Box 3. A second home does count.' }],
     crumbs: [NL_CRUMB, ['Box 3 tax calculator', null]],
   };
 }
@@ -990,9 +991,9 @@ export function emergingMethodology() {
 <li><b>PAYE:</b> yearly tax on salary plus bonus after deductible retirement contributions, less age rebates and medical scheme fees credits, divided by 12. UIF is 1% of pay up to the monthly ceiling.</li></ul></section>
 <section id="netherlands"><h2>Netherlands</h2><ul>
 <li><b>Sources:</b> Belastingdienst Box 1, 2 and 3 rates and tax credits for ${NL_TAX.label}; the 30% ruling (expat scheme) conditions from the Belastingdienst and business.gov.nl.</li>
-<li><b>Salary:</b> gross salary minus the 30% allowance (if chosen) and your pension share is taxed in Box 1 at the combined rate (tax plus national insurance premiums, below the state pension age), then the general and labour tax credits are subtracted. Holiday allowance is spread over 12 months. Pension, health insurance premiums and allowances are not modelled beyond the pension percentage you enter.</li>
-<li><b>Box 3:</b> deemed return on savings, other assets and debts, above the tax-free allowance, taxed at 36%. The 2026 return percentages for savings and debts are provisional until the Belastingdienst confirms them in early 2027, and the actual-return option is not modelled.</li>
-<li><b>2027:</b> the 27% ruling rate is announced and applies from 1 January 2027; other 2027 amounts were not final when this page was built, so these calculators use the ${NL_TAX.label} figures.</li></ul></section>
+<li><b>Salary:</b> gross salary minus the expat ruling allowance (if chosen) and your pension share is taxed in Box 1 at the combined rate (tax plus national insurance premiums, below the state pension age), then the general and labour tax credits are subtracted. Holiday allowance is spread over 12 months. Pension, health insurance premiums and allowances are not modelled beyond the pension percentage you enter.</li>
+<li><b>Box 3:</b> deemed return on savings, other assets and debts, above the tax-free allowance, taxed at 36%. The ${NL_TAX.label} return percentages for savings and debts are provisional until the Belastingdienst confirms them after the year ends, and the actual-return option is not modelled.</li>
+<li><b>Expat ruling:</b> 27% since 1 January 2027 (30% only for rulings that started before 2024), with the 2027 salary norms.</li></ul></section>
 <section id="singapore"><h2>Singapore</h2><ul>
 <li><b>Sources:</b> IRAS resident income tax rates and reliefs; CPF Board contribution rates and wage ceilings from 1 January ${SG_TAX.incomeYear}.</li>
 <li><b>Take-home pay:</b> employee CPF on ordinary wages up to the monthly ceiling and on bonuses up to the annual ceiling. Income tax uses resident rates after CPF relief, earned income relief and any other reliefs entered, capped at $80,000.</li>

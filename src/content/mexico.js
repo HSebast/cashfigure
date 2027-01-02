@@ -100,7 +100,7 @@ function imssPage() {
       warnP,
     ]),
     body: `<section><h2>Cuotas IMSS según el sueldo</h2>${table(['Sueldo mensual', 'SBC diario', 'Trabajador', 'Patrón (con INFONAVIT)'], rowsHtml)}<p class="note">Mes de 30.4 días, factor de integración ${mxNum(MX_INTEGRATION, 4)} (15 días de aguinaldo, 12 de vacaciones y 25 % de prima), prima de riesgo de trabajo de clase I.</p></section>
-<section><h2>Cómo funcionan las cuotas</h2><ul><li>El <b>SBC</b> es el salario diario más la parte proporcional de prestaciones. Tiene un tope de ${MX.imss.cap} UMA (${mxn2(MX.imss.cap * MX.uma)} diarios).</li><li>El trabajador paga cerca del 2.4 % del SBC; el patrón, entre el 20 % y el 30 %, contando el 5 % de INFONAVIT.</li><li>La cuota patronal de cesantía y vejez sube cada año hasta 2030 según el salario (en ${Y}, de 3.150 % a 7.513 %).</li></ul></section>
+<section><h2>Cómo funcionan las cuotas</h2><ul><li>El <b>SBC</b> es el salario diario más la parte proporcional de prestaciones. Tiene un tope de ${MX.imss.cap} UMA (${mxn2(MX.imss.cap * MX.uma)} diarios).</li><li>El trabajador paga cerca del 2.4 % del SBC; el patrón, entre el 20 % y el 30 %, contando el 5 % de INFONAVIT.</li><li>La cuota patronal de cesantía y vejez sube cada año hasta 2030 según el salario (en ${Y}, de 3.150 % a 8.603 %).</li></ul></section>
 ${links(MXP.imss)}`,
     faq: [{ q: '¿Cuánto se descuenta de IMSS al trabajador?', a: `Alrededor del 2.4 % del salario base de cotización. Con $15,000 al mes son unos ${mxn0(ex.workerTotal)}.` }],
     crumbs: [CRUMB, ['Cuotas IMSS', null]],
@@ -127,7 +127,7 @@ function aguinaldoPage() {
       brk([['Salario diario', 'daily'], ['Parte exenta (30 UMA)', 'exempt'], ['Parte gravada', 'taxable'], ['ISR del aguinaldo', 'isr', 'tax'], ['Aguinaldo neto', 'net2', 'net']]),
     ]),
     body: `<section><h2>Aguinaldo de 15 días según el sueldo</h2>${table(['Sueldo mensual', 'Aguinaldo bruto', 'ISR', 'Neto'], rowsHtml)}</section>
-<section><h2>Reglas del aguinaldo</h2><ul><li>Se paga antes del <b>20 de diciembre</b> y es de al menos 15 días de salario (artículo 87 de la LFT).</li><li>Si no trabajaste el año completo, te toca la parte proporcional: días de aguinaldo × días trabajados / 365.</li><li>Están exentos de ISR 30 UMA (${mxn2(MX.exempt.aguinaldo * MX.uma)} en ${Y}). El resto se suma al sueldo del mes para calcular el impuesto.</li></ul></section>
+<section><h2>Reglas del aguinaldo</h2><ul><li>Se paga antes del <b>20 de diciembre</b> y es de al menos 15 días de salario (artículo 87 de la LFT).</li><li>Si no trabajaste el año completo, te toca la parte proporcional: días de aguinaldo × días trabajados / 365.</li><li>Están exentos de ISR 30 UMA (${mxn2(MX.exempt.aguinaldo * MX.uma)} con la UMA de ${MX.umaYear}). El resto se suma al sueldo del mes para calcular el impuesto.</li></ul></section>
 ${links(MXP.aguinaldo)}`,
     faq: [{ q: '¿Cómo calculo mi aguinaldo proporcional?', a: 'Divide tu sueldo mensual entre 30 para obtener el salario diario, multiplícalo por 15 (o los días de tu empresa) y luego por los días trabajados entre 365.' }],
     crumbs: [CRUMB, ['Aguinaldo', null]],
@@ -152,7 +152,7 @@ function vacationPage() {
       brk([['Salario diario', 'daily'], ['Pago de los días de vacaciones', 'pay'], ['Prima vacacional', 'premium2'], ['Parte exenta (15 UMA)', 'exempt'], ['ISR de la prima', 'isr', 'tax'], ['Prima neta', 'net', 'net']]),
     ]),
     body: `<section><h2>Días de vacaciones por antigüedad</h2>${table(['Años', 'Vacaciones'], rowsHtml)}<p class="note">Desde 2023: 12 días el primer año, 2 más por año hasta 20 días a los 5 años, y después 2 días más cada 5 años.</p></section>
-<section><h2>Prima vacacional</h2><p>Es al menos el 25 % del salario de los días de vacaciones (artículo 80 de la LFT). Están exentos de ISR 15 UMA al año (${mxn2(MX.exempt.premium * MX.uma)} en ${Y}).</p></section>
+<section><h2>Prima vacacional</h2><p>Es al menos el 25 % del salario de los días de vacaciones (artículo 80 de la LFT). Están exentos de ISR 15 UMA al año (${mxn2(MX.exempt.premium * MX.uma)} con la UMA de ${MX.umaYear}).</p></section>
 ${links(MXP.vacaciones)}`,
     faq: [{ q: '¿Cuántos días de vacaciones me tocan el primer año?', a: '12 días hábiles, con la reforma de vacaciones dignas de 2023. Al segundo año 14, al tercero 16, al cuarto 18 y al quinto 20.' }],
     crumbs: [CRUMB, ['Vacaciones', null]],
@@ -354,7 +354,7 @@ export function buildMexicoPages() {
 
 export function mexicoMethodology() {
   return `<section id="mexico"><h2>México (Mexico, in Spanish)</h2><ul>
-<li><b>Sources:</b> SAT Anexo 8 RMF ${Y} (monthly ISR tariff, art. 96 LISR), subsidio para el empleo decree (15.02% of the monthly UMA for income up to $11,492.66), INEGI UMA ${Y} ($${MX.uma}), CONASAMI minimum wage ($${MX.sm} general, $${MX.smBorder} northern border), Ley del Seguro Social (${Y} contribution rates and employer CEAV table), Ley Federal del Trabajo.</li>
+<li><b>Sources:</b> SAT Anexo 8 RMF ${Y} (monthly ISR tariff, art. 96 LISR), subsidio para el empleo decree (${MX.subsidy.pct}% of the monthly UMA for income up to ${mxn2(MX.subsidy.limit)}; the rate changes with the new UMA in February), INEGI UMA ${MX.umaYear} ($${MX.uma}), CONASAMI minimum wage ($${MX.sm} general, $${MX.smBorder} northern border), Ley del Seguro Social (${Y} contribution rates and employer CEAV table), Ley Federal del Trabajo.</li>
 <li><b>Take-home pay:</b> monthly ISR minus the employment subsidy (never below zero), and the employee IMSS share on an integrated daily wage of salary / 30 × ${mxNum(MX_INTEGRATION, 4)}, over a 30.4-day month. Minimum-wage earners have no ISR withheld and the employer pays their IMSS share.</li>
 <li><b>Aguinaldo, vacation premium and PTU:</b> exempt 30, 15 and 15 UMA; the taxable part is added to one month's salary and taxed at the monthly tariff.</li>
 <li><b>Finiquito and liquidación:</b> daily wage = monthly / 30; vacation days per the 2023 reform, proportional to the days since the last anniversary; dismissal pay of 90 days and optional 20 days a year on the integrated wage; seniority premium of 12 days a year capped at twice the minimum wage.</li>

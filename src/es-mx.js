@@ -10,9 +10,9 @@
 //   RETA 2026 (tramos por rendimientos netos, 31,5 % con MEI), Estatuto de los Trabajadores (despido: 33 días por año,
 //   45 antes del 12/02/2012, 20 días objetivo, 12 días fin de contrato), LGSS (paro: 70 % / 60 % / 50 % de la base
 //   reguladora, topes con IPREM 600 €/mes), IVA 21/10/4 %, ITP por comunidad autónoma (tipo general).
-// - Mexico: Anexo 8 RMF 2026 (tarifa mensual ISR art. 96), decreto del subsidio para el empleo 2026 (15.02 % de la UMA
-//   mensual, ingresos hasta $11,492.66), UMA 2026 ($117.31 diaria, $3,566.22 mensual), salario mínimo 2026 ($315.04
-//   general, $440.87 zona libre de la frontera norte), LSS (cuotas obrero-patronales 2026, CEAV patronal progresiva),
+// - Mexico: Anexo 8 RMF 2027 (tarifa mensual ISR art. 96), decreto del subsidio para el empleo 2027 (17.82 % de la UMA
+//   mensual en enero, 17.13 % desde febrero, ingresos hasta $12,699.39), UMA 2026 ($117.31 diaria, $3,566.22 mensual), salario mínimo 2027 ($348.12
+//   general, $462.91 zona libre de la frontera norte), LSS (cuotas obrero-patronales 2027, CEAV patronal progresiva),
 //   LFT (aguinaldo 15 días, vacaciones dignas, prima vacacional 25 %, prima de antigüedad 12 días por año, indemnización
 //   de 3 meses y 20 días por año, PTU 10 %), LISR art. 93 (exenciones de 30 UMA en aguinaldo y 15 UMA en prima y PTU), IVA 16 / 8 %.
 
@@ -263,20 +263,21 @@ export const esPct = (n, d = 1, pctValue = false) => esNum(pctValue ? n : n * 10
 // ======================= México =======================
 
 export const MX = {
-  year: 2026,
-  uma: 117.31, umaMonth: 3566.22,
-  sm: 315.04, smBorder: 440.87,
-  // Tarifa mensual ISR 2026 (Anexo 8): [límite inferior, cuota fija, % sobre excedente]
+  year: 2027,
+  // UPDATE on 1 February 2027: INEGI publishes the new UMA around 8 January; then set uma, umaMonth, umaYear and subsidy.pct = 17.13.
+  uma: 117.31, umaMonth: 3566.22, umaYear: 2026,
+  sm: 348.12, smBorder: 462.91, // CONASAMI, DOF 21 December 2026
+  // Tarifa mensual ISR 2027 (Anexo 8 RMF 2027, DOF 29 December 2026; same as 2026): [límite inferior, cuota fija, % sobre excedente]
   isr: [[0.01, 0, 1.92], [844.60, 16.22, 6.40], [7168.52, 420.95, 10.88], [12598.03, 1011.68, 16], [14644.65, 1339.14, 17.92], [17533.65, 1856.84, 21.36],
     [35362.84, 5665.16, 23.52], [55736.69, 10457.09, 30], [106410.51, 25659.23, 32], [141880.67, 37009.69, 34], [425642.00, 133488.54, 35]],
-  subsidy: { pct: 15.02, limit: 11492.66 },
+  subsidy: { pct: 17.82, limit: 12699.39 }, // January 2027: 17.82% of the 2026 UMA; 17.13% of the new UMA from February (DOF 28 December 2026)
   monthDays: 30.4,
-  // IMSS 2026, cuota obrera (% del SBC) y patronal
+  // IMSS 2027, cuota obrera (% del SBC) y patronal
   imss: {
     worker: { excess: 0.40, cash: 0.25, pensioners: 0.375, disability: 0.625, ceav: 1.125 },
     employer: { fixed: 20.40, excess: 1.10, cash: 0.70, pensioners: 1.05, disability: 1.75, retirement: 2, daycare: 1, infonavit: 5, risk: 0.54355 },
-    // CEAV patronal 2026 por SBC: [hasta (veces UMA), %]; el primer renglón es 1 salario mínimo.
-    ceav: [[1.5, 3.676], [2, 4.851], [2.5, 5.556], [3, 6.026], [3.5, 6.361], [4, 6.613], [Infinity, 7.513]], ceavSm: 3.150,
+    // CEAV patronal 2027 por SBC: [hasta (veces UMA), %]; el primer renglón es 1 salario mínimo.
+    ceav: [[1.5, 3.807], [2, 5.276], [2.5, 6.157], [3, 6.745], [3.5, 7.164], [4, 7.479], [Infinity, 8.603]], ceavSm: 3.150,
     cap: 25,
   },
   aguinaldoDays: 15, vacationPremium: 25,
